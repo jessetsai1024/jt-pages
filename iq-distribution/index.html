@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>人類智商（IQ）是怎麼分布的？</title>
+<meta name="description" content="用常態分布畫出智商鐘形曲線與累積分布，拖曳滑桿即可查看每個 IQ 分數以下的比例，以及換算成全球與台灣的人數。">
+<meta name="theme-color" content="#f4efe4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4efe4;
+    --paper: #faf6ee;
+    --ink: #1b2a4a;
+    --ink-soft: #2a3b5c;
+    --muted: #4e596c;
+    --gold: #c6a36e;
+    --gold-line: #d4b896;
+    --gold-soft: rgba(198, 163, 110, 0.36);
+    --gold-strong: rgba(198, 163, 110, 0.55);
+    --rule: #d9cbb3;
+    --focus: #1b2a4a;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Noto Serif TC", serif;
+    font-size: 22px;
+    line-height: 1.75;
+    overflow-x: hidden;
+    overflow-wrap: break-word;
+    word-break: normal;
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg, video, canvas { max-width: 100%; height: auto; display: block; }
+  a { color: var(--ink); text-underline-offset: 0.18em; text-decoration-thickness: 1px; overflow-wrap: anywhere; }
+  a:hover { color: #3a2a10; }
+  a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  h1, h2, h3 {
+    font-family: "Noto Serif TC", "Noto Sans TC", serif;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+  h1 { font-size: 30px; margin: 0.2em 0 0.55em; letter-spacing: 0.01em; }
+  h2 { font-size: 26px; margin: 0 0 0.7em; }
+  h3 { font-size: 22px; margin: 0 0 0.45em; font-weight: 700; }
+  p { margin: 0 0 1em; }
+  p:last-child { margin-bottom: 0; }
+  .wrap {
+    width: 100%;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 18px;
+  }
+  header.top {
+    padding: 36px 0 28px;
+    border-bottom: 1px solid var(--gold);
+  }
+  .kicker {
+    font-size: 17px;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+    margin: 0 0 10px;
+    font-weight: 500;
+  }
+  .lede { font-size: 22px; color: var(--ink-soft); }
+  main section {
+    padding: 42px 0 8px;
+    border-bottom: 1px solid var(--gold);
+  }
+  main section:last-of-type { border-bottom: 0; padding-bottom: 12px; }
+  .note {
+    margin: 1.2em 0 0;
+    padding: 0;
+    color: var(--ink-soft);
+  }
+  .chart-block { margin: 8px 0 18px; }
+  .chart-frame {
+    width: 100%;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 8px 0 0;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .chart-frame svg { width: 100%; height: auto; overflow: visible; cursor: crosshair; }
+  .chart-frame svg text, .x-axis, .y-gutter, figcaption, .src, footer, .axis-label, .tick-note, th, td, .card-row, .hint, .digit {
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .chart-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+  .y-gutter {
+    flex: 0 0 auto;
+    width: 3.1em;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: right;
+    padding: 10px 8px 8px 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .chart-row .chart-frame { flex: 1 1 auto; min-width: 0; }
+  .x-axis {
+    position: relative;
+    height: 2.2em;
+    margin: 2px 0 0;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .x-axis .tick {
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+  .x-axis.has-left-pad { margin-left: 3.1em; }
+  figcaption, .hint {
+    color: var(--muted);
+    margin: 10px 0 0;
+    font-size: 17px;
+  }
+  .presets {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 18px 0 8px;
+  }
+  @media (min-width: 640px) {
+    .presets { display: flex; flex-wrap: wrap; }
+  }
+  .presets button {
+    font: inherit;
+    font-size: 17px;
+    font-weight: 600;
+    min-height: 48px;
+    min-width: 52px;
+    padding: 8px 12px;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--gold);
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .presets button[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  .presets button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .slider-box { margin: 10px 0 22px; }
+  .slider-box label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 22px;
+    margin-bottom: 4px;
+  }
+  .slider-box .iq-live {
+    font-family: "Noto Serif TC", serif;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 52px;
+    background: transparent;
+    margin: 0;
+    display: block;
+  }
+  input[type="range"]:focus-visible { outline: none; }
+  input[type="range"]:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--gold); outline-offset: 3px; }
+  input[type="range"]:focus-visible::-moz-range-thumb { outline: 2px solid var(--gold); outline-offset: 3px; }
+  input[type="range"]::-webkit-slider-runnable-track {
+    height: 6px;
+    background: var(--gold-line);
+    border: 0;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 36px;
+    height: 36px;
+    margin-top: -15px;
+    background: var(--ink);
+    border: 3px solid var(--gold);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  input[type="range"]::-moz-range-track {
+    height: 6px;
+    background: var(--gold-line);
+    border: 0;
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 36px;
+    height: 36px;
+    background: var(--ink);
+    border: 3px solid var(--gold);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .stats {
+    margin: 8px 0 18px;
+    padding: 8px 0 0;
+  }
+  .stats .eyebrow {
+    font-size: 17px;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin: 0 0 4px;
+  }
+  .stats .big {
+    font-family: "Noto Serif TC", serif;
+    font-size: 30px;
+    font-weight: 700;
+    margin: 0 0 16px;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-grid {
+    display: grid;
+    gap: 22px;
+  }
+  @media (min-width: 700px) {
+    .stat-grid { grid-template-columns: 1fr 1fr; gap: 28px 36px; }
+    h1 { font-size: 36px; }
+  }
+  .stat-block h3 {
+    font-family: "Noto Serif TC", serif;
+    font-size: 22px;
+    margin: 0 0 8px;
+  }
+  .pct {
+    font-family: "Noto Serif TC", serif;
+    font-size: 30px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    margin: 0 0 8px;
+    line-height: 1.25;
+  }
+  .people { margin: 0 0 4px; }
+  .digit { display: block; color: var(--muted); font-size: 17px; margin-top: 0; }
+  .example {
+    margin: 22px 0 0;
+    padding-top: 18px;
+    border-top: 1px solid var(--gold-line);
+    color: var(--ink-soft);
+  }
+  .markers {
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .markers li {
+    margin: 0 0 12px;
+    padding: 0 0 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .markers li:last-child { border-bottom: 0; padding-bottom: 0; margin-bottom: 0; }
+  .markers strong {
+    font-family: "Noto Serif TC", serif;
+    font-weight: 700;
+  }
+  .table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 8px 0 6px;
+    border-top: 1px solid var(--gold);
+    border-bottom: 1px solid var(--gold);
+  }
+  table {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    font-size: 17px;
+    font-variant-numeric: tabular-nums;
+    background: var(--paper);
+  }
+  th, td {
+    text-align: right;
+    padding: 10px 10px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+    font-size: 17px;
+  }
+  th:first-child, td:first-child { text-align: left; font-weight: 600; }
+  thead th {
+    font-family: "Noto Serif TC", serif;
+    font-weight: 700;
+    text-align: right;
+    background: var(--bg);
+    position: sticky;
+    top: 0;
+  }
+  thead th:first-child { text-align: left; }
+  tr.is-current td {
+    background: var(--gold-soft);
+  }
+  .cards { display: none; }
+  .card-row {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 17px;
+  }
+  .card-row:first-child { border-top: 1px solid var(--gold); }
+  .card-row.is-current { background: var(--gold-soft); margin: 0 -18px; padding-left: 18px; padding-right: 18px; }
+  .card-row h3 {
+    font-size: 22px;
+    margin: 0 0 6px;
+    font-family: "Noto Serif TC", serif;
+  }
+  .card-row p { margin: 0 0 4px; }
+  @media (max-width: 639px) {
+    .table-wrap { display: none; }
+    .cards { display: block; }
+  }
+  .limits ol { margin: 0; padding: 0 0 0 1.2em; }
+  .limits li { margin: 0 0 1em; }
+  .src-list { list-style: none; margin: 0; padding: 0; }
+  .src-list li {
+    margin: 0 0 1.1em;
+    padding: 0 0 1.1em;
+    border-bottom: 1px solid var(--rule);
+    font-size: 17px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .src-list li:last-child { border-bottom: 0; }
+  .src-list a { font-size: 17px; }
+  footer {
+    padding: 28px 0 48px;
+    color: var(--muted);
+    font-size: 17px;
+    border-top: 1px solid var(--gold);
+    margin-top: 12px;
+  }
+</style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="kicker">說明頁 · 2026年11月29日</p>
+      <h1>人類智商（IQ）是怎麼分布的？</h1>
+      <p class="lede">拖一拖滑桿，或用滑鼠、手指在圖上移動，就能看到每個分數「以下」大概有多少人。這不是把全世界的人都叫來考過一次，只是依照最常見的計分方式，用統計去推想。</p>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="wrap">
+        <h2>這把尺是怎麼訂出來的？</h2>
+        <p>IQ 比較像「在同一把尺上面，你排在哪個位置」，不是一份有滿分的考卷。現在最常見的兩把尺，是魏氏成人智力量表（WAIS）和斯比智力量表（Stanford-Binet，也叫斯比量表）。出題的機構會先找一批人當對照組（稱為常模），再把這批人的中間位置訂成 100 分，把常見的分散程度訂成 15 分。所以 100 分不是滿分，而是「剛好站在正中間」。</p>
+        <p>這兩套常用測驗的綜合分數，都是用「平均 100、標準差 15」來標準化。下面的圖就用這個算法來畫：分數會像一口鐘，中間的人最多，往兩邊愈來愈少。85 到 115 這一段，大約是最常見的中間帶；如果請 100 個人站成一排，大概有 68 個人會落在這裡。</p>
+        <p>頁面上的人數，是把算出來的比例，乘上目前的全球人口和台灣戶籍人口，方便想像規模。全球採用聯合國《世界人口展望 2024》對 2026 年 7 月 1 日的中等推估，共 8,300,678,395 人（約 83.0 億）；台灣採用內政部戶政司 2026 年 10 月底的戶籍登記，共 23,204,000 人（2320萬4000人）。詳細出處寫在最下面。</p>
+      </div>
+    </section>
+
+    <section id="bell-section">
+      <div class="wrap">
+        <h2>鐘形曲線：中間最多，兩邊愈來愈少</h2>
+        <p>請拖曳下面的滑桿，或直接在圖上移動。曲線下面的淡金色塊，代表「你選的這個分數以下」的人佔多少。分數愈往右邊，金色塊就愈大。</p>
+
+        <div class="chart-block">
+          <div class="chart-frame" id="bell-frame">
+            <svg id="bell-svg" viewBox="0 0 800 340" role="img" aria-labelledby="bell-caption">
+              <title>智商常態分布鐘形曲線</title>
+              <g id="bell-grid"></g>
+              <path id="bell-area" fill="#c6a36e" fill-opacity="0.38" stroke="none"></path>
+              <path id="bell-curve" fill="none" stroke="#1b2a4a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"></path>
+              <g id="bell-marks"></g>
+              <line id="bell-vline" x1="0" y1="0" x2="0" y2="0" stroke="#1b2a4a" stroke-width="1.4" stroke-dasharray="4 5"/>
+              <circle id="bell-dot" r="5.5" fill="#1b2a4a" stroke="#faf6ee" stroke-width="2"></circle>
+            </svg>
+          </div>
+          <div class="x-axis" id="bell-axis" aria-hidden="true"></div>
+          <figcaption id="bell-caption">橫軸是 IQ 分數，從 40 到 160；縱軸是「這個分數附近的人有多密集」。線條愈高，代表這個分數的人愈多。</figcaption>
+        </div>
+
+        <div class="presets" id="presets" role="group" aria-label="常用智商分數"></div>
+
+        <div class="slider-box">
+          <label for="iq-slider"><span>拖曳選擇分數</span><span class="iq-live" id="iq-label">IQ 100</span></label>
+          <input id="iq-slider" type="range" min="40" max="160" step="1" value="100" aria-valuemin="40" aria-valuemax="160" aria-valuenow="100" aria-label="智商分數">
+        </div>
+
+        <div class="stats" id="stats" aria-live="polite">
+          <p class="eyebrow">目前選的分數</p>
+          <p class="big" id="stat-iq">IQ 100</p>
+          <div class="stat-grid">
+            <div class="stat-block">
+              <h3>這個分數以下</h3>
+              <p class="pct" id="pct-below"></p>
+              <p class="people" id="world-below"></p>
+              <p class="people" id="tw-below"></p>
+            </div>
+            <div class="stat-block">
+              <h3>這個分數以上</h3>
+              <p class="pct" id="pct-above"></p>
+              <p class="people" id="world-above"></p>
+              <p class="people" id="tw-above"></p>
+            </div>
+          </div>
+          <p class="example" id="example"></p>
+        </div>
+
+        <h3>常用刻度怎麼看</h3>
+        <ul class="markers" id="markers"></ul>
+      </div>
+    </section>
+
+    <section id="cdf-section">
+      <div class="wrap">
+        <h2>累積分布：看到這個分數為止，已經涵蓋多少人</h2>
+        <p>把上面那口鐘從左邊開始往右累加，就會變成一條慢慢往上爬、看起來像 S 的線。線比較陡的地方，就是人最集中的中間段。圖上的圓點會跟著你選的分數移動。</p>
+
+        <div class="chart-block">
+          <div class="chart-row">
+            <div class="y-gutter" aria-hidden="true"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div>
+            <div class="chart-frame" id="cdf-frame">
+              <svg id="cdf-svg" viewBox="0 0 800 360" role="img" aria-labelledby="cdf-caption">
+                <title>智商累積分布曲線</title>
+                <g id="cdf-grid"></g>
+                <path id="cdf-area" fill="#c6a36e" fill-opacity="0.38" stroke="none"></path>
+                <path id="cdf-curve" fill="none" stroke="#1b2a4a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"></path>
+                <line id="cdf-v" stroke="#1b2a4a" stroke-width="1.4" stroke-dasharray="4 5"/>
+                <line id="cdf-h" stroke="#c6a36e" stroke-width="1.4" stroke-dasharray="4 5"/>
+                <circle id="cdf-dot" r="5.5" fill="#1b2a4a" stroke="#faf6ee" stroke-width="2"></circle>
+              </svg>
+            </div>
+          </div>
+          <div class="x-axis has-left-pad" id="cdf-axis" aria-hidden="true"></div>
+          <p class="example" id="cdf-live" style="margin-top:14px;padding-top:0;border-top:0;"></p>
+          <figcaption id="cdf-caption">橫軸是 IQ 分數，縱軸是「這個分數以下」的累積比例。選 100 分時，線會停在 50%，也就是一半一半。</figcaption>
+        </div>
+      </div>
+    </section>
+
+    <section id="table-section">
+      <div class="wrap">
+        <h2>常用分數對照表</h2>
+        <p>表裡的比例，都是用平均 100、標準差 15 的常態分布算出來的；人數再乘上全球 8,300,678,395 人和台灣 23,204,000 人，並四捨五入到整數人。IQ 從 55 到 160，每 5 分列一筆。你現在選的分數，會在表裡用淡金色標出來。</p>
+
+        <div class="table-wrap" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th>IQ</th>
+                <th>以下比例</th>
+                <th>以上比例</th>
+                <th>全球以下人數</th>
+                <th>台灣以下人數</th>
+              </tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+        <div class="cards" id="cards"></div>
+        <p class="hint">人數只是把比例乘上去，方便想像規模，不是實際去點名的結果。</p>
+      </div>
+    </section>
+
+    <section class="limits">
+      <div class="wrap">
+        <h2>使用時請記住這幾件事</h2>
+        <ol>
+          <li>IQ 是依照常模標準化出來的分數，並不是全世界真的逐人測量後再平均。把比例乘上全球或台灣人口，只是方便想像「如果大家都用同一把尺，規模大概會是這樣」，並不是普查結果。不同國家、不同年齡，原本的對照組也不一樣。</li>
+          <li>不一樣的測驗，題目和計分細節都不同。同一個人換一套測驗，分數常常會差幾分，不必把一兩分的差距看得太重。</li>
+          <li>年代也會有差異。心理學家弗林（James R. Flynn）發現，同樣的題目隔了十幾二十年再拿出來給後一代做，平均分數常常比較高，這種現象後來被稱作弗林效應（Flynn effect）。後來有研究把很多筆資料放在一起看，近代常用的魏氏、斯比測驗，大約每十年會高出將近 3 分。所以出題機構隔一段時間會重新訂標準，讓 100 分仍然代表「那一批對照組的中間位置」。</li>
+          <li>分數只是統計上的位置，不代表一個人的全部價值。一個人會不會待人厚道、會不會把事情做完、在生活裡過得好不好，都不是一張智商分數能說完的。</li>
+        </ol>
+        <p>本頁只是說明用，不是心理衡鑑，也不能當作就學、就業或醫療的依據。</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>資料來源</h2>
+        <ol class="src-list">
+          <li>Pearson（2024）。〈Equivalence of Q-interactive and Paper Administration of Cognitive Tasks: WAIS-5〉（Q-interactive Technical Report 16）。文中說明綜合分數（composites）的平均為 100、標準差為 15。<br>
+            <a href="https://www.pearsonassessments.com/content/dam/school/global/clinical/us/assets/wais-5/q-interactive-wais-5.pdf">技術報告 PDF</a>　·　
+            <a href="https://www.pearsonassessments.com/en-us/Store/Professional-Assessments/Cognition-%26-Neuro/Wechsler-Adult-Intelligence-Scale-%7C-Fifth-Edition/p/P100071002">WAIS-5 產品頁</a></li>
+          <li>PRO-ED（2016）。〈Stanford-Binet Intelligence Scales, Fifth Edition Online Scoring and Report System User's Guide〉。文中說明非語文智商、語文智商與全量表智商的標準分數，平均為 100、標準差為 15。<br>
+            <a href="https://proedinc.com/Downloads/14462%20SB-5_OSRS_UserGuide.pdf">使用手冊 PDF</a></li>
+          <li>United Nations, Department of Economic and Social Affairs, Population Division（2024）。<i>World Population Prospects 2024, Online Edition</i>（《世界人口展望 2024》）。採用中等推估方案，2026 年 7 月 1 日全球人口為 8,300,678,395 人（檔案中以千人為單位，寫成 8,300,678.395 千人）。<br>
+            <a href="https://population.un.org/wpp/">世界人口展望官網</a>　·　
+            <a href="https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/EXCEL_FILES/1_General/WPP2024_GEN_F01_DEMOGRAPHIC_INDICATORS_COMPACT.xlsx">官方人口指標試算表（GEN/01/REV1）</a></li>
+          <li>內政部戶政司（2026年11月10日）。〈民國115年10月戶口統計資料分析〉。截至 2026 年 10 月底，台灣戶籍登記人口為 23,204,000 人。<br>
+            <a href="https://www.moi.gov.tw/News_Content.aspx?n=9&amp;s=342970">內政部公告</a></li>
+          <li>Flynn, J. R.（1987）。Massive IQ Gains in 14 Nations: What IQ Tests Really Measure. <i>Psychological Bulletin, 101</i>(2), 171–191。<br>
+            <a href="https://doi.org/10.1037/0033-2909.101.2.171">https://doi.org/10.1037/0033-2909.101.2.171</a></li>
+          <li>Trahan, L., Stuebing, K. K., Hiscock, M. K., &amp; Fletcher, J. M.（2014）。The Flynn Effect: A Meta-analysis. <i>Psychological Bulletin, 140</i>(5), 1332–1360。文中估計，1972 年以後的斯比與魏氏智力測驗，平均大約每十年高出 2.93 分（95% 信賴區間 2.3 到 3.5 分）。<br>
+            <a href="https://doi.org/10.1037/a0037173">https://doi.org/10.1037/a0037173</a>　·　
+            <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4152423/">PMC 全文</a></li>
+        </ol>
+        <p class="hint">圖上的比例，用常態分布的累積函數計算，誤差函數採 Abramowitz 與 Stegun 的近似公式。人口數字四捨五入到整數人。整理日期：2026年11月29日（台北時間）。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>本頁由網頁小工坊整理，僅供說明，不含個人資料，也不是投資、醫療或教育安置建議。</p>
+    </div>
+  </footer>
+
+<script>
+(function () {
+  var MEAN = 100;
+  var SD = 15;
+  var WORLD = 8300678395;
+  var TW = 23204000;
+  var IQ_MIN = 40;
+  var IQ_MAX = 160;
+  var MARKS = [70, 85, 100, 115, 130, 145];
+
+  function erf(x) {
+    var sign = x < 0 ? -1 : 1;
+    x = Math.abs(x);
+    var a1 = 0.254829592, a2 = -0.284496736, a3 = 1.421413741;
+    var a4 = -1.453152027, a5 = 1.061405429, p = 0.3275911;
+    var t = 1 / (1 + p * x);
+    var y = 1 - (((((a5 * t + a4) * t) + a3) * t + a2) * t + a1) * t * Math.exp(-x * x);
+    return sign * y;
+  }
+
+  function cdf(iq) {
+    var z = (iq - MEAN) / SD;
+    if (z === 0) return 0.5;
+    return 0.5 * (1 + erf(z / Math.SQRT2));
+  }
+
+  function countBelow(p, pop) {
+    return Math.round(p * pop);
+  }
+  function countAbove(p, pop) {
+    return pop - countBelow(p, pop);
+  }
+
+  function pdf(iq) {
+    var z = (iq - MEAN) / SD;
+    return Math.exp(-0.5 * z * z) / (SD * Math.sqrt(2 * Math.PI));
+  }
+
+  function fmtPct(p) {
+    var v = p * 100;
+    if (v >= 99.99995) return "100%";
+    if (v <= 0.00005) return "0%";
+    if (v >= 1) return v.toFixed(2) + "%";
+    if (v >= 0.01) return v.toFixed(3) + "%";
+    return v.toFixed(4) + "%";
+  }
+
+  function fmtPctPair(p) {
+    var v = p * 100;
+    var digits;
+    if (v <= 0 || v >= 100) {
+      return { below: fmtPct(p), above: fmtPct(1 - p) };
+    }
+    if (v >= 0.1 && (100 - v) >= 0.1) digits = 2;
+    else if (v >= 0.01 && (100 - v) >= 0.01) digits = 3;
+    else digits = 4;
+    var rounded = Number(v.toFixed(digits));
+    return {
+      below: rounded.toFixed(digits) + "%",
+      above: (100 - rounded).toFixed(digits) + "%"
+    };
+  }
+
+  function fmtPctApprox(p) {
+    var v = p * 100;
+    if (v >= 1) return "約 " + v.toFixed(1) + "%";
+    if (v >= 0.1) return "約 " + v.toFixed(2) + "%";
+    return "約 " + v.toFixed(3) + "%";
+  }
+
+  function fmtPeople(n) {
+    n = Math.max(0, Math.round(n));
+    var digits = n.toLocaleString("zh-TW") + "人";
+    var s;
+    if (n >= 100000000) {
+      var yi = Math.floor(n / 100000000);
+      var rem = n % 100000000;
+      var wan = Math.floor(rem / 10000);
+      var ones = rem % 10000;
+      s = yi + "億";
+      if (wan) s += wan + "萬";
+      if (ones) s += String(ones);
+      s += "人";
+    } else if (n >= 10000) {
+      var wan2 = Math.floor(n / 10000);
+      var ones2 = n % 10000;
+      s = wan2 + "萬";
+      if (ones2) s += String(ones2);
+      s += "人";
+    } else {
+      s = digits;
+    }
+    return { plain: s, digits: digits };
+  }
+
+  function peopleLine(label, n) {
+    var f = fmtPeople(n);
+    if (f.plain === f.digits) {
+      return label + "約 " + f.plain;
+    }
+    return label + "約 " + f.plain + "<span class=\"digit\">（" + f.digits + "）</span>";
+  }
+
+  function clampIq(v) {
+    v = Math.round(Number(v));
+    if (isNaN(v)) v = MEAN;
+    return Math.max(IQ_MIN, Math.min(IQ_MAX, v));
+  }
+
+  var bell = {
+    w: 800, h: 340,
+    l: 16, r: 16, t: 18, b: 28
+  };
+  var cdfChart = {
+    w: 800, h: 360,
+    l: 10, r: 16, t: 16, b: 16
+  };
+  var pdfMax = pdf(MEAN);
+
+  function xOf(chart, iq) {
+    return chart.l + (iq - IQ_MIN) / (IQ_MAX - IQ_MIN) * (chart.w - chart.l - chart.r);
+  }
+  function yPdf(iq) {
+    var plotH = bell.h - bell.t - bell.b;
+    return bell.t + (1 - pdf(iq) / pdfMax) * plotH;
+  }
+  function yCdf(p) {
+    var plotH = cdfChart.h - cdfChart.t - cdfChart.b;
+    return cdfChart.t + (1 - p) * plotH;
+  }
+  function iqFromSvg(svg, chart, ev) {
+    var pt = ev.touches && ev.touches.length ? ev.touches[0] : (ev.changedTouches && ev.changedTouches.length ? ev.changedTouches[0] : ev);
+    var rect = svg.getBoundingClientRect();
+    var x = (pt.clientX - rect.left) / rect.width * chart.w;
+    var iq = IQ_MIN + (x - chart.l) / (chart.w - chart.l - chart.r) * (IQ_MAX - IQ_MIN);
+    return clampIq(iq);
+  }
+
+  function buildPath(points, closeTo, yBase) {
+    var d = "";
+    for (var i = 0; i < points.length; i++) {
+      d += (i ? " L " : "M ") + points[i][0].toFixed(2) + " " + points[i][1].toFixed(2);
+    }
+    if (closeTo != null) {
+      d += " L " + closeTo.toFixed(2) + " " + yBase.toFixed(2);
+      d += " L " + points[0][0].toFixed(2) + " " + yBase.toFixed(2) + " Z";
+    }
+    return d;
+  }
+
+  function sampleCurve(xFn, yFn, fromIq, toIq, step) {
+    var pts = [];
+    for (var iq = fromIq; iq <= toIq + 1e-9; iq += step) {
+      var v = Math.min(toIq, iq);
+      pts.push([xFn(v), yFn(v)]);
+    }
+    return pts;
+  }
+
+  function setAxis(el, chart, leftPadPx) {
+    el.innerHTML = "";
+    var plotW = chart.w - chart.l - chart.r;
+    for (var i = 0; i < MARKS.length; i++) {
+      var iq = MARKS[i];
+      var span = document.createElement("span");
+      span.className = "tick";
+      span.textContent = String(iq);
+      var pct = (chart.l + (iq - IQ_MIN) / (IQ_MAX - IQ_MIN) * plotW) / chart.w * 100;
+      span.style.left = pct + "%";
+      el.appendChild(span);
+    }
+  }
+
+  var bellCurvePts = sampleCurve(function (iq) { return xOf(bell, iq); }, yPdf, IQ_MIN, IQ_MAX, 0.25);
+  var cdfCurvePts = sampleCurve(function (iq) { return xOf(cdfChart, iq); }, function (iq) { return yCdf(cdf(iq)); }, IQ_MIN, IQ_MAX, 0.25);
+
+  document.getElementById("bell-curve").setAttribute("d", buildPath(bellCurvePts));
+  document.getElementById("cdf-curve").setAttribute("d", buildPath(cdfCurvePts));
+  setAxis(document.getElementById("bell-axis"), bell);
+  setAxis(document.getElementById("cdf-axis"), cdfChart);
+
+  (function drawBellGuides() {
+    var g = document.getElementById("bell-grid");
+    var yBase = bell.h - bell.b;
+    var axis = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    axis.setAttribute("x1", bell.l);
+    axis.setAttribute("x2", bell.w - bell.r);
+    axis.setAttribute("y1", yBase);
+    axis.setAttribute("y2", yBase);
+    axis.setAttribute("stroke", "#d4b896");
+    axis.setAttribute("stroke-width", "1");
+    g.appendChild(axis);
+    var meanX = xOf(bell, MEAN);
+    var mean = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    mean.setAttribute("x1", meanX);
+    mean.setAttribute("x2", meanX);
+    mean.setAttribute("y1", bell.t);
+    mean.setAttribute("y2", yBase);
+    mean.setAttribute("stroke", "#d9cbb3");
+    mean.setAttribute("stroke-width", "1");
+    g.appendChild(mean);
+    var marks = document.getElementById("bell-marks");
+    for (var i = 0; i < MARKS.length; i++) {
+      var x = xOf(bell, MARKS[i]);
+      var tick = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      tick.setAttribute("x1", x);
+      tick.setAttribute("x2", x);
+      tick.setAttribute("y1", yBase);
+      tick.setAttribute("y2", yBase + 7);
+      tick.setAttribute("stroke", "#1b2a4a");
+      tick.setAttribute("stroke-width", "1.2");
+      marks.appendChild(tick);
+    }
+  })();
+
+  (function drawCdfGuides() {
+    var g = document.getElementById("cdf-grid");
+    var yBase = cdfChart.h - cdfChart.b;
+    var levels = [0, 0.25, 0.5, 0.75, 1];
+    for (var i = 0; i < levels.length; i++) {
+      var y = yCdf(levels[i]);
+      var line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      line.setAttribute("x1", cdfChart.l);
+      line.setAttribute("x2", cdfChart.w - cdfChart.r);
+      line.setAttribute("y1", y);
+      line.setAttribute("y2", y);
+      line.setAttribute("stroke", levels[i] === 0 ? "#d4b896" : "#e6dccb");
+      line.setAttribute("stroke-width", "1");
+      g.appendChild(line);
+    }
+    var mid = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    mid.setAttribute("x1", xOf(cdfChart, MEAN));
+    mid.setAttribute("x2", xOf(cdfChart, MEAN));
+    mid.setAttribute("y1", cdfChart.t);
+    mid.setAttribute("y2", yBase);
+    mid.setAttribute("stroke", "#d9cbb3");
+    mid.setAttribute("stroke-width", "1");
+    g.appendChild(mid);
+  })();
+
+  var presetBox = document.getElementById("presets");
+  MARKS.forEach(function (iq) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.dataset.iq = String(iq);
+    btn.textContent = String(iq);
+    btn.setAttribute("aria-label", "選擇 IQ " + iq);
+    btn.addEventListener("click", function () { setIq(iq); });
+    presetBox.appendChild(btn);
+  });
+
+  var markerNotes = {
+    70: function (pBelow, pAbove) {
+      return "以下 " + fmtPctApprox(pBelow) + "，以上 " + fmtPctApprox(pAbove) + "。也就是 100 人裡面，大約只有 2 到 3 人在這分數以下。";
+    },
+    85: function (pBelow) {
+      return "以下 " + fmtPctApprox(pBelow) + "。100 個人排成一排，大約會站在第 16 個。";
+    },
+    100: function () {
+      return "正好一半一半，大約站在第 50 個。這是這把尺的中間位置。";
+    },
+    115: function (pBelow) {
+      return "以下 " + fmtPctApprox(pBelow) + "。100 個人排成一排，大約會站在第 84 個。";
+    },
+    130: function (pBelow, pAbove) {
+      return "以上 " + fmtPctApprox(pAbove) + "。有些場合會把這個位置稱作資優，大約每 100 人裡面有 2 到 3 人。";
+    },
+    145: function (pBelow, pAbove) {
+      return "以上 " + fmtPctApprox(pAbove) + "。相當少見，1000 人裡面大概只有 1 到 2 人在這分數以上。";
+    }
+  };
+
+  var markersEl = document.getElementById("markers");
+  function renderMarkers() {
+    markersEl.innerHTML = "";
+    MARKS.forEach(function (iq) {
+      var li = document.createElement("li");
+      var pBelow = cdf(iq);
+      var fn = markerNotes[iq];
+      li.innerHTML = "<strong>IQ " + iq + "：</strong>" + fn(pBelow, 1 - pBelow);
+      markersEl.appendChild(li);
+    });
+  }
+  renderMarkers();
+
+  var tableBody = document.getElementById("table-body");
+  var cards = document.getElementById("cards");
+  function buildTable() {
+    var rows = "";
+    var cardHtml = "";
+    for (var iq = 55; iq <= 160; iq += 5) {
+      var p = cdf(iq);
+      var pair = fmtPctPair(p);
+      var wb = fmtPeople(countBelow(p, WORLD));
+      var tb = fmtPeople(countBelow(p, TW));
+      rows += "<tr data-iq=\"" + iq + "\">" +
+        "<td>" + iq + "</td>" +
+        "<td>" + pair.below + "</td>" +
+        "<td>" + pair.above + "</td>" +
+        "<td>" + wb.plain + "</td>" +
+        "<td>" + tb.plain + "</td>" +
+        "</tr>";
+      cardHtml += "<article class=\"card-row\" data-iq=\"" + iq + "\">" +
+        "<h3>IQ " + iq + "</h3>" +
+        "<p>以下 " + pair.below + "　以上 " + pair.above + "</p>" +
+        "<p>全球以下約 " + wb.plain + "</p>" +
+        "<p>台灣以下約 " + tb.plain + "</p>" +
+        "</article>";
+    }
+    tableBody.innerHTML = rows;
+    cards.innerHTML = cardHtml;
+  }
+  buildTable();
+
+  function rankSentence(iq, p) {
+    var above = 1 - p;
+    if (p >= 0.02 && p <= 0.98) {
+      var rank = Math.round(p * 100);
+      if (rank < 1) rank = 1;
+      if (rank > 100) rank = 100;
+      var behind = Math.max(0, 100 - rank);
+      return "生活例子：如果請 100 個人依分數由低到高站成一排，選 IQ " + iq + " 的人，大約會站在第 " + rank + " 個附近。後面大概還有 " + behind + " 個人。";
+    }
+    var rank1000 = Math.round(p * 1000);
+    if (rank1000 < 1) rank1000 = 1;
+    if (rank1000 > 1000) rank1000 = 1000;
+    if (p < 0.05) {
+      var n = Math.max(1, Math.round(p * 1000));
+      return "生活例子：這個位置比較少見。如果請 1000 個人依分數由低到高站成一排，選 IQ " + iq + " 的人，大約會站在第 " + rank1000 + " 個附近；1000 人裡面，大概只有 " + n + " 人在這分數以下。";
+    }
+    var nAbove = Math.max(1, Math.round(above * 1000));
+    return "生活例子：這個位置比較少見。如果請 1000 個人依分數由低到高站成一排，選 IQ " + iq + " 的人，大約會站在第 " + rank1000 + " 個附近；1000 人裡面，大概只有 " + nAbove + " 人在這分數以上。";
+  }
+
+  var slider = document.getElementById("iq-slider");
+  var currentIq = 100;
+
+  function highlightTable(iq) {
+    var nearest = Math.round(iq / 5) * 5;
+    if (nearest < 55) nearest = 55;
+    if (nearest > 160) nearest = 160;
+    var nodes = document.querySelectorAll("[data-iq]");
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].classList.toggle("is-current", Number(nodes[i].getAttribute("data-iq")) === nearest);
+    }
+  }
+
+  function setIq(iq, fromSlider) {
+    iq = clampIq(iq);
+    currentIq = iq;
+    if (!fromSlider) slider.value = String(iq);
+    slider.setAttribute("aria-valuenow", String(iq));
+    document.getElementById("iq-label").textContent = "IQ " + iq;
+    document.getElementById("stat-iq").textContent = "IQ " + iq;
+
+    var p = cdf(iq);
+    var pair = fmtPctPair(p);
+    document.getElementById("pct-below").textContent = pair.below;
+    document.getElementById("pct-above").textContent = pair.above;
+    document.getElementById("world-below").innerHTML = peopleLine("全球", countBelow(p, WORLD));
+    document.getElementById("tw-below").innerHTML = peopleLine("台灣", countBelow(p, TW));
+    document.getElementById("world-above").innerHTML = peopleLine("全球", countAbove(p, WORLD));
+    document.getElementById("tw-above").innerHTML = peopleLine("台灣", countAbove(p, TW));
+    document.getElementById("example").textContent = rankSentence(iq, p);
+    document.getElementById("cdf-live").textContent = "目前選 IQ " + iq + "，這條線已經涵蓋 " + pair.below + " 的人。";
+
+    var presetBtns = presetBox.querySelectorAll("button");
+    for (var i = 0; i < presetBtns.length; i++) {
+      presetBtns[i].setAttribute("aria-pressed", String(Number(presetBtns[i].dataset.iq) === iq));
+    }
+
+    var yBase = bell.h - bell.b;
+    var bx = xOf(bell, iq);
+    var by = yPdf(iq);
+    var areaPts = sampleCurve(function (v) { return xOf(bell, v); }, yPdf, IQ_MIN, iq, 0.25);
+    document.getElementById("bell-area").setAttribute("d", buildPath(areaPts, bx, yBase));
+    document.getElementById("bell-vline").setAttribute("x1", bx);
+    document.getElementById("bell-vline").setAttribute("x2", bx);
+    document.getElementById("bell-vline").setAttribute("y1", by);
+    document.getElementById("bell-vline").setAttribute("y2", yBase);
+    document.getElementById("bell-dot").setAttribute("cx", bx);
+    document.getElementById("bell-dot").setAttribute("cy", by);
+
+    var cx = xOf(cdfChart, iq);
+    var cy = yCdf(p);
+    var y0 = yCdf(0);
+    var x0 = xOf(cdfChart, IQ_MIN);
+    var cdfArea = sampleCurve(function (v) { return xOf(cdfChart, v); }, function (v) { return yCdf(cdf(v)); }, IQ_MIN, iq, 0.25);
+    document.getElementById("cdf-area").setAttribute("d", buildPath(cdfArea, cx, y0));
+    document.getElementById("cdf-v").setAttribute("x1", cx);
+    document.getElementById("cdf-v").setAttribute("x2", cx);
+    document.getElementById("cdf-v").setAttribute("y1", cy);
+    document.getElementById("cdf-v").setAttribute("y2", y0);
+    document.getElementById("cdf-h").setAttribute("x1", x0);
+    document.getElementById("cdf-h").setAttribute("x2", cx);
+    document.getElementById("cdf-h").setAttribute("y1", cy);
+    document.getElementById("cdf-h").setAttribute("y2", cy);
+    document.getElementById("cdf-dot").setAttribute("cx", cx);
+    document.getElementById("cdf-dot").setAttribute("cy", cy);
+
+    highlightTable(iq);
+  }
+
+  slider.addEventListener("input", function () { setIq(slider.value, true); });
+  slider.addEventListener("change", function () { setIq(slider.value, true); });
+
+  function bindChart(frameId, svgId, chart) {
+    var frame = document.getElementById(frameId);
+    var svg = document.getElementById(svgId);
+    var dragging = false;
+    function move(ev) {
+      ev.preventDefault();
+      setIq(iqFromSvg(svg, chart, ev));
+    }
+    frame.addEventListener("pointerdown", function (ev) {
+      dragging = true;
+      if (frame.setPointerCapture) {
+        try { frame.setPointerCapture(ev.pointerId); } catch (e) {}
+      }
+      move(ev);
+    });
+    frame.addEventListener("pointermove", function (ev) {
+      if (dragging || ev.pointerType === "mouse") move(ev);
+    });
+    frame.addEventListener("pointerup", function () { dragging = false; });
+    frame.addEventListener("pointercancel", function () { dragging = false; });
+    frame.addEventListener("pointerleave", function () { dragging = false; });
+  }
+  bindChart("bell-frame", "bell-svg", bell);
+  bindChart("cdf-frame", "cdf-svg", cdfChart);
+
+  document.addEventListener("keydown", function (ev) {
+    if (ev.target && ev.target.tagName === "INPUT") return;
+    if (ev.key === "ArrowLeft" || ev.key === "ArrowDown") {
+      ev.preventDefault();
+      setIq(currentIq - 1);
+    } else if (ev.key === "ArrowRight" || ev.key === "ArrowUp") {
+      ev.preventDefault();
+      setIq(currentIq + 1);
+    }
+  });
+
+  setIq(100);
+})();
+</script>
+</body>
+</html>
