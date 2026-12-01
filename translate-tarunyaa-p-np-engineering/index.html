@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>譯文：P = NP 對工程意味著什麼？｜tarunyaa</title>
+<meta name="description" content="tarunyaa（@tarunyaa_）X 文章〈What would P=NP mean for engineering?〉的非官方繁體中文翻譯。2026 年 12 月 1 日台北時間。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  font-size:22px;
+  line-height:1.8;
+  color:#1B2430;
+  background:#F6F2EA;
+  overflow-x:hidden;
+  border-top:3px solid #1B2430;
+  overflow-wrap:break-word;
+  line-break:strict;
+}
+h1,.kicker,.orig-title,.byline,.author .name{
+  word-break:keep-all;
+  overflow-wrap:break-word;
+}
+.nw{white-space:nowrap}
+main{max-width:720px;margin:0 auto;padding:48px 20px 96px}
+header{text-align:center;padding:12px 0 8px}
+.kicker{
+  font-family:"Noto Serif TC","Noto Sans TC",serif;
+  font-size:18px;letter-spacing:.18em;color:#B89B6A;overflow-wrap:anywhere;font-weight:500;margin:0 0 22px;
+}
+.rule{width:56px;height:1px;border:0;background:#B89B6A;margin:0 auto 28px}
+h1{
+  font-family:"Noto Serif TC","Noto Sans TC",serif;
+  font-size:30px;font-weight:600;line-height:1.45;letter-spacing:.02em;
+  margin:0 0 16px;color:#1B2430;overflow-wrap:anywhere;
+}
+.orig-title{
+  font-family:"Noto Serif TC","Noto Sans TC",serif;
+  font-size:18px;font-weight:500;line-height:1.55;color:#5C6570;
+  margin:0 0 22px;font-style:italic;
+}
+.dek{
+  font-family:"Noto Serif TC","Noto Sans TC",serif;
+  font-size:22px;line-height:1.75;color:#1B2430;
+  margin:0 0 28px;text-align:left;
+}
+.author{
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  text-align:left;margin:0 auto 6px;max-width:420px;
+}
+.author img{
+  width:52px;height:52px;border-radius:50%;object-fit:cover;
+  border:1px solid #D6C8AE;flex:0 0 52px;
+}
+.author .name{
+  font-family:"Noto Serif TC","Noto Sans TC",serif;
+  font-weight:600;font-size:20px;line-height:1.35;color:#1B2430;
+}
+.author .meta{font-size:18px;color:#5C6570;margin-top:0}
+.when{font-size:18px;color:#5C6570;margin:10px 0 6px}
+a{color:#1B2430;text-decoration-color:#B89B6A;text-decoration-thickness:1px;text-underline-offset:4px}
+.author a,.orig,footer a,.sources a,.note a,.credit-src a{
+  display:inline-flex;align-items:center;min-height:44px;
+}
+.toc a{
+  display:inline;font-size:20px;line-height:1.65;
+}
+.orig{
+  justify-content:center;padding:0;margin:4px auto 8px;border:0;
+  border-bottom:1px solid #B89B6A;border-radius:0;background:none;
+  color:#1B2430;text-decoration:none;font-size:18px;font-weight:500;letter-spacing:.02em;
+  max-width:100%;overflow-wrap:anywhere;text-align:center;
+}
+.disclaimer{
+  font-size:18px;line-height:1.7;color:#5C6570;margin:36px 0 0;padding:18px 0;
+  border-top:1px solid #D6C8AE;border-bottom:1px solid #D6C8AE;text-align:center;
+}
+.ornament{width:40px;height:1px;border:0;background:#B89B6A;margin:40px auto}
+article p,.lead,figcaption,.note{margin:0 0 1.25em}
+.lead{
+  font-family:"Noto Serif TC","Noto Sans TC",serif;
+  font-style:italic;font-size:22px;line-height:1.8;
+}
+h2{
+  font-family:"Noto Serif TC","Noto Sans TC",serif;
+  font-size:26px;font-weight:600;line-height:1.45;letter-spacing:.02em;
+  margin:2.2em 0 .7em;color:#1B2430;
+}
+h3{
+  font-family:"Noto Serif TC","Noto Sans TC",serif;
+  font-size:24px;font-weight:600;line-height:1.45;letter-spacing:.02em;
+  margin:1.8em 0 .55em;color:#1B2430;
+}
+.toc{margin:0 0 2em;padding:0 0 4px}
+.toc h2{margin-top:1.2em}
+.toc ol{margin:.4em 0 0;padding:0;list-style:none;counter-reset:toc}
+.toc li{margin:0 0 .15em;padding:6px 0 6px 1.7em;text-indent:-1.7em;min-height:44px;font-size:20px;line-height:1.65}
+.toc li::before{counter-increment:toc;content:counter(toc) ". ";font-weight:500}
+.tldr{
+  margin:0 0 2em;
+  padding:.15em 0 .15em 1.05em;
+  border-left:1px solid #B89B6A;
+}
+.tldr .label{
+  font-family:"Noto Serif TC","Noto Sans TC",serif;
+  font-size:18px;letter-spacing:.18em;color:#B89B6A;font-weight:500;margin:0 0 .55em;
+}
+.tldr ul{margin:0;padding:0 0 0 1.15em}
+.tldr li{margin:0 0 .55em;padding:0}
+.tldr li:last-child{margin-bottom:0}
+article ul,article ol{margin:0 0 1.4em;padding:0 0 0 1.3em}
+article li{margin:0 0 .55em;padding:0;overflow-wrap:anywhere}
+figure{margin:1.8em 0 2em;padding:0}
+figure img{
+  display:block;width:100%;height:auto;max-width:100%;
+  border:1px solid #D6C8AE;background:#0c0c0c;
+}
+figcaption{
+  font-size:18px;line-height:1.7;color:#5C6570;
+  margin:.7em 0 0;
+}
+figcaption p{margin:0 0 .5em}
+figcaption p:last-child{margin-bottom:0}
+a,figcaption,.sources a,.orig,.note,.credit-src{overflow-wrap:anywhere;word-break:break-word}
+.credit-src,.note{font-size:18px;line-height:1.7;color:#5C6570}
+.sources h2{margin-top:0}
+.sources ol{list-style:none;padding:0;margin:.4em 0 0;counter-reset:src}
+.sources li{display:grid;grid-template-columns:1.6em 1fr;column-gap:8px;align-items:start;margin:0}
+.sources li::before{
+  counter-increment:src;content:counter(src) ".";
+  font-family:"Noto Serif TC",serif;font-weight:500;color:#B89B6A;padding-top:10px;font-size:18px;
+}
+.sources a{display:block;min-height:44px;padding:10px 0;font-size:18px;overflow-wrap:anywhere;word-break:break-word;line-height:1.6}
+footer{text-align:center;font-size:18px;color:#5C6570;padding:8px 8px 0;margin-top:8px}
+@media (min-width:800px){
+  h1{font-size:32px}
+  main{padding:56px 28px 110px}
+  .dek br{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p class="kicker">X 文章譯文</p>
+  <hr class="rule">
+  <h1><span class="nw">P = NP</span> 對工程意味著什麼？</h1>
+  <p class="orig-title">原文標題：What would P=NP mean for engineering?</p>
+  <p class="dek">我們是不是花了好幾代的時間，<br>一直在繞過自身智力的限制，<span class="nw">去做工程？</span></p>
+  <div class="author">
+    <img src="img/tarunyaa.jpg" alt="tarunyaa 的大頭貼" width="52" height="52">
+    <div>
+      <div class="name">tarunyaa</div>
+      <div class="meta"><a href="https://x.com/tarunyaa_" target="_blank" rel="noopener">@tarunyaa_</a></div>
+    </div>
+  </div>
+  <p class="when">2026/12/01 02:14（台北時間）</p>
+  <a class="orig" href="https://x.com/tarunyaa_/status/2127466258744365467" target="_blank" rel="noopener">閱讀原文文章</a>
+</header>
+
+<p class="disclaimer">內容為原作者觀點，未經查證。本頁為<span class="nw">非官方</span>翻譯，不加譯者意見。</p>
+<hr class="ornament">
+
+<figure>
+  <img src="img/cover.jpg" width="1672" height="669" alt="深色格線背景上的示意圖：左側是繁密的搜尋樹，紅色路徑逐漸收斂，右側通向橋梁、晶片與分子結構。">
+  <figcaption>封面圖。出處：tarunyaa（@tarunyaa_）原文附圖。</figcaption>
+</figure>
+
+<nav class="toc" aria-label="文章目錄">
+  <h2>目錄</h2>
+  <ol>
+    <li><a href="#three-worlds">三個世界</a></li>
+    <li><a href="#frontier"><span class="nw">演算法</span>的前線正在推進</a></li>
+    <li><a href="#history">工程的歷史做法</a></li>
+    <li><a href="#change">工程可能怎麼改變</a></li>
+    <li><a href="#intelligence">我們自身智力的邊界</a></li>
+    <li><a href="#appendix">附錄：<span class="nw">計算複雜度</span>沒有表面上那麼單純</a></li>
+  </ol>
+</nav>
+
+<article>
+  <p>大多數現代工程的存在，就是為了讓 <span class="nw">NP-complete</span> 或同樣困難的問題，變得能夠處理。</p>
+
+  <p>11 月 25 日，<a href="https://scottaaronson.blog/?p=10379" target="_blank" rel="noopener">Scott Aaronson 寫道</a>，<span class="nw">P ≠ NP</span> 的證明可能已經不遠了。再加上最前線的實驗室傳出密碼學突破的傳聞，<span class="nw">計算複雜度</span>正成為焦點。</p>
+
+  <p>如果<span class="nw">計算複雜度</span>改變了，工程也會大幅改變。</p>
+
+  <p>至於會怎麼改變，取決於我們實際上活在哪一個世界。</p>
+
+  <div class="tldr">
+    <p class="label">先說結論；下面有三個世界。</p>
+    <ul>
+      <li>即使 <span class="nw">P ≠ NP</span>，更好的<span class="nw">演算法</span>與並行集群，仍會把搜尋成本壓下來。</li>
+      <li>工程會從「在人為劃分的階段裡打轉」，轉成「把階段之間的界線拆掉」。</li>
+      <li>我們終於能看清楚：哪些限制來自物理，哪些來自我們自己的智力。</li>
+    </ul>
+  </div>
+
+  <h2 id="three-worlds">三個世界</h2>
+
+  <p><span class="nw">P</span> 是能在<span class="nw">多項式時間</span> <span class="nw">O(n<sup>k</sup>)</span> 內解完的問題類別。</p>
+  <p><span class="nw">NP</span> 是「答案可以在<span class="nw">多項式時間</span>內驗證」的問題類別。</p>
+
+  <p>關鍵在於，<span class="nw">k</span> 可以是任何數字。所以實際上有三個截然不同的世界。</p>
+
+  <p>世界 1，<span class="nw">P ≠ NP</span>。不存在能在<span class="nw">多項式時間</span>內解 <span class="nw">NP-complete</span> 問題的<span class="nw">演算法</span>。</p>
+
+  <p>世界 2，<span class="nw">P = NP</span>，但實務上用不了。<span class="nw">k</span> 非常大。<span class="nw">演算法</span>可能是 <span class="nw">O(n<sup>1000</sup>)</span> 這種等級。理論上是<span class="nw">多項式</span>，實務上卻比暴力搜尋還慢。</p>
+
+  <p>世界 3，<span class="nw">P = NP</span>，而且實務上可行。<span class="nw">k</span> 夠小。我們找到了高效<span class="nw">演算法</span>，能解過去幾十年一直被當成計算上難以處理的問題。</p>
+
+  <p>（若想更清楚這段討論，文末附錄有 <span class="nw">NP-completeness</span>、<span class="nw">NP-hardness</span> 和 <span class="nw">SAT</span> 的入門說明。）</p>
+
+  <h2 id="frontier"><span class="nw">演算法</span>的前線正在推進</h2>
+
+  <p>最近傳出的、有 AI 協助的數學突破之所以有意思，是因為它們同時往兩個不同方向推進。</p>
+
+  <h3>軸 1：為困難問題找到更好的<span class="nw">演算法</span></h3>
+
+  <p><span class="nw">3-SAT</span>。<span class="nw">SAT</span> 的一種限制版，每個子句最多含三個字面值（literal）。它是 <span class="nw">NP-complete</span>。</p>
+
+  <p>過去，「指數時間假設」（Exponential Time Hypothesis，<span class="nw">ETH</span>）推測，<span class="nw">3-SAT</span> 在最壞情況下，基本上需要指數時間。</p>
+
+  <p>OpenAI 與 Anthropic 已公布它的次指數（sub-exponential）<span class="nw">演算法</span>。</p>
+
+  <p>逃離指數成長，並不代表已經達到<span class="nw">多項式</span>成長。但這顯示 <span class="nw">3-SAT</span> 的結構，比我們原先以為的更豐富。（這讓 Aaronson 對世界 1 的信心下降了。）</p>
+
+  <h3>軸 2：<span class="nw">演算法</span>的根本界限</h3>
+
+  <p><span class="nw">VP vs. VNP</span>。這是 <span class="nw">P vs. NP</span> 在代數上的親戚，處理的是<span class="nw">算術電路</span>，而不是<span class="nw">布林電路</span>。</p>
+
+  <p>兩家實驗室都公布了 <span class="nw">VP ≠ VNP</span> 的證明，指出矩陣的<span class="nw">積和式</span>（permanent）無法像<span class="nw">行列式</span>（determinant）那樣，用<span class="nw">多項式</span>大小的<span class="nw">算術電路</span>算出來。（這又把 Aaronson 的信心推回世界 1。）</p>
+
+  <p>矩陣乘法。最直觀的<span class="nw">演算法</span>需要 <span class="nw">O(n<sup>3</sup>)</span> 次算術運算。1969 年，Strassen 把指數降到 3 以下。OpenAI 後來公布，上界與下界都達到 <span class="nw">9/4</span>。</p>
+
+  <p>真正了不起的，不只是發現更快的<span class="nw">演算法</span>，而是把界限確定下來。這代表工程師終於能看見，現有方法距離最好可能的執行時間有多近。</p>
+
+  <p>到目前為止，一切仍是開放問題。我個人相信，這個世界在非確定性與任意性上是爆發性的，所以我認為 <span class="nw">P ≠ NP</span>。但我也承認，<span class="nw">演算法</span>的前線正在移動。要看這意味著什麼，得先回顧工程師至今是怎麼應付<span class="nw">計算複雜度</span>的。</p>
+
+  <h2 id="history">工程的歷史做法</h2>
+
+  <p>在我看來，<span class="nw">計算複雜度</span>在工程裡主要有兩種展現方式。</p>
+
+  <h3>類型 1：組合<span class="nw">最佳化</span></h3>
+
+  <p>給定一個巨大的可能設計空間，哪一個最能滿足我們的限制條件與目標？</p>
+
+  <p>幾乎每一門困難的工程學科，都有自己的版本。</p>
+
+  <p>晶片設計：決定數十億個元件的位置、走線路徑與繞線層，好把電路具體做出來。</p>
+
+  <p>藥物研發：選擇原子、鍵結與分子幾何，以達到想要的生物效應。</p>
+
+  <p>航太：分配材料、結構佈局與尺寸，用最輕的重量承受載重。</p>
+
+  <p>機器人：協調多台機器人的路徑、時機與優先順序。</p>
+
+  <p>這些領域都有 <span class="nw">NP-hard</span> 的表述。因為窮舉搜尋做不到，人類發展出權宜作法。</p>
+
+  <p><strong>分解（Decomposition）。</strong>把問題切成子問題。例如，晶片設計會分成邏輯合成、佈局規劃、擺置與繞線。飛機設計會分成空氣動力學、結構與推進。然後再為每個子問題打造專用<span class="nw">演算法</span>來<span class="nw">最佳化</span>。但這些切法終究是人為的。每個子問題都會影響其他子問題，一連串局部最佳的決定，不見得會得到全域最佳的設計。</p>
+
+  <p><strong>放寬（Relaxation）。</strong>在搜尋過程中先放寬離散限制。當最終結構必須是實心材料或空洞時，先在中間密度裡搜尋，也就是先用灰色階搜尋，再產出黑白分明的設計。這讓我們能用梯度<span class="nw">最佳化</span>，但放寬後的最佳解，不一定對得上離散版本的最佳解。</p>
+
+  <p><strong><span class="nw">啟發式</span>方法（Heuristics）。</strong>用直覺和內建規則，決定搜尋空間裡哪些區域值得花力氣。這讓探索變得可行。但風險是：可能錯過一開始看起來不起眼、其實更好的一步。就像 move 37。</p>
+
+  <p>這三種策略合在一起，讓本來難以處理的問題變得管得住。但要付出多少「離最佳解有多遠」的代價，我們並不清楚。</p>
+
+  <h3>類型 2：正確性</h3>
+
+  <p>給定一個實作，是否存在某個輸入或運作條件，會違反我們的規格？</p>
+
+  <p>跟<span class="nw">最佳化</span>不同，驗證不能只求「夠好就好」。在十億種可能裡搜尋卻找不到反例，並不能證明反例不存在。</p>
+
+  <p>在組合邏輯<span class="nw">等效檢查</span>裡，工程師會把兩個對應電路實作的輸出做 <span class="nw">XOR</span>，再交給 <span class="nw">SAT</span> <span class="nw">求解器</span>。得到 <span class="nw">SAT</span>，代表你找到反例。得到 <span class="nw">UNSAT</span>，就證明兩者等效。軟體驗證會用<span class="nw">符號執行</span>。分散式系統則會為互相作用的狀態機建模。</p>
+
+  <p>但現代工具要怎麼處理動輒數百萬個變數的工業級問題？</p>
+
+  <p>我們並沒有把 <span class="nw">NP-completeness</span> 解決掉。而是因為我們把系統層層搭建起來，有模組化，也有清楚的介面。工具利用這種結構，找出內部等效點，並剪掉<span class="nw">搜尋樹</span>的大片枝葉。</p>
+
+  <p>我們並沒有消除<span class="nw">計算複雜度</span>。我們只是把各門工程學科，建立在「在這個限制之內做事」這件事上面。</p>
+
+  <h2 id="change">工程可能怎麼改變</h2>
+
+  <p>我們過去的方法，受限於當時算得動什麼。隨著<span class="nw">演算法</span>變好、界限變得已知，工程可以演進。</p>
+
+  <figure>
+    <img src="img/three-worlds.jpg" width="1536" height="1024" alt="三欄示意圖，標題為 Three worlds for engineering：左欄 P ≠ NP，中欄 P = NP 但實務太慢，右欄 P = NP 且實務上夠快。">
+    <figcaption>
+      <p>圖：工程的三個世界。出處：tarunyaa（@tarunyaa_）原文附圖。圖中原文翻譯如下：</p>
+      <p><span class="nw">P ≠ NP</span>／困難的情況仍在：搜得更多。<span class="nw">代理集群</span>並行探索，並在各個階段反覆迭代。</p>
+      <p><span class="nw">P = NP</span>／實務上太慢：學到更好的策略。新的洞見可能改進<span class="nw">啟發式</span>方法與界限，讓我們看見現有工具距離最佳設計有多近。</p>
+      <p><span class="nw">P = NP</span>／實務上夠快：一起<span class="nw">最佳化</span>。更快的搜尋、互相耦合的決策，以及天生就正確的<span class="nw">最佳化</span>設計。</p>
+    </figcaption>
+  </figure>
+
+  <h3>世界 1，<span class="nw">P ≠ NP</span></h3>
+
+  <p>我們仍待在人類切出來的方法裡。但有 AI 協助的搜尋，會大幅加快這些方法。因為我們可以靠<span class="nw">代理集群</span>，並行探索成千上萬條分支。</p>
+
+  <p>並行集群可以在各個分解階段跑遠更多輪迭代。若並行變得夠便宜、夠快，我們甚至可以開始改寫這些分解方式。</p>
+
+  <h3>世界 2，<span class="nw">P = NP</span>，但實務上用不了</h3>
+
+  <p>即使<span class="nw">多項式時間</span><span class="nw">演算法</span>無法直接拿來用，界限與結構上的洞見仍可能改寫局面。</p>
+
+  <p>好幾代以來，工程師都在黑盒子裡微調<span class="nw">啟發式</span>方法。我們比較不同工具，卻不知道任何一個距離最好可能的執行時間有多遠。現在，我們能理解自己的直覺與工具，在探索搜尋空間時樣本效率有多高，並據此調整策略。</p>
+
+  <h3>世界 3，<span class="nw">P = NP</span>，而且實務上可行</h3>
+
+  <p>若真的出現又快又實用的精確<span class="nw">演算法</span>，工程會在三個層次上改頭換面。</p>
+
+  <p><strong>層次 1：在既有分解之內，把搜尋做得更好</strong></p>
+  <p>保留今天的階段與限制條件。但更快找到更好的解：更好的擺置<span class="nw">演算法</span>、更好的分子搜尋方法、更快的 <span class="nw">SAT</span> <span class="nw">求解器</span>。</p>
+
+  <p><strong>層次 2：跨界線一起<span class="nw">最佳化</span></strong></p>
+  <p>把原先分開的子問題，收成一個大型<span class="nw">最佳化</span>問題。不再先決定晶片的 netlist（連線網表），再做擺置與繞線，而是同時<span class="nw">最佳化</span>所有東西。</p>
+
+  <p><strong>層次 3：更好的系統表述方式</strong></p>
+  <p>回頭檢視那些為了讓搜尋管得住、而被我們固定下來的規則與<span class="nw">啟發式</span>方法。打開設計空間裡的新區域。</p>
+
+  <p>世界 3 特別有意思的地方，是有可能把類型 1 與類型 2 的問題一起解掉。今天，我們常常先<span class="nw">最佳化</span>一個實作，再另外驗證它。但假如我們能找到「天生就正確」的<span class="nw">最佳化</span>設計呢？</p>
+
+  <h2 id="intelligence">我們自身智力的邊界</h2>
+
+  <p>無論活在哪一個世界，我們都正走向一個時刻：終於能夠量測自己智力的範圍。我們可以把今天已經做出來的工程設計拿出來，看看它們距離最佳解有多遠。</p>
+
+  <p>也許我們現有的工具與<span class="nw">啟發式</span>方法其實很厲害。又或者，我們花了好幾代的時間，一直在繞過自身智力的限制做工程。</p>
+
+  <p>但工程有一種苦樂參半的味道。就算我們消除了計算上的難解性，我們仍是用數學去接觸物理實在。這中間會有損耗。</p>
+
+  <p>精確<span class="nw">求解器</span>只能解我們交給它的問題。我們仍受限於自己為物理建模的能力。</p>
+
+  <p>就算我們能完美為物理建模，我們仍受限於物理本身。熱不會憑空消失。材料不會變得無限堅固。訊號不會以無限快的速度傳遞。</p>
+
+  <figure>
+    <img src="img/physical-reality.jpg" width="1554" height="1012" alt="三層巢狀範圍示意圖：最外層是物理實在，中層是我們的模型，內層是我們實際搜尋到的範圍；另有兩處標示可能更好、但超出搜尋或超出模型的設計。">
+    <figcaption>
+      <p>圖：物理實在、模型與搜尋的關係。出處：tarunyaa（@tarunyaa_）原文附圖。圖中原文翻譯如下：</p>
+      <p>物理實在：物理允許什麼。我們的模型：我們表述了什麼。我們的搜尋：我們實際探索了什麼。已找到的設計。更好的設計？在我們的搜尋之外。更好的設計？在我們的模型之外。此為概念示意。</p>
+    </figcaption>
+  </figure>
+
+  <p>讓我對這個時期感到興奮的是：我們有機會把歷史上一直很難分開的三件事拆開來看。</p>
+
+  <ul>
+    <li>我們應付計算難解性的能力</li>
+    <li>我們為物理建模的能力</li>
+    <li>物理本身</li>
+  </ul>
+
+  <p>隨著<span class="nw">演算法</span>前線推進，我們也許終於能發現：至今這個被工程打造出來的世界，有多少是物理實在的反映，又有多少是打造它的那份智力的反映。</p>
+
+  <p>我既想知道，也不想知道。</p>
+
+  <hr class="ornament">
+
+  <p>寫這篇文章很愉快。讓我想起大學時修的<span class="nw">演算法</span>課。我是以工程師的身分來談這些結果，好奇它們對「我們怎麼把東西做出來」可能意味著什麼。歡迎指正，也歡迎其他觀點。</p>
+
+  <p>免責聲明：本文所表達的觀點僅代表我個人，不代表我的雇主。</p>
+
+  <h2 id="appendix">附錄：<span class="nw">計算複雜度</span>沒有表面上那麼單純</h2>
+
+  <p><span class="nw">NP-complete</span>：<span class="nw">NP</span> 裡面最難的那些問題。它們像萬能鑰匙。只要為其中任何一個找到<span class="nw">多項式時間</span><span class="nw">演算法</span>，<span class="nw">NP</span> 裡的每一個問題就都有<span class="nw">多項式時間</span><span class="nw">演算法</span>。</p>
+
+  <p><span class="nw">NP-hard</span>：至少跟 <span class="nw">NP</span> 裡每一個問題一樣難，但本身不一定屬於 <span class="nw">NP</span>。許多<span class="nw">最佳化</span>問題落在這一類。</p>
+
+  <figure>
+    <img src="img/p-np-venn.jpg" width="1672" height="941" alt="P、NP 與 NP-hard 的示意集合圖：P 在 NP 之內，NP-complete 位於 NP 與 NP-hard 的重疊處，NP-hard 可延伸到 NP 之外。">
+    <figcaption>
+      <p>圖：P、NP 與 NP-hard。出處：tarunyaa（@tarunyaa_）原文附圖。圖中原文翻譯如下：</p>
+      <p><span class="nw">P</span>：<span class="nw">多項式時間</span>。<span class="nw">NP-complete</span>：<span class="nw">SAT</span>、<span class="nw">3-SAT</span>、決策版<span class="nw">旅行推銷員</span>問題。<span class="nw">NP-hard</span>：可能落在 <span class="nw">NP</span> 之外。假設 <span class="nw">P ≠ NP</span>；此為示意，比例不代表實際大小。</p>
+    </figcaption>
+  </figure>
+
+  <h3>從決策到<span class="nw">最佳化</span></h3>
+
+  <p>以<span class="nw">旅行推銷員</span>問題為例。</p>
+
+  <p>存不存在一條走訪每座城市、總距離 <span class="nw">≤ K</span> 的路線？這是 <span class="nw">NP-complete</span>。</p>
+
+  <p>最短的路線是哪一條？這是 <span class="nw">NP-hard</span>。</p>
+
+  <p>若我們能有效率地解第一個問題，就能藉由逐步收緊 <span class="nw">K</span>，並還原對應的路線，進而解第二個問題。</p>
+
+  <p>這就是為什麼 <span class="nw">P = NP</span> 的影響，遠不止於決策問題。</p>
+
+  <h3><span class="nw">SAT</span>：典型的 <span class="nw">NP-complete</span> 問題</h3>
+
+  <p>布林<span class="nw">可滿足性</span>問題（Boolean satisfiability，<span class="nw">SAT</span>）問的是：是否存在一組 0 與 1 的賦值，能讓一個布林表達式為真。</p>
+
+  <p>若有 <span class="nw">n</span> 個變數，就有 <span class="nw">2<sup>n</sup></span> 種可能賦值。要找到一組可滿足的賦值可能非常困難。但檢查某一組賦值是否成立，卻很容易。</p>
+
+  <p>它的補問題 <span class="nw">UNSAT</span>，是 <span class="nw">co-NP-complete</span>。我們要做的不是找到一組可滿足的賦值，而是證明根本不存在。</p>
+
+  <p>重要的是，支撐 <span class="nw">RSA</span> 的<span class="nw">整數分解</span>，其決策形式落在 <span class="nw">NP ∩ co-NP</span>，目前並不知道它是否為 <span class="nw">NP-complete</span>。</p>
+
+  <p>一套實用的 <span class="nw">P = NP</span> <span class="nw">演算法</span>會破解 <span class="nw">RSA</span>。但破解 <span class="nw">RSA</span>，並不代表 <span class="nw">P = NP</span>。</p>
+</article>
+
+<hr class="ornament">
+
+<section class="sources">
+  <h2>說明與來源</h2>
+  <p class="note">全文取自 X 文章本文，貼文短句「have we spent generations engineering around limits to our own intelligence?」作為引言一併翻譯。這不是一連串短貼，而是一篇完整的 X 文章；討論串裡作者另有回覆其他人的留言，並非本文延續，故未收入。</p>
+  <p class="note">原文附圖四張已下載原圖，並依文章段落放置。圖中英文已在圖說翻譯。文中提及的 Scott Aaronson 文章，依原連結附上。</p>
+  <ol>
+    <li><a href="https://x.com/tarunyaa_/status/2127466258744365467" target="_blank" rel="noopener">原文文章：tarunyaa（@tarunyaa_），2026/12/01 02:14 台北時間</a></li>
+    <li><a href="https://x.com/tarunyaa_" target="_blank" rel="noopener">作者帳號 @tarunyaa_</a></li>
+    <li><a href="https://scottaaronson.blog/?p=10379" target="_blank" rel="noopener">文中引用：Scott Aaronson 部落格文章（scottaaronson.blog/?p=10379）</a></li>
+  </ol>
+</section>
+<footer>本頁為繁體中文譯文整理，<span class="nw">細節以原文為準。</span></footer>
+</main>
+</body>
+</html>
