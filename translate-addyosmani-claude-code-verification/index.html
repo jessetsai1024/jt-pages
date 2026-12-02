@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>譯文：Claude Code 團隊怎麼看待驗證｜Addy Osmani</title>
+<meta name="description" content="Addy Osmani（@addyosmani）X 文章〈How the Claude Code team thinks about verification〉的非官方繁體中文翻譯。2026 年 11 月 17 日台北時間。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  font-size:22px;
+  line-height:1.8;
+  color:#1B2430;
+  background:#F6F2EA;
+  overflow-x:hidden;
+  border-top:3px solid #1B2430;
+  overflow-wrap:break-word;
+  line-break:strict;
+}
+h1,.kicker,.orig-title,.byline,.author .name{
+  word-break:keep-all;
+  overflow-wrap:break-word;
+}
+.nw{white-space:nowrap}
+main{max-width:720px;margin:0 auto;padding:48px 20px 96px}
+header{text-align:center;padding:12px 0 8px}
+.kicker{
+  font-family:"Noto Serif TC","Noto Sans TC",serif;
+  font-size:18px;letter-spacing:.18em;color:#B89B6A;overflow-wrap:anywhere;font-weight:500;margin:0 0 22px;
+}
+.rule{width:56px;height:1px;border:0;background:#B89B6A;margin:0 auto 28px}
+h1{
+  font-family:"Noto Serif TC","Noto Sans TC",serif;
+  font-size:30px;font-weight:600;line-height:1.45;letter-spacing:.02em;
+  margin:0 0 16px;color:#1B2430;overflow-wrap:anywhere;
+}
+.orig-title{
+  font-family:"Noto Serif TC","Noto Sans TC",serif;
+  font-size:18px;font-weight:500;line-height:1.55;color:#5C6570;
+  margin:0 0 22px;font-style:italic;
+}
+.author{
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  text-align:left;margin:0 auto 6px;max-width:420px;
+}
+.author img{
+  width:52px;height:52px;border-radius:50%;object-fit:cover;
+  border:1px solid #D6C8AE;flex:0 0 52px;
+}
+.author .name{
+  font-family:"Noto Serif TC","Noto Sans TC",serif;
+  font-weight:600;font-size:20px;line-height:1.35;color:#1B2430;
+}
+.author .meta{font-size:18px;color:#5C6570;margin-top:0}
+.when{font-size:18px;color:#5C6570;margin:10px 0 6px}
+a{color:#1B2430;text-decoration-color:#B89B6A;text-decoration-thickness:1px;text-underline-offset:4px}
+.author a,.orig,footer a,.sources a,.note a,.credit-src a{
+  display:inline-flex;align-items:center;min-height:44px;
+}
+.toc a{
+  display:inline;font-size:20px;line-height:1.65;
+}
+.orig{
+  justify-content:center;padding:0;margin:4px auto 8px;border:0;
+  border-bottom:1px solid #B89B6A;border-radius:0;background:none;
+  color:#1B2430;text-decoration:none;font-size:18px;font-weight:500;letter-spacing:.02em;
+  max-width:100%;overflow-wrap:anywhere;text-align:center;
+}
+.disclaimer{
+  font-size:18px;line-height:1.7;color:#5C6570;margin:36px 0 0;padding:18px 0;
+  border-top:1px solid #D6C8AE;border-bottom:1px solid #D6C8AE;text-align:center;
+}
+.ornament{width:40px;height:1px;border:0;background:#B89B6A;margin:40px auto}
+article p,.lead,figcaption,.note{margin:0 0 1.25em}
+h2{
+  font-family:"Noto Serif TC","Noto Sans TC",serif;
+  font-size:26px;font-weight:600;line-height:1.45;letter-spacing:.02em;
+  margin:2.2em 0 .7em;color:#1B2430;
+}
+h3{
+  font-family:"Noto Serif TC","Noto Sans TC",serif;
+  font-size:24px;font-weight:600;line-height:1.45;letter-spacing:.02em;
+  margin:1.8em 0 .55em;color:#1B2430;
+}
+.toc{margin:0 0 2em;padding:0 0 4px}
+.toc h2{margin-top:1.2em}
+.toc ol{margin:.4em 0 0;padding:0;list-style:none;counter-reset:toc}
+.toc li{margin:0 0 .15em;padding:6px 0 6px 1.7em;text-indent:-1.7em;min-height:44px;font-size:20px;line-height:1.65}
+.toc li::before{counter-increment:toc;content:counter(toc) ". ";font-weight:500}
+article ul,article ol{margin:0 0 1.4em;padding:0 0 0 1.3em}
+article li{margin:0 0 .55em;padding:0;overflow-wrap:anywhere}
+figure{margin:1.8em 0 2em;padding:0}
+figure img{
+  display:block;width:100%;height:auto;max-width:100%;
+  border:1px solid #D6C8AE;background:#0c0c0c;
+}
+figure.light img{background:#fff}
+figure.pangram img{max-width:100%;background:#fff}
+figcaption{
+  font-size:18px;line-height:1.7;color:#5C6570;
+  margin:.7em 0 0;
+}
+figcaption p{margin:0 0 .5em}
+figcaption p:last-child{margin-bottom:0}
+a,figcaption,.sources a,.orig,.note,.credit-src{overflow-wrap:anywhere;word-break:break-word}
+.credit-src,.note{font-size:18px;line-height:1.7;color:#5C6570}
+.sources h2{margin-top:0}
+.sources ol{list-style:none;padding:0;margin:.4em 0 0;counter-reset:src}
+.sources li{display:grid;grid-template-columns:1.6em 1fr;column-gap:8px;align-items:start;margin:0}
+.sources li::before{
+  counter-increment:src;content:counter(src) ".";
+  font-family:"Noto Serif TC",serif;font-weight:500;color:#B89B6A;padding-top:10px;font-size:18px;
+}
+.sources a{display:block;min-height:44px;padding:10px 0;font-size:18px;overflow-wrap:anywhere;word-break:break-word;line-height:1.6}
+footer{text-align:center;font-size:18px;color:#5C6570;padding:8px 8px 0;margin-top:8px}
+@media (min-width:800px){
+  h1{font-size:32px}
+  main{padding:56px 28px 110px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p class="kicker">X 文章譯文</p>
+  <hr class="rule">
+  <h1><span class="nw">Claude Code</span> 團隊怎麼看待驗證</h1>
+  <p class="orig-title">原文標題：How the Claude Code team thinks about verification</p>
+  <div class="author">
+    <img src="img/addyosmani.jpg" alt="Addy Osmani 的大頭貼" width="52" height="52">
+    <div>
+      <div class="name">Addy Osmani</div>
+      <div class="meta"><a href="https://x.com/addyosmani" target="_blank" rel="noopener">@addyosmani</a></div>
+    </div>
+  </div>
+  <p class="when">2026/11/17 15:20（台北時間）</p>
+  <a class="orig" href="https://x.com/addyosmani/status/2122590683055993308" target="_blank" rel="noopener">閱讀原文文章</a>
+</header>
+
+<p class="disclaimer">內容為原作者觀點，未經查證。本頁為<span class="nw">非官方</span>翻譯，不加譯者意見。</p>
+<hr class="ornament">
+
+<figure>
+  <img src="img/cover.jpg" width="2000" height="800" alt="深色封面：左側白字標題 How the Claude Code team thinks about verification，verification 為橘色；右側寫 3 tests worth investing in，並以圖示標出 E2E、Property、Differential 三種測試。">
+  <figcaption>封面圖。標題為「Claude Code 團隊怎麼看待驗證」，右側寫「三種值得投入的測試」：端對端（E2E）、屬性（Property）、差異（Differential）。出處：Addy Osmani（@addyosmani）原文附圖。</figcaption>
+</figure>
+
+<nav class="toc" aria-label="文章目錄">
+  <h2>目錄</h2>
+  <ol>
+    <li><a href="#three-tests">不是所有測試都一樣：三種值得投入的測試</a></li>
+    <li><a href="#team">Claude Code 團隊怎麼看待驗證</a></li>
+    <li><a href="#results">測試做好，結果才會好</a></li>
+  </ol>
+</nav>
+
+<article>
+  <p>在 <span class="nw">Claude Code</span> 團隊，我們絕大多數的程式碼（約 90%）是由 Claude 撰寫並<a href="https://claude.dev/blog/solving-code-review-at-anthropic/" target="_blank" rel="noopener">審查</a>的。到了這個規模，如何讓我們的 agent 能用證據來驗證自己的成果，就變得非常重要。</p>
+
+  <p>「驗證迴圈」是讓你能把更多工作交給 Claude 的基礎。沒有它，你一次大概只能跑一兩個 Claude，因為每件事都得自己檢查。有了它，你可以同時並行跑幾十個、甚至幾百個。</p>
+
+  <p>這是因為，讓 agent 有<a href="https://claude.com/blog/building-verification-loops-in-claude-code-with-skills" target="_blank" rel="noopener">辦法驗證自己的產出</a>，是提升品質的有效作法。在內部針對「結構化檔案產生」的測試中，另外請一個評分者依評分標準檢查 Claude 的成果，比起一般的提示迴圈，<a href="https://claude.com/blog/claude-managed-agents" target="_blank" rel="noopener">任務成功率最高可提升 10 個百分點</a>，而且最困難的題目進步最大。</p>
+
+  <p>以前要驗證很花成本的東西（測試、基準測試、規格、真正的端對端執行），現在跟 agent 要，成本變得很低。就像寫程式碼一樣，agent 能很快產生測試、基準測試和規格。而且一旦產生出來，這些測試和基準測試就是普通軟體，可以常常跑，也不會多用多少 token。</p>
+
+  <p>你也可以用驗證結果來回過頭改進 agent 在這項任務上的表現，把驗證迴圈接起來。舉例來說，如果 agent 一再沒通過「檢查 log 裡有沒有使用者資料」的測試，你可以建立一個 hook，或在 <span class="nw">CLAUDE.md</span> 裡寫一條更明確的規則，避免以後再犯。這樣（多半）就能讓同樣的問題不再發生。</p>
+
+  <p>既然驗證對於又快又好地產出高品質程式碼這麼重要，那該用哪些類型的測試？又該怎麼套用到整條流程裡？這篇文章會回答這些問題，並分享 <span class="nw">Claude Code</span> 團隊實際採用的作法。</p>
+
+  <h2 id="three-tests">不是所有測試都一樣：三種值得投入的測試</h2>
+
+  <p>不論你選哪一種測試，都有幾種失敗模式要避開。</p>
+
+  <p>如果測試不穩定、時過時不過，你等於在訓練 agent 再跑一次就好，而不是去修沒過的程式碼。如果測試很慢，agent 一次批次能跑的測試就變少，要找出問題出在哪裡也會比較困難。較重的測試，最好在把改動 commit 進去之前再跑。</p>
+
+  <p>以下是我認為最值得投入的三種測試。</p>
+
+  <h3 id="e2e">E2E 測試</h3>
+
+  <p>如果只能專心做一種測試，請選端對端測試。這類測試描述的是真實的使用者流程，例如把商品放進購物車、結帳，然後進入確認頁。</p>
+
+  <p>E2E 測試之所以有效，是因為很難被矇混過關——功能要嘛整個都能用，要嘛就是不行。它們也有明確的「完成」標準，能具體告訴你哪裡壞了。</p>
+
+  <figure class="light">
+    <img src="img/e2e-vs-unit.jpg" width="1999" height="1093" alt="對照圖。左側標題為單元測試失敗：checkout.test.ts 只顯示失敗與「錯誤：30 秒後逾時」，圖說是「像蒙著眼開槍。沒有步驟，也沒有軌跡。」右側標題為端對端測試失敗：有步驟軌跡（註冊、加入購物車、結帳失敗、尚未到達確認頁），另有結帳頁截圖顯示「付款表單載入失敗」、「送出訂單」按鈕無法點選，並說明「哪一步失敗了：結帳：『送出訂單』一直無法點選，因為付款表單根本沒載入。」圖說是「有截圖、有軌跡，也有說明是哪一步失敗。」">
+    <figcaption>
+      <p>左側是單元測試失敗：只看到「錯誤：30 秒後逾時」，像蒙著眼開槍，沒有步驟，也沒有軌跡。右側是端對端測試失敗：有步驟軌跡、結帳頁截圖，並說明「送出訂單」按鈕一直無法點選，是因為付款表單根本沒載入。</p>
+      <p>圖說大意：單元測試可能只顯示「錯誤：30 秒後逾時」，但端對端測試可以秀出畫面截圖，並說明哪一步壞了。出處：Addy Osmani（@addyosmani）原文附圖。</p>
+    </figcaption>
+  </figure>
+
+  <p>單元測試比較快，也不容易時過時不過，但有可能測試都過了，功能其實還是壞的。這是因為 agent 和測試都沒有理解完整的任務。</p>
+
+  <p>做 E2E 測試時，很有效的作法是讓 agent 對真正在跑的系統有「手」也有「眼」。你可以用一個 skill，搭配 <a href="https://chromedevtools.github.io/devtools-protocol/" target="_blank" rel="noopener">CDP</a>、模擬器或 API 測試工具，來啟動、操作並檢查應用程式。</p>
+
+  <p>「功能地圖」可以當作 agent 的指引和評分標準，因為它通常會從使用者的角度列出功能，並說明路徑、鍵盤快速鍵、選擇器，以及預期結果。</p>
+
+  <h3 id="property">屬性測試：不能被打破的<span class="nw">限制條件</span></h3>
+
+  <p>很多測試是根據「你覺得哪裡可能出錯」來寫的。屬性測試看的是人們常會漏掉的邊界情況，而那正是 agent 常常失手的地方。</p>
+
+  <p>你先寫下一句你認為不可能不成立的陳述，再用測試函式庫（JS/TS 用 <a href="https://fast-check.dev/" target="_blank" rel="noopener">fast-check</a>、Python 用 <a href="https://hypothesis.readthedocs.io/en/latest/" target="_blank" rel="noopener">Hypothesis</a>、Rust 用 <a href="https://proptest-rs.github.io/proptest/" target="_blank" rel="noopener">proptest</a> 等）產生成千上萬筆輸入，試圖證明它其實會失敗。</p>
+
+  <p>幾乎每個軟體專案都有許多這類「屬性」，例如：</p>
+  <ul>
+    <li>來回編碼：「把 X 編碼再解碼回來，應該還是得到 X。」這也適用於解析和序列化。</li>
+    <li>不變量：必須永遠成立的事，例如「帳戶餘額永遠不能變成負數」。</li>
+    <li>冪等性：同一個動作（遷移、正規化、重試）做兩次，效果應該跟做一次一樣。</li>
+    <li>等價性：經過最佳化的程式碼，結果應該跟較單純但正確的程式碼相同。</li>
+  </ul>
+
+  <p>屬性測試函式庫很適合用來讓 agent 保持誠實，因為它使用的邊界情況，不會帶有「當初寫出那段程式碼的那個 agent」同樣的偏誤。當規格已經跟正式環境的實際行為走樣、不再適合拿來驗證時，這種測試對重寫特別有幫助。</p>
+
+  <h3 id="differential">差異測試：舊系統就是對照標準</h3>
+
+  <p>差異測試特別適合用在<a href="https://claude.com/resources/articles/ai-code-migration" target="_blank" rel="noopener">大規模遷移</a>、而且功能應該維持不變的情況。這類測試會用相同的輸入，同時跑舊系統和新系統，看結果是否不同。如果不同，就表示有 bug，或出現了需要處理的不相容改動。</p>
+
+  <p>差異測試的關鍵，是使用隨機產生的輸入，或正式環境流量的抽樣。你也會想把空白字元這類無關緊要的差異先正規化，並保留一份「已核准的差異清單」，用在新環境本來就應該跟舊環境不同的情況。</p>
+
+  <h2 id="team">Claude Code 團隊怎麼看待驗證</h2>
+
+  <p>我們先前已經寫過 <a href="https://claude.dev/blog/solving-code-review-at-anthropic/" target="_blank" rel="noopener">Anthropic 的程式碼審查是怎麼做的</a>，但這篇文章想更深入談我們如何驗證自己的成果。</p>
+
+  <h3 id="running">驗證，就是把改動真正跑起來</h3>
+
+  <p>把應用程式從頭到尾跑一遍，比測試本身更重要。你不會在模擬器裡都沒試過，就把 iOS 的改動送出去；對 Claude 也是一樣。</p>
+
+  <p>Claude 可以像人或品保工程師一樣，把整個應用程式測過一遍。網頁的改動，請它用 Claude Chrome 擴充套件；手機則用 iOS 或 Android 的 MCP；桌面用 computer use（電腦操作）；後端工作就請它在本機把服務跑起來。</p>
+
+  <p>要把「怎麼啟動模擬器或怎麼跑應用程式」寫成固定做法，就建立一個名叫 verify 的 skill。把它放在專案裡的 <span class="nw">.claude/skills/</span> 資料夾，盡量靠近相關的程式碼，需要幾個就加幾個。Claude 知道在 commit 改動之前，要先使用這個 verify skill。</p>
+
+  <p>接著，要花心思讓這個 verify skill 又快又可靠。請 Claude 反覆調整它，並做壓力測試。這就是你的冒煙測試工具，所以一定要非常穩固。</p>
+
+  <p>當你讓 Claude 有辦法對自己的改動做端對端的冒煙測試，結果會好得多。你會看到它像人一樣，更快地反覆調整、抓住真正的錯誤。這就是我們在 Anthropic 測試幾乎所有改動的方式。</p>
+
+  <h3 id="human">測試失敗時，需要人來處理</h3>
+
+  <p>沒有人能把每一處改動都讀完，所以我們用「失敗」來判斷哪些事情需要人出手。Claude 會跑檢查，並試著修好所有沒過的項目。如果同一項檢查連試三輪都還是失敗，Claude 就會停下來，找人進來處理。</p>
+
+  <h3 id="owners">程式碼由負責人自己寫檢查</h3>
+
+  <p>程式碼的負責人要自己寫這部分的檢查，並不斷調整，直到它標出的問題，就是負責人自己也會標出的那些。當一項檢查把審查者叫進來時，應該要說明原因，這樣審查者就不必自己從 diff 裡慢慢猜。</p>
+
+  <h3 id="reliability">可靠度檢查依 diff 觸發</h3>
+
+  <p>我們維護一份有 39 項的可靠度檢查清單，每一項都有一個能從 diff 看出來的觸發條件、一項檢查，以及背後相關的事故或 PR。其中一項是「--resume 會載入舊的對話紀錄」。當工作階段的儲存方式或訊息類型有改動時，我們會問：新欄位能不能安全地載入？因為舊的對話紀錄裡不會有這個欄位。</p>
+
+  <p>Claude 會讀 diff，只檢查觸發條件有對上的項目——通常是 3 到 10 項——這樣就不必有人把過去的事故都背起來。</p>
+
+  <h3 id="reviewer">一位審查者，多輪進行</h3>
+
+  <p>我們不會靠疊加更多審查者來改善審查品質。在主要審查者之上再加一位更昂貴的第二審查者，往往不如把主要審查者調校好。我們改用一份 <a href="https://code.claude.com/docs/en/code-review-customize" target="_blank" rel="noopener">REVIEW.md</a>，寫明審查這個程式碼時該注意什麼。</p>
+
+  <p>我們也認為，審查和驗證的每一輪應該互相累積。每一輪都對準先前幾輪的脈絡和過去的失敗，而不是從頭再檢查一遍。這樣成本較低，也找得到更多問題。</p>
+
+  <h3 id="immutable">改動不能修改用來檢查自己的規則</h3>
+
+  <p>如果一項改動能夠修改用來評斷它的檢查，這項檢查就失效了。Code Review 會從基底分支或預設分支讀取 <span class="nw">REVIEW.md</span>，<a href="https://code.claude.com/docs/en/code-review-customize" target="_blank" rel="noopener">絕不會讀 pull request 裡的改動版本</a>。<span class="nw">Claude Code</span> 團隊會確保，把關改動的規則，放在這次改動無法修改的分支上。</p>
+
+  <p><span class="nw">Claude Code</span> 團隊也只針對已經 commit 的內容做審查。如果審查進行時還有人在 push，審查結果就不再有用。對一筆已經過時的 commit 說「審查通過」，毫無意義。</p>
+
+  <p>團隊也會先跑成本低的檢查。如果 agent 在本機測試之前就先 push，等於把共用的審查和 CI 時間用掉了，但其實它自己本來就能抓到這個 bug。在我們團隊，Claude 會在開啟 pull request 之前，先跑測試、建置和 linter。你可以用 <a href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener">hook</a>，在 Claude 做完時自動跑測試來強制執行；或設一個 <a href="https://code.claude.com/docs/en/goal" target="_blank" rel="noopener">/goal</a>，目標就是測試全部通過。</p>
+
+  <h3 id="observe">新關卡先從觀察模式開始</h3>
+
+  <p>在我們自己的專案裡，每一筆 commit 都會標註它是怎麼被驗證的。這個標註甚至包含「<span class="nw">none（未經驗證）</span>」，這樣我們就能查出哪些 commit 沒有經過驗證。</p>
+
+  <p>我們也做了一道 commit 關卡：如果這個工作階段沒有執行 <span class="nw">/code-review</span> 或 <span class="nw">/verify</span>，就可以擋住這筆 commit。這道關卡有關閉、觀察、強制三種模式。</p>
+
+  <p>觀察模式會把「原本會被擋住」的情況記下來，好讓我們檢查有沒有誤報，並確保不會影響到任何人。</p>
+
+  <p>強制模式會直接擋住 commit。任何一筆 commit 都可以在訊息裡說明，為什麼這次沒有經過驗證。如果同一工作階段已經被擋住兩次，下一次就會放行，免得 Claude 卡住——<span class="nw">Claude Code</span> 並不是完美的。</p>
+
+  <h3 id="eval">用真正重要的事情來檢驗你的檢查</h3>
+
+  <p><span class="nw">Claude Code</span> 團隊也會定期「審查審查者」。我們會追蹤有多少已合併的改動後來被還原、有多少改動在合併前被維護者退回，以及一組規模相當、之後一直保持乾淨的改動作為對照。</p>
+
+  <p>這也可以用正式的評測來做。在我們<a href="https://claude.dev/blog/solving-code-review-at-anthropic/" target="_blank" rel="noopener">談程式碼審查的那篇文章</a>裡，我們說明了 Code Review 團隊如何根據過去的事故和還原紀錄建立評測。他們會把專案還原到當時審查時的狀態，並為每個例子提供一句標準答案，說明那個 bug 是什麼。只有正確描述該 bug 的發現才給分。他們用已合併且穩定的改動當對照組，避免檢查過於敏感、標太多問題。用來調整系統的資料集，會和用來評測系統的固定測試集分開。</p>
+
+  <p>他們也分別評估「原始發現」、「驗證之後」和「最終審查」的召回率。這樣才能看出系統是不是把已經找到的 bug 又弄丟了。如果評測把這幾階段合成一個端對端總分，就看不到這種細節。</p>
+
+  <p>除了「判得準不準」，我們在意的另一個面向，是這個改動有多重要。好的審查者大多能抓出技術上正確的問題，但大家真正在乎的是：這個 bug 是「必須修」、「應該修」，還是只是細微意見。</p>
+
+  <p>Code Review 正好有這個概念，會把問題標成<a href="https://code.claude.com/docs/en/code-review-pull-requests" target="_blank" rel="noopener">「重要」、「細微意見」或「既有問題」</a>。「既有問題」這個標籤的意思是：審查者不該要作者為一個本來就存在的 bug 負責。</p>
+
+  <p>最後，<span class="nw">Claude Code</span> 團隊會把召回率調到一個臨界點：再往上調，就只是在迎合評測集（過度擬合），而不是真的更能抓到 bug。</p>
+
+  <h3 id="rules">把漏掉的問題變成規則</h3>
+
+  <p>在 <span class="nw">Claude Code</span> 的專案裡，我們有兩種方法，把漏掉的案例變成規則。第一種是從人工程式碼審查留言和被還原的 PR 中抽出常見模式，找出常出現的問題。這些問題必須至少在兩份 PR 出現過，而且能從 diff 辨認出來，才會被當成潛在規則。接著會請三個 agent 試著反駁這些規則，再由人在 PR 裡審查並核准。</p>
+
+  <p>第二種方法，是針對與已知事故相關的 PR，重放三個找 bug 的程式。如果至少有兩個找到那個 bug，就表示它是可以被偵測到的。如果在很小的 diff 上仍然漏掉，這個缺口就值得寫進 <span class="nw">REVIEW.md</span>，變成一條規則。</p>
+
+  <p>不穩定的測試也用同樣的原則處理。Claude 不能跳過它們、加等待時間，或一直重試到通過為止。如果找不到根本原因，它會刪掉這個測試，並寫下原因。</p>
+
+  <p>規則也需要整理。測試套件、驗證步驟和 .md 檔案，放著不管只會愈來愈多，所以我們會定期清理。</p>
+
+  <h2 id="results">測試做好，結果才會好</h2>
+
+  <p>我們發現，讓你的 agent 能用強而有力的回饋迴圈來驗證自己的成果，會帶來全然不同的結果。請把驗證這一層，當成跟其他系統一樣認真對待。別讓它們碰到自己正在評斷的那些改動；用對你真正重要的那些 bug 來評分；當它們漏掉什麼時把教訓寫下來，免得再犯；也要把這些教訓精簡，讓它們一直值得繼續跑。</p>
+
+  <p>做到這些，你的工作就會從「把每一份 diff 都讀完」，轉成「定義什麼叫做完成，並審查證據」。而這正是讓你能同時跑許多個 Claude 的關鍵。</p>
+
+  <figure class="light pangram">
+    <img src="img/pangram.png" width="864" height="304" alt="Pangram 分析結果：標題為 Fully Human-Written，綠色長條顯示 AI 0%、AI-assisted 0%、Human 100%，並寫 Analysis by Pangram suggests that this text was written by a human.">
+    <figcaption>原文文末附圖。Pangram 的分析顯示「完全由人撰寫」：AI 0%、AI 協助 0%、人 100%。圖中說明：Pangram 的分析認為這篇文章是人寫的。出處：Addy Osmani（@addyosmani）原文附圖。</figcaption>
+  </figure>
+</article>
+
+<hr class="ornament">
+
+<section class="sources">
+  <h2>說明與來源</h2>
+  <p class="note">全文取自 X 文章本文，並依原文附上文中連結。這不是一連串短貼，而是一篇完整的 X 文章；討論串裡其他人的留言與回覆並非本文，故未收入。</p>
+  <p class="note">原文附圖三張已下載，並依文章段落放置：封面、E2E 與單元測試對照圖，以及文末 Pangram 分析圖。圖中英文已在圖說翻譯。</p>
+  <ol>
+    <li><a href="https://x.com/addyosmani/status/2122590683055993308" target="_blank" rel="noopener">原文文章：Addy Osmani（@addyosmani），2026/11/17 15:20 台北時間</a></li>
+    <li><a href="https://x.com/addyosmani" target="_blank" rel="noopener">作者帳號 @addyosmani</a></li>
+    <li><a href="https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/" target="_blank" rel="noopener">同一篇文章也刊於 claude.dev 部落格（用來核對文中連結位置）</a></li>
+  </ol>
+</section>
+<footer>本頁為繁體中文譯文整理，<span class="nw">細節以原文為準。</span></footer>
+</main>
+</body>
+</html>
