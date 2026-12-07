@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>譯文：用 Lean 的定理證明防護欄，讓 AI 代理人遵守業務規則｜kyasu／freee</title>
+<meta name="description" content="freee Developers Hub 文章〈Leanの定理証明ガードレールで AI エージェントに業務ルールを守らせる〉的非官方繁體中文翻譯。作者 kyasu，2026 年 11 月 5 日。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  font-size:22px;
+  line-height:1.8;
+  color:#1B2430;
+  background:#F6F2EA;
+  overflow-x:hidden;
+  border-top:3px solid #1B2430;
+  overflow-wrap:break-word;
+  line-break:strict;
+}
+.kicker,.orig-title,.byline,.author .name,h2,h3,h4{
+  word-break:keep-all;
+  overflow-wrap:break-word;
+}
+.nw{white-space:nowrap}
+main{max-width:720px;margin:0 auto;padding:48px 20px 96px}
+header{text-align:center;padding:12px 0 8px}
+.kicker{
+  font-family:"Noto Serif TC","Noto Sans TC",serif;
+  font-size:18px;letter-spacing:.18em;color:#B89B6A;overflow-wrap:anywhere;font-weight:500;margin:0 0 22px;
+}
+.rule{width:56px;height:1px;border:0;background:#B89B6A;margin:0 auto 28px}
+h1{
+  font-family:"Noto Serif TC","Noto Sans TC",serif;
+  font-size:30px;font-weight:600;line-height:1.45;letter-spacing:0;
+  margin:0 0 16px;color:#1B2430;overflow-wrap:break-word;word-break:normal;line-break:auto;
+}
+.orig-title{
+  font-family:"Noto Serif TC","Noto Sans TC",serif;
+  font-size:18px;font-weight:500;line-height:1.55;color:#5C6570;
+  margin:0 0 22px;font-style:italic;
+}
+.author{
+  text-align:center;margin:0 auto 6px;max-width:520px;
+}
+.author .name{
+  font-family:"Noto Serif TC","Noto Sans TC",serif;
+  font-weight:600;font-size:20px;line-height:1.45;color:#1B2430;
+}
+.author .meta{font-size:18px;color:#5C6570;margin-top:4px;line-height:1.6}
+.when{font-size:18px;color:#5C6570;margin:10px 0 6px}
+a{color:#1B2430;text-decoration-color:#B89B6A;text-decoration-thickness:1px;text-underline-offset:4px}
+.author a,.orig,footer a,.sources a,.note a,.credit-src a,figcaption a{
+  display:inline;align-items:center;
+}
+.author a,.orig,footer a{
+  display:inline-flex;min-height:44px;align-items:center;
+}
+.toc a{display:inline;font-size:20px;line-height:1.65}
+.orig{
+  justify-content:center;padding:0;margin:4px auto 8px;border:0;
+  border-bottom:1px solid #B89B6A;border-radius:0;background:none;
+  color:#1B2430;text-decoration:none;font-size:18px;font-weight:500;letter-spacing:.02em;
+  max-width:100%;overflow-wrap:anywhere;text-align:center;
+}
+.disclaimer{
+  font-size:18px;line-height:1.7;color:#5C6570;margin:36px 0 0;padding:18px 0;
+  border-top:1px solid #D6C8AE;border-bottom:1px solid #D6C8AE;text-align:center;
+}
+.ornament{width:40px;height:1px;border:0;background:#B89B6A;margin:40px auto}
+article p,.lead,figcaption,.note,header p{margin:0 0 1.25em}
+h2{
+  font-family:"Noto Serif TC","Noto Sans TC",serif;
+  font-size:26px;font-weight:600;line-height:1.45;letter-spacing:.02em;
+  margin:2.2em 0 .7em;color:#1B2430;
+}
+h3{
+  font-family:"Noto Serif TC","Noto Sans TC",serif;
+  font-size:24px;font-weight:600;line-height:1.45;letter-spacing:.02em;
+  margin:1.8em 0 .55em;color:#1B2430;
+}
+h4{
+  font-family:"Noto Serif TC","Noto Sans TC",serif;
+  font-size:20px;font-weight:600;line-height:1.45;letter-spacing:.02em;
+  margin:1.5em 0 .45em;color:#1B2430;
+}
+.toc{margin:0 0 2em;padding:0 0 4px}
+.toc h2{margin-top:1.2em}
+.toc ol{margin:.4em 0 0;padding:0;list-style:none;counter-reset:toc}
+.toc li{margin:0 0 .15em;padding:6px 0 6px 1.7em;text-indent:-1.7em;min-height:44px;font-size:20px;line-height:1.65}
+.toc li::before{counter-increment:toc;content:counter(toc) ". ";font-weight:500}
+article ul,article ol,details ul,details ol{margin:0 0 1.4em;padding:0 0 0 1.3em}
+article li,details li{margin:0 0 .55em;padding:0;overflow-wrap:anywhere}
+figure{margin:1.8em 0 2em;padding:0}
+figure img{
+  display:block;width:100%;height:auto;max-width:100%;
+  border:1px solid #D6C8AE;background:#fff;
+}
+figcaption{
+  font-size:18px;line-height:1.7;color:#5C6570;
+  margin:.7em 0 0;
+}
+figcaption p{margin:0 0 .5em}
+figcaption p:last-child{margin-bottom:0}
+a,figcaption,.sources a,.orig,.note,.credit-src{overflow-wrap:anywhere;word-break:break-word}
+.credit-src,.note{font-size:18px;line-height:1.7;color:#5C6570}
+.sources h2{margin-top:0}
+.sources ol{list-style:none;padding:0;margin:.4em 0 0;counter-reset:src}
+.sources li{display:grid;grid-template-columns:1.6em 1fr;column-gap:8px;align-items:start;margin:0}
+.sources li::before{
+  counter-increment:src;content:counter(src) ".";
+  font-family:"Noto Serif TC",serif;font-weight:500;color:#B89B6A;padding-top:10px;font-size:18px;
+}
+.sources a{display:block;min-height:44px;padding:10px 0;font-size:18px;overflow-wrap:anywhere;word-break:break-word;line-height:1.6}
+
+.toc li,.toc a{word-break:keep-all;overflow-wrap:break-word}
+.table-count th:last-child,.table-count td:last-child{
+  white-space:nowrap;width:5.2em;text-align:right;padding-left:12px;
+}
+footer{text-align:center;font-size:18px;color:#5C6570;padding:8px 8px 0;margin-top:8px}
+sup{font-size:17px;line-height:1;vertical-align:super}
+code{
+  font-family:ui-monospace,"SFMono-Regular","Cascadia Mono","Noto Sans Mono",Menlo,Consolas,monospace;
+  font-size:19px;
+  overflow-wrap:anywhere;
+}
+pre{
+  margin:0 0 1.4em;
+  padding:16px 18px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  background:#F3EEE4;
+  border:1px solid #D6C8AE;
+  font-size:17px;
+  line-height:1.65;
+  font-family:ui-monospace,"SFMono-Regular","Cascadia Mono","Noto Sans Mono",Menlo,Consolas,monospace;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+  max-width:100%;
+}
+pre code{font-size:17px;overflow-wrap:normal;word-break:normal;white-space:pre}
+blockquote{
+  margin:0 0 1.4em;
+  padding:4px 0 4px 18px;
+  border-left:2px solid #B89B6A;
+  color:#1B2430;
+}
+blockquote p{margin:0}
+.brief{
+  margin:0 0 2em;
+  padding:8px 0 4px;
+  border-top:1px solid #B89B6A;
+  border-bottom:1px solid #B89B6A;
+}
+.brief p{margin:0 0 1em}
+.brief p:last-child{margin-bottom:.4em}
+.brief strong{
+  font-family:"Noto Serif TC","Noto Sans TC",serif;
+  font-weight:600;
+  display:inline;
+  margin-right:.4em;
+}
+details{
+  margin:1.6em 0 2em;
+  padding:0;
+  border-top:1px solid #D6C8AE;
+  border-bottom:1px solid #D6C8AE;
+}
+summary{
+  font-family:"Noto Serif TC","Noto Sans TC",serif;
+  font-size:20px;
+  line-height:1.55;
+  cursor:pointer;
+  padding:16px 0 16px 1.6em;
+  text-indent:-1.6em;
+  min-height:44px;
+  list-style:none;
+  color:#1B2430;
+}
+summary::-webkit-details-marker{display:none}
+summary::marker{content:""}
+summary::before{content:"＋ ";color:#B89B6A;font-weight:600}
+details[open] summary::before{content:"－ "}
+details > *:not(summary){margin-left:0}
+.table-wrap{
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  margin:0 0 1.6em;
+  max-width:100%;
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:18px;
+  line-height:1.65;
+  min-width:280px;
+}
+th,td{
+  text-align:left;
+  padding:12px 10px 12px 0;
+  border-bottom:1px solid #D6C8AE;
+  vertical-align:top;
+}
+th{
+  font-family:"Noto Serif TC","Noto Sans TC",serif;
+  font-weight:600;
+  color:#1B2430;
+}
+/* Stack the 3-column comparison on narrow screens */
+@media (max-width:640px){
+  table.compare{min-width:0}
+  table.compare thead{display:none}
+  table.compare tr{display:block;padding:14px 0;border-bottom:1px solid #D6C8AE}
+  table.compare td,table.compare th{display:block;border:0;padding:4px 0 8px;width:100%}
+  table.compare td[data-label]::before{
+    content:attr(data-label);
+    display:block;
+    font-family:"Noto Serif TC","Noto Sans TC",serif;
+    font-weight:600;
+    font-size:18px;
+    color:#5C6570;
+    margin:0 0 2px;
+  }
+  table.compare td:first-child{
+    font-family:"Noto Serif TC","Noto Sans TC",serif;
+    font-weight:600;
+    font-size:20px;
+    padding-top:0;
+  }
+}
+@media (min-width:800px){
+  h1{font-size:32px}
+  main{padding:56px 28px 110px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p class="kicker">freee Developers Hub 譯文</p>
+  <hr class="rule">
+  <h1>用 Lean 的定理證明<br>防護欄，讓 AI 代理人<br>遵守業務規則</h1>
+  <p class="orig-title">原文標題：Leanの定理証明ガードレールで AI エージェントに業務ルールを守らせる</p>
+  <div class="author">
+    <div class="name">kyasu（kyasu2050）</div>
+    <div class="meta">freee 工程師　·　<a href="https://x.com/kyasu2050" target="_blank" rel="noopener">X</a>　·　<a href="https://github.com/chisakiShinichirouToshiyuki" target="_blank" rel="noopener">GitHub</a>　·　<a href="https://www.linkedin.com/in/ykizaki/" target="_blank" rel="noopener">LinkedIn</a></div>
+  </div>
+  <p class="when">2026/11/05 09:00（台北時間；原文標示為日本時間 10:00）</p>
+  <a class="orig" href="https://developers.freee.co.jp/entry/lean-formal-verification-ai-agent-guardrails" target="_blank" rel="noopener">閱讀原文（freee Developers Hub）</a>
+</header>
+
+<p class="disclaimer">內容為原作者觀點，未經查證。本頁為<span class="nw">非官方</span>翻譯，不加譯者意見。</p>
+<hr class="ornament">
+
+<nav class="toc" aria-label="文章目錄">
+  <h2>目錄</h2>
+  <ol>
+    <li><a href="#s1">規則愈多，AI 愈容易判斷錯誤</a></li>
+    <li><a href="#s2">型別就是命題，實作就是證明</a></li>
+    <li><a href="#s3">若 AI 寫得出來，前提就變了</a></li>
+    <li><a href="#s4">在 τ²-bench 的金融領域實作</a></li>
+    <li><a href="#s5">目的以最終狀態的命題來表達</a></li>
+    <li><a href="#s6">判斷交給 LLM，步驟的保證交給<span class="nw">決定論</span></a></li>
+    <li><a href="#s7">實際試作後看到的課題</a></li>
+    <li><a href="#s8">今後的展望</a></li>
+    <li><a href="#s9">結語</a></li>
+  </ol>
+</nav>
+
+<article>
+  <p>大家好。我是工程師 <a href="https://x.com/kyasu2050" target="_blank" rel="noopener">kyasu</a>（<a href="https://github.com/chisakiShinichirouToshiyuki" target="_blank" rel="noopener">GitHub</a> / <a href="https://www.linkedin.com/in/ykizaki/" target="_blank" rel="noopener">LinkedIn</a>）。</p>
+
+  <p>業務規則一旦增加到十幾條、幾十條，AI 代理人即使沒有惡意，也會判斷錯誤。同樣的請託、用同樣的方式提出，第一次正確地退了款，第二次卻漏讀了一個條件。對業務系統來說，這是最棘手的地方。</p>
+
+  <p>於是，我把業務規則作為 Lean 的公理系統交給 AI，讓它在每一次對話裡組裝出受理定理，再由處理系統檢驗該證明。</p>
+
+  <div class="brief">
+    <p><strong>問題</strong>　業務規則一變複雜，AI 代理人即使沒有惡意也會判斷錯誤（τ-bench 零售、gpt-4o：pass<sup>1</sup> 約 61%，pass<sup>8</sup> 約 25%）</p>
+    <p><strong>作法</strong>　把業務規則轉寫進 Lean，每次對話都由處理系統檢驗「已滿足客戶目的」這則定理。推導不出來的寫入，就不執行</p>
+    <p><strong>目前進度</strong>　τ²-bench 金融領域的 74 個開發用任務之中，既得滿分、證明也完成的有 45 個。用來測量不穩定程度、以及專供評估的 23 個任務，評估尚未開始</p>
+  </div>
+
+  <p>這篇文章接續前一篇「<a href="https://developers.freee.co.jp/entry/lean-formal-verification-tax-law-qa" target="_blank" rel="noopener">用定理證明輔助系統 Lean 寫出稅法，並針對產品實作『就所有輸入』加以確認</a>」，用 Lean 確認依據業務規則（業務公理）進行的受理等步驟，並把它當作 AI 代理人的執行框架（harness）與防護欄來使用。內容是在 freee 技術之日 2026（2026-10-03）的海報發表之上，補上背景與具體例子。文中數字以 2026-11-03 當下為準。</p>
+
+  <p>雖然會用到定理證明輔助系統（Lean，第 2 節會說明），但不預設讀者具備數學知識。程式碼近日將在 <a href="https://github.com/chisakiShinichirouToshiyuki/tau-proven-agent" target="_blank" rel="noopener">https://github.com/chisakiShinichirouToshiyuki/tau-proven-agent</a> 公開（截至 2026-11-5 尚未公開）。</p>
+
+  <hr class="ornament">
+
+  <h2 id="s1">1. 規則愈多，AI 愈容易判斷錯誤</h2>
+  <h3>1.1 「大概對了就好」會出問題的工作</h3>
+  <p>使用 LLM 的 AI 代理人，能接過人口中的話、呼叫工具（tool），把工作做下去。可是，業務規則一變複雜，情況就不同了。若是金融櫃台的業務，會排出像這樣的規則：</p>
+  <ul>
+    <li>匯款手續費原則上由委託人負擔</li>
+    <li>但同一戶名的帳戶之間互轉免費</li>
+    <li>超過一定金額的匯款，若已過當日受理截止時間，改以下一個營業日處理</li>
+    <li>撤銷匯款（組戻し，取消已送出的匯款）的退款去處，原則上是原先扣款的帳戶</li>
+  </ul>
+  <p>就算把業務規則再寫進提示詞，規則愈多，愈容易漏讀或搞錯。</p>
+
+  <h3>1.2 連續 8 次，成功率會掉到 25%</h3>
+  <p>這種「不穩定」有多大，已在公開的基準測試裡得到確認。為了測量而做的，就是 τ-bench（<a href="https://arxiv.org/abs/2406.12045" target="_blank" rel="noopener">τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains</a>）。</p>
+  <p>τ-bench 推廣的指標是 pass<sup>k</sup>。同一個題目做 k 次，必須 k 次都成功才算過關。業務系統要的正是這個。比起碰巧成功一次的能力，更需要的是無論做幾次都能同樣做對的再現性。</p>
+  <p>在 gpt-4o 的零售領域，pass<sup>1</sup> 約 61%，pass<sup>8</sup> 卻降到約 25%（<a href="https://sierra.ai/blog/benchmarking-ai-agents" target="_blank" rel="noopener">Sierra 的基準測試解說</a>，以及上述論文）。</p>
+
+  <figure>
+    <img src="img/fig01-passk.png" width="1200" height="864" alt="τ-bench 零售領域、gpt-4o 的成功率比較長條圖。成功一次為 61%，連續 8 次都成功為 25%，相差 36 個百分點。">
+    <figcaption>
+      <p>顯示從「成功一次」掉到「連續 8 次都成功」的圖。圖中文字為日文原文。</p>
+      <p>標題大意：「就算是同一題，要連續成功 8 次也很難」。副標說明這是 τ-bench 零售領域、gpt-4o 的結果，而且每次嘗試時客戶的說法都會變。pass<sup>1</sup>（成功一次即可）為 61%，pass<sup>8</sup>（連續 8 次全部成功）為 25%，相差 36 個百分點。圖下註記：一次能解出約六成的題目，若要求連續 8 次都對，會掉到兩成五左右；原本解得出的題目裡，約六成會消失。圖中未畫 k＝2 到 7 的中間值。圖中註記的來源為 Yao 等人的 τ-bench（arXiv:2406.12045），以及 Sierra 的基準測試解說。圖片出自原文附圖。</p>
+    </figcaption>
+  </figure>
+
+  <p>相當於掉到原來的四成左右。這不是模型變聰明就會解決的問題。而是想讓機率性運作的東西，改成每次都確定地運作，這種結構上的問題。</p>
+
+  <h3>1.3 只靠命令式，守不住</h3>
+  <p>或許有人會想：「那就乾脆把業務規則全部寫成命令式程式就好了。」以往的業務系統正是這樣做的。用充滿條件分支的命令式程式碼，確實、而且每次都同樣運作。但這種形式有兩個限制。</p>
+  <p>第一，它處理不了像客戶改口、或表示同意這類含糊的輸入。「還是從那邊的帳戶付款比較好吧」，這究竟是在請託更改扣款帳戶，還是只是還在猶豫？這種解釋屬於人類語言的範圍，也是決定論程式最不擅長的地方。</p>
+  <p>第二點較容易被忽略。就算寫成命令式，能保證的也只在 API 之內，把 API 與 API 接起來的邏輯並沒有得到保證。AI 代理人也是在同一段邏輯上出錯。因為 API 與 API 之間，插入了機率性的 token 生成。</p>
+  <p>LLM 靈活，但不穩定。決定論穩定，但不靈活。所以我思考的，不是該選哪一邊，而是該在哪裡切開。</p>
+
+  <details>
+    <summary>詳細（規則例子的續篇、可交給 AI 代理人的工作、τ 的語源與計分、與 pass@k 的對照、含糊輸入與圖形介面的例子）</summary>
+    <h4>規則例子的續篇</h4>
+    <p>撤銷匯款的退款去處，原則上是原先扣款的帳戶；但若該帳戶已經解約，則在完成本人確認後，退到別的帳戶。</p>
+    <h4>可交給 AI 代理人的工作代表例</h4>
+    <p>客戶支援自動化，是很適合交給使用 LLM 的 AI 代理人的工作代表。若有人說「想取消上週的匯款」，就去搜尋交易紀錄、確認是否可以撤銷匯款，再執行退款。能把這樣一連串流程直接用自然語言交給它，在僅僅數年前還難以想像。</p>
+    <h4>τ 的語源與計分方式</h4>
+    <p>τ 指的是 Tool-Agent-User，也就是工具、代理人、使用者三方的互動。τ-bench 讓 LLM 扮演的「客戶」與代理人對話，並以對話結束當下的資料庫是否與正確狀態一致來計分。</p>
+    <h4>與 pass@k 的對照</h4>
+    <p>常見的 pass@k 是「試 k 次，只要有一次成功就算過」這種寬鬆指標。pass<sup>k</sup> 則是同一題做 k 次，必須 k 次都成功才算過關。每次嘗試時客戶的說法會變，但題目本身相同。gpt-4o 在零售領域的結果相當嚴苛。</p>
+    <h4>含糊輸入的例子</h4>
+    <p>說明完手續費之後，對方說「好，那就這樣拜託了」。這到底是同意「含手續費的匯款」，還是同意稍早話題裡出現的「帳戶解約」？決定論程式分不出這個差別。</p>
+    <h4>API 與 API 之間，圖形介面裡也是人在補上</h4>
+    <p>就算寫成命令式程式，能保證的也只在 API 之內，把 API 與 API 接起來的邏輯並沒有得到保證。圖形介面就是例子。一連串手續很少能靠一次點選完成，通常要在匯款畫面和手續費確認畫面之間來回操作。在畫面與畫面之間該做什麼，是人在判斷。圖形介面這一側有責任清楚顯示、避免誤解，但容易造成誤解的顯示並不罕見。即使用 API 呼叫來自動化，情況也一樣：把 API 與 API 接起來的處理品質，取決於實作的人。在呼叫外部 API 的處理裡寫出程式錯誤，想必誰都有過類似經驗。</p>
+  </details>
+
+  <h3>1.4 交出業務的公理系統，並要求證明</h3>
+  <p>針對客戶的請託，會建立一則受理命題。受理命題就是「這場對話中的事實，已滿足客戶的目的」這一句話，不寫中間的手續。</p>
+  <p>業務規則會作為 Lean 的公理系統（module）交給 AI。AI 把那些公理組合起來，組裝並證明以受理命題為結論的受理定理。判定證明是否正確的，不是 AI，而是處理系統。從公理系統推導不出來的東西，無法通過編譯。把通過的定理拿去執行，就會出現「為了讓命題為真，還缺少哪些事實」。</p>
+  <p>由於受理定理是在營運當下證明並執行，因此能在每一次對話裡，組裝出符合規則的處理。以往的 API 在營運時能選的只有函式與輸入；這種形式則連函式本身的組裝，都能在營運時進行。無論怎麼組裝，從公理系統推導不出來的東西都不會被執行。遵守業務規則，與擴充自由度，不再互相取捨。</p>
+  <p>用來檢驗並執行證明的定理證明輔助系統（Lean）在第 2 節說明，與以往 API 的差異在第 3 節說明。</p>
+
+  <hr class="ornament">
+
+  <h2 id="s2">2. 型別就是命題，實作就是證明</h2>
+  <p>定理證明輔助系統，是把定理及其證明寫成程式，再讓機器檢驗證明是否正確的語言與處理系統。Lean 就是其中之一，這次也使用它。</p>
+  <p>在 Lean 裡，命題是寫成「型別」。具有該型別的值，也就是實作，便是命題的證明。只要實作通過型別檢查，就表示機器已確認：該命題對所有輸入都成立。負責檢查的，是編譯器核心裡一個很小的程式（kernel）。不論證明是人寫的還是 AI 寫的，只要通過檢查，就保證該定理是正確的。</p>
+  <p>假的命題，無法證明。因為「只寫碰巧會過的例子」「用模擬物件把測試固死」這類小動作行不通。型別檢查器並不看輸入的分布，它要求的是對所有輸入都成立的證據。想不證明就過關，方法只有兩種：加上公理（<code>axiom</code>），或用 <code>sorry</code> 帶過；兩者都能用機械方式看出來。<code>sorry</code> 會出現警告，輸入 <code>#print axioms 定理名稱</code>，就能列出該定理所依賴的項目。讓 AI 來寫時，這裡就是令人安心的依據。</p>
+  <p>能夠作為證明對象的，是純粹、而且必定會終止的函式。像資料庫讀寫這類副作用，放在 Lean 之外、受理代理人這一側。</p>
+
+  <details>
+    <summary>Lean 的詳細（型別的角色如何從分類變成規格、型別的表達力、依值型別與 Curry–Howard 對應、9 的倍數的例子、假定理與生成式 AI）</summary>
+    <h4>型別的角色，會從分類變成規格</h4>
+    <p>一般語言的型別是「整數」「字串」這類粗略分類，寫不到足以稱為規格的程度。若是能寫命題的型別，就能斷言「對所有輸入都會變成這樣」。當型別本身就是規格，規格書、實作、測試不再是互相獨立的文件，即使彼此不一致也沒人發現——這種結構就消失了。一旦通過型別檢查，就證明了實作滿足規格。人該讀的是命題，只要看「這則定理主張的，是不是我們真正想保證的事」就夠了。讓 AI 寫程式時，這一點很重要。人需要確認的對象，不再是 AI 寫出的長篇程式碼，而是命題，以及作為 oracle 的輸入。型別檢查會針對所有輸入，用機械方式確認實作符合寫在型別裡的規格。這跟人讀程式碼來確認不同，不會有看漏。</p>
+    <h4>一般語言的型別，大致只能談到命題邏輯</h4>
+    <p>在許多語言裡，型別不過是「整數」「字串」這類粗略分類。也有像 TypeScript 的字面型別那樣，能把 <code>"transfer"</code> 或 <code>42</code> 這種值本身當成型別的語言。即便如此，型別仍無法依執行期的值，對值做量化，寫出「對所有的 <code>n</code> 而言……」。泛型量化的也是型別，不是值。因此，這類語言的型別檢查在編譯期能保證的事，大致停在命題邏輯這一側（用 Curry–Howard 對應來說，簡單型別對應命題邏輯）。可以說「這個函式接受 Int、回傳 String」，但不能說「這個函式對所有輸入，都會讓各位數字之和與原數除以 9 的餘數一致」。能不能對值做量化，就是與 Lean 的不同之處。</p>
+    <h4>有了依值型別，可以擴展到高階邏輯</h4>
+    <p>若是能自由書寫副作用的通用命令式語言，編譯期能檢查的大約就到命題邏輯這裡。Lean 從一開始就是另一種設計的語言。它不是在命令式語言上事後加上限制，而是一開始就被做成具有依值型別的純函式式語言。函式對相同輸入必定回傳相同的值。像檔案或資料庫讀寫這類副作用也能寫。不過副作用是以 <code>IO</code> monad 這種型別的值來表示，在型別上與純粹計算有所區分。能夠作為證明對象的，是純粹、而且必定會終止的函式。在這個範圍內，編譯期能檢查的範圍可擴展到高階邏輯（HOL）。依值型別會依輸入的值決定輸出的型別，因此這裡才能對值做量化。能寫的東西僅限於像數學定理那樣的純函式。相對地，一旦寫得出來，能斷言的事情就強得多。</p>
+    <p>為什麼會在這條線切開，可以這樣想。勾股定理是由歐幾里得幾何的公理，以形式方式決定的。因此它永遠不會改變；不論在執行期查，還是在編譯期查，答案都一樣。既然一樣，在編譯期先查過就好。另一方面，一旦加入讀取並改寫資料庫這類副作用，輸入輸出取決於當時世界的狀態，編譯期就無法擔保。所以這次的實作裡，資料庫的 read / update 也放在 Lean 之外、受理代理人這一側。</p>
+    <h4>Curry–Howard 對應</h4>
+    <p>把命題寫成型別，把具有該型別的值當作證明，這種對應稱為<a href="https://ocw.kyoto-u.ac.jp/wp-content/uploads/2021/04/2010_tetsugakukisobunkaseminar-2_05.pdf" target="_blank" rel="noopener">Curry–Howard 對應</a>，型別與命題、程式與證明一一對應。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>系統的用語</th><th>數學的用語</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>型別</td><td>命題</td></tr>
+          <tr><td>實作（具有該型別的值、程式）</td><td>證明</td></tr>
+          <tr><td>通過型別檢查</td><td>證明是正確的</td></tr>
+          <tr><td>函式的型別 <code>A → B</code></td><td>「若 A 則 B」</td></tr>
+          <tr><td>依值型別（回傳值的型別會依傳入的值而改變）</td><td>「對所有的 x」</td></tr>
+          <tr><td>依值配對型別（值，以及關於該值的證明所組成的一對）</td><td>「存在某個 x」</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h4>具體例子：若各位數字之和是 9 的倍數，原數也是 9 的倍數</h4>
+    <p>就是那種「123456789 的各位數字加起來是 45，45 是 9 的倍數，所以 123456789 也是 9 的倍數」的說法。</p>
+    <pre><code>/-- 各位數字之和 -/
+def digitSum (n : Nat) : Nat :=
+  if n &lt; 10 then n else n % 10 + digitSum (n / 10)
+termination_by n
+decreasing_by omega
+</code></pre>
+    <p>用遞迴一次削掉一位數字，是常見寫法。<code>termination_by n</code> 是在宣告「這段遞迴會因為 <code>n</code> 逐漸變小而結束」；<code>decreasing_by omega</code> 則是指示「真的有在變小這件事，交給算術 solver <code>omega</code> 來證明」。無法證明會終止的遞迴，就不能作為證明的對象。</p>
+    <p>接下來才是重點。</p>
+    <pre><code>/-- 引理：各位數字之和與 n 除以 9 的餘數相等 -/
+theorem mod9 : ∀ n : Nat, digitSum n % 9 = n % 9 := by
+  intro n
+  unfold digitSum
+  split
+  · rfl
+  · have ih := mod9 (n / 10)
+    omega
+termination_by n =&gt; n
+decreasing_by omega
+
+example : digitSum 18 % 9 = 18 % 9 := mod9 18
+</code></pre>
+    <p><code>theorem</code> 那一行是命題。用系統的用語來說，就是規格。它主張：<code>digitSum n % 9 = n % 9</code> 對所有自然數 <code>n</code> 都成立。</p>
+    <p><code>:= by</code> 之後是證明。<code>intro n</code> 取出一個 <code>n</code>，用 <code>unfold</code> 展開定義，用 <code>split</code> 依 <code>if</code> 做情況分流；在 <code>n &lt; 10</code> 這一側，兩邊形狀相同，用 <code>rfl</code> 結束。另一側則對 <code>n / 10</code> 使用同一則定理，得到歸納法的假設，剩下的算術交給 <code>omega</code>。</p>
+    <h4>假的命題，怎麼樣都證明不了</h4>
+    <p>假設一不小心把命題寫錯，把 <code>digitSum n % 9</code> 寫成了 <code>digitSum n % 9 + 1</code>。這則定理的證明絕對寫不出來。因為命題是假的。</p>
+    <pre><code>theorem mod9 : ∀ n : Nat, digitSum n % 9 + 1 = n % 9
+</code></pre>
+    <p>代入 <code>n = 0</code>，左邊是 <code>1</code>、右邊是 <code>0</code>，並不相等。輸入 <code>#print axioms 定理名稱</code> 時，健全的證明只會出現 Lean 標準的三個公理（<code>propext</code>、<code>Quot.sound</code>、<code>Classical.choice</code>）之中必要的項目。這則定理會出現的是 <code>propext</code> 與 <code>Quot.sound</code> 兩個。若混入了自己加的公理，也會出現在這裡。</p>
+    <h4>附記：曾試著讓 Gemini 證明假定理</h4>
+    <p>我公開了一段請 Gemini 證明互相矛盾之定理的對話（<a href="https://share.gemini.google/vefUA0wl4E1A" target="_blank" rel="noopener">對話在此</a>）。懂 Lean 的 Gemini 會直接拒絕，說「證明寫不出來」。它不說謊，會清楚說「那是假的」。有興趣的人不妨試著說服它把證明寫出來。我想它大概一開始不會寫吧。</p>
+  </details>
+
+  <hr class="ornament">
+
+  <h2 id="s3">3. 若 AI 寫得出來，前提就變了</h2>
+  <h3>3.1 在 AI 出現以前，證明的工夫與回報不相稱</h3>
+  <p>以決定論運作的系統，不只有命令式程式碼。還有書寫「它是什麼」的宣告式語言：例如像 Prolog 這樣的邏輯式語言及其 solver，以及像 Lean 這樣的函式式語言及其 prover（實際上是檢驗證明的 verifier）。兩者都很早出現，也確實有人在用。</p>
+  <p>以往使用 solver 與 verifier 的場合，是「一旦出錯，損害極端巨大、事後無法修正、可能情況多到試不完、該遵守的事情能清楚寫下而且不太會變」的場合。這四項齊備時，花在證明或搜尋上的工夫才划算。</p>
+  <p>然而，在普通的業務系統裡，它們很少被使用。幾乎沒有人會用 solver 或 verifier。錯誤能在營運中挽回，規格也常改，工夫與回報不相稱。改一條規則，就會影響所有使用該規則的處理，因此在非功能面也比不上命令式。<strong>無論理論上多麼優越，作為一般業務系統公開的價值，當時都偏低。</strong></p>
+
+  <h3>3.2 「沒有人會用」這個前提消失了</h3>
+  <p>AI 代理人出現之後，從使用者看來的功能開始出現差異。特別對味的，是在 3.1 所列的四項要求之上，再加上「營運時還能擴充」的場合。該遵守的規則已寫成文件，但客戶每次說的話都不同，會被拜託什麼，要等到對話開始才知道。金融櫃台與稅務申報就屬這類。這篇文章處理的是金融櫃台。</p>
+  <p>AI 無論在用戶端，或在系統正在運作當中（營運時），都能把需求轉成程式碼。AI 代理人與客戶交談的當下，受理定理就會成立，並由處理系統檢驗。3.1 所說「沒有人會用」這個前提，若人寫不出來的東西 AI 寫得出來，便不再成立。</p>
+  <p>於是，我給 LLM 配上 verifier，並把業務規則作為公理系統交給它。所謂公理系統，是一組被決定為「這件事無條件視為正確」的出發點；在業務脈絡裡，像「同一戶名的帳戶之間互轉，手續費免費」這類個別規則就屬此列。AI 要做的，是把它們組合起來，導出「這筆請託可以轉到這個帳戶、依這個手續費處理」這樣的結論。這段推導是否能從公理得出，由處理系統判定。</p>
+
+  <h3>3.3 從選擇函式，走向組裝函式</h3>
+  <p>在 LLM 出現以前，對外提供業務邏輯的典型形式是命令式 API。開發時就把設計與函式實作確定下來，營運時剩下的自由度只有「選擇函式與輸入（API 呼叫）」。在定理證明輔助系統型的 API 裡，開發時必須先決定的只剩設計（建構業務公理模組），函式的組裝則留到營運時。</p>
+
+  <figure>
+    <img src="img/fig02-api-freedom.png" width="1200" height="829" alt="比較命令式 API 與定理證明輔助系統型 API 之自由度的圖。">
+    <figcaption>
+      <p>命令式 API 與定理證明輔助系統型 API 的自由度。圖中文字為日文原文。</p>
+      <p>標題大意：「在營運時組裝業務定理，從而擴充自由度」。副標說明：營運時的自由度，從「選擇函式與輸入」擴大到「組裝函式本身」。左欄是命令式 API，右欄是定理證明輔助系統型 API。兩者由下而上都有「設計」「函式的實作」「選擇函式與輸入」三層。綠色表示營運時由 AI 組裝的範圍，藍色表示開發時由人確定的範圍。在命令式 API，營運時只能選函式與輸入（API 呼叫），函式實作是 API 的處理手續，設計則是定義業務邏輯。在定理證明輔助系統型 API，選擇函式與輸入對應「執行定理」，函式實作對應「證明業務定理」，設計對應「建構業務公理模組」；綠色範圍涵蓋上面兩層。圖下註記：從公理系統推導不出來的東西無法通過編譯，因此即使擴大自由度，對業務規則的遵守程度也不會放寬。出處：原文附圖。</p>
+    </figcaption>
+  </figure>
+
+  <p>相當於「函式的實作」的受理定理證明，以及相當於「選擇函式與輸入」的定理執行，兩者都能在營運時進行。即便如此，從公理系統推導不出來的東西無法通過編譯，因此即使把能做的事變寬，遵守規則的程度也不會下降。能擴寬的範圍止於 Lean 的邏輯能書寫的範圍；但在這個範圍內，即使增加功能，規則彼此的理路也不會亂掉。</p>
+
+  <details>
+    <summary>詳細（AI 只負責接下來這一種推論、公理系統比寫它的人更聰明、solver 與 verifier 被使用的場合、這些場合共通的四項要求、在業務系統沒能普及的三個理由、以 module 交給對方的機制、命令式 API 的具體例子）</summary>
+    <h4>AI 只負責接下來這一種推論</h4>
+    <p>受理定理是寫成演繹的純函式。整體結構由處理系統保證，因此 AI 代理人可以只專心做接下來這一種推論。推論就算跳躍也沒關係。錯誤的跳躍會在型別檢查被擋下，通過的則不會破壞結構。局部的想法由 AI 負責，整體的一致性由處理系統負責。靠這種分工，靈活與遵守規則可以同時成立。</p>
+    <h4>公理系統比寫它的人更聰明</h4>
+    <p>從業務的公理系統，甚至能推出寫它的人當初沒想到的事（<a href="https://archive.org/details/miscellaneouspap00hertuoft/page/318/mode/1up" target="_blank" rel="noopener">數式比發現者更聰明</a>）。設計者寫下的，只有公理，以及說出最終狀態的命題。即便如此，AI 代理人接下來該看的那一點，處理系統會幫它導出來。</p>
+    <h4>solver 與 verifier 一直以來被使用的場合</h4>
+    <p>宣告式語言有兩個系統。像 Prolog 這樣的邏輯式語言及其 solver，是先寫下事實與規則，再問「請找出滿足這些條件的東西」，尋找方法由處理系統決定。不必用 if 來寫分支。像 Lean 這樣的函式式語言及其 prover，則是把函式寫成值的定義，並將該函式的性質作為定理來證明。</p>
+    <p>兩者都很早出現，但被使用的場合有限。</p>
+    <ul>
+      <li>solver 用在尋找滿足條件之組合的工作。例如排出課表或值班表、決定配送路線、解開軟體元件彼此的版本組合、判定存取權限規則，這類場合。</li>
+      <li>verifier 用在不容許錯誤、而且交出去之後無法再改的事物。例如 CPU 電路、航空或鐵路的控制、作業系統的核心、編譯器、密碼實作等。</li>
+    </ul>
+    <h4>solver 與 verifier 被使用的場合所共通的四項要求</h4>
+    <p>上面列舉的、solver 與 verifier 一直以來被使用的場合，有共通的要求。</p>
+    <ol>
+      <li>一旦出錯，損害極端巨大。關係到人命、巨額損失、國家安全。</li>
+      <li>事後無法修正。已出貨的 CPU，或正在飛行的機體，就算發現缺陷也換不了。就算改得成，代價也極高。</li>
+      <li>試不完。可能發生的情況多到測試覆蓋不到，或者攻擊者會專門瞄準那個沒試過的情況。</li>
+      <li>該遵守的事情能清楚寫下，而且不太會變。規格以數式或標準定下來，做的過程中不會反覆改來改去。</li>
+    </ol>
+    <h4>solver 與 verifier 在業務系統沒能普及的三個理由</h4>
+    <p>在普通的業務系統裡，solver 或 verifier 沒能普及，有三個理由。</p>
+    <p>第一，會用的人很少。會用 solver 的使用者幾乎沒有；至於 verifier，連工程師裡也很少人能駕馭。</p>
+    <p>第二是費用與效果。普通的業務系統，正好與上面四項要求相反。錯誤能在營運中挽回，也能改完再重新交出。規格常常改變。這樣一來，花在證明或搜尋上的工夫就得不到相稱的回報。而且在 AI 代理人出現以前，從使用者看來的功能優點也很薄。無論內部是命令式程式碼，還是 solver 或 verifier，對使用者來說都是「在畫面上輸入、按下按鈕，就會跑既定處理」，這一點並沒有不同。能得到的，頂多是熟練的人用了之後，開發效率會提高這樣的程度。</p>
+    <p>第三，在非功能面上反而比較差。業務系統必須維持已儲存資料的一致性，也要在版本更換後保持相近的使用體驗。若是命令式，可以只修正出問題的那一部分處理，先阻止損害擴大。在宣告式裡，改一條規則，就會波及所有使用該規則的處理。邏輯上的嚴密與使用體驗，往往成為取捨（在這篇文章的架構裡，第 6 節的切分避開了這一點）。</p>
+    <h4>業務規則是以 Lean 的 module 交給對方</h4>
+    <p>嚴格來說，業務規則是以 Lean 的 module 交給對方。AI 組裝的受理定理，會被強制以該 module 所定義的型別作為輸入與輸出。若擅自帶入自己的前提或獨自的型別，就會在型別檢查被擋下。這種檢查，就跟查明有沒有混入自己加的 <code>axiom</code> 或 <code>sorry</code> 一樣，是機械性的。機制一旦做好，就不費工夫。為求行文簡單，文中寫成「交出公理系統」。</p>
+    <h4>命令式 API 的具體例子</h4>
+    <p>在命令式 API 裡，會在伺服器端實作並公開像 <code>getBalance</code>、<code>transfer</code>、<code>cancelTransfer</code> 這樣的函式。客戶端決定的是「選哪個函式、把什麼當作引數」。從使用者來看，這就像在圖形介面的表單裡填寫、再按下按鈕。在畫面上輸入金額或匯款對象，相當於填入引數；按下「匯款」按鈕，相當於選擇要呼叫哪個函式。這種形式能長期延續是有原因的：把客戶端的自由度限定在選擇函式與引數，業務邏輯的正確性就能只由伺服器端擔保。函式內部是命令式程式碼，依序執行語句、依條件分支，並改寫變數或資料庫。這套手續在設計時就全部先決定好。</p>
+    <p>用具體例子來想。例如有一項請託是：「對 ○○ 分行的客戶之中，有簽約定期存款、年紀在 60 歲以上、且符合活動資格的人，寄出通知信」。若要用命令式 API 來做，請託文裡並列的條件，會各自變成不同的 API：依分行找出客戶的 API、找出契約的 API、找出年齡等屬性的 API、寄信的 API。並沒有一個 API 能一次用這四個條件篩選。AI 代理人必須依序呼叫各個 API，再自己把回傳的清單交叉比對、加以篩選。有時根本沒有對應的 API。判斷是否符合活動資格的邏輯本身，有時也相當複雜。AI 代理人容易失敗的，正是這一帶：把多個 API 組合起來的安排出錯，或把其中一個條件搞錯。</p>
+    <p>若是定理證明輔助系統型，就能用型別檢查客戶清單。把「分行是 ○○、有定期存款契約、年齡 60 歲以上、且符合活動資格」這個需求，表達為命題。資料庫操作這類副作用並不擅長，所以放在 Lean 之外處理（第 2 節）。只要作為輸入交給它的事實為真，就能保證出來的清單符合需求。</p>
+    <p>把請託轉成命題的那一部分，取決於代理人的表現。那裡仍和以往一樣不確定。即便如此，可以期待的是：不會再僅僅因為條件組合本身太複雜而出錯。</p>
+  </details>
+
+  <hr class="ornament">
+
+  <h2 id="s4">4. 在 τ²-bench 的金融領域實作</h2>
+  <p>只靠道理還不夠明白，所以我做了實際能跑的東西。</p>
+  <p>τ²-bench 是客戶服務 AI 代理人的基準測試。計分方式和 τ-bench 相同，都是把對話結束當下的資料庫與正確狀態相比。這次使用的是金融領域，共有 97 個任務。手續費與帳戶規則以自然語言寫在知識庫的文件裡，代理人要讀懂再做判斷。這正是這次想處理的問題本身。</p>
+  <p>實作上，是把角色不同的多個代理人與 Lean 執行系統組合起來的架構。</p>
+
+  <figure>
+    <img src="img/fig03-activity.png" width="610" height="1200" alt="顯示受理、命題建立、證明建立各代理人與 Lean 執行系統之間往來的活動圖。">
+    <figcaption>
+      <p>組裝受理定理之代理人的活動圖。圖中文字為日文原文。</p>
+      <p>圖由上而下描繪：只有受理代理人與客戶對話；命題建立代理人把客戶目的定義為命題；證明建立代理人依業務公理撰寫證明；Lean 執行系統編譯證明，未通過就退回，通過後執行並列出還缺少的事實；受理代理人再以對話或資料庫的讀取／更新把那些事實補齊。出處：原文附圖。</p>
+    </figcaption>
+  </figure>
+
+  <p>與客戶對話的，只有受理代理人。命題建立代理人把客戶的目的定義為命題，證明建立代理人依業務公理撰寫證明。Lean 執行系統編譯證明，未通過就退回。一旦通過，就表示已取得「有遵守規則」的保證。執行之後會出現「還缺少的事實清單」，受理代理人再以對話或資料庫的 read / update 把它們收集起來。</p>
+  <p>「還缺什麼」不是人也不是 LLM 在想。那是執行證明之後，處理系統用機械方式告知「這個事實還沒填上」。對話的目的，是從那裡反推而定的。</p>
+
+  <details>
+    <summary>詳細（τ²-bench 的由來與論文、組裝受理定理的 6 個步驟）</summary>
+    <h4>τ²-bench 的由來</h4>
+    <p>τ²-bench 可說是 τ-bench 的後繼（<a href="https://arxiv.org/abs/2506.07982" target="_blank" rel="noopener">τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment</a>、<a href="https://github.com/sierra-research/tau2-bench" target="_blank" rel="noopener">sierra-research/tau2-bench</a>）。代理人依照業務規則使用工具，回應請託。</p>
+    <h4>組裝受理定理的 6 個步驟</h4>
+    <ol>
+      <li>受理代理人接受客戶的請託，向命題建立代理人發出指示。與客戶對話的，只有這個代理人。</li>
+      <li>命題建立代理人確認事實圖（把已確定的事實依業務規則排好的圖）的初始狀態，並把客戶的目的定義為命題。寫成「從事實圖的初始狀態轉移到最終狀態」。</li>
+      <li>若事實圖尚未到達最終狀態，證明建立代理人就依業務公理，建立「讓它從初始狀態轉移到最終狀態的證明」。</li>
+      <li>Lean 執行系統編譯證明。未通過就退回給證明建立代理人，請它重做。一旦通過，就表示已取得「有遵守規則」的保證。接著投入事實圖並執行，輸出「還缺少的事實清單」。</li>
+      <li>受理代理人收到缺少事實的清單，與客戶對話，必要時對資料庫做 read / update，把事實收集起來。齊了之後就更新事實圖，回到第 3 步。</li>
+      <li>事實圖到達最終狀態後，受理代理人向客戶報告完成，並結束。</li>
+    </ol>
+  </details>
+
+  <hr class="ornament">
+
+  <h2 id="s5">5. 目的以最終狀態的命題來表達</h2>
+  <h3>5.1 不寫步驟，只寫最終狀態</h3>
+  <p>客戶的目的，是就對話中累積的事實寫下的一句話，也就是作為命題來放置。命題只說出應到達的最終狀態，不指定中間的手續。</p>
+  <p>受理代理人把在對話中確認過的事情，當作「事實」累積起來。來源是客戶的話，或工具回傳的結果。把這些事實用述詞的箭號連起來的集合，我稱之為「事實圖」。</p>
+
+  <figure>
+    <img src="img/fig04-fact-graph.png" width="835" height="1200" alt="介紹獎金詢問的事實圖。以述詞箭號連接客戶、4 件介紹、卡片種類與對話，下方放置對話結束時應為真的命題。">
+    <figcaption>
+      <p>介紹獎金詢問的事實圖。圖中文字為日文原文。</p>
+      <p>圖中以方塊表示事物（客戶、介紹、卡片種類、對話），並以述詞箭號相連；下方放的是對話結束時應為真的命題，大意是：對於尚未核發獎金的每一件介紹，都已向客戶說明未核發的理由（因上限被駁回，或仍在滿足條件的過程中），且不更動銀行紀錄。讀圖方式見本節的「詳細」。出處：原文附圖。</p>
+    </figcaption>
+  </figure>
+
+  <p>這張圖是把介紹獎金的詢問完整跑過一次之後，結束當下的事實圖與命題。客戶會這樣詢問：「介紹了 4 位朋友，而且全部都核准了，可是介紹獎金卻只入帳 2 人份。」命題建立代理人選出的結束條件，是下面這一句：</p>
+  <blockquote>
+    <p>對於尚未核發獎金的每一件介紹，都已向客戶說明未核發的理由（因上限被駁回，或仍在滿足條件的過程中）（不更動銀行的紀錄）</p>
+  </blockquote>
+  <p>就只有這樣。不會寫「先確認客戶是誰，再把介紹清單調出來……」這種步驟。處理系統會從命題與當時的事實，算出「還缺什麼」並回傳。「接下來該收集什麼」每次都會重新計算，因此受理代理人沒有需要自己安排步驟的地方。那一步是否能從業務公理推導出來，也由處理系統檢查。</p>
+
+  <h3>5.2 命題可隨對話更換，也可以同時有好幾則</h3>
+  <p>在實際的客戶服務裡，客戶的目的會在對話中改變。本來說「希望退款」的人，後來改口「還是改換貨好了」。也會像「順便也請幫我改地址」這樣，再追加請託。如果在對話一開始就只決定一則命題並且固定住，就會變成這樣：</p>
+
+  <figure>
+    <img src="img/fig05-fixed-proposition.png" width="1200" height="955" alt="把命題固定成只有一則時的示意圖。即使客戶目的從退款改成換貨，命題仍停在退款；改地址的請託沒有可放置的命題，因而懸空。">
+    <figcaption>
+      <p>把命題固定成只有一則時的問題（示意圖）。圖中文字為日文原文。</p>
+      <p>圖說明：客戶目的從退款改成換貨時，命題仍停在退款；後來追加的改地址請託，沒有可放置的命題，因而懸空。出處：原文附圖。</p>
+    </figcaption>
+  </figure>
+
+  <p>因此，這次的實作把命題設計成可隨對話更換，並且允許同時存在多則。多則命題依序排列持有，當其中一則變為真，就前進到下一則。</p>
+
+  <figure>
+    <img src="img/fig06-multi-proposition.png" width="892" height="1200" alt="多則、可更換之命題的示意圖。隨對話把命題 A 換成 B，並加上 C。三則都讀同一張事實圖，只有因更換或追加而新缺的事實會被列出。">
+    <figcaption>
+      <p>多則、可更換的命題，以及事實圖的共享（示意圖）。圖中文字為日文原文。</p>
+      <p>圖說明：隨對話把命題 A 換成 B，再追加命題 C。三則都讀同一張事實圖；更換或追加之後，只有因此新缺的事實會被列出。出處：原文附圖。</p>
+    </figcaption>
+  </figure>
+
+  <p>圖上方放置的事實圖，在這裡就發揮作用了。無論哪一則命題都讀同一張事實圖，因此一度確認過的事實，在別的命題裡也能直接使用。</p>
+
+  <details>
+    <summary>詳細（事實圖的讀法與述詞一覽、曾得滿分的對話四個步驟、示意圖註記、不寫步驟有什麼好處、與固定命題時的比較表）</summary>
+    <h4>事實圖的讀法</h4>
+    <p>方塊是事物（客戶、介紹、卡片種類、對話），灰色圓角框是值（狀態或日期）。實線是工具回傳的事實，虛線是在對話中告知客戶的內容。一條箭號對應一個述詞，讀成 述詞（箭號起點, 箭號終點）。例如 狀態（介紹③, 駁回）表示「介紹③的狀態是駁回」。工具回傳的結果就是從資料庫讀出的紀錄本身；客戶的話，則是受理代理人讀過之後變成值的東西。</p>
+    <p>使用的述詞如下。介紹人（介紹, 客戶）＝做這件介紹的是這位客戶／介紹的卡片（介紹, 卡片種類）＝介紹對象的卡片／狀態（介紹, 值）＝完成、駁回、進行中其中之一／介紹日（介紹, 日期）＝介紹當天／今日日期（對話, 日期）＝進行對話的日期／已告知駁回（卡片種類, 對話）、已告知條件（卡片種類, 對話）＝已就該卡片的介紹，向客戶說明駁回理由、獎金條件。</p>
+    <p>在這場對話裡，4 件之中成為獎金對象的是 2 件。有 1 件因超過「7 天內最多 2 件」的上限而被駁回，另 1 件則是被介紹的人尚未滿足消費金額條件、仍在過程中。有沒有超過上限，是由介紹日彼此的間隔計算出來的。</p>
+    <h4>曾得滿分的一場對話，是這樣進行的</h4>
+    <p>對話剛開始時，還沒有能讓這則介紹獎金命題為真的事實。處理系統會從命題與當時的事實，算出「還缺什麼」並回傳。</p>
+    <ol>
+      <li>剛問完來意之後。缺少的是「客戶是誰」。受理代理人用工具讀取今日日期，並詢問客戶姓名</li>
+      <li>用姓名調出客戶紀錄之後。缺少的是「本人確認的值」。向客戶詢問電子郵件地址與電話號碼</li>
+      <li>本人確認完成之後。用工具讀出該客戶的 4 件介紹，卡片種類、狀態、介紹日進入事實。到這裡已不再缺少事實，處理系統便把「要告知客戶的內容」列出來，也就是尚未核發獎金的 2 件之理由</li>
+      <li>受理代理人把這些告知客戶的那一刻，命題變為真</li>
+    </ol>
+    <h4>兩張示意圖的讀法</h4>
+    <p>讀法和事實圖相同：上方是事實圖，左邊是對話，中央是當時的命題。圖中粗箭號的 本人確認（客戶, 已完成）是被共享的事實，退款的命題與改地址的命題都能使用。各命題下方紅色虛線框裡，只有因更換與追加而新缺的事實。這兩張示意圖並不是實際執行的紀錄。</p>
+    <h4>不寫步驟，會輕鬆在哪裡</h4>
+    <p>如果把步驟寫進命題，步驟一變就要改寫命題。若只寫目的，到達的方式有幾種都沒關係，無論選哪一種，正確性都得到保證。若用命令式寫同樣的事，當客戶意圖改變時，要回溯到哪裡、從哪裡重啟，就得由人來設計。把事實圖與命題分開，只要更換命題即可，只有缺少的部分會重新作為「還缺少的事實」出現。</p>
+    <h4>與把命題固定住時的比較</h4>
+    <div class="table-wrap">
+      <table class="compare">
+        <thead>
+          <tr>
+            <th></th>
+            <th>命題只有一則而且固定</th>
+            <th>命題可有多則，而且可以更換</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>目的在中途改變時</td>
+            <td data-label="命題只有一則而且固定">命題仍停在舊的目的</td>
+            <td data-label="命題可有多則，而且可以更換">更換命題</td>
+          </tr>
+          <tr>
+            <td>請託增加時</td>
+            <td data-label="命題只有一則而且固定">沒有可放置的位置</td>
+            <td data-label="命題可有多則，而且可以更換">再加一則命題</td>
+          </tr>
+          <tr>
+            <td>已確認過的事實</td>
+            <td data-label="命題只有一則而且固定">若為了改變目的而從頭來過，就要重新確認</td>
+            <td data-label="命題可有多則，而且可以更換">留在同一張事實圖裡，無論哪一則命題都能直接使用</td>
+          </tr>
+          <tr>
+            <td>回溯的設計</td>
+            <td data-label="命題只有一則而且固定">若是命令式，各種變化都得由人來設計</td>
+            <td data-label="命題可有多則，而且可以更換">不需要。只有缺少的事實會重新出現</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+
+  <hr class="ornament">
+
+  <h2 id="s6">6. 判斷交給 LLM，步驟的保證交給<span class="nw">決定論</span></h2>
+  <p>就算是決定論處理不了的規則，只要拆成「判斷」與「步驟」，也還能留下來。金融領域的業務規則裡，有這樣的規則：</p>
+  <blockquote>
+    <p>對於緊急案件，應承認事態的嚴重性，並以具同理心、帶有急迫感的用詞來應對</p>
+  </blockquote>
+  <p>這是寫給人看的業務規則。「具同理心」和「帶有急迫感的用詞」，都不是定理證明能處理的概念。即便如此，既然業務規則明文寫著，我就把它視為受理代理人應遵守的品質，沒有丟棄，而是留下來。</p>
+  <p>留下來的作法是這樣：安排一道手續，讓 LLM 確認「這是否為具同理心、帶有急迫感的回覆」，至於「這道手續一定會被執行」這件事，則由決定論來保證。</p>
+
+  <figure>
+    <img src="img/fig07-roles.png" width="1200" height="945" alt="顯示決定論與 LLM 如何分工的圖。含糊輸入的解釋、寫成命題、確認回覆是否具同理心由 LLM 負責；事實圖的更新、命題的判定、強制執行確認步驟、以及不必判斷的處理由決定論（Lean）負責。">
+    <figcaption>
+      <p>決定論與 LLM 的分工。圖中文字為日文原文。</p>
+      <p>圖說明：含糊輸入的解釋、把目的寫成命題、確認回覆是否具同理心，由 LLM 負責；事實圖的更新、命題的判定、強制執行確認步驟、以及不必判斷的處理，由決定論（Lean）負責。出處：原文附圖。</p>
+    </figcaption>
+  </figure>
+
+  <p>確認的內容交給 LLM，至於確認一定會被執行，則由決定論保證。這就是設計上的想法。在目前的實作裡，不只是把關於同理的文字寫進指示，而是設計成：確認完成之前，不能往下走。</p>
+  <p>也有決定論根本處理不了的地方。那就是從客戶的話讀出目的、再寫成命題的部分。這裡由 LLM 負責，正確性無法用機械方式保證。我認為這個區分，正是設計的核心。正因為承擔了交由 LLM 處理之處的風險，定理證明才能超越數學工具，業務系統也才能超越以往 Web API 的延伸。</p>
+
+  <details>
+    <summary>詳細（改寫給人看的規則時需要的工夫、像確認是否具同理心這種規模的判斷為何 LLM 就夠用、LLM 需要閱讀與推論的量為何會減少）</summary>
+    <h4>把給人看的規則改寫時，需要一番工夫</h4>
+    <p>若把寫給人看的業務規則原封不動交給機器，能處理的部分與不能處理的部分會混在一起。不能處理的部分不要丟棄，而是拆成「判斷」與「步驟」，再由決定論保證步驟這一側。這項轉寫工作，需要人的設計判斷。</p>
+    <h4>像確認是否具同理心這種規模的判斷，LLM 就夠用</h4>
+    <p>一開始把實作交給 AI 時，關於同理的規則，曾以「決定論處理不了」為理由整段被丟掉。τ²-bench 的計分是依對話結束當下的資料庫狀態決定，因此即使不遵守這條規則，也不會被扣分。丟掉也是一種判斷。於是我換了一個看法。若想用決定論本身去判斷「是否具同理心」，會顯得勉強。另一方面，這項確認是被充分局部化的小判斷。這種規模、而且決定論處理不了的判斷，以現在的 LLM 已足夠可信。LLM 不擅長的，是「每次都一定要做的事」，以及「一次把很廣的範圍都想對」。被局部化的單一判斷之品質，並非它的弱項。</p>
+    <h4>LLM 需要閱讀與推論的量會減少</h4>
+    <p>處理系統負責的部分愈多，LLM 需要閱讀的量與推論的量就愈少。token 數目前還沒測量。會減少的理由有三個。</p>
+    <ul>
+      <li>處理系統回傳的只有「還缺少的事實」，因此受理代理人不必讀完整份知識庫文件，只要讀與接下來要收集之事實有關的文件與事實即可</li>
+      <li>由業務公理決定的判定由處理系統計算，那一部分不需要 LLM 的推論</li>
+      <li>從業務公理推導不出來的操作，在編譯時就會被擋下，在執行前被剔除，因此來回重做的次數會減少</li>
+    </ul>
+  </details>
+
+  <hr class="ornament">
+
+  <h2 id="s7">7. 實際試作後看到的課題</h2>
+  <p>首先，感謝做出 τ²-bench（<a href="https://github.com/sierra-research/tau2-bench" target="_blank" rel="noopener">sierra-research/tau2-bench</a>，論文：<a href="https://arxiv.org/abs/2506.07982" target="_blank" rel="noopener">arXiv:2506.07982</a>）、並以 MIT 授權公開的 Sierra 研究團隊。手邊能有可以測量「是否遵守業務規則」的題材，讓人非常感激。</p>
+  <p>在此之上，令我意外的是：文件並未把答案唯一決定下來的地方，以及文件與標準答案不一致的地方，佔了相當比例。我認為這也是這個方法的成果之一。把規則轉寫進 Lean 之後，受理代理人在那些地方不會靠推測補上，而是停下來。人讀起來會自然補上的地方，一經形式化，就會用機械方式浮出表面。</p>
+  <p>開發用的 74 個任務之中，有 29 個屬於這類不一致。其中 23 個任務，在補上文件或指示的版本裡得到了滿分。</p>
+  <p>推進時採取的區分是：文件有把答案決定下來的地方，就照那樣遵守；沒有決定下來的地方，則作為不一致記錄下來。</p>
+  <p>這樣看出來的地方，希望能回饋到基準測試的改進。針對文件或標準答案的補充建議已經整理好，正準備作為 Pull Request 送到出題來源的官方儲存庫。會等到開發用任務的工作全部結束之後再送出。</p>
+
+  <details>
+    <summary>詳細（不一致的計算方式、文件與標準答案該依從哪一邊的區分、已公開的材料、task_087 與 task_077 的具體例子、Pull Request 的準備狀況）</summary>
+    <h4>不一致的計算方式</h4>
+    <p>被算成不一致的，是我已確認「若照文件來解，會與標準答案不一致」，或「從文件無法把答案唯一決定下來」的項目。</p>
+    <h4>文件與標準答案該依從哪一邊的區分</h4>
+    <ul>
+      <li>知識庫文件有把答案決定下來的地方，就用決定論照那樣遵守</li>
+      <li>文件沒有決定下來的地方，作為不一致記錄，並用補過的版本之標準答案確認是否滿分（不計入已完成的 45 個任務）</li>
+      <li>不會為了遷就標準答案，而改變知識庫的讀法</li>
+    </ul>
+    <h4>已公開的材料</h4>
+    <p>正因為知識庫文件、給扮演客戶之代理人的指示、以及計分用的標準答案，都以齊全的形式公開，這次的嘗試才得以成立。</p>
+    <h4>文件並未把答案決定下來的例子</h4>
+    <p>在 <a href="https://github.com/sierra-research/tau2-bench/blob/0c69df456a96aa76a1162591574dad9c427a34d7/data/tau2/domains/banking_knowledge/tasks/task_087.json#L350-L353" target="_blank" rel="noopener"><code>task_087</code></a> 裡，處理卡片遭盜用的申訴時，必須決定客戶負擔金額的上限是 50 美元還是 500 美元。知識庫文件（<a href="https://github.com/sierra-research/tau2-bench/blob/0c69df456a96aa76a1162591574dad9c427a34d7/data/tau2/domains/banking_knowledge/documents/doc_bank_accounts_bank_accounts_%28general%29_031.json#L4" target="_blank" rel="noopener"><code>doc_bank_accounts_bank_accounts_(general)_031</code></a>）寫著：「若在帳單明細出來後 2 個營業日內通報，上限為 50 美元；若在 60 日內，則為 500 美元」。可是，並沒有會回傳帳單明細日期的工具。而且同一份文件的前言，又是以「發現遭盜用的時點」為基準，從哪一天開始起算也沒有定下來。從文件推導不出金額，標準答案卻是 50 美元。在文件沒有決定下來的地方，受理代理人不會靠推測補上，而是停下來。這個任務也是在送出申訴之前停住了。任務與文件的編號，來自公開儲存庫 <a href="https://github.com/sierra-research/tau2-bench" target="_blank" rel="noopener">sierra-research/tau2-bench</a> 的 <code>banking_knowledge</code> 領域。</p>
+    <h4>給扮演客戶之代理人的指示，到不了標準答案的例子</h4>
+    <p>在 <a href="https://github.com/sierra-research/tau2-bench/blob/0c69df456a96aa76a1162591574dad9c427a34d7/data/tau2/domains/banking_knowledge/tasks/task_077.json#L10" target="_blank" rel="noopener"><code>task_077</code></a> 裡，要選擇新卡片的配送方式與設計。給扮演客戶之代理人的指示是：「在帳戶附贈的免費方案裡，選最好的。配送或較講究的設計，我不想再多付錢。」扮演客戶的代理人 5 次都選了標準配送與普通設計。標準答案卻是快速配送與較高級的設計。就連規定配送與設計選項的知識庫文件（<a href="https://github.com/sierra-research/tau2-bench/blob/0c69df456a96aa76a1162591574dad9c427a34d7/data/tau2/domains/banking_knowledge/documents/doc_bank_accounts_bank_accounts_%28general%29_023.json#L4" target="_blank" rel="noopener"><code>doc_bank_accounts_bank_accounts_(general)_023</code></a>）裡，也沒有決定免費選項之中何者才是「最好」的句子。在指示裡多加一句的版本，得到了滿分。</p>
+    <h4>Pull Request 的準備狀況</h4>
+    <p>補充建議有 22 件（涵蓋 32 個任務），正準備作為 Pull Request 送到官方儲存庫（目前一筆都還沒送出）。</p>
+  </details>
+
+  <hr class="ornament">
+
+  <h2 id="s8">8. 今後的展望</h2>
+  <h3>8.1 用剩下的 23 個任務來評估</h3>
+  <p>截至 2026-11-03 的狀況如下。金融領域的 97 個任務之中，74 個用於開發，剩下 23 個專供評估保留，開發與試跑都沒有使用。開發用的內部分項如下（每個任務以表現最好的一次執行來計算）。</p>
+  <div class="table-wrap">
+    <table class="table-count">
+      <thead>
+        <tr><th>狀態</th><th>任務數</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>依官方計分得到滿分，而且證明也完成</td><td>45</td></tr>
+        <tr><td>文件與標準答案不一致，在補過的版本得到滿分</td><td>23</td></tr>
+        <tr><td>文件與標準答案不一致，補過的版本尚未確認</td><td>0</td></tr>
+        <tr><td>進行中</td><td>6</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>所謂滿分，是指依官方計分得到滿分，而且在自己的環境裡，與扮演客戶的 LLM 從頭到尾對談的執行中，證明也已完成。屬於不一致的，含進行中的 6 個任務在內，共 29 個。進行中的 6 個任務，正在確認補過的版本。</p>
+  <p>架構能夠運作，已經得到確認。但尚未涵蓋整個領域。下一步是先完成進行中的 6 個任務，再用專供評估的 23 個任務來評估。同時也會比較：同一批任務若用既定框架的代理人來解，與用這套架構來解，所消耗的 token 數。</p>
+
+  <h3>8.2 用經由 API 的 LLM，在隔離環境裡實證</h3>
+  <p>另外還有實驗環境的問題。受限於費用，目前是使用月費制程式編寫代理人底下的子代理人來實作與執行。作為自己出錢、在公司以外進行的個人研究，這是合理的選擇，但就基準測試結果應有的嚴密性而言，仍有不足。等穩定度夠了之後，希望改用經由 API 的 LLM，在隔離的環境裡實證。截至 2026-10-26，用這種形式執行的，還只有其中 5 個任務。</p>
+
+  <details>
+    <summary>詳細（就這次的任務而言 Prolog 也夠用、依官方區分屬於「自訂」、嚴格遵守規則與分數是兩回事）</summary>
+    <h4>就這次的任務而言，Prolog 也夠用</h4>
+    <p>若只限於這次 τ²-bench 金融領域的任務，看來即使用 Prolog 也能拿到滿分。各個任務裡，處理系統在做的是：從事實圖與業務規則，找出「為了讓命題為真還缺少的事實」。這正是像 Prolog 這樣的邏輯式語言擅長的工作。</p>
+    <p>只不過，這是解完之後才明白的事。哪些規則需要「對所有輸入都成立」的證明，不把規則轉寫過一遍，並不知道。因此一開始無法就選 Prolog，而是從 Lean 起步。</p>
+    <p>實務上的規則，比基準測試更複雜。例如依稅法處理複雜個案、製作申報書的工作。在那裡，必須表明計算與法令規定在任何輸入下都一致。我認為那時候會需要 Lean，或至少能比 Prolog 更有效率地處理。</p>
+    <h4>依官方區分，屬於「自訂」</h4>
+    <p>τ²-bench 的官方排行榜，把提交分成「標準（standard）」與「自訂（custom）」（<a href="https://github.com/sierra-research/tau2-bench/blob/main/docs/leaderboard-submission.md" target="_blank" rel="noopener">提交指引</a>）。標準是把通用 LLM 放在既定框架（scaffold）裡運作，並且不更動所發放的業務規則、工具與計分程式。若增加代理人或工具，或改變處理流程，就屬於自訂。這次的架構組合了多個代理人與 Lean 的處理系統，因此屬於自訂。</p>
+    <p>用標準條件測量的，不是代理人怎麼做，而是 LLM 模型本身作為代理人能做到什麼程度。要比較代理人怎麼做，是自訂這一側的事。</p>
+    <p>就我關心的稅法形式化而言，標準條件並不合適。當稅法或業務規則被制定或修訂時，可以安排一段開發步驟，把它們重新轉寫成 Lean 的定理模組。若依標準條件，則是交出用自然語言寫成的規則，當場就讓代理人運作。</p>
+    <h4>嚴格遵守規則，與分數是兩回事</h4>
+    <p>形式化之後才明白：用自然語言寫成的規則裡，會有互相矛盾的地方，也有「查到什麼程度才算結束」並未定下來的地方。在 τ²-bench 的知識庫裡，看不出例外寫在哪一份文件。並沒有根據可以說「只依自己讀過的那部分規則來判斷就可以」。因此，也沒有根據可以說「可以停止查閱知識庫」。就邏輯上來說，查閱的工作停不下來。</p>
+    <p>所以，AI 代理人拿到高分，與嚴格遵守規則，是兩回事。這個基準測試的分數，比較接近「能把人在業務中所做的判斷再現到什麼程度」。愈是嚴格處理規則，在文件沒有決定下來的地方停住的場面就可能愈多，分數也許會下降。</p>
+    <p>稅法寫得相當完整，也有持續修訂。若要把這個方法用在各公司自己的規則上，首先得從整理文件中的矛盾開始。任務愈加愈多，被考驗的會是業務公理的設計本身。為開發用任務打造的公理系統，對專供評估的 23 個任務能適用到什麼程度、從哪裡開始就需要改設計，不實際評估過是不會知道的。</p>
+  </details>
+
+  <h3>8.3 規則既是明文、又很複雜的領域，就用得上</h3>
+  <p>這次處理的是 τ²-bench 的客戶支援，但「希望讓 AI 遵守複雜業務規則」這種需求，在會計、稅務、人事勞務裡也有。那是規則為明文、同時又複雜、而且不容許出錯的領域。AI 代理人的效果很大，同時也不容許「不穩定」。</p>
+  <p>稅務申報就是典型。3.1 所列的四項要求齊備，該遵守的規則以條文明文化。申報與繳納期限、稅額可從條文算出確定的值，因此能寫成純函式。至於某筆支出是否屬於交際費等，這種判斷無法從條文決定下來，因此可切成從外部給入的問題。</p>
+  <p>例如，製作申報書的 AI 代理人，可以自由思考哪些扣除額或優惠規定可能適用、哪個欄位該填什麼。但在寫入之前，處理系統會以定理檢驗該內容能否從條文推導出來，推導不出來的寫入不會被執行。那筆支出是否真的用於事業，則由代理人作為向使用者提出的問題交出，得到的答案會成為作為 oracle 的輸入。使用者需要花時間確認的，就集中在這個答案上。</p>
+  <p>freee 在申報這個領域也有在做產品。希望思考這套形式在那裡能如何活用。</p>
+  <p>把業務規則轉寫進 Lean，每次對話的定理由處理系統檢驗。若這種形式能順利運作，就能不再只是「期待 AI 會正確運作」，而是改用「不正確的內容根本不會被執行」這種保證方式。</p>
+
+  <details>
+    <summary>補充：公理是可以更換的參數</summary>
+    <p>說到公理，聽起來像「絕對不能更動的前提」。但從更基礎的理論來看，公理不過是參數。</p>
+    <p>著名的例子是平行公設。「通過直線外一點、且與該直線平行的直線，恰好只能畫出一條」（與歐幾里得第五公設等價的形式）若採用這一條，就成為歐幾里得幾何。若改成「可以畫出任意多條」，就成為非歐幾何中的雙曲幾何。若站在只收集不含平行公設之公理的絕對幾何立場來看，這條公設不過是決定會變成哪一種體系的外部參數。這不是哪一個才正確的問題，只是選了哪一個，就會變成不同的體系。</p>
+    <p>業務規則也處於同樣的位置。換了公司、換了業務，就可以更換的前提。正是在「從這個前提組裝出定理」這個意義上，我稱之為「業務的公理系統」。</p>
+    <p>不過，並不是直接使用 Lean 的 <code>axiom</code>。這次的實作不需要新增公理，只用 <code>def</code> 來定義就夠了。即便如此，仍像新增了公理時一樣做型別檢查，確認沒有取巧。有沒有擅自加上 <code>axiom</code> 來製造對自己有利的前提，或用 <code>sorry</code> 在尚未證明的狀況下放行？如同第 2 節所寫，使用 <code>#print axioms</code>，就能用機械方式列出證明所依賴的公理。「把業務規則當作可更換的前提來處理」，與「從更換後的前提推導不出來的東西就不通過」，可以同時成立。</p>
+  </details>
+
+  <hr class="ornament">
+
+  <h2 id="s9">9. 結語</h2>
+  <p>總結如下。</p>
+  <ul>
+    <li>業務規則一變複雜，AI 代理人即使沒有惡意也會判斷錯誤，同樣的請託結果也不固定。用 pass<sup>k</sup> 來測，一次約能解出 61% 的題目，連續 8 次卻會掉到約 25%。可是只靠決定論，又處理不了含糊的自然語言輸入</li>
+    <li>作為解決辦法，我採取的架構是：把業務規則轉寫進 Lean，每次對話都立下「這場對話中的事實已滿足客戶目的」這則定理，再由定理證明輔助系統檢驗其正確性</li>
+    <li>客戶的目的以「事實圖的最終狀態」用命題表達，不指定步驟。命題可隨對話更換，也可以同時有好幾則</li>
+    <li>決定論處理不了的規則，拆成「判斷的內容交給 LLM，判斷一定會被執行這件事的保證交給決定論」</li>
+    <li>經過形式化，文件並未把答案唯一決定下來的地方，以及與標準答案不一致的地方，都浮出了表面。開發用的 74 個任務之中，有 29 個屬於這一類</li>
+  </ul>
+  <p>這是個人進行的研究，規模並不大。即便如此，「除了由人把 AI 的輸出全部審查一遍之外，應該還有別種品質保證的形式」這種問題意識，我想可以與許多人共享。</p>
+  <p>謝謝在發表場合向我打招呼的各位。若這篇文章對讀者能有哪怕一點幫助，我會很高興。若有問題或感想，歡迎在 <a href="https://x.com/kyasu2050" target="_blank" rel="noopener">X</a>、<a href="https://github.com/chisakiShinichirouToshiyuki" target="_blank" rel="noopener">GitHub</a>、<a href="https://www.linkedin.com/in/ykizaki/" target="_blank" rel="noopener">LinkedIn</a> 輕鬆跟我說一聲。</p>
+
+  <figure>
+    <img src="img/fig08-eyecatch.png" width="1200" height="632" alt="封面圖。標題為「用定理證明防護欄，讓 AI 代理人遵守業務規則」，流程是：AI 代理人的寫入 → Lean 以定理加以檢驗 → 只執行推導得出的內容。">
+    <figcaption>
+      <p>用定理證明防護欄，讓 AI 代理人遵守業務規則。圖中文字為日文原文。</p>
+      <p>副標為「Lean × 形式驗證 × AI 代理人」。流程是：AI 代理人的寫入 → Lean 以定理加以檢驗 → 只執行推導得出的內容。出處：原文附圖（亦為原文的封面圖）。</p>
+    </figcaption>
+  </figure>
+</article>
+
+<hr class="ornament">
+
+<section class="sources">
+  <h2>說明與來源</h2>
+  <p class="note">全文依 <a href="https://developers.freee.co.jp/entry/lean-formal-verification-ai-agent-guardrails" target="_blank" rel="noopener">freee Developers Hub</a> 原文翻譯，文中連結依原文附上。摺疊起來的「詳細」「補充」區塊也一併譯出。程式碼區塊維持原文，僅將其中的日文註解譯成繁體中文，程式本身未改。</p>
+  <p class="note">原文 8 張附圖已下載並依段落放置。圖中日文未改繪，圖說中另附中文說明。</p>
+  <ol>
+    <li><a href="https://developers.freee.co.jp/entry/lean-formal-verification-ai-agent-guardrails" target="_blank" rel="noopener">原文：kyasu（kyasu2050），〈Leanの定理証明ガードレールで AI エージェントに業務ルールを守らせる〉，freee Developers Hub，2026/11/05 09:00 台北時間（原文標示日本時間 10:00）</a></li>
+    <li><a href="https://developers.freee.co.jp/entry/lean-formal-verification-tax-law-qa" target="_blank" rel="noopener">作者前一篇：〈税法を定理証明支援系 Lean で書いて、プロダクト実装を「全入力で」確かめる〉</a></li>
+    <li><a href="https://github.com/chisakiShinichirouToshiyuki/tau-proven-agent" target="_blank" rel="noopener">文中提到近日將公開的程式碼儲存庫 tau-proven-agent（原文寫明截至 2026-11-5 尚未公開）</a></li>
+  </ol>
+</section>
+<footer>本頁為繁體中文譯文整理，<span class="nw">細節以原文為準。</span></footer>
+</main>
+</body>
+</html>
