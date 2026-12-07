@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI agent 老是漏看規則？freee 用 Lean 幫它加一道檢查關卡｜白話導讀</title>
+<meta name="description" content="依 freee 開發者部落格 kyasu 的文章改寫的白話導讀：為什麼 AI agent 會漏看業務規則、freee 如何用 Lean 的檢查擋下不合規的動作，以及目前的成果與限制。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F7FA; --card:#FFFFFF; --ink:#1E2A44; --sub:#51607A; --line:#DDE3EC;
+  --teal:#2B7A83; --teal-soft:#E6F1F2; --amber:#9A6412; --amber-soft:#FBF1DC;
+  --rose:#A4483A; --rose-soft:#F9EAE6; --blue:#3F5F97; --blue-soft:#E8EEF8; --navy:#1E2A44;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:22px;line-height:1.75;overflow-x:hidden;overflow-wrap:break-word}
+.wrap{max-width:780px;margin:0 auto;padding:0 18px}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:4px}
+a.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 18px;border-radius:999px;background:var(--navy);color:#fff;text-decoration:none;font-weight:500;font-size:19px}
+a.btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--navy)}
+.ic{width:28px;height:28px;flex:0 0 28px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ic.sm{width:24px;height:24px;flex-basis:24px}
+sup{font-size:17px;line-height:0}
+/* hero */
+.hero{padding-top:40px;padding-bottom:8px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:18px;font-weight:500;color:var(--teal);background:var(--teal-soft);padding:6px 14px;border-radius:999px;margin:0 0 18px}
+h1{font-family:"Noto Serif TC","Noto Sans TC",serif;font-size:32px;line-height:1.4;margin:0 0 16px;text-wrap:balance}
+.lead{font-size:22px;color:var(--sub);margin:0 0 20px}
+.meta{display:grid;gap:6px;font-size:19px;color:var(--sub);margin:0 0 20px}
+.meta b{color:var(--ink);font-weight:500}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 20px}
+.notice{display:flex;gap:12px;align-items:flex-start;background:var(--amber-soft);border:1px solid #EAD6A8;border-left:5px solid var(--amber);border-radius:12px;padding:14px 16px;font-size:19px;line-height:1.65;color:#5B3E0B;margin:0 0 14px}
+.notice .ic{color:var(--amber);margin-top:2px}
+.notice strong{display:block;font-size:20px;color:#4A3208}
+.small{font-size:18px;color:var(--sub);line-height:1.65}
+/* nav */
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;border:1px solid var(--line);background:var(--card);border-radius:999px;font-size:18px;color:var(--ink);text-decoration:none}
+/* sections */
+section{margin:60px 0 0}
+h2{font-family:"Noto Serif TC","Noto Sans TC",serif;font-size:30px;line-height:1.4;margin:0 0 16px;display:flex;gap:12px;align-items:flex-start;text-wrap:balance}
+h2 .ic{margin-top:6px;color:var(--teal);width:32px;height:32px;flex-basis:32px}
+h3{font-size:26px;line-height:1.45;margin:30px 0 10px}
+h3.ct{margin:0 0 8px;display:flex;gap:10px;align-items:flex-start}
+h3.ct .ic{margin-top:5px;color:var(--teal)}
+p{margin:0 0 1em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 1px 2px rgba(30,42,68,.05);margin:0 0 18px}
+.card>:last-child{margin-bottom:0}
+.grid2{display:grid;gap:18px;grid-template-columns:1fr}
+.grid2>.card{margin:0}
+.callout{border-radius:12px;padding:16px 18px;margin:0 0 18px;font-size:20px;line-height:1.7;border-left:5px solid}
+.callout>:last-child{margin-bottom:0}
+.callout.analogy{background:var(--blue-soft);border-color:var(--blue)}
+.callout.key{background:var(--teal-soft);border-color:var(--teal)}
+.callout.warn{background:var(--amber-soft);border-color:var(--amber)}
+.callout.bad{background:var(--rose-soft);border-color:var(--rose)}
+.tag{display:inline-block;font-size:17px;font-weight:700;padding:1px 10px;border-radius:6px;background:var(--blue);color:#fff;margin-right:8px;vertical-align:1px}
+.tag.k{background:var(--teal)} .tag.w{background:var(--amber)} .tag.b{background:var(--rose)}
+ul.clean{margin:0 0 1em;padding-left:1.3em}
+ul.clean li{margin:0 0 .45em}
+/* tldr */
+.tldr{background:var(--navy);color:#fff;border-radius:18px;padding:22px 20px;margin:26px 0 0}
+.tldr h2{font-size:26px;color:#fff;margin:0 0 12px}
+.tldr h2 .ic{color:#9fd6dc;margin-top:4px}
+.tldr ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.tldr li{display:grid;grid-template-columns:auto 1fr;gap:12px;font-size:21px;line-height:1.65}
+.tldr li b{background:#fff;color:var(--navy);border-radius:8px;padding:0 10px;font-size:18px;height:32px;line-height:32px;white-space:nowrap}
+/* bars */
+.bars{display:grid;gap:14px;margin:12px 0 10px}
+.bar-row .lbl{font-size:20px;margin:0 0 4px;font-weight:500}
+.bar-row .lbl span{color:var(--sub);font-weight:400;font-size:18px;margin-left:6px}
+.bar{height:44px;background:#EDF0F5;border-radius:10px;overflow:hidden}
+.bar i{display:flex;align-items:center;justify-content:flex-end;height:100%;padding-right:12px;font-style:normal;font-weight:700;font-size:22px;color:#fff;border-radius:10px}
+.bar i.a{background:var(--teal)} .bar i.b{background:var(--rose)}
+.stack{display:flex;height:48px;border-radius:12px;overflow:hidden;background:#EDF0F5;margin:10px 0 14px;gap:2px}
+.stack i{display:block;height:100%}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:20px;line-height:1.55}
+.legend li{display:grid;grid-template-columns:20px 1fr auto;gap:10px;align-items:start}
+.legend .sw{width:20px;height:20px;border-radius:6px;margin-top:6px}
+.legend b{font-size:22px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.stat .n{font-family:"Noto Serif TC",serif;font-size:42px;line-height:1.15;font-weight:700;color:var(--teal)}
+.stat .t{font-size:18px;line-height:1.5;color:var(--sub)}
+/* three-box diagram */
+.three{display:flex;flex-direction:column;align-items:stretch;gap:0;margin:0 0 20px}
+.box{border-radius:14px;padding:14px 16px;border:1.5px solid var(--line);background:var(--card);font-size:20px;line-height:1.55}
+.box b{display:flex;gap:8px;align-items:center;font-size:21px;margin-bottom:2px}
+.box.ai{border-color:var(--blue);background:var(--blue-soft)}
+.box.lean{border-color:var(--teal);background:var(--teal-soft)}
+.box.ok{border-color:var(--teal);background:#fff}
+.box.no{border-color:var(--rose);background:var(--rose-soft)}
+.arrow{align-self:center;color:var(--sub);padding:4px 0}
+.arrow svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;display:block}
+.outs{display:grid;gap:10px;grid-template-columns:1fr}
+/* flow list */
+.flow{list-style:none;margin:0 0 20px;padding:0}
+.flow>li{position:relative;padding:0 0 26px 62px;min-height:48px}
+.flow>li::before{content:attr(data-n);position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;font-size:22px}
+.flow>li::after{content:"";position:absolute;left:21px;top:50px;bottom:6px;width:2px;background:#C4CEDD}
+.flow>li:last-child{padding-bottom:0}
+.flow>li:last-child::after{display:none}
+.flow .who{display:inline-block;font-size:17px;font-weight:700;color:#fff;background:var(--blue);border-radius:6px;padding:0 10px;margin-bottom:4px}
+.flow .who.lean{background:var(--teal)}
+.flow h4{font-size:22px;line-height:1.5;margin:0 0 4px}
+.flow p{margin:0;font-size:21px;line-height:1.65}
+.pill{display:inline-flex;gap:6px;align-items:center;font-size:18px;line-height:1.4;padding:5px 12px;border-radius:999px;margin:8px 8px 0 0}
+.pill.back{background:var(--amber-soft);color:#6a4509;border:1px solid #EAD6A8}
+.pill.go{background:var(--teal-soft);color:#1d5a61;border:1px solid #BFDCE0}
+/* roles */
+.role .ic{width:34px;height:34px;flex-basis:34px;margin-top:2px}
+.role h3{font-size:24px}
+.role p{font-size:20px;line-height:1.6}
+/* table */
+.tblwrap{margin:0 0 18px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:20px;line-height:1.6;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{padding:14px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:var(--navy);color:#fff;font-size:20px;font-weight:700}
+thead th:nth-child(3){background:var(--teal)}
+tbody th{font-weight:700;background:#F0F3F8;width:20%}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+td:nth-child(3){background:#F4FAFA}
+/* code */
+pre{margin:0 0 14px;padding:16px 18px;background:#1B2438;color:#E9EEF8;border-radius:12px;overflow-x:auto;max-width:100%;font-size:17px;line-height:1.7;font-family:ui-monospace,"SFMono-Regular","Cascadia Mono","Noto Sans Mono",Menlo,Consolas,monospace;-webkit-text-size-adjust:100%;text-size-adjust:100%;tab-size:2}
+pre code{font:inherit;white-space:pre;background:none;padding:0;border-radius:0;color:inherit;overflow-wrap:normal;word-break:normal}
+code{font-family:ui-monospace,"SFMono-Regular","Cascadia Mono","Noto Sans Mono",Menlo,Consolas,monospace;font-size:18px;background:#EAEFF6;border-radius:6px;padding:1px 6px;overflow-wrap:anywhere;word-break:break-word;color:#1E2A44}
+.lines{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:12px}
+.lines li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:20px;line-height:1.65}
+.lines li code{display:inline-block;margin-bottom:6px;font-size:18px;max-width:100%}
+.lines li span{display:block}
+/* limits */
+.limits{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.limits li{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--amber);border-radius:12px;padding:14px 16px;font-size:21px;line-height:1.65}
+.limits li b{display:block;font-size:22px;margin-bottom:2px}
+/* sources */
+.src{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.src a{display:block;min-height:44px;padding:8px 0;font-size:19px;line-height:1.55;overflow-wrap:anywhere}
+footer{margin-top:56px;padding-top:28px;padding-bottom:64px;border-top:1px solid var(--line)}
+@media (min-width:760px){
+  h1{font-size:36px}
+  .grid2{grid-template-columns:1fr 1fr}
+  .three{flex-direction:row;align-items:center}
+  .three .box{flex:1}
+  .three .arrow{padding:0 6px;transform:rotate(-90deg)}
+  .outs{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:repeat(4,1fr)}
+}
+@media (max-width:759px){
+  .tblwrap table,.tblwrap thead,.tblwrap tbody,.tblwrap tr,.tblwrap th,.tblwrap td{display:block;width:100%}
+  .tblwrap table{background:none;border:0;border-radius:0}
+  .tblwrap thead{position:absolute;left:-9999px}
+  .tblwrap tr{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:0 0 16px;overflow:hidden;box-shadow:0 1px 2px rgba(30,42,68,.05)}
+  .tblwrap tbody th{background:var(--navy);color:#fff;font-size:22px;width:100%;border-bottom:0}
+  .tblwrap td{border-bottom:1px solid var(--line);padding:12px 16px 14px}
+  .tblwrap td:last-child{border-bottom:0}
+  .tblwrap td::before{content:attr(data-label);display:block;font-size:17px;font-weight:700;color:var(--sub);margin-bottom:2px}
+  .tblwrap td:nth-child(3)::before{color:var(--teal)}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.2 2.6 19.8h18.8L12 3.2z"/><path d="M12 10v4.2M12 17.4v.1"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2.2h5.2c0-1 .4-1.7 1-2.2A6 6 0 0 0 12 3z"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="6" rx="1.5"/><rect x="13.5" y="14.5" width="7" height="6" rx="1.5"/><path d="M7 9.5v3.5a2 2 0 0 0 2 2h4.5"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M9 10v9"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16M8 16v-4M12 16V8M16 16v-6"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5v-16z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H19v-5M8.5 7.5h6"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5.5l-3 13"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 7"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9.5L5 20v-4H4V5z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".6"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M9.5 3v4M14.5 3v4M9.5 17v4M14.5 17v4M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></symbol>
+  </defs>
+</svg>
+
+<header class="wrap hero">
+  <p class="kicker"><svg class="ic sm" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-book"/></svg> freee 開發者部落格・白話導讀</p>
+  <h1>AI agent 老是漏看規則？freee 用 Lean 幫它加一道檢查關卡</h1>
+  <p class="lead">這篇把 freee 工程師 kyasu 的文章改寫成「不用懂數學、不用懂 Lean」的版本。只要你用過 Claude Code、Codex 這類 AI agent，就讀得懂。</p>
+  <div class="meta">
+    <div><b>原作者：</b>kyasu（<a href="https://x.com/kyasu2050" target="_blank" rel="noopener">@kyasu2050</a>）／freee</div>
+    <div><b>原文發表：</b>2026/11/05（日本時間 10:00）</div>
+    <div><b>文中數字：</b>截至 2026/11/03</div>
+  </div>
+  <div class="btns">
+    <a class="btn" href="https://developers.freee.co.jp/entry/lean-formal-verification-ai-agent-guardrails" target="_blank" rel="noopener"><svg class="ic sm" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-link"/></svg> 閱讀原文（日文）</a>
+    <a class="btn ghost" href="../translate-freee-lean-guardrails/">逐字翻譯版</a>
+  </div>
+  <div class="notice"><svg class="ic sm" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-alert"/></svg><div><strong>本文依 freee 開發者部落格原文改寫，內容為原作者觀點，未經查證</strong>這是改寫導讀，不是逐字翻譯。標示「比喻」的藍色框，是為了好懂而加的，不是原文內容。</div></div>
+  <ul class="nav" aria-label="本文內容">
+    <li><a href="#s1">1 問題</a></li><li><a href="#s2">2 做法</a></li><li><a href="#s3">3 流程</a></li><li><a href="#s4">4 比較</a></li><li><a href="#s5">5 成果</a></li><li><a href="#s6">6 限制</a></li><li><a href="#s7">7 Lean 白話</a></li><li><a href="#s8">8 程式碼</a></li>
+  </ul>
+  <div class="tldr">
+    <h2><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-bulb"/></svg> 30 秒看懂</h2>
+    <ul>
+      <li><b>問題</b><span>業務規則一多，AI agent 就算沒有惡意，也會漏看、搞錯；同一件事做第二次，結果還可能不一樣。</span></li>
+      <li><b>做法</b><span>把規則寫成 Lean 能檢查的「規則書」。AI 要動手（寫入）前，得先交一份「為什麼這樣做合規」的證明，Lean 檢查通過才執行。</span></li>
+      <li><b>進度</b><span>金融題庫的 74 個開發用題目中，45 題拿滿分且證明完成。但這只是作者個人研究的途中經過，專供評估的 23 題還沒測。</span></li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section id="s1">
+  <h2><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-alert"/></svg> 1. 先說問題：規則寫在提示詞裡，AI 不一定每次都記得</h2>
+
+  <div class="card">
+    <h3 class="ct"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chat"/></svg> 同一件事，第二次就漏了一條</h3>
+    <p>作者一開頭就點出最讓業務系統頭痛的情況：同樣的請求、用同樣的方式提出，第一次 AI agent 正確地退了款，第二次卻漏讀了其中一個條件。</p>
+    <p>原文強調，這不是 AI 想搗蛋，而是「沒有惡意」也會判斷錯誤。</p>
+    <div class="callout analogy"><span class="tag">比喻</span>像新來的櫃台人員，手邊有一本愈來愈厚的規則手冊。大部分時候都照辦，但偶爾會漏看某一條。你在提示詞或設定檔裡寫的規則愈多，就愈像這本手冊。</div>
+  </div>
+
+  <div class="card">
+    <h3 class="ct"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-doc"/></svg> 原文舉的規則長什麼樣</h3>
+    <p>以金融櫃台為例，原文列了這幾條：</p>
+    <ul class="clean">
+      <li>匯款手續費原則上由委託人負擔</li>
+      <li>但同一戶名的帳戶之間互轉免費</li>
+      <li>超過一定金額的匯款，若已過當日受理截止時間，改以下一個營業日處理</li>
+      <li>撤銷匯款（組戻し）的退款，原則上退回原本扣款的帳戶</li>
+    </ul>
+    <p>原文的說法是：就算把這些規則再寫進提示詞，規則愈多，愈容易漏讀或搞錯。</p>
+  </div>
+
+  <div class="card">
+    <h3 class="ct"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chart"/></svg> 數字怎麼說：連做 8 次都對，只剩約 25%</h3>
+    <p>有個叫 τ-bench 的公開測試，專門測 AI agent 能不能照規則處理客服工作。它推廣了一種很嚴格的算法 pass<sup>k</sup>：<b>同一題做 k 次，k 次都成功才算過關</b>。每次測試時，客戶的說法會變，但題目相同。</p>
+    <p>業務系統要的正是這個：不是碰巧成功一次，而是每次都能照規矩做對。</p>
+    <div class="bars" role="img" aria-label="gpt-4o 在 τ-bench 零售領域：成功一次約 61%，連續 8 次都成功約 25%">
+      <div class="bar-row"><p class="lbl">pass<sup>1</sup>　成功一次就算<span>約 61%</span></p><div class="bar"><i class="a" style="width:61%">61%</i></div></div>
+      <div class="bar-row"><p class="lbl">pass<sup>8</sup>　連續 8 次都成功<span>約 25%</span></p><div class="bar"><i class="b" style="width:25%">25%</i></div></div>
+    </div>
+    <p class="small">這是 gpt-4o 在 τ-bench「零售」領域的結果，出自原文引用的論文與 Sierra 的測試解說（連結見文末）。它說明的是「問題有多大」，不是 freee 做法的成績。</p>
+    <p>作者的看法：這不是「模型再聰明一點就會好」的問題，而是「想讓靠機率運作的東西，每次都照規則做」這個結構上的難題。</p>
+  </div>
+
+  <div class="card">
+    <h3 class="ct"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-shield"/></svg> 那全部用傳統程式寫死不就好了？</h3>
+    <p>原文說，傳統做法確實穩，每次都一樣，但有兩個限制：</p>
+    <ul class="clean">
+      <li><b>聽不懂含糊的人話。</b>例如客戶說完手續費後回一句「好，那就這樣拜託了」，到底是同意含手續費的匯款，還是同意話題裡出現過的帳戶解約？寫死的程式分不出來。</li>
+      <li><b>功能與功能之間的銜接沒人保證。</b>就算每個功能（API）本身寫得很穩，「先呼叫哪個、再呼叫哪個」這段銜接，沒有被保證。AI agent 也是在這裡出錯，因為這中間夾著「靠機率一個字一個字生出來」的內容。</li>
+    </ul>
+    <div class="callout key"><span class="tag k">作者的結論</span>LLM 靈活但不穩定，傳統程式穩定但不靈活。所以要想的不是二選一，而是「在哪裡切開」。</div>
+  </div>
+</section>
+
+<section id="s2">
+  <h2><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-shield"/></svg> 2. freee 的做法：每次要動手前，先過一道檢查</h2>
+  <p>核心想法只有一句：<b>AI 照常思考、照常提出要做的動作，但在真正「寫入」之前，必須先通過 Lean 的檢查；檢查不過，就不執行。</b></p>
+
+  <div class="three" role="group" aria-label="流程示意圖：AI 提出動作，Lean 檢查，通過才執行">
+    <div class="box ai"><b><svg class="ic sm" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-cpu"/></svg> AI agent</b>想做一個動作，並附上「為什麼這樣做合規」的證明</div>
+    <div class="arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></div>
+    <div class="box lean"><b><svg class="ic sm" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-shield"/></svg> Lean 檢查</b>這個動作，能不能從規則書一步步推出來？</div>
+    <div class="arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></div>
+    <div class="outs">
+      <div class="box ok"><b><svg class="ic sm" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"/></svg> 推得出來</b>通過，才會執行</div>
+      <div class="box no"><b><svg class="ic sm" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-x"/></svg> 推不出來</b>擋下，退回重寫</div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h3 class="ct"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-book"/></svg> 規則變成「規則書」</h3>
+      <p>把業務規則寫成 Lean 的規則書（原文稱「公理系統」，以 module 的形式交給 AI）。例如「同一戶名的帳戶之間互轉，手續費免費」就是其中一條。</p>
+    </div>
+    <div class="card">
+      <h3 class="ct"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-target"/></svg> 每場對話立一個目標</h3>
+      <p>每次對話，都會立下一句目標：「這場對話裡的事實，已滿足客戶的目的」。只寫結果，不寫中間步驟。</p>
+    </div>
+    <div class="card">
+      <h3 class="ct"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-doc"/></svg> AI 負責寫證明</h3>
+      <p>AI 要把規則一條條組合起來，推出「為什麼這樣做是合規的」。允許它有點跳躍，因為跳錯了會被檢查擋下。</p>
+    </div>
+    <div class="card">
+      <h3 class="ct"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-shield"/></svg> Lean 負責驗證</h3>
+      <p>判斷證明對不對的，<b>不是 AI，而是 Lean 這套檢查程式</b>。規則書推不出來的東西，連「編譯」這關都過不了。</p>
+    </div>
+  </div>
+
+  <div class="callout key"><span class="tag k">為什麼現在才行得通</span>原文說，以前這類「證明」寫起來太費工，會寫的人又少，普通業務系統划不來，所以很少人用。但現在證明可以由 AI 來寫，人只要負責設計規則書，工作量就不一樣了。</div>
+  <p class="small">想知道 Lean 是什麼，請看第 7 節的白話說明。</p>
+</section>
+
+<section id="s3">
+  <h2><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-flow"/></svg> 3. 一步一步看：一場對話是怎麼跑完的</h2>
+
+  <h3>先認識 4 個角色</h3>
+  <div class="grid2">
+    <div class="card role"><h3 class="ct"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chat"/></svg> 受理 agent</h3><p>唯一跟客戶說話的角色。負責收集資料、呼叫工具、讀寫資料庫。</p></div>
+    <div class="card role"><h3 class="ct"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-target"/></svg> 命題 agent</h3><p>把客戶想要的結果，寫成一句「結案條件」。</p></div>
+    <div class="card role"><h3 class="ct"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-doc"/></svg> 證明 agent</h3><p>照規則書，寫出「從現在的狀況走到結案條件」的證明。</p></div>
+    <div class="card role"><h3 class="ct"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-cpu"/></svg> Lean 執行系統</h3><p>檢查證明。通過就執行，並列出「還缺哪些事實」。</p></div>
+  </div>
+  <div class="callout key">
+    <p><span class="tag k">兩個名詞</span><b>結案條件</b>（原文稱「受理命題」）：這場對話結束時，必須成立的一句話。</p>
+    <p><b>事實圖</b>：把已經確認的事實，連起來記在一張圖上。事實的來源只有兩種：客戶說的話，或工具回傳的結果。</p>
+  </div>
+
+  <h3>6 個步驟（原文的流程）</h3>
+  <ol class="flow">
+    <li data-n="1"><span class="who">受理 agent</span><h4>接下客戶的請求</h4><p>交給命題 agent 處理。</p></li>
+    <li data-n="2"><span class="who">命題 agent</span><h4>寫下結案條件</h4><p>先看事實圖現在的狀態，再把客戶的目的寫成「從現在的狀態走到目標狀態」。</p></li>
+    <li data-n="3"><span class="who">證明 agent</span><h4>寫出證明</h4><p>若事實圖還沒到目標狀態，就照規則書寫出「怎麼走過去」的證明。</p></li>
+    <li data-n="4"><span class="who lean">Lean 執行系統</span><h4>檢查證明，通過才往下</h4><p>沒通過就退回給證明 agent 重寫；通過了，才把事實圖放進去執行，並列出「還缺少的事實清單」。</p><span class="pill back">↺ 沒通過：退回步驟 3</span></li>
+    <li data-n="5"><span class="who">受理 agent</span><h4>補齊缺少的事實</h4><p>問客戶、或讀寫資料庫，把缺的事實補上，更新事實圖。</p><span class="pill back">↺ 補完回到步驟 3</span></li>
+    <li data-n="6"><span class="who">受理 agent</span><h4>回報完成</h4><p>事實圖到達目標狀態，向客戶報告完成，結束。</p><span class="pill go">✓ 結案條件成立</span></li>
+  </ol>
+  <div class="callout key"><span class="tag k">重點</span>「還缺什麼」不是人猜的，也不是 AI 猜的，而是 Lean 執行之後，機械式地告訴你「這個事實還沒填上」。對話要往哪走，是從這份清單反推出來的。</div>
+
+  <h3>實例：「介紹了 4 位朋友，獎金只入帳 2 人份」</h3>
+  <p>這是原文描述的一場拿到滿分的對話。客戶來問：介紹了 4 位朋友、全部都核准了，為什麼介紹獎金只入帳 2 人份？命題 agent 訂下的結案條件是：</p>
+  <div class="callout key">對每一筆沒拿到獎金的介紹，都已向客戶說明沒拿到的原因（因超過上限被駁回，或還在達成條件的過程中），而且不更動銀行的任何紀錄。</div>
+  <ol class="flow">
+    <li data-n="1"><h4>剛問完來意</h4><p>缺「這位客戶是誰」。受理 agent 用工具讀取今天日期，並詢問客戶姓名。</p></li>
+    <li data-n="2"><h4>用姓名查到客戶紀錄</h4><p>缺「本人確認」。向客戶詢問電子郵件與電話。</p></li>
+    <li data-n="3"><h4>本人確認完成</h4><p>讀出該客戶的 4 筆介紹（卡片種類、狀態、介紹日）。事實湊齊後，Lean 列出「要告訴客戶的內容」：沒拿到獎金的那 2 筆的原因。</p></li>
+    <li data-n="4"><h4>受理 agent 告訴客戶</h4><p>結案條件成立，結束。</p><span class="pill go">✓ 完成</span></li>
+  </ol>
+  <p>原文交代的原因是：4 筆當中有 2 筆符合獎金條件；1 筆因超過「7 天內最多 2 件」的上限被駁回；另 1 筆是被介紹的人還沒達到消費金額條件，仍在過程中。</p>
+  <p>整個過程中，沒有人（也沒有 AI）事先排好「先做 A 再做 B」。每一輪「接下來要補什麼」，都是由 Lean 重新算出來的。</p>
+
+  <h3>兩個設計上的巧思</h3>
+  <div class="card">
+    <h3 class="ct"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-target"/></svg> 目標可以中途換、也可以有好幾個</h3>
+    <p>真實對話裡，客戶常常改口。例如先說要退款，後來改成換貨，或是說「順便幫我改地址」。如果目標一開始就固定成一個，換貨的請求就會卡在舊的退款目標上，改地址的請求則沒有地方放。</p>
+    <p>所以 freee 讓目標可以隨對話更換，也可以同時有好幾個。所有目標都讀同一張事實圖，確認過的事實不必重問。</p>
+  </div>
+  <div class="card">
+    <h3 class="ct"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chat"/></svg> 「判斷」交給 AI，「一定要做」交給程式</h3>
+    <p>有些規則 Lean 管不了。例如規則寫著「緊急案件要以有同理心、帶有急迫感的用詞回應」，「有同理心」不是能用證明處理的東西。</p>
+    <p>作者的作法是不丟掉它，而是拆成兩半：「這句回覆夠不夠有同理心」交給 LLM 判斷；「這道確認一定會被執行，沒做完不能往下走」由程式強制。原文稱這是「判斷的內容交給 LLM，判斷一定會發生的保證交給決定論」。</p>
+  </div>
+</section>
+
+<section id="s4">
+  <h2><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-table"/></svg> 4. 比較：寫在提示詞 vs. 用 Lean 檢查</h2>
+  <div class="tblwrap">
+    <table>
+      <thead><tr><th>比較重點</th><th>規則寫在提示詞裡</th><th>freee 的做法：Lean 檢查</th></tr></thead>
+      <tbody>
+        <tr><th>規則放在哪裡</th><td data-label="規則寫在提示詞裡">寫成文字，請 AI 讀懂並遵守</td><td data-label="Lean 檢查">寫成 Lean 的規則書，AI 要用它組出證明</td></tr>
+        <tr><th>誰判斷有沒有照規則</th><td data-label="規則寫在提示詞裡">AI 自己</td><td data-label="Lean 檢查">Lean 檢查程式，不是 AI</td></tr>
+        <tr><th>規則變多時</th><td data-label="規則寫在提示詞裡">愈多愈容易漏讀、搞錯</td><td data-label="Lean 檢查">規則書推不出來的動作，過不了檢查，就不會執行</td></tr>
+        <tr><th>AI 判斷錯了</th><td data-label="規則寫在提示詞裡">AI 可能在沒有惡意的情況下做錯</td><td data-label="Lean 檢查">不合規的寫入，會在執行前被擋下</td></tr>
+        <tr><th>「還缺什麼資訊」</th><td data-label="規則寫在提示詞裡">靠 AI 自己想</td><td data-label="Lean 檢查">由 Lean 執行結果機械式列出</td></tr>
+        <tr><th>含糊的人話</th><td data-label="規則寫在提示詞裡">交給 AI 解讀</td><td data-label="Lean 檢查">仍然交給 AI 解讀，Lean 管不到這一步</td></tr>
+        <tr><th>要付出的代價</th><td data-label="規則寫在提示詞裡">直接寫文字就好</td><td data-label="Lean 檢查">要把規則轉寫成 Lean，這個轉寫需要人的設計判斷</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">此表是依原文內容整理的對照，不是原文裡的表格。</p>
+</section>
+
+<section id="s5">
+  <h2><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chart"/></svg> 5. 成果：只看原文給的數字</h2>
+  <div class="callout warn"><span class="tag w">先說清楚</span>下面是作者個人研究的「途中經過」，而且是用來開發的題目，不是正式評測成績。專供評估的 23 題還沒測。每一題以「表現最好的一次執行」來計算。</div>
+
+  <div class="stats">
+    <div class="stat"><div class="n">97</div><div class="t">τ²-bench 金融領域題目總數</div></div>
+    <div class="stat"><div class="n">74</div><div class="t">拿來開發的題目</div></div>
+    <div class="stat"><div class="n">23</div><div class="t">專供評估、尚未使用的題目</div></div>
+    <div class="stat"><div class="n">45</div><div class="t">滿分且證明完成</div></div>
+  </div>
+
+  <div class="card">
+    <h3 class="ct"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chart"/></svg> 74 個開發用題目的狀態</h3>
+    <div class="stack" role="img" aria-label="74 題中：45 題官方滿分且證明完成，23 題補充版本滿分，6 題進行中">
+      <i style="flex:45;background:var(--teal)"></i><i style="flex:23;background:var(--blue)"></i><i style="flex:6;background:var(--amber)"></i>
+    </div>
+    <ul class="legend">
+      <li><span class="sw" style="background:var(--teal)"></span><span>官方計分滿分，且證明完成</span><b>45</b></li>
+      <li><span class="sw" style="background:var(--blue)"></span><span>文件與標準答案不一致，補充後的版本滿分</span><b>23</b></li>
+      <li><span class="sw" style="background:var(--amber)"></span><span>進行中（正在確認補充後的版本）</span><b>6</b></li>
+      <li><span class="sw" style="background:#C9D0DC"></span><span>不一致，補充版本還沒確認</span><b>0</b></li>
+    </ul>
+  </div>
+  <p>這裡的「滿分」是指：官方計分拿滿分，而且在作者自己的環境裡，與扮演客戶的 LLM 從頭到尾對談的那次執行，證明也完成了。</p>
+
+  <div class="card">
+    <h3 class="ct"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-bulb"/></svg> 意外收穫：規則文件本身有漏洞</h3>
+    <p>把規則轉寫進 Lean 之後，意外發現不少題目的規則文件<b>沒有把答案決定下來</b>，或是和標準答案不一致。74 題中有 <b>29 題</b>是這樣。遇到這種地方，agent 不會靠猜的補上，而是停下來。</p>
+    <p>原文的例子（task_087）：卡片遭盜用的申訴，客戶負擔上限是 50 美元還是 500 美元？文件寫「帳單明細出來後 2 個營業日內通報，上限 50 美元；60 日內則 500 美元」。可是系統沒有工具能查到明細日期，文件前言又以「發現遭盜用的時點」為基準，起算日不明。文件推不出金額，標準答案卻是 50 美元。</p>
+    <p>作者整理了 22 件補充建議（涵蓋 32 個題目），準備以 Pull Request 送給 τ²-bench 官方，但目前一件都還沒送出。</p>
+  </div>
+</section>
+
+<section id="s6">
+  <h2><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-flag"/></svg> 6. 限制：作者自己怎麼說</h2>
+  <ul class="limits">
+    <li><b>規模小、還在途中</b>這是作者個人進行的研究。作者表示，架構能運作已確認，但還沒涵蓋整個領域。</li>
+    <li><b>還沒用沒看過的題目驗證</b>專供評估的 23 題還沒測，所以「換成沒看過的題目，表現會是多少」目前不知道。為開發用題目量身打造的規則書，能通用到什麼程度，要評估了才知道。</li>
+    <li><b>穩定度還沒量</b>文章一開頭談的「同一題重跑多次是否都對」，這套做法的「晃動程度」還沒測量。消耗的 token 數也還沒量，之後才會和一般框架的 agent 比較。</li>
+    <li><b>最前面那一步，仍然不確定</b>把客戶的話轉成「結案條件」，是靠 AI。這一步 Lean 保證不了，原文說「和以往一樣不確定」。另外，Lean 保證的前提是「放進去的事實是真的」。</li>
+    <li><b>實驗環境不夠嚴謹</b>因為費用限制，目前是用月費制 coding agent 的子 agent 來實作與執行。作者承認這在基準測試的嚴謹度上有不足，之後想改用 API 的 LLM、在隔離環境重做。截至 2026/10/26，用這種方式跑過的只有 5 題。</li>
+    <li><b>分類屬於「自訂」</b>τ²-bench 官方排行榜把提交分為「標準」與「自訂」。這套架構組合了多個 agent 和 Lean，屬於自訂，所以不能和標準組直接比。</li>
+    <li><b>這次的題目，用 Prolog 也夠</b>作者說，單就這次的金融題目，用另一種邏輯式語言 Prolog 也能拿滿分。但那是解完才知道的事。他認為更複雜的規則（例如依稅法製作申報書）會更需要 Lean，這是作者的判斷，尚未驗證。</li>
+    <li><b>嚴格守規則 ≠ 高分</b>自然語言寫的規則可能互相矛盾、或沒寫清楚。愈嚴格地照規則走，在文件沒決定的地方停下來的次數就愈多，分數可能反而下降。</li>
+    <li><b>Lean 只管「純粹的計算」</b>能被證明的是純粹、一定會跑完的函式。讀寫資料庫這類動作，放在 Lean 外面，由受理 agent 負責。</li>
+    <li><b>程式碼還沒公開</b>原文寫的是「近日公開」，截至 2026/11/05 尚未公開，所以讀者還無法自己重現。</li>
+  </ul>
+</section>
+
+<section id="s7">
+  <h2><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-book"/></svg> 7. 用生活的例子，說明 Lean 和「形式驗證」</h2>
+  <p>原文把 Lean 稱為「定理證明輔助系統」。聽起來很硬，其實可以用幾個生活比喻來抓住它。</p>
+  <div class="grid2">
+    <div class="card"><h3 class="ct"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-book"/></svg> 規則書</h3><p>原文叫「公理」：一組「無條件當作正確」的出發點，例如「同一戶名互轉免手續費」。</p><div class="callout analogy"><span class="tag">比喻</span>像桌遊的規則書。大家先同意規則，再來玩。</div></div>
+    <div class="card"><h3 class="ct"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-target"/></svg> 主張</h3><p>原文叫「命題」：一句要被證明的話，例如「這筆匯款可以這樣處理」。</p><div class="callout analogy"><span class="tag">比喻</span>像考卷上的題目：「請證明……」。</div></div>
+    <div class="card"><h3 class="ct"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-doc"/></svg> 證明</h3><p>從規則書出發，一步一步推到主張，每一步都要有根據。</p><div class="callout analogy"><span class="tag">比喻</span>像數學的解題過程。只寫答案不算數。</div></div>
+    <div class="card"><h3 class="ct"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-shield"/></svg> Lean</h3><p>一種程式語言，也是一個會檢查證明的程式。證明不管是人寫的、還是 AI 寫的，通過檢查，主張就保證成立。</p><div class="callout analogy"><span class="tag">比喻</span>像極度嚴格的自動批改老師，只看每一步能不能從規則書推出來，不看語氣、不講人情。</div></div>
+  </div>
+
+  <h3>「形式驗證」跟平常的測試差在哪？</h3>
+  <p>平常的測試是挑幾個案例試試看。Lean 要的是「對所有可能的輸入都成立」的證據。原文說，假的主張怎麼樣都證明不了，而且「只挑碰巧會過的案例」或「用模擬資料把測試固定住」這類小動作，在這裡都行不通。</p>
+  <div class="callout analogy"><span class="tag">比喻</span>工廠抽查 10 個產品都合格，不代表每一個都合格。形式驗證比較像是拿出一份道理，說明「照這個製程做出來的每一個，一定合格」。</div>
+
+  <h3>想作弊會怎樣？</h3>
+  <p>原文說，不經證明就想過關，只有兩招：自己偷加一條規則（<code>axiom</code>），或是寫一個 <code>sorry</code>，意思是「這裡先跳過」。兩招都查得出來：<code>sorry</code> 會跳出警告，輸入 <code>#print axioms</code> 還能列出一個定理依賴了哪些規則。</p>
+  <div class="callout analogy"><span class="tag">比喻</span>像考卷上偷加一條自訂規則，或寫「此處省略」，都會被老師用紅筆圈出來。</div>
+  <p>作者還分享了一個小實驗：他請 Gemini 去證明一個假的定理，Gemini 直接回答「證明寫不出來」，並且說那是假的。</p>
+
+  <div class="callout warn"><span class="tag w">但要記得</span>Lean 管的是「推理有沒有道理」，不管「客戶的話有沒有被聽對」，也不管「輸入的事實是不是真的」。所以才需要第 3 節那些角色分工。</div>
+</section>
+
+<section id="s8">
+  <h2><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-code"/></svg> 8. 兩段最重要的程式碼，一行一行看</h2>
+  <p>原文用一個簡單的數學小例子介紹 Lean：<b>如果一個數字的各位數相加是 9 的倍數，那這個數字本身也是 9 的倍數。</b>例如 123456789，各位數加起來是 45，45 是 9 的倍數，所以 123456789 也是 9 的倍數。</p>
+  <div class="callout warn"><span class="tag w">注意</span>這兩段是原文用來說明 Lean 的小例子，不是 freee 的業務規則程式碼（那部分尚未公開）。以下程式碼照原文貼上，一個字都沒改，包含原文裡的日文註解。</div>
+
+  <h3>第一段：算「各位數字的和」</h3>
+  <pre tabindex="0"><code>/-- 各桁の和 -/
+def digitSum (n : Nat) : Nat :=
+  if n &lt; 10 then n else n % 10 + digitSum (n / 10)
+termination_by n
+decreasing_by omega</code></pre>
+  <ol class="lines">
+    <li><code>/-- 各桁の和 -/</code><span>這是註解，日文，意思是「各位數字的和」。只是給人看的標籤。</span></li>
+    <li><code>def digitSum (n : Nat) : Nat :=</code><span>定義一個叫 <code>digitSum</code> 的小工具：丟進一個自然數（0、1、2……），吐出一個自然數。</span></li>
+    <li><code>if n &lt; 10 then n else n % 10 + digitSum (n / 10)</code><span>如果只剩一位數，就直接回傳它；否則，取出個位數（<code>n % 10</code> 是除以 10 的餘數），再加上「把個位數砍掉之後剩下的數」重新算一次的結果。例如 123：先取 3，再算 12 的各位數和（2 加 1），合起來是 3 + 2 + 1 = 6。</span></li>
+    <li><code>termination_by n</code><span>聲明「這個一直自己呼叫自己的算法，會因為 <code>n</code> 越來越小而結束」。</span></li>
+    <li><code>decreasing_by omega</code><span>「真的有越來越小」這件事，交給內建的算術檢查工具 <code>omega</code> 去確認。原文提到，無法證明會結束的重複算法，不能拿來做證明。</span></li>
+  </ol>
+
+  <h3>第二段：證明「各位數和」跟原數，除以 9 的餘數一樣</h3>
+  <pre tabindex="0"><code>/-- 補題: 各桁の和と n は 9 で割った余りが等しい -/
+theorem mod9 : ∀ n : Nat, digitSum n % 9 = n % 9 := by
+  intro n
+  unfold digitSum
+  split
+  · rfl
+  · have ih := mod9 (n / 10)
+    omega
+termination_by n =&gt; n
+decreasing_by omega
+
+example : digitSum 18 % 9 = 18 % 9 := mod9 18</code></pre>
+  <ol class="lines">
+    <li><code>/-- 補題: 各桁の和と n は 9 で割った余りが等しい -/</code><span>註解，意思是「引理：各位數字的和與 n，除以 9 的餘數相等」。</span></li>
+    <li><code>theorem mod9 : ∀ n : Nat, digitSum n % 9 = n % 9 := by</code><span>這一行是「主張」，也就是規格：對<b>任何</b>自然數 <code>n</code>（<code>∀</code> 的意思是「對所有」），各位數和除以 9 的餘數，等於 <code>n</code> 除以 9 的餘數。<code>:= by</code> 後面開始寫證明。</span></li>
+    <li><code>intro n</code><span>隨手拿出一個數字 <code>n</code> 來看。</span></li>
+    <li><code>unfold digitSum</code><span>把 <code>digitSum</code> 的定義攤開來。</span></li>
+    <li><code>split</code><span>依照剛才那個「如果……否則……」，分成兩種情況。</span></li>
+    <li><code>· rfl</code><span>第一種情況（只剩一位數）：兩邊長得一模一樣，直接成立。</span></li>
+    <li><code>· have ih := mod9 (n / 10)</code><span>第二種情況：先借用「同一個定理，對少一位的數 <code>n / 10</code> 已經成立」這個事實。</span></li>
+    <li><code>omega</code><span>剩下的算術，交給 <code>omega</code> 處理。</span></li>
+    <li><code>termination_by n =&gt; n</code><span>跟前面一樣：這個證明會自己呼叫自己，所以也要聲明它會因為 <code>n</code> 變小而結束。</span></li>
+    <li><code>decreasing_by omega</code><span>同樣交給 <code>omega</code> 確認有變小。</span></li>
+    <li><code>example : digitSum 18 % 9 = 18 % 9 := mod9 18</code><span>拿剛證明好的定理，套用到 18 這個具體例子。這行能通過，就代表前面的證明站得住。</span></li>
+  </ol>
+
+  <div class="card">
+    <h3 class="ct"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-x"/></svg> 如果把主張偷偷改成假的</h3>
+    <p>原文示範：把左邊多加 1，變成 <code>digitSum n % 9 + 1 = n % 9</code>。代入 <code>n = 0</code>，左邊是 1、右邊是 0，不相等，所以這個證明永遠寫不出來。Lean 不會放行。</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <div class="notice"><svg class="ic sm" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-alert"/></svg><div><strong>本文依 freee 開發者部落格原文改寫，內容為原作者觀點，未經查證</strong>原作者：kyasu（freee）。這是改寫導讀，細節請以原文為準。</div></div>
+  <div class="btns"><a class="btn" href="https://developers.freee.co.jp/entry/lean-formal-verification-ai-agent-guardrails" target="_blank" rel="noopener"><svg class="ic sm" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-link"/></svg> 閱讀原文（日文）</a><a class="btn ghost" href="../translate-freee-lean-guardrails/">逐字翻譯版</a></div>
+  <h3>文中提到的來源</h3>
+  <ul class="src">
+    <li><a href="https://developers.freee.co.jp/entry/lean-formal-verification-ai-agent-guardrails" target="_blank" rel="noopener">原文：kyasu，〈Leanの定理証明ガードレールで AI エージェントに業務ルールを守らせる〉，freee Developers Hub，2026/11/05</a></li>
+    <li><a href="https://arxiv.org/abs/2406.12045" target="_blank" rel="noopener">τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains（arXiv:2406.12045）</a></li>
+    <li><a href="https://sierra.ai/blog/benchmarking-ai-agents" target="_blank" rel="noopener">Sierra 的基準測試解說</a></li>
+    <li><a href="https://arxiv.org/abs/2506.07982" target="_blank" rel="noopener">τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment（arXiv:2506.07982）</a></li>
+    <li><a href="https://github.com/sierra-research/tau2-bench" target="_blank" rel="noopener">sierra-research/tau2-bench（GitHub）</a></li>
+    <li><a href="https://github.com/chisakiShinichirouToshiyuki/tau-proven-agent" target="_blank" rel="noopener">tau-proven-agent（原文預告將公開的程式碼；截至 2026/11/05 尚未公開）</a></li>
+  </ul>
+</footer>
+</body>
+</html>
