@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>後 AI 時代，需要什麼樣的人才？</title>
+<meta name="description" content="AI 越會「想」，世界就越缺會「做」、會「判斷」、會「扛責任」的人。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4efe4; --paper:#faf6ee; --ink:#1b2a4a; --ink-soft:#2a3b5c;
+  --muted:#46506a; --gold:#b08d55; --gold-text:#7a5c2a; --gold-line:#cfb58c; --rule:#d9cbb3;
+  --serif:"Noto Serif TC","Songti TC",serif;
+  --sans:"Noto Sans TC","PingFang TC",sans-serif;
+  --num:"Cormorant Garamond","Noto Serif TC",serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:22px;line-height:1.85;overflow-wrap:break-word}
+img,svg{max-width:100%;height:auto}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+a{color:var(--ink);text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* ===== Cover ===== */
+.cover{padding:34px 0 10px;text-align:center}
+.kicker{font-family:var(--serif);letter-spacing:.35em;font-size:18px;color:var(--gold-text);
+  display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 18px}
+.kicker::before,.kicker::after{content:"";width:42px;height:1px;background:var(--gold-line)}
+.masthead-art{display:block;margin:0 auto 10px;width:300px;max-width:86%}
+h1{font-family:var(--serif);font-weight:700;font-size:38px;line-height:1.35;margin:10px 0 0;letter-spacing:.01em}
+h1 span{display:block;white-space:nowrap}
+.date{font-family:var(--serif);color:var(--muted);font-size:18px;margin:18px 0 0;letter-spacing:.12em}
+.rule-orn{display:flex;align-items:center;gap:12px;margin:34px 0;color:var(--gold-text)}
+.rule-orn::before,.rule-orn::after{content:"";flex:1;height:1px;background:var(--rule)}
+.rule-orn span{font-size:18px;line-height:1}
+
+/* ===== Pull quote ===== */
+.pull{margin:30px 0 10px;padding:30px 6px 24px;text-align:center;position:relative}
+.pull::before{content:"“";font-family:var(--num);font-size:110px;line-height:.5;color:var(--gold-line);
+  display:block;height:52px}
+.pull p{font-family:var(--serif);font-weight:600;font-size:29px;line-height:1.7;margin:0 0 14px}
+.pull p:last-child{margin:0}
+em{white-space:nowrap}
+.pull em{font-style:normal;color:var(--gold);padding:0 2px}
+.pull .bar{width:70px;height:1px;background:var(--gold);margin:22px auto 0}
+
+/* ===== Sections ===== */
+section{margin:64px 0}
+.sec-head{text-align:center;margin:0 0 28px}
+.sec-no{font-family:var(--num);font-style:italic;font-size:60px;line-height:1;color:var(--gold-text);display:block}
+h2{font-family:var(--serif);font-weight:700;font-size:32px;line-height:1.4;margin:6px 0 10px}
+.sec-head .ul{width:56px;height:1px;background:var(--gold-line);margin:14px auto 0}
+h3{font-family:var(--serif);font-weight:600;font-size:27px;line-height:1.45;margin:0 0 10px}
+p{margin:0 0 14px}
+
+.block{background:var(--paper);border:1px solid var(--rule);padding:26px 20px;margin:0 0 30px}
+.block .src-org{font-family:var(--serif);color:var(--gold-text);letter-spacing:.12em;font-size:18px;
+  display:block;margin-bottom:6px}
+
+/* source links */
+.src{margin:16px 0 0;padding-top:12px;border-top:1px dashed var(--gold-line);font-size:19px;color:var(--muted)}
+.src a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 0;font-weight:500}
+.src .sep{color:var(--gold);margin:0 6px}
+
+/* ===== Census stat ===== */
+.stat{display:flex;flex-direction:column;align-items:center;text-align:center;
+  border-top:1px solid var(--gold-line);border-bottom:1px solid var(--gold-line);
+  padding:18px 8px 20px;margin:20px 0}
+.stat .big{font-family:var(--num);font-weight:500;font-size:116px;line-height:1;color:var(--ink);letter-spacing:-.01em}
+.stat .big small{font-size:70px}
+.stat .cap{font-family:var(--serif);font-size:22px;line-height:1.6;margin-top:6px}
+
+/* ===== Charts ===== */
+.chart{margin:22px 0 4px}
+.chart-title{font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.5;margin:0 0 14px;
+  display:flex;align-items:center;gap:10px}
+.chart-title .dia{width:8px;height:8px;background:var(--gold);transform:rotate(45deg);flex:none}
+.chart-note{font-size:18px;color:var(--muted);margin:10px 0 0;line-height:1.7}
+
+/* horizontal bars */
+.hb{list-style:none;margin:0;padding:0}
+.hb li{margin:0 0 18px}
+.hb .lab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+  font-size:21px;line-height:1.4;margin-bottom:6px}
+.nw{white-space:nowrap}
+.hb .lab .v{font-family:var(--num);font-weight:500;font-size:34px;line-height:1;color:var(--ink);white-space:nowrap}
+.track{height:22px;background:rgba(27,42,74,.07);position:relative;border-left:2px solid var(--ink)}
+.fill{position:absolute;left:0;top:3px;bottom:3px;background:var(--ink)}
+.fill.gold{background:var(--gold)}
+
+/* days compare */
+.days{display:grid;grid-template-columns:1fr;gap:18px}
+.day .lab{font-size:21px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:baseline}
+.day .num{font-family:var(--num);font-weight:500;font-size:40px;line-height:1}
+.day .num small{font-family:var(--serif);font-size:21px;margin-left:4px}
+.axis{display:flex;justify-content:space-between;font-size:18px;color:var(--muted);
+  border-top:1px solid var(--rule);margin-top:8px;padding-top:4px}
+
+/* dallas before/after */
+.ba{display:grid;grid-template-columns:1fr 58px 1fr;align-items:end;gap:4px;margin:10px 0 0}
+.ba .col{text-align:center}
+.ba .t{font-size:20px;color:var(--muted);line-height:1.4}
+.ba .n{font-family:var(--num);font-weight:500;font-size:60px;line-height:1.05;color:var(--ink)}
+.ba .pillar{margin:8px auto 0;width:70%;max-width:120px;background:var(--ink)}
+.ba .pillar.late{background:var(--gold)}
+.ba .arrow{text-align:center;padding-bottom:40px;color:var(--gold)}
+.ba .base{grid-column:1 / -1;height:2px;background:var(--ink)}
+
+/* WEF lists */
+.wef{margin:18px 0 0}
+.wef h4{font-family:var(--serif);font-size:23px;font-weight:600;margin:22px 0 10px;display:flex;align-items:center;gap:10px}
+.wef h4 .ic{flex:none;width:28px;height:28px}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.chips li{border:1px solid var(--gold-line);padding:4px 14px;font-size:21px;line-height:1.5;background:var(--bg)}
+.chips.down li{border-style:dashed}
+
+/* ===== Five people ===== */
+.five{list-style:none;margin:0;padding:0;counter-reset:five}
+.five > li{position:relative;padding:26px 0 26px;border-top:1px solid var(--rule)}
+.five > li:last-child{border-bottom:1px solid var(--rule)}
+.f-top{display:flex;align-items:center;gap:16px;margin-bottom:10px}
+.f-ic{flex:none;width:64px;height:64px}
+.f-no{font-family:var(--num);font-style:italic;color:var(--gold-text);font-size:22px;letter-spacing:.1em;display:block;line-height:1.2}
+.five h3{margin:0}
+.note-inline{border-left:3px solid var(--gold-line);padding:2px 0 2px 14px;margin:12px 0 0;font-size:20px;color:var(--muted);line-height:1.7}
+.note-inline a{display:inline-block;min-height:40px;padding:2px 0}
+
+/* ===== Hard group ===== */
+.hard{list-style:none;margin:0;padding:0}
+.hard li{display:flex;gap:16px;padding:20px 0;border-top:1px solid var(--rule)}
+.hard li:last-child{border-bottom:1px solid var(--rule)}
+.hard .mark{flex:none;width:46px;height:46px}
+
+/* ===== Core abilities ===== */
+.one-line{font-family:var(--serif);font-weight:600;font-size:28px;line-height:1.7;text-align:center;
+  padding:24px 8px;border-top:1px solid var(--gold-line);border-bottom:1px solid var(--gold-line)}
+.abil{list-style:none;margin:26px 0 0;padding:0}
+.abil li{display:flex;align-items:flex-start;gap:14px;padding:12px 0;font-size:23px;line-height:1.6}
+.abil .b{flex:none;width:12px;height:12px;border:2px solid var(--gold);transform:rotate(45deg);margin-top:14px}
+
+/* ===== Closing ===== */
+.closing{text-align:center;margin:70px 0 30px}
+.closing p{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.75;margin:22px 0}
+.closing strong{font-weight:700;box-shadow:inset 0 -10px 0 rgba(176,141,85,.22)}
+.sign{text-align:right;font-family:var(--serif);color:var(--muted);font-size:21px;letter-spacing:.08em;margin:30px 0 0}
+footer{border-top:1px solid var(--rule);margin-top:40px;padding:22px 0 50px;text-align:center;
+  font-size:18px;color:var(--muted)}
+
+@media (min-width:700px){
+  .m-only{display:none}
+  body{font-size:22px}
+  h1{font-size:64px}
+  .wrap{padding:0 32px}
+  .pull p{font-size:34px}
+  h2{font-size:38px}
+  .block{padding:36px 40px}
+  .masthead-art{width:360px}
+  .days{grid-template-columns:1fr 1fr;gap:28px}
+  .f-ic{width:74px;height:74px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 封面 -->
+  <header class="cover">
+    <p class="kicker">人 才 專 題</p>
+    <svg class="masthead-art" viewBox="0 0 360 120" role="img" aria-label="一隻手托著一顆發亮的星星，象徵人把 AI 的點子帶進現實">
+      <g fill="none" stroke="#1b2a4a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <!-- radiating lines -->
+        <g stroke="#cfb58c">
+          <path d="M180 6 v10"/><path d="M150 14 l7 8"/><path d="M210 14 l-7 8"/>
+          <path d="M132 34 l10 3"/><path d="M228 34 l-10 3"/>
+        </g>
+        <!-- star -->
+        <path d="M180 22 L186 40 L205 40 L190 51 L196 69 L180 58 L164 69 L170 51 L155 40 L174 40 Z" stroke="#b08d55" stroke-width="1.8"/>
+        <!-- cupped hands -->
+        <path d="M92 84 C112 78 140 74 168 80 C174 82 176 90 170 94 C150 100 120 102 98 100"/>
+        <path d="M268 84 C248 78 220 74 192 80 C186 82 184 90 190 94 C210 100 240 102 262 100"/>
+        <path d="M98 100 C130 112 230 112 262 100"/>
+        <path d="M92 84 C86 80 84 72 90 66"/>
+        <path d="M268 84 C274 80 276 72 270 66"/>
+      </g>
+    </svg>
+    <h1><span class="l1">後 AI 時代，</span><span class="l2">需要什麼樣的人才？</span></h1>
+  </header>
+
+  <!-- 核心論點 -->
+  <div class="pull">
+    <p><span class="nw">AI 時代最吃香的，</span><br><span class="nw">是能把 AI 的產出</span><br class="m-only"><span class="nw">帶進現實世界、</span><br><span class="nw">而且要為結果負責的人。</span></p>
+    <p><span class="nw">AI 越會<em>「想」</em>，</span><br><span class="nw">世界就越缺會<em>「做」</em>、</span><br><span class="nw">會<em>「判斷」</em>、</span><br class="m-only"><span class="nw">會<em>「扛責任」</em>的人。</span></p>
+    <div class="bar"></div>
+  </div>
+
+  <!-- 一、現在的數據 -->
+  <section id="data">
+    <div class="sec-head">
+      <span class="sec-no">I</span>
+      <h2>現在的數據</h2>
+      <div class="ul"></div>
+    </div>
+
+    <!-- 1 -->
+    <div class="block">
+      <span class="src-org">美國人口普查局 · 2026 年研究</span>
+      <h3>新鮮人就業少了</h3>
+      <div class="stat">
+        <div class="big">−12<small>%</small></div>
+        <div class="cap">22～24 歲新鮮人的就業<br>在 10 季內的變化</div>
+      </div>
+      <p>ChatGPT 推出後，AI 影響最大的產業裡，22～24 歲新鮮人的就業在 10 季內少了 12%，主因是企業少招新人，不是裁員。</p>
+      <p class="src">來源：<a href="https://www2.census.gov/ces/wp/2026/CES-WP-26-27.pdf" target="_blank" rel="noopener">美國人口普查局研究報告（PDF）↗</a></p>
+
+      <div class="rule-orn"><span>◆</span></div>
+
+      <span class="src-org">達拉斯聯準銀行</span>
+      <h3>受衝擊的主要是年輕人</h3>
+      <p>受衝擊的主要是年輕人，資深員工就業持平甚至增加。</p>
+      <div class="chart">
+        <p class="chart-title"><span class="dia"></span>20～24 歲在 AI 高曝險職業的就業占比</p>
+        <div class="ba" role="img" aria-label="20～24 歲在 AI 高曝險職業的就業占比，從 2022 年 11 月的 16.4% 降到 2025 年 9 月的 15.5%">
+          <div class="col">
+            <div class="t">2022/11</div>
+            <div class="n">16.4%</div>
+            <div class="pillar" style="height:150px"></div>
+          </div>
+          <div class="arrow">
+            <svg viewBox="0 0 58 30" width="58" height="30" aria-hidden="true"><path d="M4 6 C22 6 34 20 50 22" fill="none" stroke="#b08d55" stroke-width="2"/><path d="M44 16 L51 23 L42 25" fill="none" stroke="#b08d55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="col">
+            <div class="t">2025/9</div>
+            <div class="n">15.5%</div>
+            <div class="pillar late" style="height:142px"></div>
+          </div>
+          <div class="base"></div>
+        </div>
+        <p class="chart-note">20～24 歲在 AI 高曝險職業的就業占比，從 2022/11 的 16.4% 降到 2025/9 的 15.5%。（柱子高度依數值比例繪製）</p>
+      </div>
+      <p class="src">來源：<a href="https://www.dallasfed.org/research/economics/2026/0106" target="_blank" rel="noopener">達拉斯聯準銀行（Dallas Fed）↗</a></p>
+    </div>
+
+    <!-- 2 -->
+    <div class="block">
+      <span class="src-org">Randstad ·<br class="m-only"> 分析 2022～2026 年美國職缺</span>
+      <h3>實體端大缺人</h3>
+      <div class="chart">
+        <p class="chart-title"><span class="dia"></span>實體技術職缺成長</p>
+        <ul class="hb">
+          <li>
+            <div class="lab"><span>機器人技師</span><span class="v">+113%</span></div>
+            <div class="track"><div class="fill gold" style="width:100%"></div></div>
+          </li>
+          <li>
+            <div class="lab"><span>空調冷卻工程師</span><span class="v">+78%</span></div>
+            <div class="track"><div class="fill" style="width:69.03%"></div></div>
+          </li>
+          <li>
+            <div class="lab"><span>工業自動化</span><span class="v">+51%</span></div>
+            <div class="track"><div class="fill" style="width:45.13%"></div></div>
+          </li>
+          <li>
+            <div class="lab"><span>電工焊工營建平均</span><span class="v">+30%</span></div>
+            <div class="track"><div class="fill" style="width:26.55%"></div></div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="chart" style="margin-top:34px">
+        <p class="chart-title"><span class="dia"></span><span><span class="nw">平均招聘天數：</span><br class="m-only"><span class="nw">技工已超過白領</span></span></p>
+        <div class="days">
+          <div class="day">
+            <div class="lab"><span>技工</span><span class="num">56<small>天</small></span></div>
+            <div class="track" style="height:26px"><div class="fill gold" style="width:93.33%"></div></div>
+            <div class="axis"><span>0</span><span>60 天</span></div>
+          </div>
+          <div class="day">
+            <div class="lab"><span>白領</span><span class="num">54<small>天</small></span></div>
+            <div class="track" style="height:26px"><div class="fill" style="width:90%"></div></div>
+            <div class="axis"><span>0</span><span>60 天</span></div>
+          </div>
+        </div>
+        <p class="chart-note">技工平均招聘 56 天，已超過白領的 54 天。（刻度從 0 開始，到 60 天）</p>
+      </div>
+      <p style="margin-top:20px">原因是資料中心、電網、晶圓廠都要人蓋。</p>
+      <p class="src">來源：<a href="https://www.randstadusa.com/about/press-room/press-releases/us-demand-skilled-trades-grows-3x-faster-professional-roles/" target="_blank" rel="noopener">Randstad 新聞稿 ↗</a></p>
+    </div>
+
+    <!-- 3 -->
+    <div class="block">
+      <span class="src-org"><span class="nw">世界經濟論壇</span><br class="m-only"><span class="nw">《2025 未來就業報告》</span></span>
+      <h3><span class="nw">哪些技能在長、</span><br class="m-only"><span class="nw">哪些職位在縮</span></h3>
+      <div class="wef">
+        <h4><svg class="ic" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="none" stroke="#b08d55"/><path d="M14 20 V8 M9 13 l5-5 5 5" fill="none" stroke="#1b2a4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>成長最快的技能</h4>
+        <ul class="chips"><li>AI 與大數據</li><li>網路與資安</li><li>科技素養</li></ul>
+
+        <h4><svg class="ic" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="none" stroke="#b08d55"/><path d="M14 6 l2.4 5.2 5.6.7-4.1 3.9 1.1 5.6L14 18.7l-5 2.7 1.1-5.6L6 11.9l5.6-.7z" fill="none" stroke="#1b2a4a" stroke-width="1.6" stroke-linejoin="round"/></svg>最被看重的核心能力</h4>
+        <p style="margin-bottom:10px">最被看重的核心能力仍是分析思考（7 成企業視為必要），其次是韌性與適應力、領導力與社會影響力、創意思考。</p>
+        <ul class="chips"><li><span class="nw">分析思考</span><span class="nw">（7 成企業視為必要）</span></li><li>韌性與適應力</li><li>領導力與社會影響力</li><li>創意思考</li></ul>
+
+        <h4><svg class="ic" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="none" stroke="#b08d55"/><path d="M14 8 V20 M9 15 l5 5 5-5" fill="none" stroke="#1b2a4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>下降最快的職位</h4>
+        <ul class="chips down"><li>資料輸入員</li><li>銀行櫃員</li><li>行政助理</li><li>記帳員</li></ul>
+      </div>
+      <p class="src">來源：<a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/in-full/3-skills-outlook/" target="_blank" rel="noopener">世界經濟論壇《2025 未來就業報告》技能展望 ↗</a></p>
+    </div>
+  </section>
+
+  <!-- 二、會很搶手的五種人 -->
+  <section id="five">
+    <div class="sec-head">
+      <span class="sec-no">II</span>
+      <h2>會很搶手的五種人</h2>
+      <div class="ul"></div>
+    </div>
+
+    <ol class="five">
+      <li>
+        <div class="f-top">
+          <svg class="f-ic" viewBox="0 0 74 74" aria-hidden="true">
+            <circle cx="37" cy="37" r="35" fill="none" stroke="#cfb58c"/>
+            <!-- flask -->
+            <g fill="none" stroke="#1b2a4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M31 18 h12"/><path d="M33 18 v14 L21 54 c-1.5 3 0.5 5 3.5 5 h25 c3 0 5-2 3.5-5 L41 32 V18"/>
+              <path d="M26 46 h22" stroke="#b08d55"/>
+              <circle cx="34" cy="52" r="2" stroke="#b08d55"/><circle cx="42" cy="50" r="1.5" stroke="#b08d55"/>
+            </g>
+          </svg>
+          <div><span class="f-no">No. 1</span><h3><span class="nw">把 AI 點子</span><br class="m-only"><span class="nw">落地驗證的人</span></h3></div>
+        </div>
+        <p>製藥、材料、晶片領域，AI 一次提出幾千個候選方案，但合成、測試、放大量產、通過法規都要人做。懂本業又能指揮 AI 的化學、生物、工程人才最值錢。</p>
+        <div class="note-inline">佐證：<a href="https://www.genengnews.com/sponsored/ai-drug-discovery-hits-a-new-bottleneck-experimental-validation/" target="_blank" rel="noopener">AI 製藥瓶頸已移到實驗驗證 ↗</a><br><a href="https://www.technologyreview.com/2025/12/15/1129210/ai-materials-science-discovery-startups-investment/" target="_blank" rel="noopener">材料最貴的步驟是實際合成 ↗</a></div>
+      </li>
+
+      <li>
+        <div class="f-top">
+          <svg class="f-ic" viewBox="0 0 74 74" aria-hidden="true">
+            <circle cx="37" cy="37" r="35" fill="none" stroke="#cfb58c"/>
+            <!-- building / data center -->
+            <g fill="none" stroke="#1b2a4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 57 h38"/><path d="M23 57 V30 h12 v27"/><path d="M39 57 V20 h13 v37"/>
+              <path d="M27 36 h4 M27 42 h4 M27 48 h4" stroke="#b08d55"/>
+              <path d="M43 27 h5 M43 34 h5 M43 41 h5 M43 48 h5" stroke="#b08d55"/>
+            </g>
+          </svg>
+          <div><span class="f-no">No. 2</span><h3>蓋 AI 實體基礎的人</h3></div>
+        </div>
+        <p>電力、冷卻、半導體製程、機器人維修、網路佈線。台灣剛好站在供應鏈核心。但資料中心這波蓋完，需求可能放緩。</p>
+      </li>
+
+      <li>
+        <div class="f-top">
+          <svg class="f-ic" viewBox="0 0 74 74" aria-hidden="true">
+            <circle cx="37" cy="37" r="35" fill="none" stroke="#cfb58c"/>
+            <!-- balance scale -->
+            <g fill="none" stroke="#1b2a4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M37 17 v38"/><path d="M28 57 h18"/><path d="M20 25 h34"/>
+              <path d="M20 25 l-6 14 h12 z"/><path d="M54 25 l-6 14 h12 z"/>
+              <circle cx="37" cy="22" r="2.5" stroke="#b08d55"/>
+            </g>
+          </svg>
+          <div><span class="f-no">No. 3</span><h3>能下判斷、扛責任的人</h3></div>
+        </div>
+        <p>醫師、工程簽證、法官、財務長、資安負責人。AI 能給建議，但出事要有人負責，法規也要求人類簽名。</p>
+      </li>
+
+      <li>
+        <div class="f-top">
+          <svg class="f-ic" viewBox="0 0 74 74" aria-hidden="true">
+            <circle cx="37" cy="37" r="35" fill="none" stroke="#cfb58c"/>
+            <!-- bridge -->
+            <g fill="none" stroke="#1b2a4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 44 h46"/><path d="M16 44 C22 24 52 24 58 44" stroke="#b08d55"/>
+              <path d="M24 44 V33 M30 44 V29.5 M37 44 V28.5 M44 44 V29.5 M50 44 V33"/>
+              <path d="M20 44 v12 M54 44 v12"/>
+            </g>
+          </svg>
+          <div><span class="f-no">No. 4</span><h3>跨領域的「翻譯者」</h3></div>
+        </div>
+        <p>懂產業實際痛點，又知道 AI 能做到哪、會在哪出錯，能把兩邊接起來的人。</p>
+      </li>
+
+      <li>
+        <div class="f-top">
+          <svg class="f-ic" viewBox="0 0 74 74" aria-hidden="true">
+            <circle cx="37" cy="37" r="35" fill="none" stroke="#cfb58c"/>
+            <!-- two people shaking hands / heart -->
+            <g fill="none" stroke="#1b2a4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="26" cy="27" r="6"/><circle cx="48" cy="27" r="6"/>
+              <path d="M15 56 c0-9 5-15 11-15 c4 0 7 2 9 5"/>
+              <path d="M59 56 c0-9-5-15-11-15 c-4 0-7 2-9 5"/>
+              <path d="M37 40 c-2-3-7-2-7 1.5 c0 3 4 5.5 7 8 c3-2.5 7-5 7-8 c0-3.5-5-4.5-7-1.5z" stroke="#b08d55"/>
+            </g>
+          </svg>
+          <div><span class="f-no">No. 5</span><h3>處理人的工作</h3></div>
+        </div>
+        <p>談判、帶團隊、照護、教學、建立信任。</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 三、會變辛苦的人 -->
+  <section id="hard">
+    <div class="sec-head">
+      <span class="sec-no">III</span>
+      <h2>會變辛苦的人</h2>
+      <div class="ul"></div>
+    </div>
+    <ul class="hard">
+      <li>
+        <svg class="mark" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="none" stroke="#cfb58c"/><g fill="none" stroke="#1b2a4a" stroke-width="1.6" stroke-linejoin="round"><path d="M15 11 h11 l6 6 v18 h-17z"/><path d="M26 11 v6 h6"/><path d="M19 23 h9 M19 28 h9" stroke="#b08d55"/></g></svg>
+        <div><p style="margin:0">只靠例行文書、資料整理、初階分析吃飯的職位。</p></div>
+      </li>
+      <li>
+        <svg class="mark" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="none" stroke="#cfb58c"/><g fill="none" stroke="#1b2a4a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="23" cy="24" r="6"/><path d="M12 36 c1.5-5 6-7.5 11-7.5 s9.5 2.5 11 7.5"/><path d="M13 16 l10-4 10 4 -10 4z" stroke="#b08d55"/></g></svg>
+        <div><p style="margin:0"><strong>新鮮人：</strong>「先做雜事、邊做邊學」的入門職位正被 AI 吃掉，年輕人得更早證明能獨立產出價值。</p></div>
+      </li>
+      <li>
+        <svg class="mark" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="none" stroke="#cfb58c"/><g fill="none" stroke="#1b2a4a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="23" cy="23" r="5"/><path d="M23 11 v4 M23 31 v4 M11 23 h4 M31 23 h4 M14.5 14.5 l2.8 2.8 M28.7 28.7 l2.8 2.8 M31.5 14.5 l-2.8 2.8 M17.3 28.7 l-2.8 2.8" stroke="#b08d55"/></g></svg>
+        <div><p style="margin:0">只會照 SOP 操作的人，不分白領藍領，因為自動化也在進實驗室和工廠。</p></div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 四、真正的核心能力 -->
+  <section id="core">
+    <div class="sec-head">
+      <span class="sec-no">IV</span>
+      <h2>真正的核心能力</h2>
+      <div class="ul"></div>
+    </div>
+    <p class="one-line"><span class="nw">一句話：</span><br class="m-only"><span class="nw">能提出好問題、</span><br><span class="nw">判斷 AI 的答案對不對、</span><br><span class="nw">並把它變成</span><br class="m-only"><span class="nw">真實可用的東西。</span></p>
+    <ul class="abil">
+      <li><span class="b"></span><span>扎實的本業知識（才判斷得了 AI 錯在哪）</span></li>
+      <li><span class="b"></span><span>會用 AI 放大產出</span></li>
+      <li><span class="b"></span><span>肯動手</span></li>
+      <li><span class="b"></span><span>持續學習的韌性</span></li>
+      <li><span class="b"></span><span>跟人合作的能力</span></li>
+    </ul>
+  </section>
+
+  <!-- 結語 -->
+  <div class="closing">
+    <div class="rule-orn"><span>◆</span></div>
+    <svg viewBox="0 0 120 40" width="120" height="40" aria-hidden="true" style="display:block;margin:0 auto">
+      <g fill="none" stroke="#b08d55" stroke-width="1.2" stroke-linecap="round">
+        <path d="M6 20 h40"/><path d="M74 20 h40"/>
+        <path d="M60 8 L63 17 L72 20 L63 23 L60 32 L57 23 L48 20 L57 17 Z"/>
+      </g>
+    </svg>
+    <p><span class="nw">結語：</span><br class="m-only"><span class="nw">需求暴增的不是</span><br class="m-only"><span class="nw">「學歷高的人」，</span><br><span class="nw">而是「<strong>本業扎實、</strong></span><br class="m-only"><span class="nw"><strong>能動手、</strong></span><br class="m-only"><span class="nw"><strong>又懂得駕馭 AI 的人</strong>」，</span><br><span class="nw">而且不限於白領，</span><br class="m-only"><span class="nw">頂尖技師一樣會很搶手。</span></p>
+    <p class="sign">—— 毛毛助理 ·<br class="m-only"> 2026 年 12 月</p>
+  </div>
+
+  <footer>本文依毛毛助理撰寫的內容排版製作</footer>
+</div>
+</body>
+</html>
