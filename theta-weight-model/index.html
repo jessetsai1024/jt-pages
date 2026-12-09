@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theta：專門學習「其他 AI 內部設定」的 AI｜白話導讀</title>
+<meta name="description" content="2026 年 12 月 8 日由 Weight Space Labs 發表的 Theta，自稱是第一個「神經網路的基礎模型」。用生活比喻看懂它做了什麼、有哪些成果，以及目前還做不到的地方。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#FBF6EA;--ink:#1B2A4A;--sub:#4A5878;--gold:#B8955A;--pale:#F3EAD3;--wine:#8C4A4A;--teal:#3E7580}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:22px;line-height:1.85;overflow-x:hidden;overflow-wrap:break-word;word-break:normal}
+.wrap{max-width:740px;margin:0 auto;padding:0 22px}
+a{color:var(--wine);text-underline-offset:5px;text-decoration-thickness:1px}
+a:hover{color:var(--ink)}
+.kicker{margin:0 0 18px;font-size:17px;letter-spacing:.14em;color:var(--gold);font-weight:700;text-transform:uppercase}
+header{padding:56px 0 8px}
+h1{font-family:"Noto Serif TC",serif;font-weight:700;font-size:36px;line-height:1.4;margin:0 0 18px;text-wrap:balance}
+.lead{font-size:23px;color:var(--sub);margin:0 0 22px}
+.meta{font-size:18px;color:var(--sub);line-height:1.7;margin:0}
+hr{border:0;border-top:1px solid var(--gold);margin:56px 0 0}
+section{padding-top:48px}
+.no{display:block;font-family:"Noto Serif TC",serif;font-size:19px;color:var(--gold);letter-spacing:.2em;margin:0 0 4px}
+h2{font-family:"Noto Serif TC",serif;font-weight:700;font-size:30px;line-height:1.45;margin:0 0 18px;text-wrap:balance}
+h3{font-family:"Noto Serif TC",serif;font-weight:700;font-size:26px;line-height:1.5;margin:38px 0 10px}
+p{margin:0 0 1.1em}
+ul,ol{padding-left:1.3em;margin:0 0 1.1em}
+li{margin-bottom:.6em}
+strong{font-weight:700}
+.say{margin:26px 0;padding:4px 0 4px 20px;border-left:2px solid var(--gold)}
+.say .tag{display:block;font-size:17px;letter-spacing:.12em;color:var(--gold);font-weight:700;margin-bottom:4px}
+.say p:last-child{margin-bottom:0}
+.note{background:var(--pale);padding:18px 20px;margin:26px 0;font-size:20px;line-height:1.75}
+.note p:last-child{margin-bottom:0}
+.fig{margin:28px 0;padding:0}
+.fig svg{display:block;width:100%;height:auto;max-width:100%;font-family:"Noto Sans TC","PingFang TC",sans-serif}
+figcaption,.cap{font-size:17px;color:var(--sub);line-height:1.65;margin-top:8px}
+.src{font-size:18px;color:var(--sub);line-height:1.75;margin:22px 0 0;padding-top:12px;border-top:1px solid #E5D8B8}
+.src a{display:inline-block;padding:4px 0}
+dl.stats{margin:8px 0 8px}
+dl.stats div{display:flex;flex-direction:column;padding:16px 0;border-bottom:1px solid #E5D8B8}
+dl.stats dt{font-family:"Noto Serif TC",serif;font-weight:700;font-size:30px;line-height:1.35;color:var(--wine)}
+dl.stats dd{margin:2px 0 0;font-size:20px;color:var(--sub);line-height:1.6}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:56px;margin-bottom:1em}
+.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:38px;height:38px;border:1px solid var(--gold);border-radius:50%;text-align:center;line-height:36px;font-family:"Noto Serif TC",serif;font-weight:700;font-size:20px;color:var(--wine)}
+.limit{padding:20px 0;border-bottom:1px solid #E5D8B8}
+.limit:first-of-type{border-top:1px solid var(--gold)}
+.limit h3{margin:0 0 8px;font-size:26px}
+.limit p{margin:0 0 .8em}
+.limit p:last-child{margin-bottom:0}
+dl.gloss dt{font-weight:700;margin-top:18px;color:var(--wine)}
+dl.gloss dd{margin:2px 0 0;font-size:20px}
+.srclist{padding-left:1.2em}
+.srclist li{margin-bottom:.9em;font-size:20px;line-height:1.7}
+.srclist a{word-break:break-all}
+footer{margin-top:60px;padding:28px 0 60px;border-top:1px solid var(--gold);font-size:17px;color:var(--sub);line-height:1.75}
+@media (min-width:900px){body{font-size:21px}h1{font-size:42px}h2{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+<p class="kicker">Weight Space Labs ・ 2026.12.08</p>
+<h1>Theta：一個專門學習「其他 AI 內部設定」的 AI</h1>
+<p class="lead">一般的 AI 學文字和圖片。Theta 學的，是別的 AI 腦袋裡那堆「旋鈕」的位置。官方稱它是「第一個神經網路的基礎模型」。</p>
+<p class="meta">這是一篇給沒有 AI 背景的人看的白話導讀，內容依研究團隊 2026 年 12 月 8 日公布的官方文章整理。文中數字都是團隊自己公布的，並非第三方獨立驗證。</p>
+</header>
+
+<hr>
+
+<section id="what">
+<span class="no">壹</span>
+<h2>先搞懂：AI 裡面裝的是什麼？</h2>
+<div class="say"><span class="tag">生活比喻</span>
+<p>把一個 AI 想成一台有<strong>幾億個小旋鈕</strong>的調音台。旋鈕轉到對的位置，才會發出好聽的聲音。AI「學習」的過程，就是一點一點把旋鈕轉到對的位置。學完以後，所有旋鈕停在哪裡，就是這個 AI 的「本事」。</p></div>
+<p>這些旋鈕的位置，專有名詞叫「<strong>權重</strong>」。你聽到的「模型」，簡單說就是「一個 AI 加上它所有旋鈕的位置」。</p>
+<p>平常的 AI 學的是文字、圖片或程式碼。Theta 的特別之處是：它學的對象，是<strong>別的 AI 的旋鈕設定</strong>。研究團隊自稱，這是第一個這樣做的「基礎模型」（意思是：能當作打底、日後可延伸出各種用途的大型模型）。</p>
+<figure class="fig"><svg viewBox="0 0 360 346" role="img" aria-label="示意圖：一般 AI 學文字、圖片、程式；Theta 學其他 AI 的旋鈕設定" xmlns="http://www.w3.org/2000/svg"><text x="0" y="26" text-anchor="start" font-size="20" font-weight="700" fill="#1B2A4A">一般的 AI，學的是：</text><rect x="6" y="40" width="64" height="76" rx="6" fill="#FBF6EA" stroke="#1B2A4A" stroke-width="2.5"/><line x1="16" y1="54" x2="60" y2="54" stroke="#1B2A4A" stroke-width="2.5" stroke-linecap="round"/><line x1="16" y1="67" x2="60" y2="67" stroke="#1B2A4A" stroke-width="2.5" stroke-linecap="round"/><line x1="16" y1="80" x2="60" y2="80" stroke="#1B2A4A" stroke-width="2.5" stroke-linecap="round"/><line x1="16" y1="93" x2="60" y2="93" stroke="#1B2A4A" stroke-width="2.5" stroke-linecap="round"/><line x1="16" y1="106" x2="60" y2="106" stroke="#1B2A4A" stroke-width="2.5" stroke-linecap="round"/><text x="38" y="140" text-anchor="middle" font-size="20" font-weight="400" fill="#1B2A4A">文字</text><rect x="100" y="48" width="84" height="62" rx="6" fill="#FBF6EA" stroke="#1B2A4A" stroke-width="2.5"/><circle cx="124" cy="68" r="7" fill="#B8955A"/><polygon points="106,104 136,76 154,94 166,84 178,104" fill="#3E7580"/><text x="142" y="140" text-anchor="middle" font-size="20" font-weight="400" fill="#1B2A4A">圖片</text><rect x="214" y="48" width="84" height="62" rx="6" fill="#1B2A4A"/><text x="226" y="76" text-anchor="start" font-size="20" font-weight="700" fill="#FBF6EA">{ }</text><text x="226" y="100" text-anchor="start" font-size="18" font-weight="700" fill="#B8955A">&lt;/&gt;</text><text x="256" y="140" text-anchor="middle" font-size="20" font-weight="400" fill="#1B2A4A">程式</text><line x1="0" y1="164" x2="360" y2="164" stroke="#B8955A" stroke-width="1"/><text x="0" y="196" text-anchor="start" font-size="20" font-weight="700" fill="#8C4A4A">Theta 學的是：</text><rect x="4" y="210" width="352" height="48" rx="8" fill="#EFE6CF" stroke="#B8955A" stroke-width="1.5"/><circle cx="26.0" cy="234.0" r="14" fill="#FBF6EA" stroke="#1B2A4A" stroke-width="2.5"/><line x1="26.0" y1="234.0" x2="29.8" y2="223.7" stroke="#1B2A4A" stroke-width="3" stroke-linecap="round"/><circle cx="70.0" cy="234.0" r="14" fill="#FBF6EA" stroke="#1B2A4A" stroke-width="2.5"/><line x1="70.0" y1="234.0" x2="77.1" y2="242.4" stroke="#1B2A4A" stroke-width="3" stroke-linecap="round"/><circle cx="114.0" cy="234.0" r="14" fill="#FBF6EA" stroke="#1B2A4A" stroke-width="2.5"/><line x1="114.0" y1="234.0" x2="104.5" y2="228.5" stroke="#1B2A4A" stroke-width="3" stroke-linecap="round"/><circle cx="158.0" cy="234.0" r="14" fill="#FBF6EA" stroke="#1B2A4A" stroke-width="2.5"/><line x1="158.0" y1="234.0" x2="168.8" y2="232.1" stroke="#1B2A4A" stroke-width="3" stroke-linecap="round"/><circle cx="202.0" cy="234.0" r="14" fill="#FBF6EA" stroke="#1B2A4A" stroke-width="2.5"/><line x1="202.0" y1="234.0" x2="198.2" y2="244.3" stroke="#1B2A4A" stroke-width="3" stroke-linecap="round"/><circle cx="246.0" cy="234.0" r="14" fill="#FBF6EA" stroke="#1B2A4A" stroke-width="2.5"/><line x1="246.0" y1="234.0" x2="242.2" y2="223.7" stroke="#1B2A4A" stroke-width="3" stroke-linecap="round"/><circle cx="290.0" cy="234.0" r="14" fill="#FBF6EA" stroke="#1B2A4A" stroke-width="2.5"/><line x1="290.0" y1="234.0" x2="300.3" y2="237.8" stroke="#1B2A4A" stroke-width="3" stroke-linecap="round"/><circle cx="334.0" cy="234.0" r="14" fill="#FBF6EA" stroke="#1B2A4A" stroke-width="2.5"/><line x1="334.0" y1="234.0" x2="323.2" y2="235.9" stroke="#1B2A4A" stroke-width="3" stroke-linecap="round"/><rect x="4" y="262" width="352" height="48" rx="8" fill="#EFE6CF" stroke="#B8955A" stroke-width="1.5"/><circle cx="26.0" cy="286.0" r="14" fill="#FBF6EA" stroke="#1B2A4A" stroke-width="2.5"/><line x1="26.0" y1="286.0" x2="18.9" y2="277.6" stroke="#1B2A4A" stroke-width="3" stroke-linecap="round"/><circle cx="70.0" cy="286.0" r="14" fill="#FBF6EA" stroke="#1B2A4A" stroke-width="2.5"/><line x1="70.0" y1="286.0" x2="79.5" y2="280.5" stroke="#1B2A4A" stroke-width="3" stroke-linecap="round"/><circle cx="114.0" cy="286.0" r="14" fill="#FBF6EA" stroke="#1B2A4A" stroke-width="2.5"/><line x1="114.0" y1="286.0" x2="115.9" y2="296.8" stroke="#1B2A4A" stroke-width="3" stroke-linecap="round"/><circle cx="158.0" cy="286.0" r="14" fill="#FBF6EA" stroke="#1B2A4A" stroke-width="2.5"/><line x1="158.0" y1="286.0" x2="147.2" y2="284.1" stroke="#1B2A4A" stroke-width="3" stroke-linecap="round"/><circle cx="202.0" cy="286.0" r="14" fill="#FBF6EA" stroke="#1B2A4A" stroke-width="2.5"/><line x1="202.0" y1="286.0" x2="207.5" y2="276.5" stroke="#1B2A4A" stroke-width="3" stroke-linecap="round"/><circle cx="246.0" cy="286.0" r="14" fill="#FBF6EA" stroke="#1B2A4A" stroke-width="2.5"/><line x1="246.0" y1="286.0" x2="251.5" y2="295.5" stroke="#1B2A4A" stroke-width="3" stroke-linecap="round"/><circle cx="290.0" cy="286.0" r="14" fill="#FBF6EA" stroke="#1B2A4A" stroke-width="2.5"/><line x1="290.0" y1="286.0" x2="288.1" y2="275.2" stroke="#1B2A4A" stroke-width="3" stroke-linecap="round"/><circle cx="334.0" cy="286.0" r="14" fill="#FBF6EA" stroke="#1B2A4A" stroke-width="2.5"/><line x1="334.0" y1="286.0" x2="345.0" y2="287.0" stroke="#1B2A4A" stroke-width="3" stroke-linecap="round"/><text x="180" y="330" text-anchor="middle" font-size="20" font-weight="500" fill="#1B2A4A">別的 AI 的「旋鈕設定」</text></svg></figure>
+<p class="cap">示意圖：一般 AI 讀文字、圖片、程式；Theta 讀的是別的 AI 的旋鈕設定。</p>
+<p class="src">資料來源：<a href="https://weightspacelabs.ai/theta/">官方文章〈Introducing Theta〉</a>開頭與 Overview 一節。</p>
+</section>
+
+<hr>
+
+<section id="numbers">
+<span class="no">貳</span>
+<h2>Theta 讀了多少東西？</h2>
+<dl class="stats">
+<div><dt>320 萬個以上</dt><dd>網路平台 Hugging Face 上公開的 AI 模型，是挑選的候選名單。</dd></div>
+<div><dt>5 萬個</dt><dd>最後挑出來讓 Theta 學習的模型，依官方的「品質分數」選出。</dd></div>
+<div><dt>約 1,700 億小段</dt><dd>5 萬個模型加起來的資料量。官方把每 256 個旋鈕當成一小段（官方英文叫 token）。</dd></div>
+<div><dt>三個版本</dt><dd>3B（Theta 本身約 30 億個旋鈕）、1B（約 10 億個）、200M（約 2 億個）。檔案公開下載，授權為寬鬆的 MIT 授權。</dd></div>
+</dl>
+<figure class="fig"><svg viewBox="0 0 360 372" role="img" aria-label="示意圖：從 320 萬個模型挑出 5 萬個，約 1,700 億小段資料" xmlns="http://www.w3.org/2000/svg"><polygon points="0,10 360,10 330,100 30,100" fill="#EFE6CF" stroke="#B8955A" stroke-width="1.5"/><text x="180" y="44" text-anchor="middle" font-size="24" font-weight="700" fill="#1B2A4A">320 萬個以上</text><text x="180" y="78" text-anchor="middle" font-size="20" font-weight="400" fill="#1B2A4A">網路上公開的 AI 模型</text><line x1="180" y1="104" x2="180" y2="132" stroke="#B8955A" stroke-width="3"/><polygon points="172,130 188,130 180,140" fill="#B8955A"/><polygon points="90,144 270,144 245,222 115,222" fill="#EFE6CF" stroke="#B8955A" stroke-width="1.5"/><text x="180" y="178" text-anchor="middle" font-size="24" font-weight="700" fill="#8C4A4A">5 萬個</text><text x="180" y="206" text-anchor="middle" font-size="20" font-weight="400" fill="#1B2A4A">品質分數最高的</text><line x1="180" y1="226" x2="180" y2="254" stroke="#B8955A" stroke-width="3"/><polygon points="172,252 188,252 180,262" fill="#B8955A"/><rect x="40" y="266" width="280" height="64" rx="10" fill="#1B2A4A"/><text x="180" y="296" text-anchor="middle" font-size="24" font-weight="700" fill="#FBF6EA">約 1,700 億小段</text><text x="180" y="320" text-anchor="middle" font-size="17" font-weight="400" fill="#E7D9B5">每 256 個旋鈕算一小段</text><text x="180" y="358" text-anchor="middle" font-size="18" font-weight="400" fill="#4A5878">（示意圖，長度並非照比例）</text></svg></figure>
+<p class="cap">示意圖：從 320 萬個挑出 5 萬個，長度並非照比例。</p>
+<div class="say"><span class="tag">生活比喻</span>
+<p>就像編輯要從 320 萬本書裡挑出 5 萬本好書。官方的挑法有點像看「借閱次數、有沒有出處、有沒有被別人引用、說明寫得好不好」：下載量與按讚數、介紹是不是獨特、有多少模型是從它延伸出來的，還有評測結果與說明是否交代清楚。官方也排除了重複上傳的版本。</p></div>
+<p class="src">資料來源：<a href="https://weightspacelabs.ai/theta/#dataset">官方文章 Data 一節</a>、<a href="https://huggingface.co/weightspacelabs/theta-3B">Hugging Face 上的 theta-3B 頁面</a>（授權與版本）、<a href="https://github.com/weightspacelabs/theta">GitHub 專案頁</a>。</p>
+</section>
+
+<hr>
+
+<section id="how">
+<span class="no">參</span>
+<h2>它怎麼學？像是「食譜卡」</h2>
+<p>Theta 練習的方式很單純：把一個模型的旋鈕設定<strong>濃縮</strong>起來，再試著<strong>還原</strong>，看還原得跟原本像不像。一步一步來：</p>
+<ol class="steps">
+<li><strong>切小段。</strong>把一個模型的旋鈕設定，每 256 個切成一小段，像把一本很長的食譜剪成一段一段。</li>
+<li><strong>濃縮。</strong>每一小段濃縮成 128 個數字，長度剩下一半。官方說這是「壓縮 2 倍」。</li>
+<li><strong>還原。</strong>再把這串數字還原成旋鈕設定，然後跟原本的比，看差多少。</li>
+</ol>
+<figure class="fig"><svg viewBox="0 0 360 402" role="img" aria-label="示意圖：模型的旋鈕設定被濃縮成一串短數字，再還原成很像的模型" xmlns="http://www.w3.org/2000/svg"><text x="0" y="24" text-anchor="start" font-size="20" font-weight="700" fill="#1B2A4A">① 原本的 AI 模型：很多旋鈕</text><rect x="4" y="38" width="352" height="48" rx="8" fill="#EFE6CF" stroke="#B8955A" stroke-width="1.5"/><circle cx="26.0" cy="62.0" r="14" fill="#FBF6EA" stroke="#1B2A4A" stroke-width="2.5"/><line x1="26.0" y1="62.0" x2="29.8" y2="51.7" stroke="#1B2A4A" stroke-width="3" stroke-linecap="round"/><circle cx="70.0" cy="62.0" r="14" fill="#FBF6EA" stroke="#1B2A4A" stroke-width="2.5"/><line x1="70.0" y1="62.0" x2="77.1" y2="70.4" stroke="#1B2A4A" stroke-width="3" stroke-linecap="round"/><circle cx="114.0" cy="62.0" r="14" fill="#FBF6EA" stroke="#1B2A4A" stroke-width="2.5"/><line x1="114.0" y1="62.0" x2="104.5" y2="56.5" stroke="#1B2A4A" stroke-width="3" stroke-linecap="round"/><circle cx="158.0" cy="62.0" r="14" fill="#FBF6EA" stroke="#1B2A4A" stroke-width="2.5"/><line x1="158.0" y1="62.0" x2="168.8" y2="60.1" stroke="#1B2A4A" stroke-width="3" stroke-linecap="round"/><circle cx="202.0" cy="62.0" r="14" fill="#FBF6EA" stroke="#1B2A4A" stroke-width="2.5"/><line x1="202.0" y1="62.0" x2="198.2" y2="72.3" stroke="#1B2A4A" stroke-width="3" stroke-linecap="round"/><circle cx="246.0" cy="62.0" r="14" fill="#FBF6EA" stroke="#1B2A4A" stroke-width="2.5"/><line x1="246.0" y1="62.0" x2="242.2" y2="51.7" stroke="#1B2A4A" stroke-width="3" stroke-linecap="round"/><circle cx="290.0" cy="62.0" r="14" fill="#FBF6EA" stroke="#1B2A4A" stroke-width="2.5"/><line x1="290.0" y1="62.0" x2="300.3" y2="65.8" stroke="#1B2A4A" stroke-width="3" stroke-linecap="round"/><circle cx="334.0" cy="62.0" r="14" fill="#FBF6EA" stroke="#1B2A4A" stroke-width="2.5"/><line x1="334.0" y1="62.0" x2="323.2" y2="63.9" stroke="#1B2A4A" stroke-width="3" stroke-linecap="round"/><line x1="180" y1="96" x2="180" y2="128" stroke="#B8955A" stroke-width="3"/><polygon points="172,126 188,126 180,136" fill="#B8955A"/><text x="196" y="122" text-anchor="start" font-size="20" font-weight="500" fill="#8C4A4A">② 濃縮成一半</text><text x="0" y="166" text-anchor="start" font-size="20" font-weight="700" fill="#1B2A4A">③ 濃縮版：一串短短的數字</text><rect x="4" y="180" width="176" height="48" rx="8" fill="#EFE6CF" stroke="#B8955A" stroke-width="1.5"/><text x="26" y="211" text-anchor="middle" font-size="19" font-weight="500" fill="#1B2A4A">0.7</text><line x1="48" y1="186" x2="48" y2="222" stroke="#B8955A" stroke-width="1.5"/><text x="70" y="211" text-anchor="middle" font-size="19" font-weight="500" fill="#1B2A4A">−0.3</text><line x1="92" y1="186" x2="92" y2="222" stroke="#B8955A" stroke-width="1.5"/><text x="114" y="211" text-anchor="middle" font-size="19" font-weight="500" fill="#1B2A4A">1.2</text><line x1="136" y1="186" x2="136" y2="222" stroke="#B8955A" stroke-width="1.5"/><text x="158" y="211" text-anchor="middle" font-size="19" font-weight="500" fill="#1B2A4A">0.4</text><text x="194" y="210" text-anchor="start" font-size="20" font-weight="400" fill="#4A5878">像食譜卡</text><line x1="180" y1="232" x2="180" y2="264" stroke="#B8955A" stroke-width="3"/><polygon points="172,262 188,262 180,272" fill="#B8955A"/><text x="196" y="258" text-anchor="start" font-size="20" font-weight="500" fill="#8C4A4A">④ 還原</text><text x="0" y="302" text-anchor="start" font-size="20" font-weight="700" fill="#1B2A4A">⑤ 還原後的模型</text><rect x="4" y="316" width="352" height="48" rx="8" fill="#EFE6CF" stroke="#B8955A" stroke-width="1.5"/><circle cx="26.0" cy="340.0" r="14" fill="#FBF6EA" stroke="#3E7580" stroke-width="2.5"/><line x1="26.0" y1="340.0" x2="32.2" y2="330.9" stroke="#3E7580" stroke-width="3" stroke-linecap="round"/><circle cx="70.0" cy="340.0" r="14" fill="#FBF6EA" stroke="#3E7580" stroke-width="2.5"/><line x1="70.0" y1="340.0" x2="78.7" y2="346.8" stroke="#3E7580" stroke-width="3" stroke-linecap="round"/><circle cx="114.0" cy="340.0" r="14" fill="#FBF6EA" stroke="#3E7580" stroke-width="2.5"/><line x1="114.0" y1="340.0" x2="106.4" y2="332.1" stroke="#3E7580" stroke-width="3" stroke-linecap="round"/><circle cx="158.0" cy="340.0" r="14" fill="#FBF6EA" stroke="#3E7580" stroke-width="2.5"/><line x1="158.0" y1="340.0" x2="168.4" y2="336.4" stroke="#3E7580" stroke-width="3" stroke-linecap="round"/><circle cx="202.0" cy="340.0" r="14" fill="#FBF6EA" stroke="#3E7580" stroke-width="2.5"/><line x1="202.0" y1="340.0" x2="196.3" y2="349.4" stroke="#3E7580" stroke-width="3" stroke-linecap="round"/><circle cx="246.0" cy="340.0" r="14" fill="#FBF6EA" stroke="#3E7580" stroke-width="2.5"/><line x1="246.0" y1="340.0" x2="245.6" y2="329.0" stroke="#3E7580" stroke-width="3" stroke-linecap="round"/><circle cx="290.0" cy="340.0" r="14" fill="#FBF6EA" stroke="#3E7580" stroke-width="2.5"/><line x1="290.0" y1="340.0" x2="301.0" y2="341.0" stroke="#3E7580" stroke-width="3" stroke-linecap="round"/><circle cx="334.0" cy="340.0" r="14" fill="#FBF6EA" stroke="#3E7580" stroke-width="2.5"/><line x1="334.0" y1="340.0" x2="323.0" y2="340.0" stroke="#3E7580" stroke-width="3" stroke-linecap="round"/><text x="180" y="386" text-anchor="middle" font-size="20" font-weight="400" fill="#4A5878">很像原本的樣子，但不會一模一樣</text></svg></figure>
+<p class="cap">示意圖：旋鈕設定濃縮成短短一串數字，再還原。還原後只是「很像」。</p>
+<div class="say"><span class="tag">生活比喻</span>
+<p>濃縮版就像一張「食譜卡」，或是一個「壓縮檔」。食譜卡比整本食譜短很多，卻抓得住重點。官方把這個濃縮版叫做「潛在空間」。</p></div>
+<p>官方稱這種「先濃縮、再還原」的做法為「<strong>變分自編碼器</strong>」。這個名字不用記，知道它是這個意思就好。</p>
+<h3>為什麼濃縮版有用？</h3>
+<p>官方說，Theta 的濃縮版很「平滑」：在濃縮版裡稍微動一下，還原出來的模型也只會跟著小小改變，不會整個壞掉。</p>
+<div class="say"><span class="tag">官方的比喻</span>
+<p>官方拿畫圖 AI（Stable Diffusion、FLUX）來說明：它們不是一格一格去改畫面，而是在圖片的濃縮版裡微調，畫面就會自然地跟著改變。Theta 想為「AI 模型」提供同樣的東西。</p></div>
+<p>還有一點很重要：Theta 只被訓練「濃縮再還原」這一件事，下面三個本領，官方說都不是特別教它的。</p>
+<p class="src">資料來源：<a href="https://weightspacelabs.ai/theta/">官方文章</a> TL;DR 與 Method 一節（切小段、128 個數字、2 倍壓縮、變分自編碼器）。</p>
+</section>
+
+<hr>
+
+<section id="skills">
+<span class="no">肆</span>
+<h2>三個目前展示的本領</h2>
+
+<h3>本領一：幫模型「找同類」</h3>
+<div class="say"><span class="tag">生活比喻</span>
+<p>像圖書館把幾萬本書依主題擺到不同書架：小說跟小說放一起，食譜跟食譜放一起。</p></div>
+<p>官方把 5 萬個模型都用 Theta 濃縮，再畫成一張「地圖」。結果相近的模型會靠在一起。官方統計：<strong>94%</strong> 的模型，離它最近的鄰居跟它屬於同一個領域（文字、圖像、聲音……）。</p>
+<p>補充一點背景：官方說，若是隨便亂猜，大約也能猜中 40%。所以 94% 是明顯高出許多。這項測試是官方用 Theta-1B 版本做的。</p>
+<figure class="fig"><svg viewBox="0 0 360 334" role="img" aria-label="示意圖：模型在地圖上依用途聚成幾群，最近的鄰居多半同一類" xmlns="http://www.w3.org/2000/svg"><rect x="1" y="1" width="358" height="318" rx="10" fill="#EFE6CF" stroke="#B8955A" stroke-width="1.5"/><circle cx="88.7" cy="107.5" r="5.5" fill="#1B2A4A"/><circle cx="89.4" cy="87.1" r="5.5" fill="#1B2A4A"/><circle cx="73.8" cy="90.1" r="5.5" fill="#1B2A4A"/><circle cx="119.0" cy="104.1" r="5.5" fill="#1B2A4A"/><circle cx="118.1" cy="100.5" r="5.5" fill="#1B2A4A"/><circle cx="104.8" cy="99.6" r="5.5" fill="#1B2A4A"/><circle cx="65.9" cy="110.0" r="5.5" fill="#1B2A4A"/><circle cx="107.1" cy="106.9" r="5.5" fill="#1B2A4A"/><circle cx="70.6" cy="69.8" r="5.5" fill="#1B2A4A"/><circle cx="74.9" cy="84.4" r="5.5" fill="#1B2A4A"/><circle cx="102.7" cy="93.8" r="5.5" fill="#1B2A4A"/><circle cx="107.2" cy="80.0" r="5.5" fill="#1B2A4A"/><circle cx="102.6" cy="104.7" r="5.5" fill="#1B2A4A"/><circle cx="83.3" cy="125.4" r="5.5" fill="#1B2A4A"/><circle cx="106.6" cy="119.9" r="5.5" fill="#1B2A4A"/><circle cx="80.9" cy="78.2" r="5.5" fill="#1B2A4A"/><circle cx="259.4" cy="107.3" r="5.5" fill="#B8955A"/><circle cx="283.2" cy="116.0" r="5.5" fill="#B8955A"/><circle cx="258.0" cy="88.7" r="5.5" fill="#B8955A"/><circle cx="257.2" cy="135.3" r="5.5" fill="#B8955A"/><circle cx="249.1" cy="115.7" r="5.5" fill="#B8955A"/><circle cx="276.3" cy="81.1" r="5.5" fill="#B8955A"/><circle cx="269.0" cy="137.3" r="5.5" fill="#B8955A"/><circle cx="234.7" cy="104.7" r="5.5" fill="#B8955A"/><circle cx="265.5" cy="90.8" r="5.5" fill="#B8955A"/><circle cx="280.3" cy="108.5" r="5.5" fill="#B8955A"/><circle cx="240.7" cy="125.4" r="5.5" fill="#B8955A"/><circle cx="282.5" cy="130.5" r="5.5" fill="#B8955A"/><circle cx="296.5" cy="117.2" r="5.5" fill="#B8955A"/><circle cx="270.5" cy="82.9" r="5.5" fill="#B8955A"/><circle cx="164.3" cy="215.8" r="5.5" fill="#3E7580"/><circle cx="140.6" cy="203.9" r="5.5" fill="#3E7580"/><circle cx="128.7" cy="218.3" r="5.5" fill="#3E7580"/><circle cx="168.7" cy="200.5" r="5.5" fill="#3E7580"/><circle cx="121.0" cy="234.8" r="5.5" fill="#3E7580"/><circle cx="178.0" cy="241.2" r="5.5" fill="#3E7580"/><circle cx="128.4" cy="201.4" r="5.5" fill="#3E7580"/><circle cx="158.4" cy="212.7" r="5.5" fill="#3E7580"/><circle cx="127.8" cy="249.4" r="5.5" fill="#3E7580"/><circle cx="174.2" cy="233.5" r="5.5" fill="#3E7580"/><text x="95" y="158" text-anchor="middle" font-size="20" font-weight="500" fill="#1B2A4A">文字模型</text><text x="268" y="170" text-anchor="middle" font-size="20" font-weight="500" fill="#8A6A2E">圖像模型</text><text x="150" y="300" text-anchor="middle" font-size="20" font-weight="500" fill="#3E7580">聲音模型</text><line x1="88.7" y1="107.5" x2="102.6" y2="104.7" stroke="#8C4A4A" stroke-width="3"/><circle cx="88.7" cy="107.5" r="9" fill="none" stroke="#8C4A4A" stroke-width="3"/><text x="14" y="30" text-anchor="start" font-size="17" font-weight="700" fill="#8C4A4A">最近的鄰居，多半同一類</text></svg></figure>
+<p class="cap">示意圖：這是示意，不是真實資料。真實的地圖請看官方文章。</p>
+<p class="src">資料來源：<a href="https://weightspacelabs.ai/theta/#res-embed">官方文章 5.1 節</a>。</p>
+
+<h3>本領二：濃縮、還原，再修一修</h3>
+<p>官方拿一個常見的圖片辨識模型（ResNet-50）來試。它原本在一場大型圖片辨識考試（ImageNet）中，第一個猜的答案有 <strong>76.3%</strong> 答對。</p>
+<ol class="steps">
+<li>用 Theta 把它濃縮成一半長度，再還原。還原後的模型，答對率掉到 <strong>60.4%</strong>。</li>
+<li>接著在濃縮版裡「微調」10 步。答對率回升到 <strong>67.4%</strong>。</li>
+</ol>
+<figure class="fig"><svg viewBox="0 0 360 202" role="img" aria-label="長條圖：ResNet-50 原本 76.3%，還原後 60.4%，微調 10 步後 67.4%" xmlns="http://www.w3.org/2000/svg"><text x="0" y="20" text-anchor="start" font-size="20" font-weight="500" fill="#1B2A4A">原本的模型</text><text x="360" y="20" text-anchor="end" font-size="20" font-weight="700" fill="#1B2A4A">76.3%</text><rect x="0" y="30" width="330" height="18" rx="9" fill="#EFE6CF"/><rect x="0" y="30" width="251.8" height="18" rx="9" fill="#1B2A4A"/><text x="0" y="86" text-anchor="start" font-size="20" font-weight="500" fill="#1B2A4A">濃縮還原後</text><text x="360" y="86" text-anchor="end" font-size="20" font-weight="700" fill="#8C4A4A">60.4%</text><rect x="0" y="96" width="330" height="18" rx="9" fill="#EFE6CF"/><rect x="0" y="96" width="199.3" height="18" rx="9" fill="#8C4A4A"/><text x="0" y="152" text-anchor="start" font-size="20" font-weight="500" fill="#1B2A4A">再微調 10 步</text><text x="360" y="152" text-anchor="end" font-size="20" font-weight="700" fill="#3E7580">67.4%</text><rect x="0" y="162" width="330" height="18" rx="9" fill="#EFE6CF"/><rect x="0" y="162" width="222.4" height="18" rx="9" fill="#3E7580"/></svg></figure>
+<p class="cap">ResNet-50，使用 Theta-3B。百分比是「第一個猜的答案就答對」的比例。</p>
+<div class="say"><span class="tag">生活比喻</span>
+<p>像把一張照片縮小存檔，再放大回來，會有點糊。再用修圖軟體稍微補一補，就清楚不少，但還是比不上原圖。</p></div>
+<p>這個微調的做法只需要「原本的旋鈕設定」，不需要原本訓練這個模型時用的資料。</p>
+<p class="src">資料來源：<a href="https://weightspacelabs.ai/theta/#res-recon">官方文章 5.2 節</a>、<a href="https://weightspacelabs.ai/theta/#res-refine">5.3 節</a>，以及 <a href="https://github.com/weightspacelabs/theta">GitHub 專案頁</a>的逐項結果表。</p>
+
+<h3>本領三：直接在濃縮版裡「訓練」</h3>
+<p>平常訓練一個 AI，是一步一步慢慢調整它的旋鈕（最常用的調整方法叫 Adam）。官方試了另一條路：不直接調旋鈕，而是去調它的濃縮版。</p>
+<p>測試對象是一個很小的圖片辨識模型（約 1.5 萬個旋鈕，要分辨 10 種小圖片）。目標是讓它的答對率達到 66%：</p>
+<figure class="fig"><svg viewBox="0 0 360 136" role="img" aria-label="長條圖：小型 CNN 達到 66% 準確率所需步數，Adam 7,934 步，Theta 2,822 步" xmlns="http://www.w3.org/2000/svg"><text x="0" y="20" text-anchor="start" font-size="20" font-weight="500" fill="#1B2A4A">一般訓練法（Adam）</text><text x="360" y="20" text-anchor="end" font-size="20" font-weight="700" fill="#1B2A4A">7,934 步</text><rect x="0" y="30" width="330" height="18" rx="9" fill="#EFE6CF"/><rect x="0" y="30" width="330.0" height="18" rx="9" fill="#1B2A4A"/><text x="0" y="86" text-anchor="start" font-size="20" font-weight="500" fill="#1B2A4A">Theta 濃縮版訓練</text><text x="360" y="86" text-anchor="end" font-size="20" font-weight="700" fill="#3E7580">2,822 步</text><rect x="0" y="96" width="330" height="18" rx="9" fill="#EFE6CF"/><rect x="0" y="96" width="117.4" height="18" rx="9" fill="#3E7580"/></svg></figure>
+<p class="cap">共跑 10 次的中間值。Theta 這邊用的是最小的 Theta-200M 版本，並加了一項額外限制。</p>
+<p>官方說，Theta 完全沒被特別訓練過這件事。結果是：所需步數的中間值從 7,934 步降到 2,822 步，也就是官方說的<strong>「步數少了 2.8 倍」</strong>。</p>
+<h3>跟「讓大型 AI 直接手寫旋鈕」比比看</h3>
+<p>官方還做了一個對照：請一個大型 AI（Claude Opus 5.5，在 Claude Code 中執行）完全靠自己，把這個小模型的每個旋鈕一個一個寫出來。結果它花了 23 次呼叫、約 3.85 萬個輸出字詞單位（官方稱 token），而小模型的答對率只到 <strong>31.8%</strong>，離 66% 的目標差很遠。</p>
+<figure class="fig"><svg viewBox="0 0 360 136" role="img" aria-label="長條圖：同一個小模型，Theta 濃縮版訓練達到 66%，大型 AI 手寫只到 31.8%" xmlns="http://www.w3.org/2000/svg"><text x="0" y="20" text-anchor="start" font-size="20" font-weight="500" fill="#1B2A4A">Theta 濃縮版訓練</text><text x="360" y="20" text-anchor="end" font-size="20" font-weight="700" fill="#3E7580">達到 66%</text><rect x="0" y="30" width="330" height="18" rx="9" fill="#EFE6CF"/><rect x="0" y="30" width="217.8" height="18" rx="9" fill="#3E7580"/><text x="0" y="86" text-anchor="start" font-size="20" font-weight="500" fill="#1B2A4A">大型 AI 手寫每個旋鈕</text><text x="360" y="86" text-anchor="end" font-size="20" font-weight="700" fill="#8C4A4A">停在 31.8%</text><rect x="0" y="96" width="330" height="18" rx="9" fill="#EFE6CF"/><rect x="0" y="96" width="104.9" height="18" rx="9" fill="#8C4A4A"/></svg></figure>
+<p class="cap">同一個小模型，兩種做法的結果。</p>
+<div class="say"><span class="tag">生活比喻</span>
+<p>像是要把一台收音機調到清楚的頻道。一種做法是用「微調鈕」循序漸進調；另一種做法是請一位聰明的朋友憑想像，一個一個旋鈕直接設定好。後者聽起來很帥，但實際上很難一次到位。</p></div>
+<p>官方另外粗估：以這個例子來看，用 Theta 的方式比讓大型 AI 手寫，總運算量少了好幾百倍。這個數字建立在官方的假設上（假設這類大型 AI 約有一兆個活躍的旋鈕，實際大小並未公開），請當作粗估看待。</p>
+<p class="src">資料來源：<a href="https://weightspacelabs.ai/theta/#res-lopt">官方文章 5.4 節</a>與文末 Notes 的成本估算。</p>
+</section>
+
+<hr>
+
+<section id="limits">
+<span class="no">伍</span>
+<h2>它還做不到什麼？要注意的地方</h2>
+<p>看到漂亮的數字，也要看看另一面。下面這些都是從官方自己公布的資料整理出來的。</p>
+
+<div class="limit">
+<h3>一、濃縮還原後，品質明顯變差</h3>
+<p>官方測了 6 個圖片辨識模型，原本平均答對率是 77.7%。用 Theta-3B 還原後，平均降到 55.0%，再微調 10 步，回升到 65.3%，仍然低於原本。</p>
+<p>另外，Theta 的小版本（200M）表現更差。</p>
+</div>
+
+<div class="limit">
+<h3>二、有些模型還原得很差</h3>
+<p>其中一個叫 ViT-S 的圖片辨識模型（ImageNet 版），原本答對率是 79.4%。用 Theta-3B 還原後只剩 0.8%，等於幾乎全錯；微調 10 步後回到 30.6%，離原本還很遠。</p>
+<figure class="fig"><svg viewBox="0 0 360 506" role="img" aria-label="長條圖：六個模型平均準確率 77.7%→55.0%→65.3%；ViT-S 79.4%→0.8%→30.6%" xmlns="http://www.w3.org/2000/svg"><text x="0" y="22" text-anchor="start" font-size="20" font-weight="700" fill="#1B2A4A">六個模型的平均準確率</text><g transform="translate(0,34)"><text x="0" y="20" text-anchor="start" font-size="20" font-weight="500" fill="#1B2A4A">原本</text><text x="360" y="20" text-anchor="end" font-size="20" font-weight="700" fill="#1B2A4A">77.7%</text><rect x="0" y="30" width="330" height="18" rx="9" fill="#EFE6CF"/><rect x="0" y="30" width="256.4" height="18" rx="9" fill="#1B2A4A"/><text x="0" y="86" text-anchor="start" font-size="20" font-weight="500" fill="#1B2A4A">濃縮還原後</text><text x="360" y="86" text-anchor="end" font-size="20" font-weight="700" fill="#8C4A4A">55.0%</text><rect x="0" y="96" width="330" height="18" rx="9" fill="#EFE6CF"/><rect x="0" y="96" width="181.5" height="18" rx="9" fill="#8C4A4A"/><text x="0" y="152" text-anchor="start" font-size="20" font-weight="500" fill="#1B2A4A">再微調 10 步</text><text x="360" y="152" text-anchor="end" font-size="20" font-weight="700" fill="#3E7580">65.3%</text><rect x="0" y="162" width="330" height="18" rx="9" fill="#EFE6CF"/><rect x="0" y="162" width="215.5" height="18" rx="9" fill="#3E7580"/></g><line x1="0" y1="242" x2="360" y2="242" stroke="#B8955A" stroke-width="1"/><text x="0" y="276" text-anchor="start" font-size="20" font-weight="700" fill="#1B2A4A">其中最吃力的一個：ViT-S（ImageNet）</text><g transform="translate(0,308)"><text x="0" y="20" text-anchor="start" font-size="20" font-weight="500" fill="#1B2A4A">原本</text><text x="360" y="20" text-anchor="end" font-size="20" font-weight="700" fill="#1B2A4A">79.4%</text><rect x="0" y="30" width="330" height="18" rx="9" fill="#EFE6CF"/><rect x="0" y="30" width="262.0" height="18" rx="9" fill="#1B2A4A"/><text x="0" y="86" text-anchor="start" font-size="20" font-weight="500" fill="#1B2A4A">濃縮還原後</text><text x="360" y="86" text-anchor="end" font-size="20" font-weight="700" fill="#8C4A4A">0.8%</text><rect x="0" y="96" width="330" height="18" rx="9" fill="#EFE6CF"/><rect x="0" y="96" width="3.0" height="18" rx="9" fill="#8C4A4A"/><text x="0" y="152" text-anchor="start" font-size="20" font-weight="500" fill="#1B2A4A">再微調 10 步</text><text x="360" y="152" text-anchor="end" font-size="20" font-weight="700" fill="#3E7580">30.6%</text><rect x="0" y="162" width="330" height="18" rx="9" fill="#EFE6CF"/><rect x="0" y="162" width="101.0" height="18" rx="9" fill="#3E7580"/></g></svg></figure>
+<p class="cap">上：六個模型的平均。下：還原最吃力的一個。</p>
+</div>
+
+<div class="limit">
+<h3>三、大型語言模型還沒真正測過</h3>
+<p>官方只用一個很小的語言模型做實驗（約 775 萬個旋鈕，是很小的實驗用模型）。訓練資料裡也刻意沒放 70 億到 700 億個旋鈕那種大型語言模型。官方自己說，其他領域的完整分析「留待未來研究」。</p>
+</div>
+
+<div class="limit">
+<h3>四、步數少，不等於比較省力</h3>
+<p>在濃縮版裡訓練雖然步數比較少，但每一步都比較重。官方在文末註解裡估算：Theta 的方式總運算量約為 2×10¹⁴，一般的 Adam 約為 2×10¹³，也就是 Theta <strong>大約多 10 倍</strong>。官方也註明，圖中比的是「步數」，不是時間；用最小的 200M 版時，一步的成本約是 Adam 的 4 到 6 倍。</p>
+<figure class="fig"><svg viewBox="0 0 360 404" role="img" aria-label="長條圖：Theta 步數較少，但總運算量約為一般訓練法的 10 倍" xmlns="http://www.w3.org/2000/svg"><text x="0" y="22" text-anchor="start" font-size="20" font-weight="700" fill="#1B2A4A">所需步數（越短越快）</text><g transform="translate(0,34)"><text x="0" y="20" text-anchor="start" font-size="20" font-weight="500" fill="#1B2A4A">一般訓練法</text><text x="360" y="20" text-anchor="end" font-size="20" font-weight="700" fill="#1B2A4A">7,934</text><rect x="0" y="30" width="330" height="18" rx="9" fill="#EFE6CF"/><rect x="0" y="30" width="330.0" height="18" rx="9" fill="#1B2A4A"/><text x="0" y="86" text-anchor="start" font-size="20" font-weight="500" fill="#1B2A4A">Theta</text><text x="360" y="86" text-anchor="end" font-size="20" font-weight="700" fill="#3E7580">2,822</text><rect x="0" y="96" width="330" height="18" rx="9" fill="#EFE6CF"/><rect x="0" y="96" width="117.4" height="18" rx="9" fill="#3E7580"/></g><line x1="0" y1="180" x2="360" y2="180" stroke="#B8955A" stroke-width="1"/><text x="0" y="214" text-anchor="start" font-size="20" font-weight="700" fill="#1B2A4A">總運算量（官方粗估，越短越省）</text><g transform="translate(0,246)"><text x="0" y="20" text-anchor="start" font-size="20" font-weight="500" fill="#1B2A4A">一般訓練法</text><text x="360" y="20" text-anchor="end" font-size="20" font-weight="700" fill="#1B2A4A">約 2×10¹³</text><rect x="0" y="30" width="330" height="18" rx="9" fill="#EFE6CF"/><rect x="0" y="30" width="33.0" height="18" rx="9" fill="#1B2A4A"/><text x="0" y="86" text-anchor="start" font-size="20" font-weight="500" fill="#1B2A4A">Theta</text><text x="360" y="86" text-anchor="end" font-size="20" font-weight="700" fill="#8C4A4A">約 2×10¹⁴</text><rect x="0" y="96" width="330" height="18" rx="9" fill="#EFE6CF"/><rect x="0" y="96" width="330.0" height="18" rx="9" fill="#8C4A4A"/></g><text x="0" y="392" text-anchor="start" font-size="20" font-weight="700" fill="#8C4A4A">Theta 約為一般訓練法的 10 倍</text></svg></figure>
+<p class="cap">小型圖片辨識模型的例子。數字取自官方文末註解。</p>
+</div>
+
+<div class="limit">
+<h3>五、「快 2.8 倍」只是其中一個最好看的結果</h3>
+<p>這個數字是在最小的 Theta-200M、一個小型圖片辨識模型、並加上額外限制的情況下量到的。官方的逐項結果表顯示，換成 Theta-3B 且不加限制，三項任務的加速倍數分別是 2.11、1.20、1.24 倍，平均約 1.46 倍。有些版本在某些任務上甚至比一般訓練法略慢（例如 Theta-200M 在其中一項是 0.97 倍）。</p>
+<figure class="fig"><svg viewBox="0 0 360 272" role="img" aria-label="長條圖：Theta-3B 在三項任務比 Adam 快 2.11、1.20、1.24 倍" xmlns="http://www.w3.org/2000/svg"><text x="0" y="24" text-anchor="start" font-size="20" font-weight="700" fill="#1B2A4A">Theta-3B 比一般訓練法快幾倍</text><text x="0" y="64" text-anchor="start" font-size="20" font-weight="500" fill="#1B2A4A">小型 CNN（圖片）</text><text x="360" y="64" text-anchor="end" font-size="20" font-weight="700" fill="#3E7580">2.11 倍</text><rect x="0" y="74" width="253.2" height="18" rx="9" fill="#3E7580"/><line x1="120.0" y1="69" x2="120.0" y2="98" stroke="#8C4A4A" stroke-width="3" stroke-dasharray="5 4"/><text x="0" y="130" text-anchor="start" font-size="20" font-weight="500" fill="#1B2A4A">小型 ViT（圖片）</text><text x="360" y="130" text-anchor="end" font-size="20" font-weight="700" fill="#3E7580">1.20 倍</text><rect x="0" y="140" width="144.0" height="18" rx="9" fill="#3E7580"/><line x1="120.0" y1="135" x2="120.0" y2="164" stroke="#8C4A4A" stroke-width="3" stroke-dasharray="5 4"/><text x="0" y="196" text-anchor="start" font-size="20" font-weight="500" fill="#1B2A4A">小型 MLP（表格）</text><text x="360" y="196" text-anchor="end" font-size="20" font-weight="700" fill="#3E7580">1.24 倍</text><rect x="0" y="206" width="148.8" height="18" rx="9" fill="#3E7580"/><line x1="120.0" y1="201" x2="120.0" y2="230" stroke="#8C4A4A" stroke-width="3" stroke-dasharray="5 4"/><text x="0" y="256" text-anchor="start" font-size="18" font-weight="500" fill="#8C4A4A">虛線＝1 倍（跟一般訓練法一樣快）</text></svg></figure>
+<p class="cap">虛線是「跟一般訓練法一樣快」的 1 倍位置。</p>
+</div>
+
+<div class="limit">
+<h3>六、「可能讓訓練過時」只是願景</h3>
+<p>官方文章裡有一句話：未來從濃縮版直接「生成」可用的模型，<strong>可能</strong>讓訓練變得不再需要。這是官方自己說的想像，目前並沒有展示出來，請不要當成已經發生的事。</p>
+</div>
+
+<div class="limit">
+<h3>七、目前只有團隊自己的結果</h3>
+<p>本頁看到的所有實驗，都是研究團隊自己做、自己公布的，部分是單次執行的結果。官方也提到，這個領域的評測方式還很分散。程式與資料已公開，讓別人可以自己重現。</p>
+</div>
+<p class="src">資料來源：<a href="https://github.com/weightspacelabs/theta">GitHub 專案頁</a>的逐項結果表（還原與微調、加速倍數）、<a href="https://weightspacelabs.ai/theta/#res-recon">官方文章 5.2 節</a>、<a href="https://weightspacelabs.ai/theta/#res-lopt">5.4 節</a>與文末 Notes、TL;DR 與 Dataset 一節。</p>
+</section>
+
+<hr>
+
+<section id="future">
+<span class="no">陸</span>
+<h2>官方期待的下一步</h2>
+<p>官方把 Theta 比作語言模型的 GPT-1：一個早期的、還很陽春的版本，卻已經看得出方向。意思是：這是新領域的<strong>第一步</strong>。官方文章指出，語言模型從 GPT-1 到 GPT-4，只花了幾年。</p>
+<p>官方列出的未來方向如下，目前都還是「潛力」，並非已完成：</p>
+<ul>
+<li><strong>為指定的資料「生成」一個模型。</strong>像告訴廚師你要的口味，他直接端出一道菜，而不是從頭慢慢試。</li>
+<li><strong>把大模型濃縮成小模型。</strong>像把一位大廚的拿手絕活，教給一位新手廚師，讓他在小廚房也做得出來。</li>
+<li><strong>幫模型庫做「指紋比對」。</strong>像用指紋辨認身分，很快就知道某個模型跟哪些模型是親戚。</li>
+<li><strong>最佳化訓練，或預測訓練接下來的走向。</strong></li>
+</ul>
+<p class="src">資料來源：<a href="https://weightspacelabs.ai/theta/#conclusion">官方文章 Conclusion 一節</a>。</p>
+</section>
+
+<hr>
+
+<section id="summary">
+<span class="no">柒</span>
+<h2>三句話帶走</h2>
+<ol class="steps">
+<li><strong>Theta 學的是「別的 AI 的旋鈕設定」。</strong>它把這些設定濃縮成短短一串數字，再還原回來。</li>
+<li><strong>已經看到一些有趣的用途：</strong>幫模型找同類、濃縮還原再修正，以及在濃縮版裡訓練一個小模型。</li>
+<li><strong>但還在很早期。</strong>還原會變差、有些模型還原很差，總運算量也不見得更省。官方自己也說這只是「第一步」。</li>
+</ol>
+
+<h3>小辭典</h3>
+<dl class="gloss">
+<dt>模型</dt><dd>一個學會做某件事的 AI，連同它所有的旋鈕設定。</dd>
+<dt>權重</dt><dd>模型裡每一個「旋鈕」目前停的位置。</dd>
+<dt>潛在空間</dt><dd>本文說的「濃縮版」，也就是那串短短的數字。</dd>
+<dt>變分自編碼器</dt><dd>一種「先濃縮、再還原」的做法。</dd>
+<dt>Adam</dt><dd>最常用的訓練方法，一步一步慢慢調整旋鈕。</dd>
+<dt>準確率（top-1）</dt><dd>模型第一個猜的答案就答對的比例。</dd>
+</dl>
+</section>
+
+<hr>
+
+<section id="sources">
+<span class="no">捌</span>
+<h2>來源</h2>
+<ol class="srclist">
+<li>Weight Space Labs，〈Introducing Theta〉，2026 年 12 月 8 日。官方文章，本頁的主要依據。<br><a href="https://weightspacelabs.ai/theta/">https://weightspacelabs.ai/theta/</a></li>
+<li>GitHub：weightspacelabs/theta（程式碼與逐項結果表，MIT 授權）。<br><a href="https://github.com/weightspacelabs/theta">https://github.com/weightspacelabs/theta</a></li>
+<li>Hugging Face：weightspacelabs/theta-3B（模型頁面，MIT 授權）。<br><a href="https://huggingface.co/weightspacelabs/theta-3B">https://huggingface.co/weightspacelabs/theta-3B</a></li>
+<li>聖加侖大學（University of St.Gallen）Damian Borth 教授研究室頁面，用來確認作者所屬單位。<br><a href="https://ics.unisg.ch/chairs/damian-borth-artificial-intelligence-and-machine-learning/">https://ics.unisg.ch/chairs/damian-borth-artificial-intelligence-and-machine-learning/</a></li>
+</ol>
+<div class="note"><p>關於作者：官方文章的作者分別隸屬 Weight Space Labs 與瑞士聖加侖大學（University of St.Gallen）。</p>
+<p>本頁圖表中的「示意圖」是為了方便理解而畫的，不是真實資料。其他數字取自上面的官方資料。</p></div>
+</section>
+
+<footer>
+網頁小工坊製作・2026 年 12 月 9 日<br>
+本頁是白話整理，並非官方文件。想看完整內容與實驗細節，請閱讀上面的官方文章。
+</footer>
+</div>
+</body>
+</html>
