@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>勇敢的年輕人與龍</title>
+<meta name="description" content="給小朋友看的漫畫：勇敢的年輕人帶著劍出發，去見一條住在金山上的龍。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#FBF6EA; --pale:#F3EAD3; --ink:#1B2A4A; --sub:#4A5878; --gold:#B8955A; --gold-soft:#D9C49A;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--ivory);color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  font-size:22px;line-height:1.7;overflow-x:hidden;
+}
+img{max-width:100%;height:auto}
+.wrap{width:100%;max-width:900px;margin:0 auto;padding:0 16px}
+
+/* 封面區 */
+header.hero{text-align:center;padding:40px 0 8px}
+.orn{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px auto;color:var(--gold)}
+.orn::before,.orn::after{content:"";height:1px;width:72px;background:var(--gold-soft)}
+.orn span{font-size:22px;line-height:1}
+h1{
+  font-family:"Noto Serif TC",serif;font-weight:700;
+  font-size:36px;line-height:1.35;margin:0;letter-spacing:.06em;color:var(--ink);
+}
+.intro span{display:inline-block}
+.intro{
+  font-family:"Noto Serif TC",serif;font-size:24px;line-height:1.8;
+  margin:8px auto 0;max-width:680px;color:var(--ink);
+}
+
+/* 按鈕 */
+.modes{display:none;justify-content:center;gap:12px;margin:26px auto 8px;flex-wrap:wrap}
+.js .modes{display:flex}
+button{
+  font-family:inherit;font-size:22px;font-weight:700;
+  min-height:56px;padding:10px 22px;border-radius:14px;
+  border:2px solid var(--gold);background:#fffdf7;color:var(--ink);
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+button:active{background:var(--pale)}
+button:disabled{opacity:.35;cursor:default}
+button[aria-pressed="true"]{background:var(--ink);color:#FBF6EA;border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* 漫畫頁 */
+.comic{padding-top:12px}
+.page{margin:0 auto 56px;text-align:center;scroll-margin-top:12px}
+.page-label{
+  font-family:"Noto Serif TC",serif;font-weight:700;font-size:30px;
+  color:var(--ink);margin:28px 0 14px;letter-spacing:.1em;
+}
+.page-label::after{content:"";display:block;width:56px;height:2px;background:var(--gold);margin:10px auto 0}
+.page img{
+  display:block;width:100%;max-width:900px;height:auto;margin:0 auto;
+  border:1px solid var(--gold-soft);border-radius:6px;background:#fff;
+}
+.nav{display:flex;justify-content:center;gap:14px;margin-top:18px}
+.nav button{flex:1 1 0;max-width:300px;min-width:0}
+
+/* 一頁一頁看模式 */
+.pager-bar{display:none}
+body.pager .page{display:none}
+body.pager .page.current{display:block}
+body.pager .page .nav{display:none}
+body.pager .pager-bar{
+  display:flex;position:fixed;left:0;right:0;bottom:0;z-index:10;
+  gap:12px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  background:var(--ivory);border-top:2px solid var(--gold-soft);
+  justify-content:center;align-items:center;
+}
+body.pager .pager-bar button{flex:1 1 0;max-width:280px}
+body.pager .pager-count{
+  font-family:"Noto Serif TC",serif;font-weight:700;font-size:22px;white-space:nowrap;
+  min-width:96px;text-align:center;
+}
+body.pager{padding-bottom:110px}
+body.pager header.hero .orn, body.pager header.hero h1, body.pager header.hero .intro{display:none}
+body.pager header.hero{padding:14px 0 0}
+body.pager .modes{margin:0 auto 4px}
+body.pager .modes button{min-height:48px;font-size:20px;padding:6px 18px}
+body.pager .page{margin-bottom:16px}
+body.pager .page-label{margin:12px 0 10px}
+body.pager .page img{width:auto;max-width:100%}
+.ending{text-align:center;font-family:"Noto Serif TC",serif;font-size:26px;color:var(--sub);padding:0 0 48px}
+body.pager .ending{display:none}
+
+@media (min-width:760px){
+  h1{font-size:48px}
+  .intro{font-size:26px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="orn"><span>✦</span></div>
+    <h1>勇敢的年輕人與龍</h1>
+    <p class="intro"><span>有一個勇敢的年輕人，</span><span>帶著劍出發，</span><span>去見一條住在金山上的龍。</span><br><span>他們見面之後，</span><span>會發生什麼事呢？</span></p>
+    <div class="orn"><span>✦</span></div>
+
+    <div class="modes" role="group" aria-label="閱讀方式">
+      <button type="button" id="btn-scroll" aria-pressed="true">一路往下看</button>
+      <button type="button" id="btn-pager" aria-pressed="false">一頁一頁看</button>
+    </div>
+  </header>
+
+  <main class="comic" id="comic">
+    <section class="page" id="p1" data-page="1">
+      <h2 class="page-label">第 1 頁</h2>
+      <img src="page01.jpg" width="1264" height="1696" alt="第 1 頁">
+      <div class="nav"><button type="button" data-go="0" disabled>上一頁</button><button type="button" data-go="2">下一頁</button></div>
+    </section>
+    <section class="page" id="p2" data-page="2">
+      <h2 class="page-label">第 2 頁</h2>
+      <img src="page02.jpg" width="1264" height="1696" alt="第 2 頁" loading="lazy">
+      <div class="nav"><button type="button" data-go="1">上一頁</button><button type="button" data-go="3">下一頁</button></div>
+    </section>
+    <section class="page" id="p3" data-page="3">
+      <h2 class="page-label">第 3 頁</h2>
+      <img src="page03.jpg" width="1264" height="1696" alt="第 3 頁" loading="lazy">
+      <div class="nav"><button type="button" data-go="2">上一頁</button><button type="button" data-go="4">下一頁</button></div>
+    </section>
+    <section class="page" id="p4" data-page="4">
+      <h2 class="page-label">第 4 頁</h2>
+      <img src="page04.jpg" width="1264" height="1696" alt="第 4 頁" loading="lazy">
+      <div class="nav"><button type="button" data-go="3">上一頁</button><button type="button" data-go="5">下一頁</button></div>
+    </section>
+    <section class="page" id="p5" data-page="5">
+      <h2 class="page-label">第 5 頁</h2>
+      <img src="page05.jpg" width="1264" height="1696" alt="第 5 頁" loading="lazy">
+      <div class="nav"><button type="button" data-go="4">上一頁</button><button type="button" data-go="6">下一頁</button></div>
+    </section>
+    <section class="page" id="p6" data-page="6">
+      <h2 class="page-label">第 6 頁</h2>
+      <img src="page06.jpg" width="1264" height="1696" alt="第 6 頁" loading="lazy">
+      <div class="nav"><button type="button" data-go="5">上一頁</button><button type="button" data-go="7">下一頁</button></div>
+    </section>
+    <section class="page" id="p7" data-page="7">
+      <h2 class="page-label">第 7 頁</h2>
+      <img src="page07.jpg" width="1264" height="1696" alt="第 7 頁" loading="lazy">
+      <div class="nav"><button type="button" data-go="6">上一頁</button><button type="button" data-go="8">下一頁</button></div>
+    </section>
+    <section class="page" id="p8" data-page="8">
+      <h2 class="page-label">第 8 頁</h2>
+      <img src="page08.jpg" width="1264" height="1696" alt="第 8 頁" loading="lazy">
+      <div class="nav"><button type="button" data-go="7">上一頁</button><button type="button" data-go="9">下一頁</button></div>
+    </section>
+    <section class="page" id="p9" data-page="9">
+      <h2 class="page-label">第 9 頁</h2>
+      <img src="page09.jpg" width="1264" height="1696" alt="第 9 頁" loading="lazy">
+      <div class="nav"><button type="button" data-go="8">上一頁</button><button type="button" data-go="10">下一頁</button></div>
+    </section>
+    <section class="page" id="p10" data-page="10">
+      <h2 class="page-label">第 10 頁</h2>
+      <img src="page10.jpg" width="1264" height="1696" alt="第 10 頁" loading="lazy">
+      <div class="nav"><button type="button" data-go="9">上一頁</button><button type="button" data-go="11" disabled>下一頁</button></div>
+    </section>
+    <p class="ending">— 完 —</p>
+  </main>
+</div>
+
+<div class="pager-bar" role="navigation" aria-label="翻頁">
+  <button type="button" id="pg-prev">上一頁</button>
+  <span class="pager-count" id="pg-count" aria-live="polite">1 / 10</span>
+  <button type="button" id="pg-next">下一頁</button>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  root.classList.add('js');
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  var N=pages.length, cur=1, mode='scroll';
+  var KEY='dragon-hero-comic';
+  var btnScroll=document.getElementById('btn-scroll');
+  var btnPager=document.getElementById('btn-pager');
+  var pgPrev=document.getElementById('pg-prev');
+  var pgNext=document.getElementById('pg-next');
+  var pgCount=document.getElementById('pg-count');
+
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify({mode:mode,page:cur})); }catch(e){} }
+  function load(){ try{ var v=JSON.parse(localStorage.getItem(KEY)||'null'); if(v&&v.page>=1&&v.page<=N){return v;} }catch(e){} return null; }
+
+  function scrollToPage(n){
+    var el=pages[n-1];
+    if(!el) return;
+    var y=el.getBoundingClientRect().top+window.pageYOffset-8;
+    window.scrollTo({top:y,behavior:'smooth'});
+  }
+  function renderPager(){
+    pages.forEach(function(p,i){ p.classList.toggle('current', i+1===cur); });
+    pgCount.textContent=cur+' / '+N;
+    pgPrev.disabled=(cur===1);
+    pgNext.disabled=(cur===N);
+    var img=pages[cur-1].querySelector('img'); if(img) img.loading='eager';
+  }
+  function setMode(m, scroll){
+    mode=m;
+    document.body.classList.toggle('pager', m==='pager');
+    btnScroll.setAttribute('aria-pressed', m==='scroll'?'true':'false');
+    btnPager.setAttribute('aria-pressed', m==='pager'?'true':'false');
+    if(m==='pager'){ renderPager(); window.scrollTo(0,0); fitPager(); }
+    else if(scroll){ setTimeout(function(){ var el=pages[cur-1]; window.scrollTo(0, el.getBoundingClientRect().top+window.pageYOffset-8); },0); }
+    save();
+  }
+  function go(n, smooth){
+    if(n<1||n>N) return;
+    cur=n;
+    if(mode==='pager'){ renderPager(); window.scrollTo({top:0,behavior:smooth?'smooth':'auto'}); fitPager(); }
+    else { scrollToPage(n); }
+    save();
+  }
+
+
+  // 一頁一頁看：把圖縮到剛好放得進畫面，不用往下滑
+  function fitPager(){
+    pages.forEach(function(p){ var i=p.querySelector('img'); if(i){ i.style.maxHeight=''; i.style.width=''; } });
+    if(mode!=='pager') return;
+    var sec=pages[cur-1], img=sec.querySelector('img');
+    var bar=document.querySelector('.pager-bar').getBoundingClientRect().height;
+    var top=img.getBoundingClientRect().top+window.pageYOffset;
+    var avail=window.innerHeight-bar-top-14;
+    var natural=img.getBoundingClientRect().width*1696/1264;
+    if(avail>200 && natural>avail){ img.style.maxHeight=avail+'px'; img.style.width='auto'; }
+    else { img.style.width=''; img.style.maxHeight=''; }
+  }
+  window.addEventListener('resize', fitPager);
+  window.addEventListener('orientationchange', function(){ setTimeout(fitPager,300); });
+
+  // 捲動模式下記錄目前看到哪一頁
+  var ticking=false;
+  window.addEventListener('scroll', function(){
+    if(mode!=='scroll'||ticking) return;
+    ticking=true;
+    setTimeout(function(){
+      ticking=false;
+      var best=1, bd=Infinity;
+      pages.forEach(function(p,i){ var d=Math.abs(p.getBoundingClientRect().top-20); if(d<bd){bd=d;best=i+1;} });
+      if(best!==cur){ cur=best; save(); }
+    },200);
+  },{passive:true});
+
+  document.addEventListener('click', function(e){
+    var b=e.target.closest('button[data-go]');
+    if(b){ var n=parseInt(b.getAttribute('data-go'),10); if(n>=1&&n<=N) go(n,true); }
+  });
+  btnScroll.addEventListener('click', function(){ if(mode!=='scroll') setMode('scroll', true); });
+  btnPager.addEventListener('click', function(){ if(mode!=='pager') setMode('pager', true); });
+  pgPrev.addEventListener('click', function(){ go(cur-1,false); });
+  pgNext.addEventListener('click', function(){ go(cur+1,false); });
+  document.addEventListener('keydown', function(e){
+    if(mode!=='pager') return;
+    if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key==='PageDown'){ e.preventDefault(); go(cur+1,false); }
+    if(e.key==='ArrowLeft'||e.key==='ArrowUp'||e.key==='PageUp'){ e.preventDefault(); go(cur-1,false); }
+  });
+
+  var saved=load();
+  if(saved){ cur=saved.page; if(saved.mode==='pager') setMode('pager',false); }
+})();
+</script>
+</body>
+</html>
