@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>譯文：如何用第一性原理思考解決任何問題｜BookNote</title>
+<meta name="description" content="BookNote（@BookNoteApp）在 X 上的 8 張圖解「第一性原理思考」的非官方繁體中文翻譯。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:22px;line-height:1.8;color:#1B2430;background:#F6F2EA;overflow-x:hidden;border-top:3px solid #1B2430;overflow-wrap:break-word;line-break:strict}
+main{max-width:720px;margin:0 auto;padding:48px 20px 96px}
+header{text-align:center;padding:12px 0 8px}
+.kicker{font-family:"Noto Serif TC","Noto Sans TC",serif;font-size:18px;letter-spacing:.18em;color:#8A7044;font-weight:500;margin:0 0 22px}
+.rule{width:56px;height:1px;border:0;background:#B89B6A;margin:0 auto 28px}
+h1{font-family:"Noto Serif TC","Noto Sans TC",serif;font-size:30px;font-weight:600;line-height:1.45;margin:0 0 18px;color:#1B2430;line-break:auto}
+.author .name{font-family:"Noto Serif TC","Noto Sans TC",serif;font-weight:600;font-size:21px;line-height:1.45}
+.when{font-size:18px;color:#5C6570;margin:8px 0 6px}
+a{color:#1B2430;text-decoration-color:#B89B6A;text-decoration-thickness:1px;text-underline-offset:4px;overflow-wrap:anywhere}
+.author a,.orig,footer a{display:inline-flex;min-height:44px;align-items:center}
+.orig{justify-content:center;margin:4px auto 8px;border-bottom:1px solid #B89B6A;color:#1B2430;text-decoration:none;font-size:18px;font-weight:500}
+.disclaimer{font-size:18px;line-height:1.7;color:#5C6570;margin:36px 0 0;padding:18px 0;border-top:1px solid #D6C8AE;border-bottom:1px solid #D6C8AE;text-align:center}
+p{margin:0 0 1.2em}
+h2{font-family:"Noto Serif TC","Noto Sans TC",serif;font-size:28px;font-weight:600;line-height:1.45;margin:1.2em 0 .7em;color:#1B2430}
+h3{font-family:"Noto Serif TC","Noto Sans TC",serif;font-size:26px;font-weight:600;line-height:1.45;margin:1.6em 0 .55em;color:#1B2430}
+.post{font-family:"Noto Serif TC","Noto Sans TC",serif;font-size:26px;line-height:1.65;margin:0 0 .4em;padding:4px 0 4px 18px;border-left:2px solid #B89B6A}
+.secno{display:block;font-family:"Noto Serif TC",serif;font-size:18px;letter-spacing:.18em;color:#8A7044;font-weight:500;margin-bottom:.2em}
+.note{font-size:18px;line-height:1.7;color:#5C6570}
+ol.steps{list-style:none;padding:0;margin:0 0 1.3em;counter-reset:st}
+ol.steps li{counter-increment:st;position:relative;padding-left:2em;margin:0 0 .6em}
+ol.steps li::before{content:counter(st);position:absolute;left:0;top:.1em;font-family:"Noto Serif TC",serif;color:#8A7044;font-weight:600}
+.rulebox{margin:1.4em 0 1.6em;padding:.2em 0 .2em 1em;border-left:3px solid #B89B6A}
+.rulebox .rl{font-family:"Noto Serif TC",serif;font-size:18px;letter-spacing:.18em;color:#8A7044;margin:0 0 .2em}
+.rulebox p:last-child{margin:0}
+.qs p{margin:0 0 1em}
+figure{margin:1.2em 0 1.8em;padding:0}
+figure img{display:block;max-width:100%;height:auto;margin:0 auto}
+figure.dia img{width:auto;border:1px solid #E3D9C6;background:#FBF9F5;padding:6px}
+figcaption{font-size:18px;line-height:1.7;color:#4A5360;text-align:left;margin:.7em 0 0;padding:.5em 0 0;border-top:1px solid #E3D9C6}
+figcaption b{font-weight:600;color:#1B2430}
+.page{margin:2.6em 0 0;padding-top:1.6em;border-top:1px solid #D6C8AE}
+.page .label{font-family:"Noto Serif TC",serif;font-size:20px;color:#8A7044;letter-spacing:.1em;margin:0 0 .8em}
+details.origpage{margin:0 0 1.6em;border-top:0}
+details.origpage img{display:block;width:100%;height:auto;border:1px solid #D6C8AE;margin-top:.4em}
+details{margin:1.2em 0 0;padding:0;border-top:1px solid #E3D9C6}
+summary{font-family:"Noto Serif TC","Noto Sans TC",serif;font-size:19px;line-height:1.55;cursor:pointer;padding:14px 0 14px 1.6em;text-indent:-1.6em;min-height:44px;list-style:none;color:#3A4452}
+summary::-webkit-details-marker{display:none}
+summary::marker{content:""}
+summary::before{content:"＋ ";color:#B89B6A;font-weight:600}
+details[open] summary::before{content:"－ "}
+details p,details li,details figcaption{font-size:19px;color:#3A4452}
+.rh{font-size:18px;color:#5C6570;letter-spacing:.06em;margin:0 0 1em}
+footer{text-align:center;font-size:18px;color:#5C6570;margin-top:24px}
+footer hr{width:56px;height:1px;border:0;background:#B89B6A;margin:40px auto 24px}
+@media (min-width:800px){h1{font-size:36px}main{padding:56px 28px 110px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p class="kicker">X 貼文譯文</p>
+  <hr class="rule">
+  <h1>如何用第一性原理思考<br>解決任何問題</h1>
+  <div class="author">
+    <div class="name"><a href="https://x.com/BookNoteApp" target="_blank" rel="noopener">BookNote（@BookNoteApp）</a></div>
+  </div>
+  <p class="when">2026/12/15 21:30（台北時間）</p>
+  <a class="orig" href="https://x.com/BookNoteApp/status/2132830542512943392" target="_blank" rel="noopener">看原文貼文（X）</a>
+</header>
+
+<p class="disclaimer">內容為原作者觀點，未經查證。本頁為非官方翻譯，不加譯者意見。</p>
+
+<section>
+  <h2>貼文內容</h2>
+  <p class="post">如何用第一性原理思考解決任何問題：</p>
+  <details><summary>看原文</summary><p>How to use First Principles Thinking to solve any problem:</p></details>
+  <p class="note" style="margin-top:1.2em">貼文附了 8 張圖，是一篇分成 17 節的圖解文章。以下依序處理每一頁：先放原圖（可展開），接著是該頁的中文翻譯，原圖裡的 17 張插圖都從原圖裁出來，放在中文內容對應的位置，圖中的英文字在圖下方附上中文。每一頁最後都可以點「看原文」對照英文。</p>
+</section>
+
+<section class="page" id="page1">
+<p class="label">第 1 頁／共 8 頁</p>
+<details class="origpage"><summary>看原圖（第 1 頁）</summary><a href="img/page1.jpg"><img src="img/page1.jpg" width="2000" height="2500" alt="原圖第 1 頁"></a><p class="note">點圖可看原尺寸。原圖是雙欄排版，以下中文依「先左欄、後右欄」的順序翻譯。</p></details>
+<p class="rh">原圖頁首：HOW TO USE FIRST PRINCIPLES THINKING TO SOLVE ANY PROBLEM（如何用第一性原理思考解決任何問題）</p>
+<h2>如何用第一性原理思考<br>解決任何問題</h2>
+<p>大多數人解決問題都是靠模仿。他們看看別人怎麼處理同樣的問題，然後照著做差不多的事。對大多數日常問題來說，這樣做很好用，也省下很多時間。</p>
+<p>但遇到困難、新出現或卡住的問題時，這招就不靈了。你照抄別人的答案時，也會一併抄下那個答案背後的每一個假設，包括錯的假設。第一性原理思考，是一種習慣：把問題拆解到少數幾個你知道是真的事情，再從那裡往上建立你的答案。</p>
+<h3><span class="secno">第 01 節</span>模仿 vs. 推理</h3>
+<p>做決定有兩種方式。第一種是模仿：別人做過的，你也照做，因為看起來對他們有效。這叫做<strong>類比推理</strong>。第二種是從你自己處境的事實出發，再從這些事實推出答案。這就是<strong>第一性原理</strong>推理。</p>
+<figure class="dia"><img src="img/fig01.png" alt="圖：從問題到答案的兩條路"><figcaption><b>圖中文字：</b>問題　／　模仿（上面的虛線，直接從問題到答案）　／　答案　／　推理（下面的弧線）　／　事實（最底層）</figcaption></figure>
+<p>想像有個人選科系，是因為他的父母和哥哥都當了會計師。這個選擇感覺很安全，因為對家裡的人有效。但沒有人檢查過，這個選擇適不適合這個人、他擅長什麼、喜歡什麼。這個選擇是模仿來的，不是推理出來的。模仿很快，而且通常沒問題。麻煩的是，模仿會把背後的理由藏起來，所以當那些理由不再適用於你時，你也看不出來。</p>
+<div class="rulebox"><p class="rl">原則</p><p>當你發現自己做某件事只是因為別人也這麼做，先停下來，檢查他們的理由是不是也適用於你。</p></div>
+<details><summary>看原文</summary>
+<p>HOW TO USE FIRST PRINCIPLES THINKING TO SOLVE ANY PROBLEM</p>
+<p><strong>How to Use First Principles Thinking to Solve Any Problem</strong></p>
+<p>Most people solve problems by copying. They look at how others have handled the same problem and do roughly the same thing. For most everyday problems this works well, and it saves a lot of time.</p>
+<p>It stops working when a problem is hard, new or stuck. When you copy someone's answer, you also copy every assumption that went into it, including the wrong ones. First principles thinking is the habit of breaking a problem down to the few things you know are true, and building your answer up from there instead.</p>
+<p><strong>SECTION 01　Copying vs. Reasoning</strong></p>
+<p>There are two ways to reach a decision. The first is to copy: you do what others have done, because it seems to have worked for them. This is called reasoning by <strong>analogy</strong>. The second is to start from the facts of your own situation and work out an answer from those. This is reasoning from <strong>first principles</strong>.</p>
+<p>[Diagram: Problem → (Copying) → Answer; Reasoning; Facts]</p>
+<p>Picture someone choosing what to study because their parents and their older brother all became accountants. The choice feels safe, because it worked for the family. But nobody has checked whether it fits this person, what they are good at, or what they enjoy. The choice was copied, not reasoned. Copying is fast and usually fine. The trouble is that it hides the reasons, so you cannot tell when they no longer apply to you.</p>
+<p><strong>RULE.</strong> <em>When you notice you are doing something because others do it, stop and check whether their reasons are also true for you.</em></p>
+</details>
+</section>
+<section class="page" id="page2">
+<p class="label">第 2 頁／共 8 頁</p>
+<details class="origpage"><summary>看原圖（第 2 頁）</summary><a href="img/page2.jpg"><img src="img/page2.jpg" width="2000" height="2500" alt="原圖第 2 頁"></a><p class="note">點圖可看原尺寸。原圖是雙欄排版，以下中文依「先左欄、後右欄」的順序翻譯。</p></details>
+<p class="rh">原圖頁首：HOW TO USE FIRST PRINCIPLES THINKING TO SOLVE ANY PROBLEM（如何用第一性原理思考解決任何問題）　　頁碼 2</p>
+<h3><span class="secno">第 02 節</span>什麼是第一性原理</h3>
+<p>第一性原理是一個無法再往下拆解的事實。它不依賴任何人的意見，也不依賴事情通常是怎麼做的。兩千多年前，亞里斯多德把它描述為：某件事之所以能被認識，最根本的基礎。</p>
+<figure class="dia"><img src="img/fig02.png" alt="圖：金字塔，底層是第一性原理，上面是信念"><figcaption><b>圖中文字：</b>信念（上面幾層）　／　第一性原理（最底層）</figcaption></figure>
+<p>你抱持的每一個信念，都建立在它底下的其他信念上。如果你一直追問每一個信念是建立在什麼之上，最後會碰到一個你無法再質疑的東西，因為它就是真的。那些就是你的第一性原理。在它們上面的一切都可以改變，就算長久以來一直都是這樣做也一樣。</p>
+<div class="rulebox"><p class="rl">原則</p><p>把你對一個問題的所有看法都當成可以質疑的，只有最底層的事實除外。</p></div>
+<h3><span class="secno">第 03 節</span>事實 vs. 假設</h3>
+<p>人們對一個問題「知道」的事情，大多不是事實，而是<strong>假設</strong>：沒有查證過就相信的事。從自己的角度來看，假設感覺起來和事實一模一樣，所以才這麼難發現。</p>
+<figure class="dia"><img src="img/fig03.png" alt="圖：兩欄，左欄「事實」一條線，右欄「假設」四條線"><figcaption><b>圖中文字：</b>事實　／　假設</figcaption></figure>
+<p>想像有個人說自己數學很差。當他回頭找這個想法是從哪裡來的，他發現是十二歲時有一次考試不及格，還有一位老師對他嘆了口氣。從那之後，再也沒有人測試過這件事。事實是，他小時候有一次考試不及格。「數學很差」是建立在這個事實之上的假設，而這個假設從那時起悄悄替他決定了很多事，從他選了哪些科目，到他從來沒去應徵的工作。</p>
+<div class="rulebox"><p class="rl">原則</p><p>把你對這個問題的所有看法都寫下來。在每個看法旁邊寫上「事實」或「假設」。只有你自己查證過的，才算事實。</p></div>
+<h3><span class="secno">第 04 節</span>一直問為什麼，直到問到底</h3>
+<p>要挖到問題底下，最快的方法是問它為什麼會發生，再針對答案繼續問為什麼，一直問下去。豐田把這個方法定為工廠裡的標準做法，稱為<strong>五個為什麼</strong>，因為大約問五輪，通常就足以找到真正的原因。</p>
+<details><summary>看原文</summary>
+<p>HOW TO USE FIRST PRINCIPLES THINKING TO SOLVE ANY PROBLEM　　2</p>
+<p><strong>SECTION 02　What a First Principle Is</strong></p>
+<p>A first principle is a fact that cannot be broken down any further. It does not depend on anyone's opinion or on how things are usually done. More than two thousand years ago, Aristotle described it as the first basis from which something can be known.</p>
+<p>[Diagram: Beliefs / First principles]</p>
+<p>Every belief you hold rests on other beliefs underneath it. If you keep asking what each one rests on, you eventually reach something you cannot question any further, because it is simply true. Those are your first principles. Everything above them is open to change, even if it has been done the same way for a long time.</p>
+<p><strong>RULE.</strong> <em>Treat everything you believe about a problem as open to question, except the facts at the very bottom.</em></p>
+<p><strong>SECTION 03　Facts vs. Assumptions</strong></p>
+<p>Most of what people "know" about a problem is not fact. It is <strong>assumption</strong>: something they believe without having checked it. From the inside, assumptions feel exactly like facts, which is why they are so hard to spot.</p>
+<p>[Diagram: Facts / Assumptions]</p>
+<p>Picture someone who says they are bad at maths. When they look for where that belief came from, they find one failed test at the age of twelve and a teacher who sighed at them. Nothing since then has tested it. The fact is that they failed one test as a child. Being bad at maths is an assumption built on top of that fact, and it has quietly decided a lot for them since, from the subjects they chose to the jobs they never applied for.</p>
+<p><strong>RULE.</strong> <em>Write down everything you believe about the problem. Next to each belief, write "fact" or "assumption". Only count something as a fact if you have checked it yourself.</em></p>
+<p><strong>SECTION 04　Ask Why Until You Hit the Bottom</strong></p>
+<p>The quickest way to dig under a problem is to ask why it happens, then ask why again about the answer, and keep going. Toyota made this a standard method in its factories and called it the <strong>Five Whys</strong>, because about five rounds is usually enough to reach the real cause.</p>
+</details>
+</section>
+<section class="page" id="page3">
+<p class="label">第 3 頁／共 8 頁</p>
+<details class="origpage"><summary>看原圖（第 3 頁）</summary><a href="img/page3.jpg"><img src="img/page3.jpg" width="2000" height="2500" alt="原圖第 3 頁"></a><p class="note">點圖可看原尺寸。原圖是雙欄排版，以下中文依「先左欄、後右欄」的順序翻譯。</p></details>
+<p class="rh">原圖頁首：HOW TO USE FIRST PRINCIPLES THINKING TO SOLVE ANY PROBLEM（如何用第一性原理思考解決任何問題）　　頁碼 3</p>
+<figure class="dia"><img src="img/fig04.png" alt="圖：上班遲到的為什麼鏈"><figcaption><b>圖中文字：</b>上班遲到　→（為什麼？）→　太晚出門　→（為什麼？）→　找鑰匙　→（為什麼？）→　鑰匙沒有固定的地方</figcaption></figure>
+<p>想像有個人幾乎每天上班都遲到。他為什麼遲到？因為他比原本計畫的時間晚了十分鐘才出門。他為什麼晚出門？因為那十分鐘他都在找鑰匙、錢包和工作證。他為什麼得找？因為這些東西每天晚上都被隨手放在不同的地方。真正的原因不是起晚了，也不是這個人做事沒條理，而是鑰匙沒有固定的地方；在大門旁放一個碗就能解決。</p>
+<div class="rulebox"><p class="rl">原則</p><p>當一個問題一直重複發生，先問它為什麼發生，再針對你的答案問為什麼。等到找到一個你能直接改變的東西，就停下來。</p></div>
+<h3><span class="secno">第 05 節</span>把它拆成幾個部分</h3>
+<p>一個大問題，很難把它當成一整件事來思考。拆成幾個部分之後，通常會發現它其實是好幾個比較小的問題，其中有些比整個問題看起來容易得多。</p>
+<p>2000 年代初期，Elon Musk 想送一枚火箭到火星，結果發現買一枚火箭要花好幾千萬美元。</p>
+<figure class="dia"><img src="img/fig05.png" alt="圖：火箭與材料標示"><figcaption><b>圖中文字：</b>鈦　／　鋁　／　碳纖維　／　銅　／　燃料　／　材料：約占價格的 2%</figcaption></figure>
+<p>他沒有接受這個價格，而是問：火箭到底是用什麼做的？答案是鋁、鈦、銅、碳纖維和燃料。接著他問，這些材料在公開市場上要多少錢。答案大約是一枚成品火箭售價的 2%。剩下的價格，來自火箭一直以來被製造和販售的方式，而不是來自火箭本身的材料。</p>
+<div class="rulebox"><p class="rl">原則</p><p>把問題拆成幾個部分，分開看每一部分。成本最高的那一部分，往往不是你原本以為的那一個。</p></div>
+<h3><span class="secno">第 06 節</span>找到真正的目標</h3>
+<p>人們常常把「自己想要什麼」和「自己以為會用什麼方法得到它」混在一起。一旦兩者混在一起，他們就只會去找和第一個想法很像的解決方法。</p>
+<p>行銷界有一句老話：人們要的不是電鑽，而是牆上的一個洞。電鑽只是得到那個洞的其中一種方法。一個以為自己想要電鑽的人，會花一整個下午比較各種電鑽。一個知道自己想要一個洞的人，</p>
+<p class="note">（句子接到第 4 頁）</p>
+<details><summary>看原文</summary>
+<p>HOW TO USE FIRST PRINCIPLES THINKING TO SOLVE ANY PROBLEM　　3</p>
+<p>[Diagram: Late for work → why? → Leaves the house late → why? → Looks for the keys → why? → Keys have no fixed place]</p>
+<p>Picture someone who is late for work almost every morning. Why are they late? Because they leave the house ten minutes after they planned to. Why do they leave late? Because they spend those ten minutes looking for their keys, wallet and work badge. Why do they have to look? Because those things get put down in a different place every evening. The real cause is not waking up late or being a disorganised person. It is that the keys have no fixed place, and a bowl by the front door fixes it.</p>
+<p><strong>RULE.</strong> <em>When a problem keeps happening, ask why it happened, then ask why about your answer. Stop when you reach something you can change directly.</em></p>
+<p><strong>SECTION 05　Break It Into Parts</strong></p>
+<p>A big problem is hard to think about as one thing. Broken into its parts, it usually turns out to be several smaller problems, and some of them are much easier than the whole looked.</p>
+<p>In the early 2000s, Elon Musk wanted to send a rocket to Mars and found that buying one would cost tens of millions of dollars.</p>
+<p>[Diagram: Titanium / Aluminium / Carbon fibre / Copper / Fuel; Materials: about 2% of the price]</p>
+<p>Instead of accepting that price, he asked what a rocket is actually made of: aluminium, titanium, copper, carbon fibre and fuel. Then he asked what those materials cost on the open market. The answer was about 2 percent of what a finished rocket sold for. The rest of the price came from the way rockets had always been built and sold, not from what they were made of.</p>
+<p><strong>RULE.</strong> <em>Split the problem into its parts and look at each one separately. The part that costs the most is often not the part you expected.</em></p>
+<p><strong>SECTION 06　Find the Real Goal</strong></p>
+<p>People often confuse what they want with the way they assumed they would get it. Once the two are mixed up, they only look for solutions that look like their first idea.</p>
+<p>There is an old saying in marketing: people do not want a drill, they want a hole in the wall. The drill is only one way to get the hole. A person who thinks they want a drill will spend an afternoon comparing drills. A person who knows they want a hole</p>
+</details>
+</section>
+<section class="page" id="page4">
+<p class="label">第 4 頁／共 8 頁</p>
+<details class="origpage"><summary>看原圖（第 4 頁）</summary><a href="img/page4.jpg"><img src="img/page4.jpg" width="2000" height="2500" alt="原圖第 4 頁"></a><p class="note">點圖可看原尺寸。原圖是雙欄排版，以下中文依「先左欄、後右欄」的順序翻譯。</p></details>
+<p class="rh">原圖頁首：HOW TO USE FIRST PRINCIPLES THINKING TO SOLVE ANY PROBLEM（如何用第一性原理思考解決任何問題）　　頁碼 4</p>
+<figure class="dia"><img src="img/fig06.png" alt="圖：牆上一塊板子，中間有個洞，三條線分別指向電鑽、掛鉤、鄰居"><figcaption><b>圖中文字：</b>電鑽　／　掛鉤　／　鄰居　／　那個洞</figcaption></figure>
+<p>（接第 3 頁）可能改用黏貼式掛鉤，或跟鄰居借電鑽。問自己真正想達成的是什麼，就能打開那些被你第一個想法藏起來的答案。</p>
+<div class="rulebox"><p class="rl">原則</p><p>在找解決方法之前，先寫下你真正想達成的是什麼，而且寫的時候不要提到任何解決方法。</p></div>
+<h3><span class="secno">第 07 節</span>真正的限制 vs. 沿襲下來的限制</h3>
+<p>有些限制來自事實，你只能想辦法繞過它們。另一些限制來自習慣：很久以前有人因為某個理由定下它，那個理由已經不存在了，但後來的每個人都沒問就照著做。</p>
+<figure class="dia"><img src="img/fig07.png" alt="圖：火腿兩端被切掉，放在烤盤上"><figcaption><b>圖中文字：</b>切　／　切　／　火腿　／　祖母的小烤盤</figcaption></figure>
+<p>有個老故事：一位女士每次烤火腿之前，都會把火腿的兩端切掉。女兒問她為什麼，她說她媽媽一直都是這樣做的。於是她們去問祖母，祖母笑了。原來她的烤盤太小，放不下一整條火腿，所以她把兩端切掉，火腿才放得進去。三代人都一直遵守一條為了一個小烤盤而定的規則。</p>
+<div class="rulebox"><p class="rl">原則</p><p>當有人告訴你「這件事本來就是這樣做的」，問問是誰最先這樣決定的，又是為什麼。如果那個理由已經不適用了，這條規則也就不適用了。</p></div>
+<h3><span class="secno">第 08 節</span>拿它和最低限度比較</h3>
+<p>有一個好用的檢驗方法：如果你從零開始，某件事最簡單、最便宜或最快的版本會是什麼樣子？這個最低限度和你現在的做法之間的差距，就顯示出現在的做法有多少是習慣，而不是必要。</p>
+<figure class="dia"><img src="img/fig08.png" alt="圖：兩條橫條比較，「現在」很長，「最低限度」很短"><figcaption><b>圖中文字：</b>現在　／　沒人看的頁面　／　最低限度　／　20 分鐘</figcaption></figure>
+<p>想像有個人每個星期五下午都在寫一份十頁的週報。當他問這份報告是做什麼用的，他發現主管只用了其中三個數字來規劃下一週。最低限度的版本就是那三個數字，</p>
+<p class="note">（句子接到第 5 頁）</p>
+<details><summary>看原文</summary>
+<p>HOW TO USE FIRST PRINCIPLES THINKING TO SOLVE ANY PROBLEM　　4</p>
+<p>[Diagram: A drill / A hook / A neighbour → The hole]</p>
+<p>person who knows they want a hole might use an adhesive hook instead, or borrow a drill from a neighbour. Asking what you are really trying to achieve opens up answers that your first idea had hidden.</p>
+<p><strong>RULE.</strong> <em>Before you look for solutions, write down what you are really trying to achieve, in a way that does not mention any solution.</em></p>
+<p><strong>SECTION 07　Real Limits vs. Inherited Limits</strong></p>
+<p>Some limits come from facts, and you have to work around them. Others come from habit: someone set them up long ago, for a reason that no longer exists, and everyone since has followed them without asking.</p>
+<p>[Diagram: Cut / Cut / Ham / Grandmother's small pan]</p>
+<p>There is an old story about a woman who always cut both ends off a ham before putting it in the oven. When her daughter asked why, she said it was how her own mother had always done it. So they asked the grandmother, who laughed. Her oven pan had been too small for a whole ham, so she had cut the ends off to make it fit. Three generations had followed a rule made for one small pan.</p>
+<p><strong>RULE.</strong> <em>When someone tells you "that is just how it is done", ask who first decided it and why. If the reason no longer applies, neither does the rule.</em></p>
+<p><strong>SECTION 08　Compare It to the Minimum</strong></p>
+<p>A useful test is to ask what the simplest, cheapest or fastest possible version of something would be if you started from nothing. The gap between that minimum and what you are doing now shows how much of the current way is habit rather than need.</p>
+<p>[Diagram: Now / Pages nobody reads; Minimum / 20 minutes]</p>
+<p>Picture someone who spends every Friday afternoon writing a ten-page weekly report. When they ask what the report is for, they learn that their manager uses three numbers from it to plan the next week. The minimum version is those three numbers,</p>
+</details>
+</section>
+<section class="page" id="page5">
+<p class="label">第 5 頁／共 8 頁</p>
+<details class="origpage"><summary>看原圖（第 5 頁）</summary><a href="img/page5.jpg"><img src="img/page5.jpg" width="2000" height="2500" alt="原圖第 5 頁"></a><p class="note">點圖可看原尺寸。原圖是雙欄排版，以下中文依「先左欄、後右欄」的順序翻譯。</p></details>
+<p class="rh">原圖頁首：HOW TO USE FIRST PRINCIPLES THINKING TO SOLVE ANY PROBLEM（如何用第一性原理思考解決任何問題）　　頁碼 5</p>
+<p>（接第 4 頁）整理起來只要二十分鐘。另外三個小時，都花在沒人看的頁面上。</p>
+<div class="rulebox"><p class="rl">原則</p><p>對於任何花掉你大量時間或金錢的事情，先算出仍然能完成任務的最小版本。然後問自己，為什麼你做的比這更多。</p></div>
+<h3><span class="secno">第 09 節</span>從基礎重新打造</h3>
+<p>拆解問題只完成了一半的工作。另一半是把事實用新的方式重新組合起來，而不是模仿以前的做法。</p>
+<figure class="dia"><img src="img/fig09.png" alt="圖：散落的方塊，箭頭指向重新排列好的方塊"><figcaption><b>圖中文字：</b>事實　→　新的答案</figcaption></figure>
+<p>發現火箭材料這麼便宜之後，Musk 並沒有想辦法更便宜地買到火箭。他成立了一家公司 SpaceX，自己買原料，而且大部分零件都自己做。接下來幾年，SpaceX 學會讓火箭降落並再次飛行，這是老牌火箭製造商從來沒做到的；它的發射費用也降到只剩其他公司收費的一小部分。材料一直都很便宜。改變的是，有人從這些材料出發來打造，而不是沿用過去製造火箭的老方法。</p>
+<div class="rulebox"><p class="rl">原則</p><p>掌握事實之後，只根據這些事實來設計你的答案。等答案完成之後，再拿它和別人的做法比較。</p></div>
+<h3><span class="secno">第 10 節</span>用簡單的話說清楚</h3>
+<p>如果你沒辦法用簡單的話解釋一件事，你大概還沒把它拆得夠徹底。艱深的字和專業術語，常常正好遮住你理解停下來的地方。</p>
+<figure class="dia"><img src="img/fig10.png" alt="圖：兩條路線，上面彎彎曲曲，下面是直線"><figcaption><b>圖中文字：</b>艱深的字　→　迷路　　／　　簡單的話　→　懂了</figcaption></figure>
+<p>物理學家 Richard Feynman 曾經被請去為大一學生準備一堂課，講物理裡一個很難的重點。過了幾天，他回來說他做不到。他沒辦法把它講到學生聽得懂的程度，他說這表示其實還沒有人真正理解它。對 Feynman 來說，能不能把一件事講得簡單，就是檢驗它是否真的被理解的標準。</p>
+<div class="rulebox"><p class="rl">原則</p><p>把問題大聲解釋給一個對這件事一無所知的人聽。只要你卡住，或想用一個很炫的詞，你就找到了一個自己還不懂的地方。</p></div>
+<details><summary>看原文</summary>
+<p>HOW TO USE FIRST PRINCIPLES THINKING TO SOLVE ANY PROBLEM　　5</p>
+<p>version is those three numbers, which take twenty minutes to put together. The other three hours go into pages that nobody reads.</p>
+<p><strong>RULE.</strong> <em>For anything that takes a lot of your time or money, work out the smallest version that would still do the job. Then ask why you are doing more than that.</em></p>
+<p><strong>SECTION 09　Rebuild From the Ground Up</strong></p>
+<p>Breaking a problem down is only half the work. The second half is putting the facts back together in a new way, without copying how it was done before.</p>
+<p>[Diagram: Facts → A new answer]</p>
+<p>After finding that rocket materials cost so little, Musk did not try to buy rockets more cheaply. He started a company, SpaceX, that bought the raw materials and built most of the parts itself. Over the following years it learned to land its rockets and fly them again, which the older rocket makers had never done, and its launches came to cost a fraction of what others charged. The materials had been cheap all along. What changed was that someone built from them instead of from the old way of making rockets.</p>
+<p><strong>RULE.</strong> <em>Once you have the facts, design your answer from them alone. Compare it with how others do it only after it is finished.</em></p>
+<p><strong>SECTION 10　Explain It Simply</strong></p>
+<p>If you cannot explain something in plain words, you probably have not broken it down far enough. Hard words and jargon often cover the exact places where your understanding stops.</p>
+<p>[Diagram: Hard words → Lost; Plain words → Got it]</p>
+<p>The physicist Richard Feynman was once asked to prepare a lecture for first-year students on a difficult point in physics. After a few days he came back and said he could not do it. He could not bring it down to their level, and he said that meant nobody really understood it yet. For Feynman, being able to explain something simply was the test of whether it was truly understood.</p>
+<p><strong>RULE.</strong> <em>Explain the problem out loud to someone who knows nothing about it. Wherever you get stuck or reach for a fancy word, you have found something you do not yet understand.</em></p>
+</details>
+</section>
+<section class="page" id="page6">
+<p class="label">第 6 頁／共 8 頁</p>
+<details class="origpage"><summary>看原圖（第 6 頁）</summary><a href="img/page6.jpg"><img src="img/page6.jpg" width="2000" height="2500" alt="原圖第 6 頁"></a><p class="note">點圖可看原尺寸。原圖是雙欄排版，以下中文依「先左欄、後右欄」的順序翻譯。</p></details>
+<p class="rh">原圖頁首：HOW TO USE FIRST PRINCIPLES THINKING TO SOLVE ANY PROBLEM（如何用第一性原理思考解決任何問題）　　頁碼 6</p>
+<h3><span class="secno">第 11 節</span>先測試，再相信</h3>
+<p>從第一性原理建立起來的答案，只能和它底下的事實一樣可靠。如果其中一個「事實」其實是假設，那麼不管推理得多仔細，建立在上面的一切都可能是錯的。</p>
+<figure class="dia"><img src="img/fig11.png" alt="圖：計畫、小測試、投入、停止的流程"><figcaption><b>圖中文字：</b>計畫　→　小測試　→（成功）→　投入　　／　　小測試　→（失敗）→　停止</figcaption></figure>
+<p>想像有個人算出自己可以在家賣蛋糕維生。他的帳算得很仔細，但全都建立在一個想法上：附近的人願意花 30 美元買一個蛋糕。在辭掉工作之前，他可以先到週末市集賣幾次，直接測試這一點。如果沒人買，他損失的只是幾個週末，而不是他的收入。</p>
+<div class="rulebox"><p class="rl">原則</p><p>找出你的新計畫最依賴的那一個想法，在全力投入這個計畫之前，先用小而便宜的方式測試它。</p></div>
+<h3><span class="secno">第 12 節</span>什麼時候不該用</h3>
+<p>第一性原理思考又慢又累。每個決定都這樣做，就沒有時間做其他事了；對日常生活中的大多數事情來說，模仿有效的做法才是正確的選擇。要怎麼把蛋煮熟，根本不需要從頭推理。</p>
+<figure class="dia"><img src="img/fig12.png" alt="圖：天平，左邊輕、右邊重"><figcaption><b>圖中文字：</b>小：模仿　／　大：深挖</figcaption></figure>
+<p>有三種情況值得花這個力氣：當你卡住了，而平常的方法已經不管用；當一個決定影響很大而且難以挽回；以及當你身邊每個人都做同一件事，卻說不出為什麼。在這些情況下，花時間往下挖，會得到好幾倍的回報。</p>
+<div class="rulebox"><p class="rl">原則</p><p>小事、日常的決定就模仿別人。把第一性原理思考留給那些你卡住、或利害關係很大的問題。</p></div>
+<h3><span class="secno">第 13 節</span>實際案例：沒時間健身</h3>
+<p>Mark 想要健身，但他工時很長，說自己沒有時間。在他心裡，健身就是辦健身房會員、開車過去，每次練一個小時，一週四次。他排不進這些時間，所以什麼都沒做。</p>
+<p>拆開來看，他的計畫建立在三個假設上：他需要健身房、他需要一個小時、他需要練四次。底下的事實簡單得多。肌肉</p>
+<p class="note">（句子接到第 7 頁）</p>
+<details><summary>看原文</summary>
+<p>HOW TO USE FIRST PRINCIPLES THINKING TO SOLVE ANY PROBLEM　　6</p>
+<p><strong>SECTION 11　Test Before You Trust It</strong></p>
+<p>An answer built from first principles is only as good as the facts underneath it. If one of those "facts" turns out to be an assumption, everything built on it can be wrong, however careful the reasoning was.</p>
+<p>[Diagram: Plan → Small test → (works) → Commit; Small test → (fails) → Stop]</p>
+<p>Picture someone who works out that they could earn a living selling cakes from home. Their sums are careful, but they all rest on one belief: that people nearby will pay $30 for a cake. Before quitting their job, they can test exactly that by selling at a weekend market a few times. If nobody buys, they have lost a few weekends instead of their income.</p>
+<p><strong>RULE.</strong> <em>Find the one belief your new plan depends on most, and test it in a small, cheap way before you commit to the plan.</em></p>
+<p><strong>SECTION 12　When Not to Use It</strong></p>
+<p>First principles thinking is slow and tiring. Doing it for every decision would leave no time for anything else, and copying what works is the right choice for most of everyday life. There is no need to reason from the ground up about how to boil an egg.</p>
+<p>[Diagram: Small: copy / Big: dig]</p>
+<p>It is worth the effort in three situations: when you are stuck and the usual answers have stopped working, when a decision is large and hard to undo, and when everyone around you does the same thing without being able to say why. In those cases, the time spent digging pays back many times over.</p>
+<p><strong>RULE.</strong> <em>Copy for small, everyday decisions. Save first principles thinking for the problems where you are stuck or where a lot is at stake.</em></p>
+<p><strong>SECTION 13　Worked Case: No Time to Get Fit</strong></p>
+<p>Mark wants to get fit, but he works long hours and says he has no time. In his mind, getting fit means joining a gym, driving there, and training for an hour, four times a week. He cannot fit that in, so he does nothing at all.</p>
+<p>Broken down, his plan rests on three assumptions: that he needs a gym, that he needs an hour, and that he needs four sessions. The facts underneath are much simpler. Muscles</p>
+</details>
+</section>
+<section class="page" id="page7">
+<p class="label">第 7 頁／共 8 頁</p>
+<details class="origpage"><summary>看原圖（第 7 頁）</summary><a href="img/page7.jpg"><img src="img/page7.jpg" width="2000" height="2500" alt="原圖第 7 頁"></a><p class="note">點圖可看原尺寸。原圖是雙欄排版，以下中文依「先左欄、後右欄」的順序翻譯。</p></details>
+<p class="rh">原圖頁首：HOW TO USE FIRST PRINCIPLES THINKING TO SOLVE ANY PROBLEM（如何用第一性原理思考解決任何問題）　　頁碼 7</p>
+<figure class="dia"><img src="img/fig13.png" alt="圖：兩條長條比較，健身房計畫很長，重新打造的計畫很短"><figcaption><b>圖中文字：</b>健身房計畫　／　每週大約六小時　／　重新打造　／　一小時</figcaption></figure>
+<p>（接第 6 頁）在對抗慢慢增加的阻力時會變強壯；心臟在被迫努力運作一段時間後，也會變得更健康。這兩個事實都沒有提到健身房。</p>
+<p>從這些事實重新打造，Mark 的計畫變成在家運動二十分鐘，一週三次，用自己的體重，而且每次都比上一次難一點。這排得進他原本就有的時間。</p>
+<h3><span class="secno">第 14 節</span>實際案例：她不需要的那張證照</h3>
+<p>Sara 在客服部門工作，想轉到行銷。她以為自己得先拿到一張行銷證照，這張證照要花 40,000 美元、兩年時間，她已經為此存錢很久了。</p>
+<figure class="dia"><img src="img/fig14.png" alt="圖：從現在到工作的兩條路"><figcaption><b>圖中文字：</b>證照　／　40,000 美元和兩年　／　現在　／　工作　／　一個專案　／　免費，幾個月</figcaption></figure>
+<p>為了確認，她看了三十則行銷職缺，也和兩位負責招募這些職位的人談過。大多數職缺都提到證照，但兩位招募的人都告訴她，他們真正看的是：能證明應徵者有能力帶來客戶的東西。證照只是能暗示這一點的其中一種方式，它本身並不是那個證明。</p>
+<p>重新打造之後，她的計畫是免費替一家在地企業做一個小型行銷活動，衡量成果，再把這些成果帶到面試。這只花她幾個月的晚上時間，而不是兩年和 40,000 美元。</p>
+<h3><span class="secno">第 15 節</span>為什麼會覺得不自在</h3>
+<p>對大家都接受的事情提出基本的問題，一開始會讓你看起來很遲鈍。在會議上問「我們為什麼要這樣做？」，可能聽起來很天真，好像你漏掉了大家都懂的明顯事情。</p>
+<figure class="dia"><img src="img/fig15.png" alt="圖：對話框"><figcaption><b>圖中文字：</b>我們為什麼要這樣做？　／　通常，沒有人知道</figcaption></figure>
+<p>大多數人就是在這裡停下來的。他們停下來，是因為這個問題看起來的樣子，而不是因為問題問錯了。你身邊的人通常也不知道答案。他們只是跟著前人的做法走，就像那個切火腿的家庭一樣。覺得尷尬，通常表示你問到了一件很久沒有人查證過的事。</p>
+<details><summary>看原文</summary>
+<p>HOW TO USE FIRST PRINCIPLES THINKING TO SOLVE ANY PROBLEM　　7</p>
+<p>[Diagram: Gym plan / About six hours a week; Rebuilt / One hour]</p>
+<p>get stronger when they work against a resistance that slowly gets harder, and the heart gets fitter when it is made to work hard for a while. Neither fact mentions a gym.</p>
+<p>Rebuilt from those facts, Mark's plan is twenty minutes at home, three times a week, using his own body weight and making each session a little harder than the last. It fits into the time he already has.</p>
+<p><strong>SECTION 14　Worked Case: The Course She Did Not Need</strong></p>
+<p>Sara works in customer service and wants to move into marketing. She assumes she first needs a marketing qualification, which costs $40,000 and takes two years, and she has been saving for it for a long time.</p>
+<p>[Diagram: Qualification / $40,000 and two years; Now / Job; One project / Free, a few months]</p>
+<p>To check, she reads thirty marketing job listings and talks to two people who hire for these jobs. Most of the listings mention a qualification, but both people who hire tell her what they actually look at: proof that a candidate can bring in customers. The qualification is one way to suggest that. It is not the proof itself.</p>
+<p>Rebuilt, her plan is to run a small marketing campaign for a local business for free, measure the results, and bring those results to her interviews. It costs her a few months of evenings instead of two years and $40,000.</p>
+<p><strong>SECTION 15　Why It Feels Uncomfortable</strong></p>
+<p>Asking basic questions about things everyone else accepts makes you look slow at first. In a meeting, asking "why do we do it this way?" can sound naive, as if you missed something obvious that everyone else understands.</p>
+<p>[Diagram: Why do we do it this way? / Often, nobody knows]</p>
+<p>This is where most people stop. They stop because of how the question looks, not because the question was wrong. Often the people around you do not know the answer either. They followed what was there before them, just like the family with the ham. The awkward feeling is usually a sign that you are</p>
+</details>
+</section>
+<section class="page" id="page8">
+<p class="label">第 8 頁／共 8 頁</p>
+<details class="origpage"><summary>看原圖（第 8 頁）</summary><a href="img/page8.jpg"><img src="img/page8.jpg" width="2000" height="2500" alt="原圖第 8 頁"></a><p class="note">點圖可看原尺寸。原圖是雙欄排版，以下中文依「先左欄、後右欄」的順序翻譯。</p></details>
+<p class="rh">原圖頁首：HOW TO USE FIRST PRINCIPLES THINKING TO SOLVE ANY PROBLEM（如何用第一性原理思考解決任何問題）　　頁碼 8</p>
+<p class="note">（第 7 頁最後一句在原圖接到這一頁，中文已在第 7 頁完整譯出。）</p>
+<div class="rulebox"><p class="rl">原則</p><p>問基本問題時，要預期會覺得尷尬。還是要問，並且留意有多少次根本沒有人答得出來。</p></div>
+<h3><span class="secno">第 16 節</span>如何用一張紙拆解任何問題</h3>
+<p>在紙上拆解問題，比在腦袋裡拆解容易，因為在紙上你能一眼看到每一個想法。</p>
+<figure class="dia"><img src="img/fig16.png" alt="圖：一張紙，上面有幾行字，其中幾行被圈起來"><figcaption><b>圖中內容：</b>一張紙，最上面寫下問題，下面列出各個想法；被圈起來的是自己查證過的事實，其他被劃掉。</figcaption></figure>
+<ol class="steps">
+<li>在紙的最上面，用一句話寫下這個問題。</li>
+<li>在下面寫下你對這個問題的所有想法，一行寫一個。</li>
+<li>把每一個你沒有親自查證過的想法劃掉。</li>
+<li>把剩下的圈起來。這些就是你的事實。</li>
+<li>只根據圈起來的事實，寫下三種解決這個問題的不同方法。</li>
+</ol>
+<h3><span class="secno">第 17 節</span>五個能拆穿假設的問題</h3>
+<p>當你不確定某件事是事實還是假設時，這五個問題通常能告訴你答案。</p>
+<figure class="dia"><img src="img/fig17.png" alt="圖：放大鏡，中間寫著「信念」，周圍有問號"><figcaption><b>圖中文字：</b>信念　／　？（周圍的問號）</figcaption></figure>
+<div class="qs">
+<p><strong>我怎麼知道這是真的？</strong>如果答案是「大家都這麼說」，那它就是假設。</p>
+<p><strong>這個想法是從哪裡來的？</strong>很多想法都是很久以前，從某一個人或某一件事開始的。</p>
+<p><strong>如果我相信它，誰會得到好處？</strong>一個能讓別人賺錢的想法，值得更仔細地看看。</p>
+<p><strong>什麼情況能證明它是錯的？</strong>如果你想不出任何這樣的情況，你其實還沒有真正查證過它。</p>
+<p><strong>如果它不是真的，我會怎麼做？</strong>答案常常會讓你看到那個一直被你忽略的選項。</p>
+</div>
+<div class="rulebox"><p class="rl">原則</p><p>在做重大決定之前，把這個決定最依賴的那個想法，用這五個問題全部檢查一遍。</p></div>
+<details><summary>看原文</summary>
+<p>HOW TO USE FIRST PRINCIPLES THINKING TO SOLVE ANY PROBLEM　　8</p>
+<p>asking about something nobody has checked in a long time.</p>
+<p><strong>RULE.</strong> <em>Expect to feel awkward when you ask the basic questions. Ask them anyway, and notice how often nobody has an answer.</em></p>
+<p><strong>SECTION 16　How to Break Down Any Problem on One Page</strong></p>
+<p>A problem is easier to break down on paper than in your head, because on paper you can see every belief at once.</p>
+<p>[Illustration: a page with lines, some crossed out, some circled]</p>
+<ol>
+<li>At the top of the page, write the problem in one sentence.</li>
+<li>Below it, write everything you believe about the problem, one belief per line.</li>
+<li>Cross out every belief you have not checked for yourself.</li>
+<li>Circle what is left. These are your facts.</li>
+<li>Using only the circled facts, write down three different ways to solve the problem.</li>
+</ol>
+<p><strong>SECTION 17　Five Questions That Break an Assumption</strong></p>
+<p>When you are not sure whether something is a fact or an assumption, these five questions will usually tell you.</p>
+<p>[Diagram: magnifying glass, Belief, ?]</p>
+<p><strong>How do I know this is true?</strong> If the answer is "everyone says so", it is an assumption.</p>
+<p><strong>Where did this belief come from?</strong> Many beliefs started with one person or one event, a long time ago.</p>
+<p><strong>Who gains if I believe it?</strong> A belief that makes money for someone else deserves a closer look.</p>
+<p><strong>What would prove it wrong?</strong> If you cannot think of anything that would, you have not really checked it.</p>
+<p><strong>What would I do if it were not true?</strong> The answer often shows you the option you have been ignoring.</p>
+<p><strong>RULE.</strong> <em>Before you make a big decision, run the belief it depends on most through all five questions.</em></p>
+</details>
+</section>
+
+<footer>
+  <hr>
+  <p>原文：<a href="https://x.com/BookNoteApp/status/2132830542512943392" target="_blank" rel="noopener">BookNote（@BookNoteApp）的 X 貼文</a></p>
+  <p>內容為原作者觀點，未經查證。</p>
+</footer>
+</main>
+</body>
+</html>
