@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gemini Live Duplex 1 與 Gemini Live 1：能同時看、聽、說的 AI</title>
+<meta name="description" content="用生活例子說明 Google AI 在 X 上發表的 Gemini Live Duplex 1 和 Gemini Live 1 是什麼、能做什麼、誰可以用。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:22px;line-height:1.8;color:#1B2430;background:#F6F2EA;overflow-x:hidden;border-top:3px solid #1B2430;overflow-wrap:break-word;line-break:strict}
+main{max-width:720px;margin:0 auto;padding:48px 20px 96px}
+header{text-align:center;padding:12px 0 8px}
+.kicker{font-family:"Noto Serif TC","Noto Sans TC",serif;font-size:18px;letter-spacing:.18em;color:#8A7044;font-weight:500;margin:0 0 22px}
+.rule{width:56px;height:1px;border:0;background:#B89B6A;margin:0 auto 28px}
+h1{font-family:"Noto Serif TC","Noto Sans TC",serif;font-size:30px;font-weight:600;line-height:1.45;margin:0 0 18px;color:#1B2430;line-break:auto}
+.author .name{font-family:"Noto Serif TC","Noto Sans TC",serif;font-weight:600;font-size:21px;line-height:1.45}
+.when{font-size:18px;color:#5C6570;margin:8px 0 6px}
+a{color:#1B2430;text-decoration-color:#B89B6A;text-decoration-thickness:1px;text-underline-offset:4px;overflow-wrap:anywhere}
+.author a,.orig,footer a{display:inline-flex;min-height:44px;align-items:center}
+.orig{justify-content:center;margin:4px auto 8px;border-bottom:1px solid #B89B6A;color:#1B2430;text-decoration:none;font-size:18px;font-weight:500}
+.lead{font-family:"Noto Serif TC","Noto Sans TC",serif;font-size:24px;line-height:1.7;margin:36px 0 0;padding:22px 0;border-top:1px solid #D6C8AE;border-bottom:1px solid #D6C8AE}
+p{margin:0 0 1.2em}
+h2{font-family:"Noto Serif TC","Noto Sans TC",serif;font-size:30px;font-weight:600;line-height:1.45;margin:0 0 .8em;color:#1B2430}
+h3{font-family:"Noto Serif TC","Noto Sans TC",serif;font-size:26px;font-weight:600;line-height:1.45;margin:1.6em 0 .55em;color:#1B2430}
+section{margin:3em 0 0;padding-top:2em;border-top:1px solid #D6C8AE}
+.tno{display:block;font-family:"Noto Serif TC",serif;font-size:18px;letter-spacing:.18em;color:#8A7044;font-weight:500;margin-bottom:.3em}
+.post{font-family:"Noto Serif TC","Noto Sans TC",serif;font-size:23px;line-height:1.75;margin:0 0 .6em;padding:2px 0 2px 18px;border-left:2px solid #B89B6A}
+.postnum{font-family:"Noto Serif TC",serif;font-size:18px;letter-spacing:.12em;color:#8A7044;margin:1.8em 0 .6em}
+.disc{font-size:18px;line-height:1.7;color:#5C6570;margin:.4em 0 1em}
+ul{padding-left:1.3em;margin:0 0 1.3em}
+li{margin:0 0 .7em}
+.note{font-size:18px;line-height:1.7;color:#5C6570}
+.ex{margin:1.2em 0 1.6em;padding:.2em 0 .2em 1em;border-left:3px solid #B89B6A}
+.ex .el{font-family:"Noto Serif TC",serif;font-size:18px;letter-spacing:.18em;color:#8A7044;margin:0 0 .3em}
+.ex p:last-child,.ex ul:last-child{margin-bottom:0}
+figure{margin:1.4em 0 1.8em;padding:0}
+figure img,figure video{display:block;max-width:100%;width:100%;height:auto;margin:0 auto;border:1px solid #E3D9C6;background:#FBF9F5}
+figcaption{font-size:18px;line-height:1.7;color:#4A5360;text-align:left;margin:.7em 0 0;padding:.5em 0 0;border-top:1px solid #E3D9C6}
+figcaption b{font-weight:600;color:#1B2430}
+.cmp{margin:1.2em 0 1.6em}
+.cmp .item{padding:1em 0 1.1em;border-top:1px solid #E3D9C6}
+.cmp .item:last-child{border-bottom:1px solid #E3D9C6}
+.cmp h3{margin:0 0 .4em}
+.cmp p{margin:0 0 .4em}
+.tag{display:inline-block;font-size:17px;letter-spacing:.08em;color:#8A7044;border:1px solid #D6C8AE;padding:0 .5em;margin-right:.4em;vertical-align:.1em}
+details{margin:.6em 0 1.2em;padding:0;border-top:1px solid #E3D9C6;border-bottom:1px solid #E3D9C6}
+summary{font-family:"Noto Serif TC","Noto Sans TC",serif;font-size:19px;line-height:1.55;cursor:pointer;padding:14px 0 14px 1.6em;text-indent:-1.6em;min-height:44px;list-style:none;color:#3A4452}
+summary::-webkit-details-marker{display:none}
+summary::marker{content:""}
+summary::before{content:"＋ ";color:#B89B6A;font-weight:600}
+details[open] summary::before{content:"－ "}
+details p,details li{font-size:19px;color:#3A4452}
+.src{list-style:none;padding:0}
+.src li{padding:.5em 0;border-bottom:1px solid #E3D9C6}
+footer{text-align:center;font-size:18px;color:#5C6570;margin-top:24px}
+footer hr{width:56px;height:1px;border:0;background:#B89B6A;margin:40px auto 24px}
+@media (min-width:800px){h1{font-size:38px}h2{font-size:32px}main{padding:56px 28px 110px}.lead{font-size:26px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p class="kicker">Google AI 貼文解說</p>
+  <hr class="rule">
+  <h1>能同時看、聽、說的 AI<br>Gemini Live Duplex 1 與 Gemini Live 1</h1>
+  <div class="author">
+    <div class="name"><a href="https://x.com/GoogleAI" target="_blank" rel="noopener">Google AI（@GoogleAI）</a></div>
+  </div>
+  <p class="when">2026/12/17 04:04（台北時間）發佈・共 4 則串文</p>
+  <a class="orig" href="https://x.com/GoogleAI/status/2133292186582315093" target="_blank" rel="noopener">看原文貼文（X）</a>
+</header>
+
+<p class="lead">一句話說：Google 推出兩個新的「語音 AI」。其中一個叫 Gemini Live Duplex 1，可以一邊看你的鏡頭、一邊聽你講話、一邊自己說話，所以你可以像跟朋友聊天一樣，隨時插話、停頓、邊講邊想；另一個叫 Gemini Live 1，是平常在手機上跟 Gemini 語音聊天時，背後換上的升級版。</p>
+
+<section>
+<h2><span class="tno">一</span>先用生活例子認識這兩位</h2>
+<p>平常跟語音助理講話，比較像用對講機：你講完一句，它才開始回答；它在講話時，你只要「嗯」一聲，它常常就以為你要插話，馬上停下來。</p>
+<p>這次的 Gemini Live Duplex 1，比較像坐在你對面的朋友。你講話時它會點頭「嗯嗯」；你講到一半停下來想，它不會搶著接話；你講錯了，它會當場提醒你；你把手機鏡頭對著桌上的東西，它一邊看一邊陪你討論。</p>
+<p>Gemini Live 1 則是大家比較容易碰到的那一個。它讓平常的語音聊天聲音更溫暖、更清楚，它一邊幫忙做事、一邊思考的時候，也會比較自然地跟你說話，不會一直重複同樣的句子。</p>
+
+<div class="cmp">
+<div class="item">
+<h3>Gemini Live Duplex 1</h3>
+<p><span class="tag">新面孔</span>Google 第一個「全雙工」模型，也就是能同時聽和說，還能同時看畫面。</p>
+<p>適合：邊想邊聊、練習報告、辯論想法、拿鏡頭或螢幕給它看、請它即時給意見。</p>
+</div>
+<div class="item">
+<h3>Gemini Live 1</h3>
+<p><span class="tag">升級版</span>接替上一代，負責日常語音聊天，以及各種公司做的語音客服、語音助理。</p>
+<p>適合：平常問問題、交代事情、用各種語言聊天。</p>
+</div>
+</div>
+</section>
+
+<section>
+<h2><span class="tno">二</span>貼文說了什麼</h2>
+<p class="disc">以下是串文 4 則的中文翻譯。內容為原作者觀點，未經查證。</p>
+
+<p class="postnum">第 1 則</p>
+<p class="post">今天，我們為 Gemini Live 家族加入兩位新成員：Gemini Live Duplex 1，這是我們第一個能同時看、聽、說的全雙工模型；以及 Gemini Live 1，這是為日常使用和正式上線的語音助理升級的語音體驗。那麼，這兩個模型是怎麼運作的？讓我們一一說明（往下看串文）</p>
+
+<p class="postnum">第 2 則</p>
+<p class="post">Gemini Live Duplex 1 不再只是輪流說話。它不再是一個等你講完才開口的助理，而是感覺像一位即時的夥伴，讓你真的可以邊想邊說出來。</p>
+<p class="post">實際用起來是這樣：</p>
+<p class="post">— 邊看邊講，不用等：一邊說話，一邊打開鏡頭或分享螢幕。Gemini 就算正在說話，也會繼續看，所以你可以一起排除問題、腦力激盪，或得到即時意見，同時保持快速又流暢的對話。</p>
+<p class="post">— 跟得上的積極聆聽：你說話時，Gemini 會用「嗯嗯」「對」這類簡短回應表示它在聽，也能在你講到一半時插話，指出錯誤或當場做出反應。</p>
+<p class="post">— 不用先把話想好：講到一半停下來也不會被打斷，你也可以插一句「好」或「等一下，回去」，或是跟它辯論一個想法，Gemini 會當場回應，甚至反駁你。</p>
+<figure>
+  <video controls playsinline preload="metadata" poster="media/duplex-demo-poster.jpg">
+    <source src="media/duplex-demo.mp4" type="video/mp4">
+  </video>
+  <figcaption><b>第 2 則附的示範影片（約 33 秒）。</b>左邊是手機鏡頭拍到的桌面，上面有一串葡萄和一顆柳橙，有人用手指指著它們。右邊有三條同時進行的紀錄：上面是「User Video」（使用者的影片），中間是「User Audio」（使用者的聲音），下面是「Gemini Live Duplex 1 Audio」（Gemini 的聲音）。影片依序出現這些說明文字：「Brief listening cue」（簡短的聆聽回應）、「Catches visual mistake」（發現畫面裡的錯誤）、「Stays in flow」（對話繼續順順進行）、「Lets you redirect」（讓你可以改變話題）。這表示：人和 Gemini 的聲音可以同時出現，Gemini 一邊說話一邊看畫面。影片約 2.6 MB，用手機網路播放會耗一些流量。</figcaption>
+</figure>
+
+<p class="postnum">第 3 則</p>
+<figure>
+  <img src="media/gemini-live-1.jpg" alt="深藍色背景上的 Gemini Live 1 標誌" width="1600" height="900">
+  <figcaption><b>第 3 則附的圖片。</b>圖上只有英文「Gemini Live 1」和 Gemini 的彩色星形標誌。</figcaption>
+</figure>
+<p class="post">Gemini Live 1 是我們升級後的語音模型，為全球各地的日常使用而打造。今天起可在 Google AI Studio 和 Gemini API 使用，並正陸續推送到 Gemini App 手機版的 Gemini Live。它的設計是讓你每天的語音聊天更順暢、更可靠。</p>
+<p class="post">改進的地方：</p>
+<p class="post">— 更好的聲音品質：在長時間的對話中，聲音更溫暖、更清楚，也更穩定。</p>
+<p class="post">— 思考時說話更順：當 Gemini 在背景執行好幾步的工作時，Gemini Live 1 會用更好的方式邊做邊說，讓對話繼續下去。</p>
+<p class="post">— 更會把事情做完：它更能從頭到尾完成複雜、跨多種語言的任務，遇到比較難的問題時，也會一邊思考，一邊順暢自然地跟你說明。</p>
+
+<p class="postnum">第 4 則</p>
+<p class="post">準備好開始了嗎？方法如下：</p>
+<p class="post">— 一般使用者：在 Gemini App 手機版體驗更新後的 Gemini Live，現正陸續推出。</p>
+<p class="post">— 開發者：在 Google AI Studio 試用這兩個模型；透過 Live Interactions API 用 Gemini Live Duplex 1 開發；或在 Gemini API 用 Gemini Live 1 升級你正式上線的語音應用（Agora、Software Mansion 的 Fishjam、LiveKit、Pipecat、Stream、Vercel 都已內建支援）。</p>
+
+<details><summary>看英文原文</summary>
+<p><strong>1.</strong> Today, we’re expanding the Gemini Live family with Gemini Live Duplex 1 — our first full-duplex model that can see, listen, and talk all at the same time — and Gemini Live 1, our upgraded voice experience for everyday use and production voice agents. So, how do both models work? Let’s break it down ⬇️🧵</p>
+<p><strong>2.</strong> Gemini Live Duplex 1 moves past turn-taking. Instead of an assistant waiting for you to finish, it feels like a real-time partner you can actually think out loud with.</p>
+<p>Here’s what that looks like:</p>
+<p>— Show and tell, without the lag: Turn on your camera or share your screen while you talk. Gemini keeps watching even while it’s speaking, so you can troubleshoot, brainstorm, or get live feedback while maintaining fast and fluid conversation<br>
+— Active listening that keeps up: Gemini stays engaged while you speak with brief cues like "mm-hmm" or "right," and can chime in mid-thought to catch a mistake or react in the moment<br>
+— No more scripting your thoughts: Pause mid-sentence without getting cut off, chime in with a quick "yeah" or "wait, go back," or debate an idea while Gemini reacts and pushes back in the moment</p>
+<p><strong>3.</strong> Gemini Live 1 is our upgraded voice model built for everyday use around the world. Available today in Google AI Studio and the Gemini API, and rolling out to Gemini Live on mobile in the @GeminiApp, it’s designed to make your daily voice chats smoother and more reliable.</p>
+<p>Here’s what’s improved:</p>
+<p>— Improved voice quality: Experience warmer, clearer, and more consistent speech through long conversations<br>
+— Smoother narration while reasoning: When executing async, multi-step tool calls, Gemini Live 1 delivers an upgrade in narration to carry the conversation forward<br>
+— Stronger task completion: It’s much better at sticking with complex, multilingual tasks, and talks you through harder questions smoothly and naturally while it thinks</p>
+<p><strong>4.</strong> Ready to get started? Here’s how:</p>
+<p>— For everyone: Experience the updated Gemini Live on mobile in the @GeminiApp, rolling out now<br>
+— For developers: Try both models in @GoogleAIStudio, build with Gemini Live Duplex 1 via the Live Interactions API, or upgrade your production voice apps with Gemini Live 1 in the Gemini API (with built-in support on @AgoraIO, Fishjam from @swmansion, @livekit, @pipecat_ai, @getstream_io, and @vercel)</p>
+</details>
+</section>
+
+<section>
+<h2><span class="tno">三</span>Gemini Live Duplex 1 用起來是什麼感覺</h2>
+
+<h3>1. 講到一半停下來想，它不會搶話</h3>
+<div class="ex"><p class="el">生活例子</p><p>你跟它說：「我想週末帶孫子出去玩，嗯……我想想……」以前的語音助理，常常一聽到你停下來，就以為你講完了，馬上開始回答。Duplex 1 會等你想好，你想好了再接著講就好。</p></div>
+
+<h3>2. 你講話時，它會「嗯嗯」回應</h3>
+<div class="ex"><p class="el">生活例子</p><p>你在說一件事，它會不時回一聲「嗯嗯」「對」，讓你知道它有在聽。這就像朋友聽你說話時點點頭。</p></div>
+
+<h3>3. 你講錯了，它會當場提醒</h3>
+<div class="ex"><p class="el">生活例子</p><p>你在練習一段要上台講的話，講到一半數字說錯了，它可以在你還沒講完時就插話提醒你。你也可以跟它辯論一個想法，它會當場回應，甚至不同意你。</p></div>
+<p>Google 官方部落格也放了這類示範：一個是使用者說話時，它邊聽邊給簡短回應，然後插話提出意見和反駁；另一個是兩人一來一往很快的辯論，它跟得上節奏。</p>
+
+<h3>4. 一邊看你的鏡頭，一邊跟你說話</h3>
+<div class="ex"><p class="el">生活例子</p><p>你打開手機鏡頭，一邊畫畫一邊問它：「你猜我畫的是什麼？」它不用等你畫完、也不用等你講完，會一邊看著畫慢慢出現，一邊說出它的猜測。</p></div>
+<p>Google 官方部落格的示範就是這樣：有人畫一艘海盜船，它邊看邊猜；另一個人畫一個站在蘋果樹下的人，它把線索串起來，猜出是牛頓。</p>
+<p>上面那支貼文影片也是同一類示範：鏡頭對著桌上的葡萄和柳橙，畫面上可以看到使用者和 Gemini 的聲音同時出現，說明文字寫著它會「發現畫面裡的錯誤」，也「讓你可以改變話題」。</p>
+</section>
+
+<section>
+<h2><span class="tno">四</span>Gemini Live 1 改進了什麼</h2>
+
+<h3>1. 聲音更好聽</h3>
+<p>Google 說，長時間聊天時，它的聲音更溫暖、更清楚，也比較不會前後不一樣。</p>
+
+<h3>2. 它在忙的時候，說話不會變得很重複</h3>
+<div class="ex"><p class="el">生活例子</p><p>你請它「幫我查週末的火車時間，順便看看附近有什麼好吃的」。它在背景查資料時，會比較自然地跟你說話、讓對話繼續，而不是一直重複「讓我幫你查一下」。</p></div>
+
+<h3>3. 比較會把事情做完，也更會處理各種語言</h3>
+<p>Google 說，它更能從頭到尾完成複雜、跨多種語言的任務。官方部落格列出一項測試（Sierra 的 Tau-Bench 3.0 Voice），完成率從上一代的 79.2% 提高到 88.0%。</p>
+<p>官方部落格也說，Gemini Live 1 支援 70 多種語言、2,000 多種聲音；Gemini Live Duplex 1 主要針對英文最佳化，同樣有 2,000 多種聲音。</p>
+</section>
+
+<section>
+<h2><span class="tno">五</span>誰可以用？在哪裡用？</h2>
+<ul>
+<li><strong>一般人：</strong>打開手機上的 Gemini App，用裡面的 Gemini Live 語音聊天。官方說更新後的 Gemini Live 正在陸續推出；Google 的部落格寫明，手機版 Gemini Live 今天起用的是 Gemini Live 1。</li>
+<li><strong>Gemini App 裡的新功能：</strong>Google 在 12 月 14 日（美國時間）另外發表過 Gemini Live 的大改版：它可以一邊跟你聊天，一邊同時處理好幾件事，你掛斷電話後它也會繼續做完，做好了再通知你。12 月 16 日的部落格說，這次改版是由 Gemini Live 1 支援的。</li>
+<li><strong>開發者：</strong>兩個模型都可以在 Google AI Studio 試用，也可以透過 Live Interactions API 拿來做產品。價格頁顯示，兩者都有免費方案和付費方案。</li>
+<li><strong>Duplex 1 在手機 App 裡能不能用？</strong>官方資料只說 Duplex 1 可以在 Google AI Studio 和 Live Interactions API 使用，沒有說它會出現在 Gemini App 裡。</li>
+</ul>
+<p class="note">官方頁面沒有特別提到台灣。是否能用，仍以你手機上的 Gemini App 實際顯示為準。</p>
+</section>
+
+<section>
+<h2><span class="tno">六</span>哪些已確認，哪些還沒確認</h2>
+
+<h3>已確認（有官方來源）</h3>
+<ul>
+<li>Google 在 2026 年 12 月 16 日（美國時間）發表 Gemini Live 1 和 Gemini Live Duplex 1。<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/" target="_blank" rel="noopener">Google 官方部落格</a></li>
+<li>Duplex 1 是 Google 第一個全雙工模型，能同時看、聽、說；主要針對英文最佳化。<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/" target="_blank" rel="noopener">官方部落格</a></li>
+<li>Gemini Live 1 支援 70 多種語言、2,000 多種聲音，手機版 Gemini Live 今天起使用它。<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/" target="_blank" rel="noopener">官方部落格</a></li>
+<li>兩個模型都可以在 Google AI Studio 試用，並透過 Live Interactions API 開發。<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/" target="_blank" rel="noopener">官方部落格</a></li>
+<li>兩個模型的聲音都加上了聽不見的 SynthID 浮水印，方便辨認是 AI 產生的聲音。<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/" target="_blank" rel="noopener">官方部落格</a></li>
+<li>價格頁列出兩個模型都有免費方案和付費方案；Duplex 1 的付費方案以通話時間計費，官方舉例：10 分鐘只有聲音的通話，時間費用是 0.90 美元，另外加上它思考時用到的費用。<a href="https://aistudio.google.com/docs/pricing" target="_blank" rel="noopener">Gemini API 價格頁</a></li>
+<li>Gemini App 的 Gemini Live 可以一邊聊天一邊處理多件事、掛斷後繼續做完，12 月 14 日開始在 Android 和 iOS 免費陸續推出。<a href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/" target="_blank" rel="noopener">Google 官方部落格（12/14）</a></li>
+</ul>
+
+<h3>官方自己公布的成績（第三方排名，本頁未另外查證）</h3>
+<ul>
+<li>Google 說，在 Artificial Analysis 的語音對話評比中，Duplex 1 首次上榜就排第 1，Gemini Live 1 升到第 3。</li>
+<li>Google 說，兩個模型在 Hume 的 Real World VoiceEQ 總排名都是第一。</li>
+</ul>
+
+<h3>尚未確認或官方沒說的</h3>
+<ul>
+<li><strong>Duplex 1 以後會不會放進 Gemini App：</strong>官方目前沒有說。</li>
+<li><strong>Duplex 1 講中文的表現：</strong>官方只說它「主要針對英文最佳化」，沒有說明其他語言的效果。</li>
+<li><strong>台灣何時能用到更新後的 Gemini Live：</strong>官方只說「陸續推出」，沒有列出台灣的時間。</li>
+<li><strong>實際用起來是不是真的像官方示範那麼順：</strong>貼文和部落格的示範都是 Google 自己製作的，本頁沒有實際測試。</li>
+</ul>
+</section>
+
+<section>
+<h2><span class="tno">資料來源</span></h2>
+<ul class="src">
+<li>原文：<a href="https://x.com/GoogleAI/status/2133292186582315093" target="_blank" rel="noopener">Google AI 在 X 上的串文（第 1 則）</a></li>
+<li><a href="https://x.com/GoogleAI/status/2133292188574572588" target="_blank" rel="noopener">串文第 2 則（Duplex 1）</a>、<a href="https://x.com/GoogleAI/status/2133292190625350018" target="_blank" rel="noopener">第 3 則（Live 1）</a>、<a href="https://x.com/GoogleAI/status/2133292195629105283" target="_blank" rel="noopener">第 4 則（如何開始）</a></li>
+<li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/" target="_blank" rel="noopener">Google 官方部落格：Gemini Live 1 與 Gemini Live Duplex 1（2026/12/16）</a></li>
+<li><a href="https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/" target="_blank" rel="noopener">Google 官方部落格：Gemini Live 大改版（2026/12/14）</a></li>
+<li><a href="https://aistudio.google.com/docs/pricing" target="_blank" rel="noopener">Gemini API 價格頁</a></li>
+<li><a href="https://aistudio.google.com/docs/models/gemini-live-1" target="_blank" rel="noopener">Gemini Live 1 模型說明</a></li>
+<li><a href="https://deepmind.google/models/model-cards/gemini-live-duplex-1" target="_blank" rel="noopener">Gemini Live Duplex 1 模型卡</a>、<a href="https://deepmind.google/models/model-cards/gemini-live-1" target="_blank" rel="noopener">Gemini Live 1 模型卡</a></li>
+</ul>
+<p class="note">頁面上的圖片和影片來自原貼文，為說明用途收錄。本頁為非官方解說。</p>
+</section>
+
+<footer>
+<hr>
+<p>網頁小工坊製作・2026/12/17</p>
+</footer>
+</main>
+</body>
+</html>
