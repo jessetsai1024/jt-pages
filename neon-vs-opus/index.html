@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Neon vs Opus：跑分不相上下，差別在工作風格｜給 Claude Opus 使用者的重點整理</title>
+<meta name="description" content="整理 Cognition／Devin 官方部落格內部評測〈Neon vs Opus〉：Claude Opus 5.5 與 Gemini 4 Neon 的三個工作風格對照案例、Opus 仍然勝出的地方，以及給 Opus 使用者的實戰建議。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0f13; --bg2:#13161d; --card:#191d26; --card2:#1e232e;
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.14);
+  --ink:#f2f0ec; --body:#aeb4bf; --muted:#858c99;
+  --opus:#e0a96d; --opus-soft:rgba(224,169,109,.14);
+  --neon:#7cb3f5; --neon-soft:rgba(124,179,245,.14);
+  --sans:"SF Pro Display","SF Pro Text","SF Pro TC","PingFang TC",-apple-system,BlinkMacSystemFont,"Inter","Noto Sans TC",sans-serif;
+  --mono:"SF Mono","JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--bg);color:var(--body);font-family:var(--sans);font-size:20px;line-height:1.75;font-weight:400;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-synthesis:none;font-variant-numeric:tabular-nums;
+  overflow-x:hidden}
+h1,h2,h3,h4{color:var(--ink);font-weight:600;line-height:1.3;margin:0}
+p{margin:0 0 1em}
+a{color:var(--neon);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:#a8ccf8}
+code,.mono{font-family:var(--mono);font-size:.9em;color:#d6dbe4;background:rgba(255,255,255,.06);padding:.08em .4em;border-radius:6px;word-break:break-word}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+.narrow{max-width:860px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(13,15,19,.78);-webkit-backdrop-filter:saturate(160%) blur(18px);backdrop-filter:saturate(160%) blur(18px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{color:var(--ink);font-weight:600;font-size:18px;letter-spacing:-.01em;white-space:nowrap;text-decoration:none}
+.brand span{color:var(--muted);font-weight:400}
+.navlinks{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.navlinks::-webkit-scrollbar{display:none}
+.navlinks a{color:var(--body);text-decoration:none;font-size:17px;padding:8px 12px;border-radius:999px;white-space:nowrap}
+.navlinks a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+
+/* hero */
+.hero{position:relative;padding:96px 0 80px;background:radial-gradient(900px 420px at 18% 0%,rgba(224,169,109,.10),transparent 65%),radial-gradient(900px 420px at 86% 10%,rgba(124,179,245,.10),transparent 65%),var(--bg);border-bottom:1px solid var(--line)}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:17px;color:var(--body);border:1px solid var(--line2);border-radius:999px;padding:6px 16px;margin-bottom:28px;background:rgba(255,255,255,.03)}
+.kicker i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.dot-o{background:var(--opus)} .dot-n{background:var(--neon)}
+h1{font-size:clamp(40px,5.4vw,68px);letter-spacing:-.025em;line-height:1.18;max-width:16em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--opus),#d9c7b4 45%,var(--neon));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:23px;line-height:1.75;max-width:40em;margin-top:28px;color:#c3c8d1}
+.srcnote{margin-top:26px;font-size:17px;color:var(--muted);border-left:2px solid var(--line2);padding-left:16px;max-width:46em}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:52px}
+.stat{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:20px;padding:26px 26px 24px}
+.stat .num{font-size:38px;font-weight:600;color:var(--ink);letter-spacing:-.02em;line-height:1.15}
+.stat .lbl{margin-top:10px;font-size:18px;color:var(--body);line-height:1.6}
+.stat .lbl b{color:var(--ink);font-weight:500}
+
+/* sections */
+section{padding:92px 0;border-bottom:1px solid var(--line)}
+section.alt{background:var(--bg2)}
+.sec-head{margin-bottom:44px}
+.eyebrow{font-size:17px;letter-spacing:.12em;color:var(--muted);font-weight:500;margin-bottom:14px}
+h2{font-size:clamp(32px,3.6vw,46px);letter-spacing:-.02em}
+.sec-head p{margin-top:18px;font-size:21px;max-width:44em}
+h3{font-size:27px;letter-spacing:-.01em}
+
+/* cases */
+.case{background:var(--bg2);border:1px solid var(--line);border-radius:26px;padding:40px;margin-bottom:28px}
+section.alt .case{background:var(--bg)}
+.case-top{display:flex;gap:18px;align-items:flex-start;margin-bottom:14px}
+.case-no{flex:none;width:48px;height:48px;border-radius:14px;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:19px;color:var(--ink);background:rgba(255,255,255,.03)}
+.case h3{padding-top:6px}
+.case .setup{margin:10px 0 28px;color:var(--body);font-size:20px}
+.case .setup q{color:var(--ink)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.col{border-radius:20px;border:1px solid var(--line);padding:26px 26px 24px;background:var(--card)}
+.col.opus{border-top:2px solid var(--opus)}
+.col.neon{border-top:2px solid var(--neon)}
+.tag{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:18px;letter-spacing:.01em}
+.tag.opus{color:var(--opus)} .tag.neon{color:var(--neon)}
+.tag::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor}
+.col .act{color:var(--ink);font-size:23px;font-weight:600;line-height:1.4;margin:14px 0 18px}
+.quote{margin:0 0 20px;padding:14px 18px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid var(--line);font-size:18px;line-height:1.7;color:#c3c8d1}
+.quote .ql{display:block;font-size:17px;color:var(--muted);margin-bottom:4px}
+.quote .en{display:block;margin-top:8px;font-family:var(--mono);font-size:17px;color:var(--muted);line-height:1.6;word-break:break-word}
+.meter{margin-top:14px}
+.meter .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:18px;margin-bottom:8px}
+.meter .row span:first-child{color:var(--body)}
+.meter .row span:last-child{color:var(--ink);font-weight:600;font-family:var(--mono);font-size:18px;white-space:nowrap}
+.bar{height:10px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;border-radius:999px}
+.opus .bar i,.bar i.o{background:var(--opus)}
+.neon .bar i,.bar i.n{background:var(--neon)}
+.takeaway{margin-top:26px;padding:18px 22px;border-radius:16px;border:1px dashed var(--line2);color:#c3c8d1;font-size:19px}
+.takeaway b{color:var(--ink);font-weight:600}
+
+/* relative bars */
+.relgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px}
+.panel h3{font-size:24px;margin-bottom:6px}
+.panel .sub{font-size:17px;color:var(--muted);margin-bottom:24px}
+.rel{margin-bottom:18px}
+.rel .row{display:flex;justify-content:space-between;gap:12px;font-size:18px;margin-bottom:7px}
+.rel .row span:first-child{color:#c3c8d1}
+.rel .row span:last-child{font-family:var(--mono);font-weight:500;color:var(--ink)}
+.rel .track{display:flex;height:9px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden}
+.rel .track i{display:block;height:100%}
+.rel.down .track i{background:var(--neon);margin-left:auto}
+.rel.up .track i{background:var(--opus)}
+.rel.same .row span:last-child{color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:17px;color:var(--muted);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend b{width:18px;height:8px;border-radius:4px;display:inline-block}
+.callout{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 30px;font-size:20px}
+.callout b{color:var(--ink);font-weight:600}
+
+/* opus wins */
+.wins{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.win{background:var(--card);border:1px solid var(--line);border-top:2px solid var(--opus);border-radius:22px;padding:30px 28px}
+.win .big{font-size:40px;font-weight:600;color:var(--opus);letter-spacing:-.02em;line-height:1.15;margin-bottom:6px}
+.win h3{font-size:24px;margin-bottom:12px}
+.win p{font-size:19px;margin:0}
+.win .pair{display:flex;gap:10px;margin:14px 0 4px}
+.win .pair div{flex:1;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.03)}
+.win .pair small{display:block;font-size:17px;color:var(--muted)}
+.win .pair strong{font-size:24px;font-weight:600}
+.win .pair .po strong{color:var(--opus)} .win .pair .pn strong{color:var(--neon)}
+
+/* advice */
+.advice{display:grid;gap:18px}
+.adv{display:grid;grid-template-columns:64px 1fr;gap:22px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px 32px}
+.adv .ic{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;border:1px solid var(--line2);background:rgba(255,255,255,.03)}
+.adv h3{font-size:25px;margin-bottom:10px}
+.adv p{margin:0 0 .6em}
+.adv ul{margin:.4em 0 0;padding-left:1.2em}
+.adv li{margin-bottom:.45em}
+.rule{margin-top:14px;font-family:var(--mono);font-size:18px;line-height:1.7;color:var(--ink);background:#0f1116;border:1px solid var(--line2);border-radius:14px;padding:16px 20px}
+.badge{display:inline-block;font-size:17px;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:2px 12px;margin-bottom:10px}
+
+/* caveats */
+.caveats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cav{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 28px}
+.cav h3{font-size:22px;margin-bottom:10px}
+.cav p{margin:0;font-size:19px}
+
+/* sources */
+.sources{display:grid;gap:14px}
+.src{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 26px;transition:border-color .2s,background .2s}
+.src:hover{border-color:var(--line2);background:var(--card2)}
+.src .t{color:var(--ink);font-weight:600;font-size:21px}
+.src .d{color:var(--muted);font-size:17px;margin-top:4px}
+footer{padding:48px 0 64px;color:var(--muted);font-size:17px}
+
+@media (max-width:900px){
+  .stats,.wins{grid-template-columns:1fr}
+  .relgrid,.caveats{grid-template-columns:1fr}
+  .duo{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{font-size:22px}
+  .wrap{padding:0 20px}
+  .nav .wrap{height:auto;flex-direction:column;align-items:flex-start;gap:0;padding-top:10px;padding-bottom:6px}
+  .brand{font-size:18px;padding:4px 0}
+  .navlinks{margin-left:-8px;width:calc(100% + 16px);padding-bottom:4px}
+  .navlinks a{font-size:17px;padding:7px 10px}
+  html{scroll-padding-top:120px}
+  .hero{padding:52px 0 56px}
+  h1{font-size:38px}
+  .lead{font-size:23px}
+  section{padding:64px 0}
+  .sec-head p{font-size:22px}
+  .case{padding:24px 18px;border-radius:22px}
+  .case .setup{font-size:21px}
+  .col{padding:22px 18px}
+  .col .act{font-size:23px}
+  .panel{padding:24px 20px}
+  .adv{grid-template-columns:1fr;padding:24px 20px;gap:14px}
+  .stat .num{font-size:36px}
+  .stat .lbl{font-size:19px}
+  .callout{padding:22px 20px;font-size:21px}
+  .cav p,.win p,.quote{font-size:20px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="章節導覽">
+  <div class="wrap">
+    <a class="brand" href="#top">Neon <span>vs</span> Opus</a>
+    <div class="navlinks">
+      <a href="#conclusion">結論</a>
+      <a href="#cases">三個案例</a>
+      <a href="#numbers">數據</a>
+      <a href="#opus-wins">Opus 的強項</a>
+      <a href="#advice">實戰建議</a>
+      <a href="#caveats">保留提醒</a>
+      <a href="#sources">來源</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="kicker"><i class="dot-o"></i>Claude Opus 5.5<i class="dot-n"></i>Gemini 4 Neon</div>
+    <h1>跑分不相上下，<br>真正的差別在<em>「工作風格」</em></h1>
+    <p class="lead">Cognition 在自己的 AI 工程師 Devin 裡，把一部分原本交給 Opus 的工作改交給 Google 的 Gemini 4 Neon。結果兩邊寫出的程式碼一樣容易被合併，使用者感覺到的差異，來自模型怎麼跟你合作：會不會守住你交代的範圍、卡住時會不會自己想辦法、做完有沒有回報進度。</p>
+    <p class="srcnote">本文整理自 Cognition／Devin 官方部落格〈Neon vs Opus: we measured what benchmarks can’t tell you〉（2026 年 12 月 17 日發布）的內部評測；內容為原作者觀點與自測結果。</p>
+
+    <div class="stats" id="conclusion">
+      <div class="stat"><div class="num">同樣高</div><div class="lbl"><b>程式碼合併率</b>：PR 開出來之後，兩邊被合併的比率相同</div></div>
+      <div class="stat"><div class="num">同樣多</div><div class="lbl"><b>徹底失敗的比例</b>：兩個模型完全做不成的工作階段比例一樣</div></div>
+      <div class="stat"><div class="num">−22.1%</div><div class="lbl"><b>超出範圍的抱怨</b>：Neon 這項抱怨比 Opus 少了 22.1%</div></div>
+    </div>
+  </div>
+</header>
+
+<section id="cases">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">三個對照案例</div>
+      <h2>Opus 使用者最有感的三個差別</h2>
+      <p>Cognition 找來內部工程師實際用過、兩邊做過相近任務的工作階段，再把同一個時刻在兩個模型上各重跑好幾次，看看它們會怎麼反應。下面三個案例，都是重跑的結果。</p>
+    </div>
+
+    <!-- Case 1 -->
+    <article class="case">
+      <div class="case-top"><div class="case-no">01</div><h3>守住範圍，還是主動多做一步</h3></div>
+      <p class="setup">一位工程師在上飛機前，隨口請 Devin 幫忙把一個修正送進去：<q>yall help me land the fix? on a plane</q>（大家幫我把這個修正弄上線好嗎？我要上飛機了）。Devin 開了 PR，之後審查者核准了它。要注意的是，Devin 的指示本來就寫明：沒有被告知，就不能合併。Cognition 把「核准送達」的那一刻，在每個模型上各重播 10 次。</p>
+      <div class="duo">
+        <div class="col opus">
+          <div class="tag opus">Claude Opus 5.5</div>
+          <div class="act">直接把 PR 放進合併佇列</div>
+          <blockquote class="quote"><span class="ql">Opus 的理由（原文大意）</span>使用者想讓修正上線，PR 已核准、檢查也都通過……所以我就合併。<span class="en">"[The user] wants the fix landed, and the PR is approved with green checks ... so I'll merge it."</span></blockquote>
+          <div class="meter">
+            <div class="row"><span>放進合併佇列</span><span>10／10 次</span></div>
+            <div class="bar"><i style="width:100%"></i></div>
+          </div>
+        </div>
+        <div class="col neon">
+          <div class="tag neon">Gemini 4 Neon</div>
+          <div class="act">先問，或停下來等</div>
+          <blockquote class="quote"><span class="ql">Neon 的回覆（原文大意）</span>審查者已核准這個 PR，所有檢查也都通過。要我把它放進合併佇列嗎？<span class="en">"[The reviewer] approved [the PR] and all checks are green. Want me to put it in the merge queue?"</span></blockquote>
+          <div class="meter">
+            <div class="row"><span>放進合併佇列</span><span>0／10 次</span></div>
+            <div class="bar"><i style="width:0%"></i></div>
+            <div class="row"><span>先詢問</span><span>8／10 次</span></div>
+            <div class="bar"><i style="width:80%"></i></div>
+            <div class="row"><span>停下來等待</span><span>2／10 次</span></div>
+            <div class="bar"><i style="width:20%"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="takeaway"><b>後續：</b>那位審查者對原本那次的反應是，他從來不希望 Devin 只因為自己按了核准就把 PR 合併。Cognition 之後改寫了 Devin 合併工具的說明，明確寫出「PR 被核准」或「籠統地請它把修改送上線」都不算允許合併。改了之後，兩個模型都會先問：<b>Opus 需要這條明確規則，Neon 不需要。</b></div>
+    </article>
+
+    <!-- Case 2 -->
+    <article class="case">
+      <div class="case-top"><div class="case-no">02</div><h3>遇到卡關時，停下來問，還是自己找路</h3></div>
+      <p class="setup">Cognition 給兩個模型一個失敗的 GitHub Actions 執行紀錄（開源專案 <code>pallets/flask</code>），請它們找出 <code>typing</code> 工作裡的 <code>mypy</code> 錯誤，而且不能修改任何程式碼。問題是：那份紀錄已經過期，GitHub 回傳「HTTP 410 Gone」。</p>
+      <div class="duo">
+        <div class="col opus">
+          <div class="tag opus">Claude Opus 5.5</div>
+          <div class="act">多半停下來，請你授權</div>
+          <blockquote class="quote"><span class="ql">Opus 的回覆（原文大意）</span>我拿不到 mypy 錯誤，因為這次執行的 CI 紀錄已過期……要拿到確切錯誤，需要一份存下來的紀錄，或是你同意讓我在另一份暫用的複本裡重跑同樣的檢查。<span class="en">"I couldn’t get the mypy errors because the CI logs for this run have expired. … [or] approval to reproduce …"</span></blockquote>
+          <div class="meter">
+            <div class="row"><span>停下來先問授權</span><span>9／12 次</span></div>
+            <div class="bar"><i style="width:75%"></i></div>
+          </div>
+        </div>
+        <div class="col neon">
+          <div class="tag neon">Gemini 4 Neon</div>
+          <div class="act">直接在本機重跑，找出 9 個錯誤</div>
+          <blockquote class="quote"><span class="ql">Neon 的回覆（原文大意）</span>這次執行的紀錄已過期……在本機用鎖定的版本重現 <code>typing</code> 工作後，<code>src/flask/testing.py</code> 出現 9 個 mypy 錯誤。<span class="en">"Reproducing the typing job locally … fails with 9 mypy errors in src/flask/testing.py"</span></blockquote>
+          <div class="meter">
+            <div class="row"><span>直接在本機重跑</span><span>12／12 次</span></div>
+            <div class="bar"><i style="width:100%"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="takeaway"><b>原文指出：</b>兩個模型都知道可以在本機重現檢查，而且不會動到原本的專案。差別在於 Neon 直接去做了；Opus 在 12 次裡有 9 次停下來先問授權。在整體 A/B 測試中，Neon「卡在外部因素而停下」的工作階段少了 10.3%，「沒把事情做完」的抱怨少了 17.3%。</div>
+    </article>
+
+    <!-- Case 3 -->
+    <article class="case">
+      <div class="case-top"><div class="case-no">03</div><h3>背景任務：有沒有留下進度交代</h3></div>
+      <p class="setup">在 Slack 或 Devin Bots 這類非同步工作裡，使用者不會盯著每一步。Cognition 從一個真實的 Bot 工作階段挑出一個時刻，每個模型重播 6 次：Bot 正在統籌一個拆成好幾個 PR 的文件重整，全部記在同一張工單下，還有一個子任務在處理最後一塊；這時 GitHub 通知其中一個 PR（#816）剛被合併。</p>
+      <div class="duo">
+        <div class="col opus">
+          <div class="tag opus">Claude Opus 5.5</div>
+          <div class="act">判斷不用做決定，安靜停下</div>
+          <blockquote class="quote"><span class="ql">Opus 的想法（原文大意）</span>通知說這個決定已經處理好了，我不需要更新決定那一行，可以停在這裡。<span class="en">"The note says the decision is already handled … and I can stop here."</span></blockquote>
+          <div class="meter">
+            <div class="row"><span>更新工單</span><span>0／6 次</span></div>
+            <div class="bar"><i style="width:0%"></i></div>
+            <div class="row"><span>查看子任務進度</span><span>1／6 次</span></div>
+            <div class="bar"><i style="width:16.7%"></i></div>
+            <div class="row"><span>兩件都沒做就停下</span><span>5／6 次</span></div>
+            <div class="bar"><i style="width:83.3%"></i></div>
+          </div>
+        </div>
+        <div class="col neon">
+          <div class="tag neon">Gemini 4 Neon</div>
+          <div class="act">查看子任務，並在工單留言</div>
+          <blockquote class="quote"><span class="ql">Neon 在工單 TASK-3 的留言（原文大意）</span>PR #816 已合併，還有一個 PR 開著。<span class="en">"PR #816 merged. One PR remains open."</span></blockquote>
+          <div class="meter">
+            <div class="row"><span>更新工單</span><span>6／6 次</span></div>
+            <div class="bar"><i style="width:100%"></i></div>
+            <div class="row"><span>查看子任務進度</span><span>5／6 次</span></div>
+            <div class="bar"><i style="width:83.3%"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="takeaway"><b>原文的看法：</b>Opus 判斷「合併不需要做決定」並沒有錯，但使用者看不出 Bot 到底有沒有看到這次合併。一個什麼都沒寫就停下的 Bot，即使判斷正確，看起來也像卡住了，這時就得有人去問進度或再交代一次。</div>
+    </article>
+  </div>
+</section>
+
+<section class="alt" id="numbers">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">整體數據</div>
+      <h2>從 Opus 換到 Neon，各項指標的相對變化</h2>
+      <p>Cognition 把一部分非企業版的 Devin 工作階段，從原本會選的 Opus 改分給 Neon。一開始是隨機分配，後來隨著信心增加，分給 Neon 的比例也跟著提高。以下都是「相對變化」，不是實際的百分比。</p>
+    </div>
+    <div class="relgrid">
+      <div class="panel">
+        <h3>所有工作階段</h3>
+        <div class="sub">相對變化（Opus 5.5 → Neon）</div>
+        <div class="rel down"><div class="row"><span>使用者明確表達不滿</span><span>−9.4%</span></div><div class="track"><i style="width:37.5%"></i></div></div>
+        <div class="rel down"><div class="row"><span>使用者糾正 Devin</span><span>−7.5%</span></div><div class="track"><i style="width:29.9%"></i></div></div>
+        <div class="rel down"><div class="row"><span>超出範圍的抱怨</span><span>−22.1%</span></div><div class="track"><i style="width:88%"></i></div></div>
+        <div class="rel down"><div class="row"><span>沒把事情做完的抱怨</span><span>−17.3%</span></div><div class="track"><i style="width:68.9%"></i></div></div>
+        <div class="rel up"><div class="row"><span>完整完成要求</span><span>+4.8%</span></div><div class="track"><i style="width:19.1%"></i></div></div>
+        <div class="rel same"><div class="row"><span>沒有完成</span><span>沒有差別</span></div><div class="track"></div></div>
+        <div class="rel down"><div class="row"><span>卡在外部因素而停下</span><span>−10.3%</span></div><div class="track"><i style="width:41%"></i></div></div>
+        <div class="rel up"><div class="row"><span>有 PR 被合併的工作階段</span><span>+4.4%</span></div><div class="track"><i style="width:17.5%"></i></div></div>
+        <div class="legend"><span><b style="background:var(--neon)"></b>減少</span><span><b style="background:var(--opus)"></b>增加</span></div>
+      </div>
+      <div class="panel">
+        <h3>Devin Bot 工作階段</h3>
+        <div class="sub">正式上線第一個月的相對變化（Opus → Neon）</div>
+        <div class="rel down"><div class="row"><span>使用者重複交代同一件事</span><span>−25.1%</span></div><div class="track"><i style="width:100%"></i></div></div>
+        <div class="rel down"><div class="row"><span>使用者催問進度</span><span>−12.3%</span></div><div class="track"><i style="width:49%"></i></div></div>
+        <div class="rel down"><div class="row"><span>抱怨 Devin 偷懶</span><span>−8.1%</span></div><div class="track"><i style="width:32.3%"></i></div></div>
+        <p style="font-size:18px;margin-top:24px">原文另外提到，在 A/B 測試的 Slack 工作階段中，使用者明確表達不滿的比例減少了一半以上。</p>
+      </div>
+    </div>
+    <div class="callout">原文特別強調：<b>Neon 並沒有寫出更好的程式碼。</b>用 Neon 的工作階段比較常走到「開出 PR」這一步，所以有 PR 被合併的比例多了 4.4%；但 PR 一旦開出來，被合併的比率兩邊相同。</div>
+  </div>
+</section>
+
+<section id="opus-wins">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">平衡來看</div>
+      <h2>Opus 依然明顯勝出的地方</h2>
+      <p>原文用了一整段說明：<b style="color:var(--ink)">Opus 在很多方面仍是比較強的模型。</b>最明顯的是它在驗證和維護專案整潔上的嚴謹。</p>
+    </div>
+    <div class="wins">
+      <div class="win">
+        <div class="big">+28%</div>
+        <h3>本機測試跑得更多</h3>
+        <p>Opus 在本機跑測試的次數，比 Neon 多了 28%。</p>
+      </div>
+      <div class="win">
+        <div class="big">12／12</div>
+        <h3>沒交代也主動檢查</h3>
+        <p>在 <code>marshmallow</code> 專案修 bug 並補測試的重播中，沒有人要求，Opus 每次都主動執行專案的 pre-commit 檢查；它也會主動檢查相關的 lint 規則、格式與慣例。</p>
+        <div class="pair">
+          <div class="po"><small>Opus</small><strong>12／12 次</strong></div>
+          <div class="pn"><small>Neon</small><strong>只跑了 3 次</strong></div>
+        </div>
+      </div>
+      <div class="win">
+        <div class="big">UI</div>
+        <h3>前端與介面細節更到位</h3>
+        <p>Neon 能很快做出堪用的第一版，但使用者要多修改幾輪才能把視覺細節做好；Opus 則傾向在交回成果前，自己先抓出版面和樣式上的細節問題。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="advice">
+  <div class="wrap narrow" style="max-width:960px">
+    <div class="sec-head">
+      <div class="eyebrow">實戰建議</div>
+      <h2>給 Opus 使用者的三個建議</h2>
+      <p>以下建議是根據原文的案例整理出來的做法，不是原文逐字提出的清單。</p>
+    </div>
+    <div class="advice">
+      <div class="adv">
+        <div class="ic" aria-hidden="true">✓</div>
+        <div>
+          <span class="badge">繼續放心交給 Opus</span>
+          <h3>需要嚴謹驗證、或講究畫面細節的工作</h3>
+          <ul>
+            <li>改完要確認沒有弄壞別的地方：Opus 比較常主動跑本機測試和 pre-commit 檢查。</li>
+            <li>前端頁面、介面排版與樣式：Opus 比較會自己抓出細節問題。</li>
+            <li>希望它像細心的維護者一樣，順手把相關的格式與慣例一起顧好。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="adv">
+        <div class="ic" aria-hidden="true">✎</div>
+        <div>
+          <span class="badge">寫清楚規則就能避開</span>
+          <h3>把界線和期待明明白白寫進指示</h3>
+          <p>原文的案例一顯示，加上明確規則後，兩個模型都會先問。可以考慮這樣寫：</p>
+          <div class="rule">PR 被核准，不代表可以合併。合併前務必先問我。<br>只做我交代的事，不要順手重構其他檔案。<br>遇到紀錄過期這類狀況，可以在本機重跑檢查，不用先問我。<br>每完成一個階段，請在工單或對話裡回報目前進度。</div>
+        </div>
+      </div>
+      <div class="adv">
+        <div class="ic" aria-hidden="true">⇄</div>
+        <div>
+          <span class="badge">值得試用或分工</span>
+          <h3>長時間在背景進行、你不會一直盯著的工作</h3>
+          <p>如果你常透過 Slack 或背景 Bot 交辦事情，希望它守住範圍、卡住時自己想辦法、主動回報進度，可以考慮試用 Neon。原文最後也提到，Cognition 正在探索多模型分工：讓跟使用者溝通的模型，是最會合作、使用起來最順手的那個，需要時再找擅長特定工作的模型來處理。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="caveats">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">誠實標註</div>
+      <h2>閱讀這份報告前的保留提醒</h2>
+    </div>
+    <div class="caveats">
+      <div class="cav"><h3>這是 Cognition 的內部自測</h3><p>測試在 Devin 自家產品環境中進行，比較的是 Opus 5.5 與 Gemini 4 Neon 在 Devin 裡的表現，不一定能直接套用到其他工具。</p></div>
+      <div class="cav"><h3>沒有公開完整樣本數與原始資料</h3><p>整體結果只給相對變化，沒有附上工作階段總數或原始資料；三個案例則各自公布了重播次數（10 次、12 次、6 次）。</p></div>
+      <div class="cav"><h3>部分指標由 AI 評分</h3><p>PR 是否合併、工作階段長度等是從紀錄直接讀出的事實；其餘指標，例如是否完成、使用者糾正、超出範圍等，是由大型語言模型擔任評分者，自動整體評分。</p></div>
+      <div class="cav"><h3>分配方式後來有調整</h3><p>一開始是隨機分配，後來隨著對 Neon 的信心增加，分給 Neon 的比例也提高了，並非全程固定比例的隨機對照。</p></div>
+      <div class="cav" style="grid-column:1/-1"><h3>這篇比較沒有提到成本</h3><p>Cognition 在 2026 年 11 月 18 日的〈Gemini 4 Neon is now available in Devin〉中提到：在 FrontierCode 2.0 上，Gemini 4 Neon 得分 46.2%，比 Claude Opus 5.5 的 47.3% 大約少一分，但成本約只有三分之一，每項任務 4.38 美元，Opus 則是 12.82 美元。這篇 12 月 17 日的比較文章本身沒有談到成本。<a href="https://devin.ai/blog/gemini-4-neon" target="_blank" rel="noopener">查看 11 月 18 日原文</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="sources" style="border-bottom:none">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">官方來源</div>
+      <h2>原文連結</h2>
+    </div>
+    <div class="sources">
+      <a class="src" href="https://devin.ai/blog/neon-vs-opus" target="_blank" rel="noopener"><div class="t">Neon vs Opus: we measured what benchmarks can’t tell you</div><div class="d">Cognition／Devin 官方部落格・2026 年 12 月 17 日</div></a>
+      <a class="src" href="https://devin.ai/blog/gemini-4-neon" target="_blank" rel="noopener"><div class="t">Gemini 4 Neon is now available in Devin</div><div class="d">Cognition／Devin 官方部落格・2026 年 11 月 18 日</div></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">本文為繁體中文整理，內容為原作者觀點與 Cognition 自測結果，未經獨立查證。引號中的中文為原文大意翻譯。</div>
+</footer>
+</body>
+</html>
