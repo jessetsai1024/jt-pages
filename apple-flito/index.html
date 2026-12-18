@@ -220,6 +220,201 @@
     .hero { padding: 96px 0 104px; }
     .notice { padding: 44px 44px; }
   }
+
+  /* ===== Apple Pro 全深色 ===== */
+  :root {
+    --bg: #000000; --alt: #0b0b0e; --ink: #f5f5f7; --sub: #a1a1a6; --mute: #8e8e93;
+    --line: rgba(255,255,255,.10); --blue: #2997ff;
+    --card: #141418; --card2: #18181d; --card3: #1c1c21;
+    --edge: rgba(255,255,255,.09); --hl: inset 0 1px 0 rgba(255,255,255,.06);
+    --grad: linear-gradient(135deg, #f5f5f7 0%, #9ec5ff 52%, #c9b6ff 100%);
+  }
+  html { background: #000; }
+  body { background: #000; color: #a1a1a6; }
+  a { color: #2997ff; }
+  strong, b { color: #f5f5f7; font-weight: 600; }
+  h1, h2, h3 { color: #f5f5f7; }
+  .wrap-wide { max-width: 1080px; }
+  section { background: #000; position: relative; }
+  section.alt { background: #0b0b0e; }
+  section.dark { background: #000; }
+  #what { background: #0b0b0e; }
+  #features { background: #0b0b0e; }
+  #speed { background: #000; }
+  #install { background: #0b0b0e; }
+  #sources { background: #000; }
+  .eyebrow { color: #a1a1a6; }
+  .lead { color: #a1a1a6; }
+  .small { color: #8e8e93; }
+  .dark .small { color: #8e8e93; }
+  .sechead { max-width: 780px; margin: 0 auto 44px; }
+  .sechead .intro { max-width: 680px; margin: 0 auto; font-weight: 400; font-size: 22px; line-height: 1.7; }
+  .mbr { display: none; }
+  @media (max-width: 759px) { .mbr { display: inline; } .sechead { margin-bottom: 32px; } }
+
+  /* nav */
+  .localnav { background: rgba(11,11,14,.78); border-bottom: 1px solid rgba(255,255,255,.10); }
+  .localnav .brand { color: #f5f5f7; }
+  .localnav .links a { color: #a1a1a6; }
+  .localnav .links a:hover { color: #f5f5f7; background: rgba(255,255,255,.08); }
+
+  /* shared dark card look */
+  .tile, .list li, .speed, .install-panel, .sources li, .flow li, .wcard, .spec {
+    background: linear-gradient(180deg, #18181d, #141418);
+    border: 1px solid var(--edge);
+    box-shadow: var(--hl);
+    color: #a1a1a6;
+  }
+  .tile h3, .list li strong.k, .flow .t { color: #f5f5f7; }
+  .tile .en { color: #8e8e93; }
+  .ico { border-radius: 50%; background: radial-gradient(circle at 50% 30%, rgba(158,197,255,.16), rgba(158,197,255,.04) 70%); border: 1px solid rgba(158,197,255,.28); box-shadow: 0 0 22px rgba(120,160,255,.14), inset 0 1px 0 rgba(255,255,255,.08); }
+  .ico svg { stroke: #cfe0ff; }
+  .list li strong.k { color: #f5f5f7; }
+  .list.limit li { border-left: 1px solid var(--edge); position: relative; padding-left: 26px; }
+  .list.limit li::before { content: ""; position: absolute; left: 12px; top: 26px; bottom: 26px; width: 3px; border-radius: 3px; background: linear-gradient(180deg, rgba(255,159,10,.75), rgba(255,159,10,.15)); }
+
+  /* what bento */
+  .wbento { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .wcard { position: relative; border-radius: 28px; padding: 30px 24px; overflow: hidden; }
+  .wlabel { display: inline-block; font-size: 17px; font-weight: 600; letter-spacing: .02em; color: #b9d2ff; background: rgba(120,160,255,.12); border: 1px solid rgba(158,197,255,.24); border-radius: 999px; padding: 3px 13px; margin-bottom: 16px; }
+  .wcard h3 { margin: 0 0 14px; font-size: 30px; line-height: 1.25; letter-spacing: -0.02em; }
+  .wcard p { margin: 0 0 14px; }
+  .wcard p:last-child { margin-bottom: 0; }
+  .wmain { background: radial-gradient(120% 90% at 85% 20%, rgba(110,140,255,.16), rgba(110,140,255,0) 60%), linear-gradient(180deg, #1c1c21, #141418); display: grid; gap: 26px; align-items: center; }
+  .diagram { display: grid; grid-template-columns: 1fr; gap: 10px; justify-items: center; background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.08); border-radius: 22px; padding: 20px 16px; box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
+  .dg-item { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; max-width: 300px; }
+  .dg-photo { width: 100%; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+  .dg-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .dg-cube { width: 100%; aspect-ratio: 4 / 3; border-radius: 14px; background: radial-gradient(circle at 50% 55%, #1b1d2a, #0c0c10 75%); border: 1px solid rgba(158,197,255,.22); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 30px rgba(120,160,255,.10) inset; }
+  .dg-cube svg { width: 88%; height: 88%; }
+  .dg-cap { font-size: 18px; color: #a1a1a6; text-align: center; }
+  .dg-cap b { color: #f5f5f7; margin-right: 4px; letter-spacing: .02em; }
+  .dg-arrow { display: flex; flex-direction: column; align-items: center; color: #9ec5ff; font-size: 17px; font-weight: 600; letter-spacing: .02em; }
+  .dg-arrow svg { width: 40px; height: 22px; stroke: #9ec5ff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transform: rotate(90deg); margin: 6px 0 2px; }
+  .wspeed { background: radial-gradient(90% 80% at 80% 0%, rgba(170,140,255,.12), rgba(170,140,255,0) 60%), linear-gradient(180deg, #18181d, #141418); }
+  .cmp { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; margin: 4px 0 10px; }
+  .cmp-col { text-align: center; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.08); border-radius: 20px; padding: 16px 8px 14px; }
+  .cmp-col:not(.dim) { border-color: rgba(158,197,255,.30); background: rgba(120,160,255,.07); box-shadow: 0 0 28px rgba(120,160,255,.10); }
+  .cmp-name { display: block; font-size: 17px; color: #a1a1a6; margin-bottom: 6px; line-height: 1.4; }
+  .cmp-col b { display: block; font-size: 44px; line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: #f5f5f7; white-space: nowrap; }
+  .cmp-col b small { font-size: 20px; font-weight: 600; color: inherit; }
+  .cmp-col.dim b { color: #8e8e93; }
+  .cmp-col b.grad, .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .cmp-col b.grad small { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .cmp-arrow svg { width: 30px; height: 18px; stroke: #9ec5ff; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; display: block; }
+  .cmp-note { font-size: 18px; color: #8e8e93; line-height: 1.7; }
+  .wspecs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .spec { border-radius: 22px; padding: 18px 16px; text-align: center; background: linear-gradient(180deg, #1c1c21, #16161a); }
+  .spec b { display: block; font-size: 24px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; color: #f5f5f7; font-variant-numeric: tabular-nums; }
+  .spec span { display: block; font-size: 17px; color: #8e8e93; margin-top: 4px; line-height: 1.5; }
+  .wfoot { margin: 4px 2px 0; grid-column: 1 / -1; }
+
+  /* flow */
+  .flow li + li::before { background: rgba(255,255,255,.22); }
+  .flow li + li::after { border-color: #8e8e93; }
+  .flow .n { background: rgba(255,255,255,.10); color: #f5f5f7; border: 1px solid rgba(255,255,255,.14); }
+  .flow .d { color: #a1a1a6; }
+  .flow li.key { background: radial-gradient(120% 120% at 50% 0%, rgba(120,160,255,.20), rgba(120,160,255,.04) 70%), #161a26; border-color: rgba(158,197,255,.45); color: #f5f5f7; box-shadow: 0 0 34px rgba(120,160,255,.18), inset 0 1px 0 rgba(255,255,255,.08); }
+  .flow li.key .n { background: linear-gradient(135deg, #dbe8ff, #b9a8ff); color: #0b0b0e; border-color: transparent; }
+  .flow li.key .d { color: #c7d6f5; }
+
+  /* features / license */
+  .notice { background: radial-gradient(60% 80% at 100% 0%, rgba(255,159,10,.12), rgba(255,159,10,0) 70%), linear-gradient(180deg, #1a1714, #13110f); border: 1px solid rgba(255,159,10,.28); box-shadow: inset 0 1px 0 rgba(255,200,120,.08), 0 0 40px rgba(255,159,10,.05); color: #c7c7cc; }
+  .notice::before { display: none; }
+  .notice .eyebrow { color: #ffd180; }
+  .notice h3 { color: #f5f5f7; }
+  .notice li { border-top-color: rgba(255,190,100,.14); }
+  .notice strong { color: #f5f5f7; }
+
+  /* speed */
+  .speed { border-radius: 26px; }
+  .speed h3 { color: #f5f5f7; }
+  .speed .desc { color: #a1a1a6; }
+  .tag { background: rgba(255,255,255,.07); color: #c7c7cc; border: 1px solid rgba(255,255,255,.08); }
+  .big { color: #f5f5f7; }
+  .bigcap { color: #8e8e93; }
+  .rows { border-top-color: rgba(255,255,255,.10); }
+  .row { border-bottom-color: rgba(255,255,255,.10); color: #a1a1a6; }
+  .row span:last-child { color: #f5f5f7; }
+  .speed.hl { background: radial-gradient(100% 80% at 50% 0%, rgba(120,160,255,.18), rgba(120,160,255,0) 70%), linear-gradient(180deg, #191c27, #141418); border-color: rgba(158,197,255,.38); box-shadow: 0 0 36px rgba(120,160,255,.12), inset 0 1px 0 rgba(255,255,255,.08); }
+  .speed.hl .desc, .speed.hl .bigcap { color: #a1a1a6; }
+  .speed.hl .tag { background: rgba(120,160,255,.14); color: #cfe0ff; border-color: rgba(158,197,255,.28); }
+  .speed .big, .speed.hl .big { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .speed .big small, .speed.hl .big small { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .speed:not(.hl) .big, .speed:not(.hl) .big small { background: none; color: #f5f5f7; }
+  .speed:last-child .big, .speed:last-child .big small { background: none; color: #a1a1a6; }
+  .stable { display: none; }
+
+  /* install */
+  .seg.light, .seg { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.06); }
+  .seg.light button, .seg button { color: #d2d2d7; }
+  .seg.light button[aria-selected="true"], .seg button[aria-selected="true"] { background: #f5f5f7; color: #1d1d1f; }
+  .stepno { color: #9ec5ff; }
+  .explain { color: #a1a1a6; }
+  .swipe { color: #8e8e93; }
+  code.inline { background: rgba(255,255,255,.08); color: #e8e8ed; border: 1px solid rgba(255,255,255,.08); }
+  .install-panel { border-radius: 26px; padding: 6px 22px 12px; }
+  .code { background: #0d0d10; border: 1px solid rgba(255,255,255,.10); border-radius: 18px; box-shadow: var(--hl); overflow: hidden; }
+  .code .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px 8px 16px; background: rgba(255,255,255,.035); border-bottom: 1px solid rgba(255,255,255,.08); min-height: 52px; }
+  .code .dots { display: flex; align-items: center; gap: 7px; }
+  .code .dots i { width: 11px; height: 11px; border-radius: 50%; background: rgba(255,255,255,.16); display: block; }
+  .code .dots em { font-style: normal; font-family: var(--mono); font-size: 17px; color: #8e8e93; margin-left: 8px; letter-spacing: 0; }
+  .code pre { padding: 16px 18px 18px; }
+  .copy { position: static; }
+
+  /* sources */
+  .sources li { border-radius: 20px; transition: border-color .2s; }
+  .sources li:hover { border-color: rgba(158,197,255,.35); }
+  .sources .t { color: #f5f5f7; }
+  footer { background: #0b0b0e; color: #8e8e93; border-top: 1px solid rgba(255,255,255,.08); }
+
+  @media (min-width: 760px) {
+    .wbento { grid-template-columns: repeat(12, 1fr); gap: 20px; }
+    .wmain { grid-column: span 12; grid-template-columns: 1fr 1.15fr; padding: 40px 40px; gap: 36px; }
+    .wspeed { grid-column: span 12; padding: 36px 40px; }
+    .wspecs { grid-column: span 12; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .diagram { grid-template-columns: 1fr auto 1fr; gap: 14px; padding: 22px 18px; }
+    .dg-arrow svg { transform: none; margin: 0; }
+    .cmp { max-width: 620px; gap: 22px; }
+    .cmp-col b { font-size: 64px; }
+    .cmp-arrow svg { width: 44px; height: 24px; }
+    .wcard h3 { font-size: 36px; }
+  }
+  @media (min-width: 1000px) {
+    .flow { max-width: none; }
+    .flow ol { grid-template-columns: repeat(5, 1fr); gap: 30px; }
+    .flow li { padding: 64px 16px 22px; text-align: center; align-items: center; min-height: 170px; }
+    .flow li + li { margin-top: 0; }
+    .flow .n { left: 50%; top: 18px; transform: translateX(-50%); }
+    .flow li + li::before { left: -24px; top: 50%; width: 16px; height: 2px; }
+    .flow li + li::after { left: -13px; top: calc(50% - 5px); transform: rotate(-45deg); }
+  }
+  @media (min-width: 760px) {
+    .speeds { display: none; }
+    .stable { display: block; width: 100%; border-collapse: separate; border-spacing: 0; background: linear-gradient(180deg, #18181d, #141418); border: 1px solid var(--edge); border-radius: 24px; overflow: hidden; box-shadow: var(--hl); font-variant-numeric: tabular-nums; }
+    .stable th, .stable td { padding: 16px 14px; text-align: center; border-bottom: 1px solid rgba(255,255,255,.08); font-size: 19px; color: #a1a1a6; vertical-align: middle; }
+    .stable thead th { color: #f5f5f7; font-weight: 600; background: rgba(255,255,255,.03); font-size: 19px; white-space: nowrap; }
+    .stable tbody th { text-align: left; color: #f5f5f7; font-weight: 600; font-size: 20px; padding-left: 22px; }
+    .stable tbody th small { display: block; font-weight: 400; font-size: 17px; color: #8e8e93; margin-top: 2px; }
+    .stable td small { font-size: 17px; }
+    .stable tr:last-child th, .stable tr:last-child td { border-bottom: 0; }
+    .stable tr.hl th, .stable tr.hl td { background: rgba(120,160,255,.09); color: #f5f5f7; font-weight: 600; box-shadow: inset 0 1px 0 rgba(158,197,255,.12); }
+    .stable tr.hl td.m5 { font-size: 24px; }
+    .stable td.m5 .grad { font-weight: 600; }
+    .stable caption { caption-side: bottom; text-align: left; font-size: 17px; color: #8e8e93; padding: 12px 4px 0; }
+  }
+
+  .alt .tile, .alt .list li, section .list li, section .tile { background: linear-gradient(180deg, #18181d, #141418); }
+  .list li { color: #a1a1a6; }
+
+  @media (max-width: 479px) {
+    .cmp { grid-template-columns: 1fr; gap: 6px; }
+    .cmp-col { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; text-align: left; }
+    .cmp-name { margin-bottom: 0; font-size: 19px; }
+    .cmp-col b { font-size: 46px; }
+    .cmp-arrow { text-align: center; }
+    .cmp-arrow svg { transform: rotate(90deg); margin: 2px auto; }
+  }
 </style>
 </head>
 <body>
@@ -267,15 +462,79 @@
 <main>
 
 <section id="what">
-  <div class="wrap">
-    <div class="reveal">
+  <div class="wrap wrap-wide">
+    <div class="reveal center sechead">
       <p class="eyebrow">這是什麼</p>
-      <h2>一張平面照片，<br>變成立體模型。</h2>
-      <div class="narrow">
-        <p class="lead" style="color:var(--ink)"><strong>「單圖轉 3D」</strong>，就是給電腦一張平面照片，它幫你猜出照片裡看不到的側面和背面，做出一個可以左右轉動、從不同角度看的立體模型。就像只看一張咖啡杯的照片，也要想辦法知道杯子背面長什麼樣子。</p>
-        <p>FLiTo 是 Apple 機器學習研究團隊公開的模型。Hugging Face 模型頁建立於 2026 年 12 月 15 日（台北時間），GitHub 程式庫建立於 12 月 16 日（台北時間）。</p>
-        <p>官方說明，FLiTo 是<strong>先前 LiTo 的加速版</strong>：研究團隊設計了新的訓練方式，在「蒸餾」的過程中，盡量保留 LiTo 原本的高品質。（LiTo 全名 Surface Light Field Tokenization，發表於 ICLR 2026。）</p>
+      <h2>一張平面照片，<br class="mbr">變成立體模型。</h2>
+      <p class="lead intro">「單圖轉 3D」，就是給電腦一張平面照片，它幫你猜出照片裡看不到的側面和背面，做出一個可以左右轉動、從不同角度看的立體模型。</p>
+    </div>
+
+    <div class="wbento reveal">
+      <article class="wcard wmain">
+        <div class="wmain-text">
+          <span class="wlabel">一句話看懂</span>
+          <h3>丟一張照片，<br>補出背面與側面</h3>
+          <p>就像只看一張咖啡杯的照片，也要想辦法知道杯子背面長什麼樣子。FLiTo 會從這一張圖，做出可以左右轉動、從不同角度看的立體模型。</p>
+        </div>
+        <div class="diagram" role="img" aria-label="示意圖：左邊是一張平面的咖啡杯照片，箭頭指向右邊，右邊是同一個咖啡杯的立體模型，可以轉動，背面與側面由模型補出來">
+          <div class="dg-item">
+            <div class="dg-photo"><img src="assets/coffee_input.jpg" alt="" width="1024" height="683" loading="lazy"></div>
+            <span class="dg-cap"><b>2D</b> 一張平面照片</span>
+          </div>
+          <div class="dg-arrow" aria-hidden="true">
+            <svg viewBox="0 0 48 24"><path d="M2 12h40M34 4l8 8-8 8"/></svg>
+            <span>FLiTo</span>
+          </div>
+          <div class="dg-item">
+            <div class="dg-cube">
+              <svg viewBox="0 0 200 170" aria-hidden="true">
+                <defs>
+                  <radialGradient id="cg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#9ec5ff" stop-opacity=".28"/><stop offset="1" stop-color="#9ec5ff" stop-opacity="0"/></radialGradient>
+                  <linearGradient id="cup" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d27a"/><stop offset="1" stop-color="#c9963a"/></linearGradient>
+                </defs>
+                <circle cx="100" cy="88" r="80" fill="url(#cg)"/>
+                <ellipse cx="100" cy="138" rx="70" ry="16" fill="none" stroke="#9ec5ff" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="4 6"/>
+                <path d="M160 130l9 5-9 5" fill="none" stroke="#9ec5ff" stroke-opacity=".8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <ellipse cx="100" cy="128" rx="52" ry="11" fill="#2a2a31" stroke="#ffffff" stroke-opacity=".14"/>
+                <path d="M62 62h76v44c0 14-17 22-38 22s-38-8-38-22z" fill="url(#cup)"/>
+                <path d="M138 70c18 0 22 8 22 16s-6 15-22 15" fill="none" stroke="#d9a94a" stroke-width="7"/>
+                <path d="M138 70c18 0 22 8 22 16" fill="none" stroke="#f3cf7c" stroke-width="2" stroke-opacity=".7"/>
+                <ellipse cx="100" cy="62" rx="38" ry="11" fill="#f3e2c0"/>
+                <ellipse cx="100" cy="62" rx="31" ry="8" fill="#8a5a32"/>
+                <path d="M84 62c6-5 14-5 18 0s10 4 16 0" fill="none" stroke="#f1dcc0" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M62 66c0 30 8 50 24 58" fill="none" stroke="#fff3d6" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="dg-cap"><b>3D</b> 可轉動的立體模型</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="wcard wspeed">
+        <span class="wlabel">蒸餾加速</span>
+        <div class="cmp">
+          <div class="cmp-col dim">
+            <span class="cmp-name">LiTo 老師模型</span>
+            <b>188<small> 秒</small></b>
+          </div>
+          <div class="cmp-arrow" aria-hidden="true"><svg viewBox="0 0 48 24"><path d="M2 12h40M34 4l8 8-8 8"/></svg></div>
+          <div class="cmp-col">
+            <span class="cmp-name">FLiTo 1 步</span>
+            <b class="grad">3.2<small> 秒</small></b>
+          </div>
+        </div>
+        <p class="cmp-note">兩者都在同一台 MacBook M5 Max 上測量。</p>
+        <p>官方說明，FLiTo 是<strong>先前 LiTo 的加速版</strong>。原本的 LiTo 像畫家慢慢修稿很多次才畫完；蒸餾就是把老師的功夫濃縮教給徒弟，讓徒弟看一眼就能完成。</p>
+        <p class="cmp-note">研究團隊設計了新的訓練方式，在「蒸餾」的過程中，盡量保留 LiTo 原本的高品質。（LiTo 全名 Surface Light Field Tokenization，發表於 ICLR 2026。）</p>
+      </article>
+
+      <div class="wspecs">
+        <div class="spec"><b>1 步／4 步</b><span>生成方式</span></div>
+        <div class="spec"><b>518 × 518</b><span>輸入圖片大小</span></div>
+        <div class="spec"><b>高斯潑濺＋網格</b><span>可輸出的 3D 形式</span></div>
+        <div class="spec"><b>12/15・12/16</b><span>Hugging Face・GitHub<br>建立日期</span></div>
       </div>
+      <p class="small wfoot">FLiTo 是 Apple 機器學習研究團隊公開的模型。Hugging Face 模型頁建立於 2026 年 12 月 15 日（台北時間），GitHub 程式庫建立於 12 月 16 日（台北時間）。</p>
     </div>
 
     <div class="reveal">
@@ -528,6 +787,18 @@
       </div>
     </div>
 
+
+      <table class="stable">
+        <caption>時間為「從輸入圖片到做出 3D 高斯潑濺」，包含生成與解碼，以 50 個 Objaverse 物件平均，不含去背和存檔的時間。</caption>
+        <thead><tr><th scope="col" style="text-align:left; padding-left:22px;">模型</th><th scope="col">品質</th><th scope="col">NVIDIA B200</th><th scope="col">NVIDIA H100</th><th scope="col">MacBook<br>M5 Max</th><th scope="col">模型檔</th></tr></thead>
+        <tbody>
+          <tr class="hl"><th scope="row">FLiTo 1 步<small>「ours, 1 step」，示範程式預設</small></th><td>prototyping<br><small>（原型）</small></td><td>0.2 秒</td><td>0.2 秒</td><td class="m5"><span class="grad">3.2 秒</span></td><td>4.1<br>GB</td></tr>
+          <tr><th scope="row">FLiTo 4 步（DMD init）<small>「ours (DMD init), 4 steps」</small></th><td>prototyping<br><small>（原型）</small></td><td>0.3 秒</td><td>0.4 秒</td><td>8.5 秒</td><td>3.6<br>GB</td></tr>
+          <tr><th scope="row">FLiTo 4 步（MF init）<small>「ours (MF init), 4 steps」</small></th><td>prototyping<br><small>（原型）</small></td><td>0.4 秒</td><td>0.5 秒</td><td>9 秒</td><td>4.1<br>GB</td></tr>
+          <tr><th scope="row">LiTo 老師模型<small>25 個 Heun 步驟，CFG 3.0</small></th><td>highest<br><small>（最高）</small></td><td>5.1 秒</td><td>6.5 秒</td><td>188 秒</td><td>3.6<br>GB</td></tr>
+        </tbody>
+      </table>
+
     <div class="reveal">
       <h3>其他官方補充的時間</h3>
       <ul class="clean">
@@ -551,7 +822,7 @@
     <div class="step reveal">
       <span class="stepno">步驟 1</span>
       <h3>下載程式</h3>
-      <div class="code"><button class="copy" type="button">複製</button><pre><code>git clone --recurse-submodules --single-branch https://github.com/apple-aiml-research/ml-flito.git
+      <div class="code"><div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><em>終端機</em></span><button class="copy" type="button">複製</button></div><pre><code>git clone --recurse-submodules --single-branch https://github.com/apple-aiml-research/ml-flito.git
 cd ml-flito</code></pre></div>
       <p class="swipe">指令較長時，可以左右滑動查看完整內容。</p>
       <p class="explain">第一行把 FLiTo 的程式連同附帶的元件一起下載到電腦；第二行進入這個資料夾。接下來的指令都在這個資料夾裡執行。</p>
@@ -560,7 +831,7 @@ cd ml-flito</code></pre></div>
     <div class="step reveal">
       <span class="stepno">步驟 2</span>
       <h3>選擇你的電腦，安裝並啟動示範</h3>
-      <div class="seg light" role="tablist" aria-label="選擇電腦類型">
+      <div class="seg" role="tablist" aria-label="選擇電腦類型">
         <button type="button" role="tab" id="itab-mac" aria-controls="ipanel-mac" aria-selected="true">Mac</button>
         <button type="button" role="tab" id="itab-linux" aria-controls="ipanel-linux" aria-selected="false">Linux 只裝示範</button>
         <button type="button" role="tab" id="itab-train" aria-controls="ipanel-train" aria-selected="false">Linux 含訓練</button>
@@ -568,7 +839,7 @@ cd ml-flito</code></pre></div>
 
       <div class="install-panel panel" id="ipanel-mac" role="tabpanel" aria-labelledby="itab-mac">
         <h3 style="margin-top:18px">Mac：安裝並啟動示範</h3>
-        <div class="code"><button class="copy" type="button">複製</button><pre><code>bash env/setup_mac.sh
+        <div class="code"><div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><em>終端機</em></span><button class="copy" type="button">複製</button></div><pre><code>bash env/setup_mac.sh
 pixi run setup_mtlgemm    # 選用：讓 SDF 和 PBR 網格更快
 pixi run hf auth login    # 選用：讓去背改用 GPU
 pixi run python demos/flito/fastapi_flito_demo.py --port 8000</code></pre></div>
@@ -578,7 +849,7 @@ pixi run python demos/flito/fastapi_flito_demo.py --port 8000</code></pre></div>
 
       <div class="install-panel panel" id="ipanel-linux" role="tabpanel" aria-labelledby="itab-linux" hidden>
         <h3 style="margin-top:18px">Linux＋NVIDIA 顯示卡：只安裝示範</h3>
-        <div class="code"><button class="copy" type="button">複製</button><pre><code>PIXI_ENV=infer bash env/setup.sh
+        <div class="code"><div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><em>終端機</em></span><button class="copy" type="button">複製</button></div><pre><code>PIXI_ENV=infer bash env/setup.sh
 pixi run -e infer python demos/flito/fastapi_flito_demo.py --port 8000</code></pre></div>
         <p class="swipe">指令較長時，可以左右滑動查看完整內容。</p>
         <p class="explain">第一行安裝一個比較小、只供示範用的環境（B200 上約 25 分鐘）；第二行啟動示範程式。在這個環境裡，指令都要加上 <code class="inline">-e infer</code>。</p>
@@ -586,7 +857,7 @@ pixi run -e infer python demos/flito/fastapi_flito_demo.py --port 8000</code></p
 
       <div class="install-panel panel" id="ipanel-train" role="tabpanel" aria-labelledby="itab-train" hidden>
         <h3 style="margin-top:18px">Linux＋NVIDIA 顯示卡：訓練和示範都安裝</h3>
-        <div class="code"><button class="copy" type="button">複製</button><pre><code>bash env/setup.sh
+        <div class="code"><div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><em>終端機</em></span><button class="copy" type="button">複製</button></div><pre><code>bash env/setup.sh
 pixi run python demos/flito/fastapi_flito_demo.py --port 8000</code></pre></div>
         <p class="swipe">指令較長時，可以左右滑動查看完整內容。</p>
         <p class="explain">第一行安裝完整環境，包含訓練需要的部分（B200 上約 2.5 小時）；第二行啟動示範程式。</p>
@@ -608,10 +879,10 @@ pixi run python demos/flito/fastapi_flito_demo.py --port 8000</code></pre></div>
     <div class="step reveal">
       <span class="stepno">其他用法</span>
       <h3>直接指定模型，跳過選單</h3>
-      <div class="code"><button class="copy" type="button">複製</button><pre><code>pixi run python demos/flito/fastapi_flito_demo.py --port 8000 --checkpoint_url flito_1step flito_4step_dmdinit</code></pre></div>
+      <div class="code"><div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><em>終端機</em></span><button class="copy" type="button">複製</button></div><pre><code>pixi run python demos/flito/fastapi_flito_demo.py --port 8000 --checkpoint_url flito_1step flito_4step_dmdinit</code></pre></div>
       <p class="swipe">指令較長時，可以左右滑動查看完整內容。</p>
       <p class="explain">用 <code class="inline">--checkpoint_url</code> 指定一個或多個模型，就不會出現選單。指定多個時，同一張圖會分別用每個模型生成，並排顯示。</p>
-      <div class="code"><button class="copy" type="button">複製</button><pre><code>pixi run hf download apple/FLiTo flito_4step_dmdinit.ckpt --local-dir checkpoints
+      <div class="code"><div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><em>終端機</em></span><button class="copy" type="button">複製</button></div><pre><code>pixi run hf download apple/FLiTo flito_4step_dmdinit.ckpt --local-dir checkpoints
 pixi run python demos/flito/fastapi_flito_demo.py --port 8000 --checkpoint_url checkpoints/flito_4step_dmdinit.ckpt</code></pre></div>
       <p class="swipe">指令較長時，可以左右滑動查看完整內容。</p>
       <p class="explain">如果想自己先下載模型檔：第一行從 Hugging Face 下載 4 步版模型，第二行用這個下載好的檔案啟動示範。</p>
@@ -620,7 +891,7 @@ pixi run python demos/flito/fastapi_flito_demo.py --port 8000 --checkpoint_url c
     <div class="step reveal">
       <span class="stepno">選用</span>
       <h3>試試帶材質的 PBR 網格（開發中）</h3>
-      <div class="code"><button class="copy" type="button">複製</button><pre><code>pixi run setup_pbr_mesh
+      <div class="code"><div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><em>終端機</em></span><button class="copy" type="button">複製</button></div><pre><code>pixi run setup_pbr_mesh
 pixi run python demos/flito/fastapi_flito_demo.py --port 8000 --enable_pbr_mesh</code></pre></div>
       <p class="swipe">指令較長時，可以左右滑動查看完整內容。</p>
       <p class="explain">適用於 Mac，或 Linux 的完整環境。第一行安裝一次所需元件，第二行啟動後就會出現「PBR mesh」按鈕。Linux 只裝示範環境的話，兩行都要改用 <code class="inline">pixi run -e infer</code>。</p>
@@ -660,7 +931,7 @@ pixi run python demos/flito/fastapi_flito_demo.py --port 8000 --enable_pbr_mesh<
   // copy buttons
   document.querySelectorAll('.copy').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var code = btn.parentElement.querySelector('code').innerText;
+      var code = btn.closest('.code').querySelector('code').innerText;
       function done() { btn.textContent = '已複製'; setTimeout(function () { btn.textContent = '複製'; }, 1800); }
       function fallback() {
         var ta = document.createElement('textarea');
