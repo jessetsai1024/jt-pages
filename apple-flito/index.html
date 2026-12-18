@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLiTo：給一張照片，幾秒做出可以轉動的 3D 模型｜Apple 單圖轉 3D 模型介紹</title>
+<meta name="description" content="Apple 機器學習研究團隊公開的 FLiTo，能把一張照片變成可以轉動觀看的 3D 模型。用白話介紹它能做什麼、限制、授權、需要的電腦，以及官方安裝步驟。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --bg: #fbfbfd; --alt: #f5f5f7; --ink: #1d1d1f; --sub: #515154; --mute: #6e6e73;
+    --line: #d2d2d7; --blue: #0066cc; --card: #ffffff;
+  }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro TC", "SF Pro Display", "Noto Sans TC", sans-serif;
+    font-size: 22px; line-height: 1.8; overflow-x: hidden;
+  }
+  img, video, svg { max-width: 100%; height: auto; display: block; }
+  a { color: var(--blue); text-decoration: none; overflow-wrap: anywhere; }
+  a:hover { text-decoration: underline; }
+  .wrap { width: 100%; max-width: 860px; margin: 0 auto; padding: 0 20px; }
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  section.alt { background: var(--alt); }
+  .eyebrow { font-size: 19px; letter-spacing: .12em; color: var(--mute); font-weight: 500; margin: 0 0 10px; }
+  h1 { font-size: 36px; line-height: 1.3; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 18px; }
+  h2 { font-size: 32px; line-height: 1.35; font-weight: 700; margin: 0 0 22px; letter-spacing: -0.01em; }
+  h3 { font-size: 26px; line-height: 1.45; font-weight: 700; margin: 40px 0 12px; }
+  p { margin: 0 0 18px; }
+  .lead { font-size: 24px; color: var(--sub); }
+  .muted { color: var(--mute); }
+  .small { font-size: 19px; color: var(--mute); line-height: 1.7; }
+
+  /* Hero */
+  .hero { padding: 72px 0 56px; text-align: center; }
+  .hero .lead { max-width: 680px; margin: 0 auto 28px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 0 0 8px; padding: 0; list-style: none; }
+  .chips li { border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px; font-size: 19px; color: var(--sub); background: #fff; }
+  .stats { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 36px; }
+  .stat { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 22px 20px; text-align: center; }
+  .stat b { display: block; font-size: 40px; line-height: 1.2; font-weight: 700; }
+  .stat span { display: block; font-size: 19px; color: var(--sub); margin-top: 6px; }
+
+  /* Cards */
+  .cards { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 8px 0 8px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px 22px; }
+  .card h3 { margin: 0 0 10px; }
+  .card p:last-child { margin-bottom: 0; }
+  .card .en { font-size: 19px; color: var(--mute); display: block; margin-bottom: 6px; }
+
+  /* Flow */
+  .flow { margin: 28px 0 8px; }
+  .flow svg { width: 100%; max-width: 440px; margin: 0 auto; }
+
+  /* Showcase */
+  figure { margin: 28px 0; }
+  .pair { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: start; }
+  .photo, .vid { border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: #fff; }
+  .photo img, .vid video { width: 100%; }
+  .cap { font-size: 19px; color: var(--sub); margin-top: 8px; text-align: center; }
+  figcaption { font-size: 19px; color: var(--mute); margin-top: 14px; line-height: 1.7; }
+  .legend { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 8px; }
+  .legend li { font-size: 20px; color: var(--sub); padding-left: 30px; position: relative; }
+  .legend li::before { content: ""; position: absolute; left: 4px; top: .62em; width: 14px; height: 14px; border-radius: 50%; background: var(--line); }
+  .legend li.hl { color: var(--ink); font-weight: 600; }
+  .legend li.hl::before { background: var(--blue); }
+
+  /* License notice */
+  .notice { background: #fff; border: 1px solid var(--line); border-left: 6px solid #b08d57; border-radius: 18px; padding: 26px 22px; margin: 28px 0; }
+  .notice h3 { margin: 0 0 12px; }
+  .notice ul { margin: 0; padding-left: 1.2em; }
+  .notice li { margin-bottom: 12px; }
+  .notice li:last-child { margin-bottom: 0; }
+
+  ul.clean { padding-left: 1.2em; margin: 0 0 18px; }
+  ul.clean li { margin-bottom: 10px; }
+
+  /* Speed cards */
+  .speeds { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .speed { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+  .speed h3 { margin: 0 0 4px; }
+  .speed .desc { font-size: 20px; color: var(--sub); margin: 0 0 14px; }
+  .tag { display: inline-block; font-size: 18px; border: 1px solid var(--line); border-radius: 999px; padding: 2px 12px; color: var(--sub); margin-bottom: 10px; }
+  .rows { border-top: 1px solid var(--line); }
+  .row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 21px; }
+  .row span:last-child { font-weight: 700; white-space: nowrap; }
+  .speed.hl { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue) inset; }
+
+  /* Steps & code */
+  .step { margin: 32px 0; }
+  .step h3 { margin-top: 0; }
+  .stepno { display: inline-block; font-size: 19px; color: var(--blue); font-weight: 600; letter-spacing: .06em; margin-bottom: 4px; }
+  .code { position: relative; background: #1d1d1f; border-radius: 14px; margin: 14px 0 8px; max-width: 100%; }
+  .code pre { margin: 0; padding: 54px 18px 18px; overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+  .code code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: 18px; line-height: 1.7; color: #f5f5f7; white-space: pre; }
+  .copy { position: absolute; top: 10px; right: 10px; font: inherit; font-size: 17px; line-height: 1; padding: 9px 16px; min-height: 40px; border-radius: 999px; border: 1px solid #6e6e73; background: #2c2c2e; color: #f5f5f7; cursor: pointer; }
+  .copy:active { background: #3a3a3c; }
+  .swipe { font-size: 17px; color: var(--mute); margin: 0 0 6px; }
+  .explain { font-size: 20px; color: var(--sub); margin: 0 0 6px; }
+  code.inline { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 19px; background: var(--alt); border: 1px solid var(--line); border-radius: 6px; padding: 0 6px; overflow-wrap: anywhere; }
+
+  /* Sources */
+  .sources { list-style: none; padding: 0; margin: 0; }
+  .sources li { padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .sources li:first-child { border-top: 1px solid var(--line); }
+  .sources .t { display: block; font-weight: 600; }
+  .sources .u { display: block; font-size: 19px; }
+  footer { padding: 40px 0 56px; border-top: 1px solid var(--line); color: var(--mute); font-size: 19px; text-align: center; }
+
+  @media (min-width: 760px) {
+    body { font-size: 21px; }
+    h1 { font-size: 52px; }
+    h2 { font-size: 40px; }
+    .lead { font-size: 26px; }
+    .stats { grid-template-columns: repeat(3, 1fr); }
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    .pair { grid-template-columns: 1fr 1.25fr; }
+    .pair.tall { grid-template-columns: 1fr 1.4fr; }
+    .speeds { grid-template-columns: repeat(2, 1fr); }
+    section { padding: 84px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Apple 機器學習研究 · 單圖轉 3D</p>
+    <h1>FLiTo：給一張照片，<br>幾秒做出可以轉動的 3D 模型</h1>
+    <p class="lead">Apple 在 2026 年 12 月中公開的快速「單圖轉 3D」模型。它是先前 LiTo 模型的加速版，目標是又快、又保留原本的細緻品質。</p>
+    <ul class="chips">
+      <li>輸入：一張圖片</li>
+      <li>輸出：可轉動的 3D 模型</li>
+      <li>Mac 或 NVIDIA 顯示卡都能跑</li>
+      <li>僅限非商業研究用途</li>
+    </ul>
+    <div class="stats">
+      <div class="stat"><b>0.2 秒</b><span>FLiTo 1 步版，在 NVIDIA B200 上，從照片做出 3D 模型</span></div>
+      <div class="stat"><b>3.2 秒</b><span>同一版本，在 M5 Max 的 MacBook 上</span></div>
+      <div class="stat"><b>188 秒</b><span>原本的 LiTo 老師模型，在同一台 M5 Max 上</span></div>
+    </div>
+    <p class="small" style="margin-top:16px">速度為官方公布的平均值（以 50 個 Objaverse 物件測試），不含去背與存檔時間。<a href="#speed">看完整速度表</a></p>
+  </div>
+</header>
+
+<main>
+
+<section id="what">
+  <div class="wrap">
+    <p class="eyebrow">01</p>
+    <h2>這是什麼？</h2>
+    <p><strong>「單圖轉 3D」</strong>，就是給電腦一張平面照片，它幫你猜出照片裡看不到的側面和背面，做出一個可以左右轉動、從不同角度看的立體模型。就像只看一張咖啡杯的照片，也要想辦法知道杯子背面長什麼樣子。</p>
+    <p>FLiTo 是 Apple 機器學習研究團隊公開的模型。Hugging Face 模型頁建立於 2026 年 12 月 15 日（台北時間），GitHub 程式庫建立於 12 月 16 日（台北時間）。</p>
+    <p>官方說明，FLiTo 是<strong>先前 LiTo 的加速版</strong>：研究團隊設計了新的訓練方式，在「蒸餾」的過程中，盡量保留 LiTo 原本的高品質。（LiTo 全名 Surface Light Field Tokenization，發表於 ICLR 2026。）</p>
+
+    <h3>幾個名詞，用生活例子看就懂</h3>
+    <div class="cards">
+      <div class="card">
+        <span class="en">3D Gaussian Splats · 3D 高斯潑濺</span>
+        <h3>用無數小彩點拼出立體</h3>
+        <p>想像用成千上萬顆帶著顏色、有的透明有的不透明的小彩點或光斑，在空間裡拼出一個物體。轉到不同角度時，顏色也會跟著變化，看起來特別真實自然。這是 FLiTo 主要做出來的 3D 形式。</p>
+      </div>
+      <div class="card">
+        <span class="en">Mesh · 網格</span>
+        <h3>傳統 3D 軟體用的外殼</h3>
+        <p>像用很多小三角形拼成的立體「外殼骨架」，是 Blender 這類 3D 軟體和遊戲常用的格式，方便之後修改，或放進其他工具。</p>
+      </div>
+      <div class="card">
+        <span class="en">Distillation · 蒸餾</span>
+        <h3>老師把功夫濃縮教給徒弟</h3>
+        <p>原本的 LiTo 像畫家慢慢修稿很多次才畫完。蒸餾就是把老師的功夫濃縮教給徒弟，讓徒弟看一眼就能完成。</p>
+      </div>
+      <div class="card">
+        <span class="en">1 步／4 步生成</span>
+        <h3>一筆成型，或微調幾筆</h3>
+        <p>FLiTo 有「1 步」版，像一筆就畫成型；也有「4 步」版，多修幾筆。兩者都比原本需要很多步驟的老師模型快非常多。</p>
+      </div>
+      <div class="card">
+        <span class="en">MLX</span>
+        <h3>讓 Mac 本機直接跑 AI</h3>
+        <p>Apple 為自家晶片（M 系列等 Apple silicon）打造的 AI 運算工具。有了它，Mac 不用連到遠端伺服器，也能在自己的電腦上跑 FLiTo。</p>
+      </div>
+      <div class="card">
+        <span class="en">老師模型 · LiTo teacher</span>
+        <h3>品質最高，但比較慢</h3>
+        <p>官方也一起公開了 FLiTo 的老師模型（LiTo flow-matching teacher）。官方把它的品質標為「最高」，但它要算 25 個步驟，速度慢很多。</p>
+      </div>
+    </div>
+
+    <h3>從照片到 3D，大概經過這些步驟</h3>
+    <div class="flow" role="img" aria-label="流程示意：上傳一張照片，自動去除背景，FLiTo 一步或四步生成，得到 3D 高斯潑濺模型，也可以再轉成網格">
+      <svg viewBox="0 0 360 600" xmlns="http://www.w3.org/2000/svg" font-family='-apple-system, BlinkMacSystemFont, "Noto Sans TC", sans-serif'>
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#6e6e73"/></marker></defs>
+        <g fill="#ffffff" stroke="#d2d2d7" stroke-width="1.5">
+          <rect x="20" y="10" width="320" height="96" rx="18"/>
+          <rect x="20" y="146" width="320" height="96" rx="18"/>
+          <rect x="20" y="282" width="320" height="96" rx="18"/>
+          <rect x="20" y="418" width="320" height="70" rx="18"/>
+          <rect x="20" y="520" width="320" height="70" rx="18"/>
+        </g>
+        <g stroke="#6e6e73" stroke-width="2" marker-end="url(#ar)">
+          <line x1="180" y1="108" x2="180" y2="140"/>
+          <line x1="180" y1="244" x2="180" y2="276"/>
+          <line x1="180" y1="380" x2="180" y2="412"/>
+          <line x1="180" y1="490" x2="180" y2="514"/>
+        </g>
+        <g text-anchor="middle" fill="#1d1d1f" font-size="24" font-weight="600">
+          <text x="180" y="50">① 上傳一張照片</text>
+          <text x="180" y="186">② 自動去除背景</text>
+          <text x="180" y="322">③ FLiTo 生成</text>
+          <text x="180" y="462">④ 3D 高斯潑濺模型</text>
+          <text x="180" y="564">⑤ 也可轉成網格</text>
+        </g>
+        <g text-anchor="middle" fill="#515154" font-size="19">
+          <text x="180" y="84">模型使用 518 × 518 的圖片</text>
+          <text x="180" y="220">示範程式用 BRIA RMBG-2.0</text>
+          <text x="180" y="356">1 步或 4 步，快速完成</text>
+        </g>
+      </svg>
+    </div>
+    <p class="small">流程依官方 GitHub 說明整理：示範程式會先把物體從背景中切出來，生成結果以 3D 高斯潑濺顯示，按「SDF mesh」按鈕可再轉成網格。</p>
+  </div>
+</section>
+
+<section class="alt" id="demo">
+  <div class="wrap">
+    <p class="eyebrow">官方示範</p>
+    <h2>看看它做出來的樣子</h2>
+    <p>下面是 Apple 官方專案頁上的兩組示範。每段影片都是一個比較畫面，同一個物體由不同模型生成，一起轉動給你看。</p>
+
+    <figure>
+      <div class="pair">
+        <div>
+          <div class="photo"><img src="assets/coffee_input.jpg" alt="輸入照片：白色桌上的黃色咖啡杯，杯面有拉花" width="1024" height="683"></div>
+          <p class="cap">輸入：一張咖啡杯照片</p>
+        </div>
+        <div>
+          <div class="vid"><video src="assets/coffee.mp4" autoplay muted loop playsinline controls preload="auto" aria-label="咖啡杯的 3D 生成結果比較影片"></video></div>
+          <p class="cap">輸出：各模型生成的 3D 咖啡杯（會轉動）</p>
+        </div>
+      </div>
+      <figcaption>素材來源：Apple ML Research 官方頁面（原始檔案，未修改）。輸入照片：Fariz Arrazy，<a href="https://www.pexels.com/photo/elegant-latte-art-in-yellow-cup-on-white-table-38443222/" target="_blank" rel="noopener">Pexels</a>。</figcaption>
+    </figure>
+
+    <figure>
+      <div class="pair tall">
+        <div>
+          <div class="photo"><img src="assets/pumpkins_input.jpg" alt="輸入照片：桌上的三顆南瓜和一把刀子" width="682" height="1024"></div>
+          <p class="cap">輸入：一張南瓜照片</p>
+        </div>
+        <div>
+          <div class="vid"><video src="assets/pumpkins.mp4" autoplay muted loop playsinline controls preload="auto" aria-label="南瓜的 3D 生成結果比較影片"></video></div>
+          <p class="cap">輸出：各模型生成的 3D 南瓜（會轉動）</p>
+        </div>
+      </div>
+      <figcaption>素材來源：Apple ML Research 官方頁面（原始檔案，未修改）。輸入照片：Fraizer Dunleavy，<a href="https://unsplash.com/photos/yellow-and-green-pumpkin-on-brown-wooden-table-3tQ_40QpJhQ" target="_blank" rel="noopener">Unsplash</a>。</figcaption>
+    </figure>
+
+    <h3>影片裡每一格是誰做的？</h3>
+    <p>影片分成三排，每一排由左到右的排列如下：</p>
+    <ul class="legend">
+      <li class="hl">第一排：FLiTo 1 步（左）、FLiTo 4 步（中）、LiTo 20 步（右）</li>
+      <li>第二排：SAM3D-Distill 1 步（左）、SAM3D-Distill 4 步（中）、SAM3D 20 步（右）</li>
+      <li>第三排：MDT-dist 1 步（左）、MDT-dist 4 步（中）、TRELLIS 20 步（右）</li>
+    </ul>
+    <p class="small" style="margin-top:14px">想看更多例子，可以到 <a href="https://apple-aiml-research.github.io/ml-flito/" target="_blank" rel="noopener">FLiTo 官方專案頁</a>。官方專案頁上的生成結果採用 CC BY-NC-ND 4.0 授權（姓名標示－非商業性－禁止改作）。</p>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <p class="eyebrow">02</p>
+    <h2>能做什麼？有哪些限制？</h2>
+
+    <h3>能做的事</h3>
+    <ul class="clean">
+      <li><strong>一張圖變 3D：</strong>所有生成模型都訓練成接收 <strong>518 × 518</strong> 的輸入圖片。</li>
+      <li><strong>一步或四步完成：</strong>官方公開 1 步版，以及兩種 4 步版（分別從不同的老師模型開始訓練，稱為 DMD init 和 MF init）。</li>
+      <li><strong>做出 3D 高斯潑濺：</strong>而且會隨觀看角度改變外觀（官方稱為 view-dependent appearance）。示範程式中可以下載成 <code class="inline">.spz</code> 或 <code class="inline">.ply</code> 檔。</li>
+      <li><strong>轉成網格：</strong>示範程式的「SDF mesh」按鈕，可以把結果轉成網格，下載成 <code class="inline">.glb</code> 檔。</li>
+      <li><strong>帶材質的網格（預覽版）：</strong>加上 <code class="inline">--enable_pbr_mesh</code> 後，會多一個「PBR mesh」按鈕，做出帶有顏色、金屬感、粗糙度等材質的網格。官方說明這項功能仍在開發中，是以預覽形式釋出，預設關閉。</li>
+      <li><strong>在瀏覽器裡操作：</strong>示範程式是一個網頁介面，啟動後在瀏覽器打開，上傳圖片就能生成。</li>
+    </ul>
+
+    <h3>目前的限制</h3>
+    <ul class="clean">
+      <li><strong>定位在原型階段：</strong>官方在模型表中，把三個 FLiTo 版本的品質標為「prototyping」（原型），老師模型則標為「highest」（最高）。</li>
+      <li><strong>人物和動物效果較差：</strong>模型用 Objaverse 和 ObjaverseXL 的物件訓練，這些資料裡的人和動物很少，所以官方說明，它對人物和動物的效果比一般物件差。</li>
+      <li><strong>PBR 網格還不成熟：</strong>官方說明，在幾何形狀複雜的地方，PBR 網格通常會出現零碎、不成一片的三角面。</li>
+      <li><strong>第一次啟動要下載很多檔案：</strong>示範程式第一次啟動會下載約 8 GB 的檔案（每個檔案只下載一次）。</li>
+      <li><strong>Mac 只能跑示範：</strong>官方寫明，macOS 搭配 Apple silicon 只能用於示範程式；訓練需要 Linux 搭配 NVIDIA 顯示卡。</li>
+    </ul>
+
+    <div class="notice" id="license">
+      <h3>授權提醒：僅限非商業研究與學術用途</h3>
+      <ul>
+        <li><strong>模型不能商用。</strong>官方模型採用「Apple Machine Learning Research Model License」。授權條款寫明，只能用於「研究目的」，也就是非商業的科學研究與學術發展，例如以增進科學知識為目的的實驗、分析和測試；<strong>不包括任何商業利用、產品開發，或用在任何商業產品或服務中</strong>。</li>
+        <li><strong>去背模型也是非商業授權。</strong>示範程式預設用來去背的 BRIA RMBG-2.0，官方註明僅授權非商業使用（CC-BY-NC-4.0）。</li>
+        <li><strong>程式碼另有授權。</strong>GitHub 上的程式碼採用另一份 Apple 軟體授權（LICENSE），和模型授權不同；詳細內容請看官方授權原文。</li>
+        <li><strong>展示素材：</strong>官方專案頁上的生成結果採用 CC BY-NC-ND 4.0 授權。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="speed">
+  <div class="wrap">
+    <p class="eyebrow">03</p>
+    <h2>需要什麼電腦？速度多快？</h2>
+
+    <h3>官方列出的環境需求</h3>
+    <div class="cards">
+      <div class="card">
+        <span class="en">Mac</span>
+        <h3>macOS 14 以上＋Apple silicon</h3>
+        <p>只能用來跑示範程式，透過 MLX 使用 Apple 晶片運算。安裝大約需要幾分鐘。</p>
+      </div>
+      <div class="card">
+        <span class="en">Linux</span>
+        <h3>Linux＋NVIDIA 顯示卡</h3>
+        <p>可以訓練，也可以跑示範。環境是為 A100、H100、B200 撰寫，並在 B200 上測試；需要支援 CUDA 12.8 的 NVIDIA 驅動程式（R570 或更新版本）。只裝示範約 25 分鐘，訓練加示範約 2.5 小時（皆為 B200 機器上的時間）。</p>
+      </div>
+    </div>
+    <p class="small" style="margin-top:14px">環境由 pixi 0.82.0 管理，安裝腳本會在需要時自動安裝。鎖定的環境包含 Python 3.11、PyTorch 2.9.1、CUDA 12.8 等。</p>
+
+    <h3>官方速度參考</h3>
+    <p>以下時間是「從輸入圖片到做出 3D 高斯潑濺」，包含生成與解碼，以 50 個 Objaverse 物件平均；<strong>不含去背和存檔的時間</strong>。</p>
+    <div class="speeds">
+      <div class="speed hl">
+        <span class="tag">品質：prototyping（原型）</span>
+        <h3>FLiTo 1 步</h3>
+        <p class="desc">論文中的「ours, 1 step」，示範程式預設使用的版本，模型檔 4.1 GB。</p>
+        <div class="rows">
+          <div class="row"><span>NVIDIA B200</span><span>0.2 秒</span></div>
+          <div class="row"><span>NVIDIA H100</span><span>0.2 秒</span></div>
+          <div class="row"><span>MacBook M5 Max</span><span>3.2 秒</span></div>
+        </div>
+      </div>
+      <div class="speed">
+        <span class="tag">品質：prototyping（原型）</span>
+        <h3>FLiTo 4 步（DMD init）</h3>
+        <p class="desc">論文中的「ours (DMD init), 4 steps」，模型檔 3.6 GB。</p>
+        <div class="rows">
+          <div class="row"><span>NVIDIA B200</span><span>0.3 秒</span></div>
+          <div class="row"><span>NVIDIA H100</span><span>0.4 秒</span></div>
+          <div class="row"><span>MacBook M5 Max</span><span>8.5 秒</span></div>
+        </div>
+      </div>
+      <div class="speed">
+        <span class="tag">品質：prototyping（原型）</span>
+        <h3>FLiTo 4 步（MF init）</h3>
+        <p class="desc">論文中的「ours (MF init), 4 steps」，模型檔 4.1 GB。</p>
+        <div class="rows">
+          <div class="row"><span>NVIDIA B200</span><span>0.4 秒</span></div>
+          <div class="row"><span>NVIDIA H100</span><span>0.5 秒</span></div>
+          <div class="row"><span>MacBook M5 Max</span><span>9 秒</span></div>
+        </div>
+      </div>
+      <div class="speed">
+        <span class="tag">品質：highest（最高）</span>
+        <h3>LiTo 老師模型</h3>
+        <p class="desc">FLiTo 蒸餾自的多步驟模型（25 個 Heun 步驟，CFG 3.0），模型檔 3.6 GB。</p>
+        <div class="rows">
+          <div class="row"><span>NVIDIA B200</span><span>5.1 秒</span></div>
+          <div class="row"><span>NVIDIA H100</span><span>6.5 秒</span></div>
+          <div class="row"><span>MacBook M5 Max</span><span>188 秒</span></div>
+        </div>
+      </div>
+    </div>
+
+    <h3>其他官方補充的時間</h3>
+    <ul class="clean">
+      <li><strong>在 M5 Max 上：</strong>轉成 SDF 網格大約再多 6 秒；執行 <code class="inline">pixi run setup_mtlgemm</code> 後可少約 2 秒。去背每張圖在 GPU 上約 1 秒，在 CPU 上約 7 秒。老師模型約需 3 分鐘。</li>
+      <li><strong>在 B200 上：</strong>FLiTo 1 步做出 3D 高斯潑濺需 0.2 秒，SDF 網格需 0.5 秒。啟動後最初幾個 PBR 網格最多可能要 2 分鐘，之後每個約 10 秒。</li>
+    </ul>
+    <p class="small">另外，官方專案頁寫到：單步生成模型在 NVIDIA B200 上 67.5 毫秒、在 M5 Max MacBook Pro 上 2.5 秒。這組數字和上表的測量範圍不同，所以上表一律以 GitHub 與 Hugging Face 的速度表為準。</p>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <p class="eyebrow">04</p>
+    <h2>怎麼安裝與試玩？</h2>
+    <p>以下步驟完全依照官方 GitHub README 與 Hugging Face 頁面整理。這部分需要用到電腦的「終端機」（輸入指令的黑色或白色視窗），也可以請熟悉電腦的家人朋友協助。使用前記得先看<a href="#license">授權提醒</a>。</p>
+    <p class="small">小提醒：ml-flito 和 ml-lito 都會安裝一個叫 <code class="inline">lito</code> 的套件，官方建議把它們裝在不同的環境裡。下面的步驟會在資料夾內建立新的環境。</p>
+
+    <div class="step">
+      <span class="stepno">步驟 1</span>
+      <h3>下載程式</h3>
+      <div class="code"><button class="copy" type="button">複製</button><pre><code>git clone --recurse-submodules --single-branch https://github.com/apple-aiml-research/ml-flito.git
+cd ml-flito</code></pre></div>
+      <p class="swipe">指令較長時，可以左右滑動查看完整內容。</p>
+      <p class="explain">第一行把 FLiTo 的程式連同附帶的元件一起下載到電腦；第二行進入這個資料夾。接下來的指令都在這個資料夾裡執行。</p>
+    </div>
+
+    <div class="step">
+      <span class="stepno">步驟 2A</span>
+      <h3>Mac：安裝並啟動示範</h3>
+      <div class="code"><button class="copy" type="button">複製</button><pre><code>bash env/setup_mac.sh
+pixi run setup_mtlgemm    # 選用：讓 SDF 和 PBR 網格更快
+pixi run hf auth login    # 選用：讓去背改用 GPU
+pixi run python demos/flito/fastapi_flito_demo.py --port 8000</code></pre></div>
+      <p class="swipe">指令較長時，可以左右滑動查看完整內容。</p>
+      <p class="explain">第一行安裝 Mac 需要的環境（約幾分鐘）。中間兩行可以不做：一行讓網格處理更快（需要 Xcode 的 Metal Toolchain），一行讓去背改用 GPU，但要先到 <a href="https://huggingface.co/briaai/RMBG-2.0" target="_blank" rel="noopener">BRIA RMBG-2.0 頁面</a>同意使用條款；不做的話，去背會用 CPU，結果一樣。最後一行啟動示範程式。</p>
+    </div>
+
+    <div class="step">
+      <span class="stepno">步驟 2B</span>
+      <h3>Linux＋NVIDIA 顯示卡：只安裝示範</h3>
+      <div class="code"><button class="copy" type="button">複製</button><pre><code>PIXI_ENV=infer bash env/setup.sh
+pixi run -e infer python demos/flito/fastapi_flito_demo.py --port 8000</code></pre></div>
+      <p class="swipe">指令較長時，可以左右滑動查看完整內容。</p>
+      <p class="explain">第一行安裝一個比較小、只供示範用的環境（B200 上約 25 分鐘）；第二行啟動示範程式。在這個環境裡，指令都要加上 <code class="inline">-e infer</code>。</p>
+    </div>
+
+    <div class="step">
+      <span class="stepno">步驟 2C</span>
+      <h3>Linux＋NVIDIA 顯示卡：訓練和示範都安裝</h3>
+      <div class="code"><button class="copy" type="button">複製</button><pre><code>bash env/setup.sh
+pixi run python demos/flito/fastapi_flito_demo.py --port 8000</code></pre></div>
+      <p class="swipe">指令較長時，可以左右滑動查看完整內容。</p>
+      <p class="explain">第一行安裝完整環境，包含訓練需要的部分（B200 上約 2.5 小時）；第二行啟動示範程式。</p>
+    </div>
+
+    <div class="step">
+      <span class="stepno">步驟 3</span>
+      <h3>打開網頁、上傳照片</h3>
+      <ul class="clean">
+        <li>啟動後，終端機會先列出官方公開的模型選單，顯示品質、在你這類電腦上的速度和下載大小。按 Enter 開始使用選取的模型；按空白鍵可以多選幾個並排比較（官方建議在 Mac 或只有一張顯示卡時，一次用一個模型）。</li>
+        <li>接著在瀏覽器打開 <code class="inline">http://localhost:8000</code>，上傳一張圖片。如果程式跑在遠端電腦上，要先轉接連接埠：<code class="inline">ssh -L 8000:localhost:8000 &lt;machine&gt;</code>。</li>
+        <li>結果會以 3D 高斯潑濺顯示，可以下載成 <code class="inline">.spz</code> 或 <code class="inline">.ply</code>；按「SDF mesh」可以轉成網格並下載 <code class="inline">.glb</code>。</li>
+        <li>第一次啟動會先做一次生成來暖機，並下載約 8 GB 的檔案，畫面會顯示下載進度。</li>
+      </ul>
+    </div>
+
+    <div class="step">
+      <span class="stepno">其他用法</span>
+      <h3>直接指定模型，跳過選單</h3>
+      <div class="code"><button class="copy" type="button">複製</button><pre><code>pixi run python demos/flito/fastapi_flito_demo.py --port 8000 --checkpoint_url flito_1step flito_4step_dmdinit</code></pre></div>
+      <p class="swipe">指令較長時，可以左右滑動查看完整內容。</p>
+      <p class="explain">用 <code class="inline">--checkpoint_url</code> 指定一個或多個模型，就不會出現選單。指定多個時，同一張圖會分別用每個模型生成，並排顯示。</p>
+      <div class="code"><button class="copy" type="button">複製</button><pre><code>pixi run hf download apple/FLiTo flito_4step_dmdinit.ckpt --local-dir checkpoints
+pixi run python demos/flito/fastapi_flito_demo.py --port 8000 --checkpoint_url checkpoints/flito_4step_dmdinit.ckpt</code></pre></div>
+      <p class="swipe">指令較長時，可以左右滑動查看完整內容。</p>
+      <p class="explain">如果想自己先下載模型檔：第一行從 Hugging Face 下載 4 步版模型，第二行用這個下載好的檔案啟動示範。</p>
+    </div>
+
+    <div class="step">
+      <span class="stepno">選用</span>
+      <h3>試試帶材質的 PBR 網格（開發中）</h3>
+      <div class="code"><button class="copy" type="button">複製</button><pre><code>pixi run setup_pbr_mesh
+pixi run python demos/flito/fastapi_flito_demo.py --port 8000 --enable_pbr_mesh</code></pre></div>
+      <p class="swipe">指令較長時，可以左右滑動查看完整內容。</p>
+      <p class="explain">適用於 Mac，或 Linux 的完整環境。第一行安裝一次所需元件，第二行啟動後就會出現「PBR mesh」按鈕。Linux 只裝示範環境的話，兩行都要改用 <code class="inline">pixi run -e infer</code>。</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="sources">
+  <div class="wrap">
+    <p class="eyebrow">05</p>
+    <h2>官方來源</h2>
+    <p>本頁內容全部整理自 Apple 官方公開資料，數字與指令以官方文件為準。</p>
+    <ul class="sources">
+      <li><span class="t">Hugging Face 模型頁（apple/FLiTo）</span><a class="u" href="https://huggingface.co/apple/FLiTo" target="_blank" rel="noopener">https://huggingface.co/apple/FLiTo</a></li>
+      <li><span class="t">模型授權條款（Apple Machine Learning Research Model License）</span><a class="u" href="https://huggingface.co/apple/FLiTo/blob/main/LICENSE" target="_blank" rel="noopener">https://huggingface.co/apple/FLiTo/blob/main/LICENSE</a></li>
+      <li><span class="t">GitHub 程式庫與 README（安裝、示範、速度表、限制）</span><a class="u" href="https://github.com/apple-aiml-research/ml-flito" target="_blank" rel="noopener">https://github.com/apple-aiml-research/ml-flito</a></li>
+      <li><span class="t">官方專案頁（介紹與示範素材）</span><a class="u" href="https://apple-aiml-research.github.io/ml-flito/" target="_blank" rel="noopener">https://apple-aiml-research.github.io/ml-flito/</a></li>
+      <li><span class="t">GitHub 上的模型授權 LICENSE_MODEL</span><a class="u" href="https://github.com/apple-aiml-research/ml-flito/blob/main/LICENSE_MODEL" target="_blank" rel="noopener">https://github.com/apple-aiml-research/ml-flito/blob/main/LICENSE_MODEL</a></li>
+      <li><span class="t">第三方元件與授權 ACKNOWLEDGEMENTS</span><a class="u" href="https://github.com/apple-aiml-research/ml-flito/blob/main/ACKNOWLEDGEMENTS" target="_blank" rel="noopener">https://github.com/apple-aiml-research/ml-flito/blob/main/ACKNOWLEDGEMENTS</a></li>
+    </ul>
+    <p class="small" style="margin-top:18px">官方 README 與 Hugging Face 頁面上的論文連結目前仍是「TODO」佔位，所以本頁沒有附上論文連結。整理日期：2026 年 12 月 18 日。</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>本頁為非官方的中文介紹，FLiTo 相關名稱與素材屬原權利人所有。<br>素材來源：Apple ML Research 官方頁面。</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var code = btn.parentElement.querySelector('code').innerText;
+      function done() { btn.textContent = '已複製'; setTimeout(function () { btn.textContent = '複製'; }, 1800); }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = code; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { btn.textContent = '請長按選取'; }
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(done, fallback);
+      } else { fallback(); }
+    });
+  });
+})();
+<\/script>
+</body>
+</html>
