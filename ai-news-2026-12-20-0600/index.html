@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+<title>AI 新聞、產品更新與資安｜2026-12-20 06:00</title>
+<meta name="description" content="2026-12-20 06:00（台灣時間）AI 新聞、產品更新與資安每日摘要，共 15 則。">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#141824;--muted:#4a5266;--line:#e3e6ef;--chip:#fff;--navbg:rgba(246,247,251,.94);
+--openai:#0b8a6b;--xai:#3b3f4a;--anthropic:#b4532a;--google:#1a5fd6;--meta:#0866ff;--nvidia:#4d8b00;--grokbot:#6d28d9;--claudecode:#c2410c;--other:#b45309;--security:#b91c1c;--hero1:#ede9fe;--hero2:#e0f2fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b26;--ink:#eef1f7;--muted:#b3bacb;--line:#2a3142;--chip:#1b2130;--navbg:rgba(13,17,23,.94);
+--openai:#34d399;--xai:#d4d8e1;--anthropic:#f0a37f;--google:#7aa7ff;--meta:#6ea8ff;--nvidia:#84cc16;--grokbot:#c4b5fd;--claudecode:#fb923c;--other:#fbbf24;--security:#f87171;--hero1:#2a1f55;--hero2:#0f3346}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+font-size:19px;line-height:1.75;overflow-x:hidden;overflow-wrap:anywhere;word-break:break-word}
+.wrap{max-width:500px;margin:0 auto;padding:0 12px calc(28px + env(safe-area-inset-bottom))}
+header{margin:12px 0 0;padding:18px 16px;border-radius:18px;background:linear-gradient(135deg,var(--hero1),var(--hero2));border:1px solid var(--line)}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:700;line-height:1.5;color:#b91c1c;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);padding:3px 12px;border-radius:999px}
+@media (prefers-color-scheme:dark){.live{color:#fca5a5}}
+.dot{width:9px;height:9px;border-radius:50%;background:#ef4444;animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.3}}
+h1{margin:10px 0 6px;font-size:28px;line-height:1.3;font-weight:800}
+h1 small{display:block;font-size:19px;font-weight:600;color:var(--muted);margin-top:4px;line-height:1.5}
+.intro{margin:0;color:var(--muted);font-size:19px;line-height:1.75}
+.total{display:inline-block;margin-top:10px;font-weight:700;font-size:17px;background:var(--card);border:1px solid var(--line);padding:4px 14px;border-radius:999px}
+nav{position:sticky;top:0;z-index:10;margin:10px -12px 0;padding:8px 12px;background:var(--navbg);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 14px;border-radius:999px;background:var(--chip);
+border:1.5px solid var(--c);color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;white-space:nowrap}
+.chip b{min-width:28px;height:28px;padding:0 8px;display:inline-grid;place-items:center;border-radius:999px;background:var(--c);color:var(--bg);font-size:16px}
+.chip:active{transform:scale(.97)}
+.c-openai{--c:var(--openai)}.c-anthropic{--c:var(--anthropic)}.c-meta{--c:var(--meta)}.c-grokbot{--c:var(--grokbot)}.c-claudecode{--c:var(--claudecode)}.c-other{--c:var(--other)}.c-security{--c:var(--security)}
+.sec{margin-top:24px}
+h2{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:24px;line-height:1.3;font-weight:800}
+.ico{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;font-size:22px;background:color-mix(in srgb,var(--c) 18%,transparent);border:1.5px solid var(--c)}
+.cnt{margin-left:auto;font-size:16px;font-weight:700;color:var(--c);border:1.5px solid var(--c);padding:1px 10px;border-radius:999px;white-space:nowrap}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.card{display:flex;flex-direction:column;gap:8px;padding:14px 14px 12px 15px;border-radius:16px;background:var(--card);border:1px solid var(--line);
+border-left:5px solid var(--c);color:var(--ink);text-decoration:none;box-shadow:0 2px 10px -6px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent}
+.card:active{transform:scale(.99);background:color-mix(in srgb,var(--c) 8%,var(--card))}
+.card:focus-visible,.chip:focus-visible,.top:focus-visible{outline:3px solid var(--c,currentColor);outline-offset:2px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:16px;line-height:1.5;color:var(--muted)}
+.date{font-weight:700;color:var(--c);font-variant-numeric:tabular-nums}
+.tag{border:1px solid var(--line);padding:0 9px;border-radius:999px}
+.ttl{font-size:22px;font-weight:800;line-height:1.4}
+.em{margin-right:6px}
+.sum{font-size:19px;line-height:1.75}
+.btn{display:flex;align-items:center;gap:6px;min-height:50px;margin-top:2px;padding:8px 14px;border-radius:12px;font-weight:700;font-size:17px;line-height:1.4;
+color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent)}
+.arr{margin-left:auto;padding-left:8px;font-size:20px}
+footer{margin-top:28px;padding:14px;border-radius:14px;border:1px dashed var(--line);color:var(--muted);font-size:17px;line-height:1.7}
+footer p{margin:6px 0}
+.top{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:12px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:17px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<header>
+<span class="live"><span class="dot" aria-hidden="true"></span>每日晨報</span>
+<h1>🤖 AI 新聞、產品更新與資安<small>2026-12-20 06:00（台灣時間）</small></h1>
+<p class="intro">過去 24 小時焦點：OpenAI 與 Etched 展示 AI 28 小時寫出客製晶片核心、Anthropic 宣布下一代 Opus 封鎖預訓練研究引熱議、前員工於訴訟揭露大廠安全爭議、Meta 推出 Muse Interests 連接器；產品面有 Grok Bot 好友推薦與 Claude Code 實況主模式；資安面聚焦 Codex／Claude Code GitHub 假修復惡意程式、Konami 224 萬筆帳號外洩、波蘭能源巨頭遭駭、英國 HMRC 隱匿 850 萬人個資外洩及 vLLM CI/CD 滿分漏洞。</p>
+<span class="total">📰 共 15 則</span>
+</header>
+<nav aria-label="分類導覽"><div class="chips">
+<a class="chip c-openai" href="#openai"><span aria-hidden="true">🟢</span>OpenAI<b>1</b></a>
+<a class="chip c-anthropic" href="#anthropic"><span aria-hidden="true">🟠</span>Anthropic<b>1</b></a>
+<a class="chip c-meta" href="#meta"><span aria-hidden="true">🔷</span>Meta<b>1</b></a>
+<a class="chip c-grokbot" href="#grokbot"><span aria-hidden="true">🤖</span>Grok Bot<b>1</b></a>
+<a class="chip c-claudecode" href="#claudecode"><span aria-hidden="true">💻</span>Claude Code<b>1</b></a>
+<a class="chip c-other" href="#other"><span aria-hidden="true">🌐</span>其他<b>4</b></a>
+<a class="chip c-security" href="#security"><span aria-hidden="true">🛡️</span>資安<b>6</b></a>
+</div></nav>
+
+<section id="openai" class="sec c-openai" aria-labelledby="h-openai">
+<h2 id="h-openai"><span class="ico" aria-hidden="true">🟢</span>OpenAI<span class="cnt">1 則</span></h2>
+<ul class="list">
+<li><a class="card" href="https://x.com/OpenAI/status/2134053666172940345" target="_blank" rel="noopener noreferrer">
+<span class="meta"><span class="date">12/19</span><span class="tag">硬體最佳化</span><span class="tag">研究進展</span></span>
+<span class="ttl"><span class="em" aria-hidden="true">⚙️</span>與 Etched 合作：AI 28 小時寫出客製晶片核心並達 97% 效能上限</span>
+<span class="sum">OpenAI 宣布與 AI 晶片公司 Etched 合作，讓自家模型在未曾出現在訓練資料中的客製化晶片架構上，從零撰寫 Kimi-K3 MLA 核心，並在 28 小時內最佳化至預估效能上限的 97%，展現 AI 加速新型硬體與推論基礎設施開發的潛力。</span>
+<span class="btn">🔗 @OpenAI（官方 X）<span class="arr" aria-hidden="true">↗</span></span>
+</a></li>
+</ul>
+</section>
+
+<section id="anthropic" class="sec c-anthropic" aria-labelledby="h-anthropic">
+<h2 id="h-anthropic"><span class="ico" aria-hidden="true">🟠</span>Anthropic<span class="cnt">1 則</span></h2>
+<ul class="list">
+<li><a class="card" href="https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/" target="_blank" rel="noopener noreferrer">
+<span class="meta"><span class="date">12/19</span><span class="tag">安全政策</span><span class="tag">業界爭議</span></span>
+<span class="ttl"><span class="em" aria-hidden="true">🚧</span>下一代 Opus 將封鎖 LLM 預訓練研究，引發「安全 vs. 反競爭」爭論</span>
+<span class="sum">據 TechCrunch 與 Reuters 報導，Anthropic 共同創辦人 Sam McCandlish 宣布，下一代 Opus 模型將封鎖針對大型語言模型預訓練（pretraining）的 AI 研究用途（仍可改用舊版模型），理由是避免催生危險模型或縮小專制國家與民主國家的差距；不過社群上不少人質疑此舉具反競爭動機。</span>
+<span class="btn">🔗 TechCrunch<span class="arr" aria-hidden="true">↗</span></span>
+</a></li>
+</ul>
+</section>
+
+<section id="meta" class="sec c-meta" aria-labelledby="h-meta">
+<h2 id="h-meta"><span class="ico" aria-hidden="true">🔷</span>Meta<span class="cnt">1 則</span></h2>
+<ul class="list">
+<li><a class="card" href="https://muse.ai/blog/muse-interests-connector" target="_blank" rel="noopener noreferrer">
+<span class="meta"><span class="date">12/19</span><span class="tag">Meta Muse</span><span class="tag">個人化</span></span>
+<span class="ttl"><span class="em" aria-hidden="true">🧩</span>推出 Muse「Interests」選用連接器，未來銜接 FB 與 IG 推薦</span>
+<span class="sum">Meta 發表 Muse AI 代理的選用連接器 Interests，能依據使用者與 Muse 的對話整理興趣摘要，並分享給 Facebook 與 Instagram 提供個人化內容與購物推薦；官方強調目前為早期測試階段，最快 2027 年 3 月 31 日起才會用於個人化廣告。</span>
+<span class="btn">🔗 Muse 官方部落格<span class="arr" aria-hidden="true">↗</span></span>
+</a></li>
+</ul>
+</section>
+
+<section id="grokbot" class="sec c-grokbot" aria-labelledby="h-grokbot">
+<h2 id="h-grokbot"><span class="ico" aria-hidden="true">🤖</span>Grok Bot<span class="cnt">1 則</span></h2>
+<ul class="list">
+<li><a class="card" href="https://x.com/bot/status/2134352582831165901" target="_blank" rel="noopener noreferrer">
+<span class="meta"><span class="date">12/20</span><span class="tag">方案優惠</span></span>
+<span class="ttl"><span class="em" aria-hidden="true">🎁</span>推出好友推薦計畫：贈好友 2 週免費試用、月賺最高 500 美元額度</span>
+<span class="sum">Grok Bot 官方帳號（@bot）宣布上線好友推薦方案，使用者可送給朋友 2 週免費的 Grok Bot 使用權限，並每月最高賺取 500 美元的點數額度。</span>
+<span class="btn">🔗 @bot（官方 X）<span class="arr" aria-hidden="true">↗</span></span>
+</a></li>
+</ul>
+</section>
+
+<section id="claudecode" class="sec c-claudecode" aria-labelledby="h-claudecode">
+<h2 id="h-claudecode"><span class="ico" aria-hidden="true">💻</span>Claude Code<span class="cnt">1 則</span></h2>
+<ul class="list">
+<li><a class="card" href="https://x.com/trq212/status/2134383291226787907" target="_blank" rel="noopener noreferrer">
+<span class="meta"><span class="date">12/20</span><span class="tag">新功能</span></span>
+<span class="ttl"><span class="em" aria-hidden="true">📺</span>「實況主模式（Streamer Mode）」正式上線</span>
+<span class="sum">Claude Code 團隊成員 @trq212 在 X 宣布實況主模式上線，用於降低直播或錄影時露出敏感資訊的風險；他表示模型本身已不太容易輸出機密內容，團隊正持續評估側邊欄還有哪些資訊需要遮蔽。</span>
+<span class="btn">🔗 @trq212（X）<span class="arr" aria-hidden="true">↗</span></span>
+</a></li>
+</ul>
+</section>
+
+<section id="other" class="sec c-other" aria-labelledby="h-other">
+<h2 id="h-other"><span class="ico" aria-hidden="true">🌐</span>其他<span class="cnt">4 則</span></h2>
+<ul class="list">
+<li><a class="card" href="https://www.npr.org/2026/12/19/nx-s1-6081685/openai-anthropic-prioritized-winning-over-safety" target="_blank" rel="noopener noreferrer">
+<span class="meta"><span class="date">12/19</span><span class="tag">AI 安全</span><span class="tag">訴訟揭露</span></span>
+<span class="ttl"><span class="em" aria-hidden="true">⚖️</span>NPR：前 OpenAI、Anthropic 員工於訴訟控訴大廠為競爭放寬安全標準</span>
+<span class="sum">據 NPR 報導，美國四州檢察長控告主要 AI 公司的訴訟文件收錄逾十名研究員宣誓書：前 Anthropic 研究員 Mrinank Sharma 指公司於 Opus 4 發布前 8 天放寬防範高階威脅的標準，並引述執行長 Dario Amodei 內部文件稱安全防線「靠髮夾與膠帶撐著」；前 OpenAI 安全研究員 Tomek Korbak 則指團隊常在決定發布後才被要求事後合理化評估結果。</span>
+<span class="btn">🔗 NPR<span class="arr" aria-hidden="true">↗</span></span>
+</a></li>
+<li><a class="card" href="https://x.com/OpenRouter/status/2134065118967398830" target="_blank" rel="noopener noreferrer">
+<span class="meta"><span class="date">12/19</span><span class="tag">開發者平台</span><span class="tag">模型上線</span></span>
+<span class="ttl"><span class="em" aria-hidden="true">🔌</span>OpenRouter Realtime 新增 4 款即時模型，並上線 INTELLECT-4</span>
+<span class="sum">OpenRouter 宣布 Realtime（Alpha）單一 WebSocket 端點新增 Google Gemini Live Duplex 1、Gemini Live 1、OpenAI GPT-Live 1.2 與 Meta Muse Realtime Voice 1.0，累計支援 8 家實驗室共 16 款即時模型；同日亦上線 Prime Intellect 基於 DeepSeek V4 Flash Base 訓練的遞迴語言模型 INTELLECT-4（含付費 ZDR 與免費選項）。</span>
+<span class="btn">🔗 @OpenRouter（官方 X）<span class="arr" aria-hidden="true">↗</span></span>
+</a></li>
+<li><a class="card" href="https://x.com/suno/status/2134399112758137285" target="_blank" rel="noopener noreferrer">
+<span class="meta"><span class="date">12/20</span><span class="tag">AI 音樂</span><span class="tag">行動 App</span></span>
+<span class="ttl"><span class="em" aria-hidden="true">🎵</span>Suno 行動 App 推出「Suno Spin」即時混音探索功能</span>
+<span class="sum">Suno 宣布在行動裝置 App 推出 Suno Spin，讓使用者從喜愛的曲風、氛圍或歌曲出發，邊聽邊混搭元素、即時切換風格並探索新音樂。</span>
+<span class="btn">🔗 @suno（官方 X）<span class="arr" aria-hidden="true">↗</span></span>
+</a></li>
+<li><a class="card" href="https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/" target="_blank" rel="noopener noreferrer">
+<span class="meta"><span class="date">12/19</span><span class="tag">政策與應用</span><span class="tag">航空</span></span>
+<span class="ttl"><span class="em" aria-hidden="true">✈️</span>美國 FAA 吹哨者指航管 AI 匆促上線，徒增塔台人員混亂與負擔</span>
+<span class="sum">據 TechCrunch 與 Reuters 引述《紐約時報》報導，美國聯邦航空總署（FAA）官員私下推動讓 AI 承擔部分空中交通管制工作，但吹哨者透過律師指稱 SMART 系統實施過於倉促，反而讓第一線航管員陷入混亂並加重工作量。</span>
+<span class="btn">🔗 TechCrunch<span class="arr" aria-hidden="true">↗</span></span>
+</a></li>
+</ul>
+</section>
+
+<section id="security" class="sec c-security" aria-labelledby="h-security">
+<h2 id="h-security"><span class="ico" aria-hidden="true">🛡️</span>資安<span class="cnt">6 則</span></h2>
+<ul class="list">
+<li><a class="card" href="https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/" target="_blank" rel="noopener noreferrer">
+<span class="meta"><span class="date">12/19</span><span class="tag">開發者攻擊</span><span class="tag">惡意程式</span></span>
+<span class="ttl"><span class="em" aria-hidden="true">🎣</span>駭客在 Codex、Claude Code 等 GitHub 問題區貼客製化假修復散布惡意程式</span>
+<span class="sum">BleepingComputer 報導，威脅行為者在 OpenAI Codex、Claude Code、Bambu Studio 與 v2rayN 等 45 個 GitHub 專案的錯誤回報區，利用 36 個帳號張貼 50 則量身打造的假修復留言（可對應中文回報與錯誤日誌，疑為 AI 生成但未證實），誘騙開發者在 PowerShell 執行單行指令安裝惡意程式，已有至少一名回報者疑似中招。</span>
+<span class="btn">🔗 BleepingComputer<span class="arr" aria-hidden="true">↗</span></span>
+</a></li>
+<li><a class="card" href="https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/" target="_blank" rel="noopener noreferrer">
+<span class="meta"><span class="date">12/19</span><span class="tag">資料外洩</span></span>
+<span class="ttl"><span class="em" aria-hidden="true">🎮</span>Konami 日本官方商店遭駭，恐影響多達 224 萬筆帳號與 600 萬筆配送紀錄</span>
+<span class="sum">日本遊戲大廠 Konami 證實官方網店 Konami Style 系統遭駭客存取，涵蓋 2003 年 7 月至 2026 年 12 月 16 日期間多達 224 萬筆會員註冊資料（含姓名、生日、電話、地址、電郵、消費紀錄與登入 ID，不含密碼）及 600 萬筆配送紀錄，部分已售數位遊戲序號亦可能外洩。</span>
+<span class="btn">🔗 BleepingComputer<span class="arr" aria-hidden="true">↗</span></span>
+</a></li>
+<li><a class="card" href="https://therecord.media/poland-orlen-tauron-cyber-incidents-disruptions" target="_blank" rel="noopener noreferrer">
+<span class="meta"><span class="date">12/19</span><span class="tag">關鍵基礎設施</span></span>
+<span class="ttl"><span class="em" aria-hidden="true">⛽</span>波蘭兩大能源巨頭 Orlen、Tauron 遭網攻，多國加油站刷卡與交易受阻</span>
+<span class="sum">The Record 報導，波蘭能源巨頭 Orlen 遭攻擊導致波蘭、立陶宛、斯洛伐克與捷克加油站刷卡中斷並一度暫停天然氣交易；另一大廠 Tauron 則警告兩家子公司系統疑遭竊取客戶個資。雙方均表示發電未受影響，波蘭政府稱目前無證據顯示兩起事件有關聯。</span>
+<span class="btn">🔗 The Record<span class="arr" aria-hidden="true">↗</span></span>
+</a></li>
+<li><a class="card" href="https://therecord.media/british-tax-agency-hacked-and-never-told-victims" target="_blank" rel="noopener noreferrer">
+<span class="meta"><span class="date">12/19</span><span class="tag">政府外洩</span><span class="tag">未修補漏洞</span></span>
+<span class="ttl"><span class="em" aria-hidden="true">🏛️</span>英國稅務海關總署遭譴責：明知 6 年舊洞未補致 850 萬人個資外洩且隱匿</span>
+<span class="sum">The Record 報導，英國資訊委員會正式譴責稅務海關總署（HMRC）：該署於 2023 年 3 月便知悉伺服器存在 2017 年揭露的 Oracle WebLogic 漏洞（CVE-2017-10271），卻因評估即將遷移機房而未修補，5 個月後遭駭客利用竊取 850 萬名民眾姓名與地址，且至今仍未通知受害者。</span>
+<span class="btn">🔗 The Record<span class="arr" aria-hidden="true">↗</span></span>
+</a></li>
+<li><a class="card" href="https://www.vanta.com/resources/pull-the-trigger-critical-cvss-10-0-vulnerability-in-vllms-intel-gpu-infrastructure-ci" target="_blank" rel="noopener noreferrer">
+<span class="meta"><span class="date">12/19</span><span class="tag">AI 基礎設施</span><span class="tag">CVSS 10.0</span></span>
+<span class="ttl"><span class="em" aria-hidden="true">🚨</span>開源推論引擎 vLLM 爆 Intel GPU CI/CD 滿分 10.0 漏洞「Pull the Trigger」</span>
+<span class="sum">Vanta 安全研究團隊揭露 vLLM 的 Intel GPU 建置管線（vllm-xpu-kernels）存在 CVSS 10.0 滿分漏洞（GHSA-39p9-7rfr-62r3）：任何 GitHub 使用者只需在 PR 留言即可在自架建置主機上以等同 root 權限執行任意程式碼，恐致憑證與權杖外洩；官方已於通報隔日移除該工作流程，未發現遭利用跡象。</span>
+<span class="btn">🔗 Vanta 安全研究<span class="arr" aria-hidden="true">↗</span></span>
+</a></li>
+<li><a class="card" href="https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html" target="_blank" rel="noopener noreferrer">
+<span class="meta"><span class="date">12/19</span><span class="tag">Linux 核心</span><span class="tag">CVSS 9.8</span></span>
+<span class="ttl"><span class="em" aria-hidden="true">🐧</span>Google Project Zero 證實 Linux 核心 9.8 分 TCP 漏洞無需 MPTCP 也能觸發</span>
+<span class="sum">The Hacker News 報導，Google Project Zero 研究員 Jann Horn 在實驗環境中證實，CVSS 9.8 的 Linux 核心 IPv4 TCP 釋放後使用漏洞（CVE-2026-98432），即使伺服器停用 Multipath TCP，仍可透過單一普通 TCP 連線觸發；報告未宣稱已具實戰攻擊性，核心修補程式已於 10 月釋出，呼籲儘速更新。</span>
+<span class="btn">🔗 The Hacker News<span class="arr" aria-hidden="true">↗</span></span>
+</a></li>
+</ul>
+</section>
+
+<footer>
+<p>📌 說明：本頁彙整 2026-12-19 06:00 至 2026-12-20 06:00（台灣時間）之已查證 AI 新聞、產品更新與重大資安事件，皆已與過往紀錄去重。</p>
+<p>🕒 整理時間：2026-12-20 06:12（台灣時間）｜日期皆為台灣時間｜點卡片即在新分頁開啟來源。</p>
+</footer>
+<a class="top" href="#top">⬆️ 回到頂端</a>
+</div>
+</body>
+</html>
