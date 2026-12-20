@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grok Bot 開啟資料共享後，為什麼使用量瞬間掉到 0%？</title>
+<meta name="description" content="白話說明：開啟 Grok Bot 的資料共享後，使用量百分比為什麼會突然掉到接近 0%，以及已確認與尚未公開確認的部分。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#09090b; --bg2:#0e1015; --card:#14161c; --card2:#191c24;
+    --line:rgba(255,255,255,0.08); --line2:rgba(255,255,255,0.14);
+    --text:#f5f5f7; --muted:#a1a1a6; --gold:#d4b483; --blue:#8fb3d9;
+    --green:#9cc7a6; --amber:#e0b070;
+    --sans:"SF Pro Display","SF Pro Text","SF Pro TC","PingFang TC",-apple-system,BlinkMacSystemFont,"Inter","Noto Sans TC",sans-serif;
+    --mono:"SF Mono","JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-x:clip}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:var(--sans);font-size:19px;line-height:1.8;
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+    text-rendering:optimizeLegibility;font-synthesis:none;font-variant-numeric:tabular-nums;
+    overflow-x:clip;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:56px 28px 80px}
+  a{color:var(--gold);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;overflow-wrap:anywhere}
+  a:hover{color:#e6cda4}
+  h1,h2,h3{font-weight:700;line-height:1.4;letter-spacing:.01em;margin:0}
+  h1{font-size:40px;line-height:1.3}
+  h2{font-size:31px;margin-bottom:22px}
+  h3{font-size:24px;font-weight:600}
+  p{margin:0 0 18px}
+  .muted{color:var(--muted)}
+  .nw{white-space:nowrap}
+  .eyebrow{color:var(--gold);font-size:17px;font-weight:600;letter-spacing:.18em;margin-bottom:18px}
+  .hero{padding:28px 0 12px}
+  .lead{font-size:22px;color:#d9d9de;margin-top:22px}
+  .divider{height:1px;background:linear-gradient(90deg,rgba(212,180,131,.55),rgba(212,180,131,0));margin:56px 0 44px;border:0}
+  section{scroll-margin-top:24px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:30px 30px 14px;margin:22px 0}
+  .card.answer{background:linear-gradient(180deg,#171a22,#13151b);border-color:rgba(212,180,131,.28);padding-bottom:26px}
+  .answer .tag{display:inline-block;color:var(--gold);border:1px solid rgba(212,180,131,.4);border-radius:999px;padding:2px 14px;font-size:17px;font-weight:600;margin-bottom:16px}
+  .answer .big{font-size:26px;font-weight:600;line-height:1.55;margin-bottom:16px}
+  .answer .big em{font-style:normal;color:var(--gold)}
+
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0}
+  .mini{background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:24px 24px 8px}
+  .mini h3{margin-bottom:10px}
+  .mini.a h3{color:var(--blue)}
+  .mini.b h3{color:var(--amber)}
+  .mini .state{display:inline-block;font-size:17px;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:0 12px;margin-bottom:14px}
+
+  figure{margin:26px 0 8px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 22px 18px}
+  figure svg{display:block;width:100%;height:auto}
+  figcaption{color:var(--muted);font-size:17px;margin-top:14px;line-height:1.7}
+  .svg-desktop{display:block}
+  .svg-mobile{display:none}
+
+  .quote{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:16px;padding:26px 28px 10px;margin:22px 0}
+  .quote .who{color:var(--gold);font-weight:600;margin-bottom:10px}
+  .quote .orig{font-family:var(--sans);color:var(--muted);font-size:18px;border-top:1px dashed var(--line2);padding-top:14px;margin-top:6px}
+  .quote .orig span{display:block;font-size:17px;letter-spacing:.1em;margin-bottom:4px}
+
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
+  .cmp .col{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 24px 8px}
+  .cmp h3{margin-bottom:14px;display:flex;align-items:center;gap:10px}
+  .cmp .ok h3{color:var(--green)}
+  .cmp .no h3{color:var(--amber)}
+  .cmp ul{margin:0 0 16px;padding-left:1.2em}
+  .cmp li{margin-bottom:12px}
+  .cmp li::marker{color:var(--muted)}
+
+  ol.paths{list-style:none;margin:0;padding:0}
+  ol.paths li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-bottom:16px}
+  .pname{font-size:24px;font-weight:600;margin-bottom:12px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .pname small{font-size:18px;color:var(--muted);font-weight:400}
+  .crumb{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px;font-family:var(--mono);font-size:18px;line-height:1.5}
+  .crumb .step{background:#0e1015;border:1px solid var(--line2);border-radius:10px;padding:6px 12px;color:#ececf0;overflow-wrap:anywhere;max-width:100%}
+  .pair{display:inline-flex;align-items:center;gap:6px;max-width:100%}
+  .crumb .arrow{color:var(--gold);padding:0 4px;font-family:var(--sans)}
+  .paths .extra{color:var(--muted);margin:12px 0 0;font-size:18px}
+
+  .privacy{background:#171510;border:1px solid rgba(212,180,131,.32);border-radius:20px;padding:28px 30px 10px;margin-top:8px}
+  .privacy h2{color:var(--gold)}
+
+  ul.sources{list-style:none;margin:0;padding:0}
+  ul.sources li{border-bottom:1px solid var(--line);padding:16px 0}
+  ul.sources li:last-child{border-bottom:0}
+  ul.sources .label{display:block;color:var(--text);font-weight:500;margin-bottom:2px}
+  ul.sources a{font-size:18px}
+  footer{color:var(--muted);font-size:17px;margin-top:48px;border-top:1px solid var(--line);padding-top:22px}
+
+  @media (max-width:760px){
+    .crumb{flex-direction:column;align-items:flex-start;gap:6px}
+    .pair{flex-direction:column;align-items:flex-start;gap:4px}
+    .crumb .arrow{padding:0 0 0 14px;line-height:1}
+
+    body{font-size:21px;line-height:1.82}
+    .wrap{padding:36px 20px 64px}
+    h1{font-size:32px}
+    h2{font-size:28px}
+    h3{font-size:24px}
+    .lead{font-size:22px}
+    .card{padding:24px 20px 8px;border-radius:18px}
+    .card.answer{padding-bottom:20px}
+    .answer .big{font-size:24px}
+    .twocol,.cmp{grid-template-columns:1fr}
+    .mini,.cmp .col{padding:20px 18px 6px}
+    figure{padding:18px 12px 14px}
+    .svg-desktop{display:none}
+    .svg-mobile{display:block}
+    .quote{padding:22px 18px 8px}
+    .quote .orig{font-size:18px}
+    ol.paths li{padding:20px 18px}
+    .crumb{font-size:18px}
+    .privacy{padding:24px 20px 6px}
+    .divider{margin:44px 0 36px}
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">白話說明</div>
+    <h1><span class="nw">Grok Bot</span> 開啟<span class="nw">資料共享後</span>，為什麼<span class="nw">使用量</span><span class="nw">瞬間掉到 0%</span>？</h1>
+    <p class="lead">很多人發現，把「資料共享」（Data Sharing）打開之後，使用量的百分比一下子掉到接近 0%。這到底是怎麼回事？這一頁用生活中的例子，一步一步說清楚。</p>
+  </header>
+
+  <section class="card answer" aria-labelledby="ans">
+    <div class="tag" id="ans">先講結論</div>
+    <p class="big">百分比掉到接近 0%，<em>不代表以後可以無限使用</em>，也不代表不用再算使用量。</p>
+    <p>從目前公開的討論來看，比較常見的情況是：<strong>打開資料共享後，系統給了一次「使用量重設」</strong>，就像這一週的用量重新從 0 開始算，所以百分比才會瞬間掉下來。</p>
+    <p style="margin-bottom:0">另外，也有使用者長期記錄發現：<strong>開著資料共享的人，每週能用的量比較多</strong>。不過這兩件事，官方文件目前都還沒有寫清楚，下面會分開說明。</p>
+  </section>
+
+  <hr class="divider">
+
+  <section aria-labelledby="s1">
+    <h2 id="s1">兩種可能，用「水桶」來想就懂了</h2>
+    <p>使用量的百分比，就像在看「水桶裡的水裝了幾分滿」。<strong>已經用掉的量</strong>是桶裡的水，<strong>這一週能用的總量</strong>是整個水桶。</p>
+    <p>百分比突然變小，可能有兩種原因：</p>
+
+    <div class="twocol">
+      <div class="mini a">
+        <h3>可能一：水被倒掉了</h3>
+        <span class="state">使用量被重設</span>
+        <p>水桶還是同一個，但桶裡的水被倒掉，重新從空的開始裝。所以百分比回到接近 0%。</p>
+        <p>不少使用者回報，打開資料共享後，使用量「歸零」了；也有人說，這是一次性的重設。</p>
+      </div>
+      <div class="mini b">
+        <h3>可能二：換成更大的桶子</h3>
+        <span class="state">每週總量變大</span>
+        <p>桶裡的水沒變，但換成一個比較大的桶子，同樣多的水看起來就沒那麼滿，百分比也就變小了。</p>
+        <p>有使用者整理多人的用量紀錄，發現開著資料共享的人，每週能用的量比較多。</p>
+      </div>
+    </div>
+
+    <figure>
+      <!-- desktop -->
+      <svg class="svg-desktop" viewBox="0 0 800 420" role="img" aria-label="概念示意圖：左邊是開啟前的水桶，中間是使用量被重設後水桶幾乎是空的，右邊是換成較大的水桶後同樣的水看起來比較少。">
+        <defs>
+          <linearGradient id="w1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb3d9" stop-opacity=".85"/><stop offset="1" stop-color="#5d82ad" stop-opacity=".85"/></linearGradient>
+        </defs>
+        <!-- bucket 1 -->
+        <g>
+          <text x="140" y="40" text-anchor="middle" fill="#f5f5f7" font-size="24" font-weight="600" font-family="inherit">開啟前</text>
+          <path d="M60 90 L220 90 L205 330 L75 330 Z" fill="#191c24" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
+          <path d="M68 165 L212 165 L205 330 L75 330 Z" fill="url(#w1)"/>
+          <line x1="60" y1="90" x2="220" y2="90" stroke="#d4b483" stroke-width="3"/>
+          <text x="140" y="260" text-anchor="middle" fill="#ffffff" font-size="30" font-weight="700" font-family="inherit">偏高</text>
+          <text x="140" y="375" text-anchor="middle" fill="#a1a1a6" font-size="21" font-family="inherit">水桶裝了大半</text>
+        </g>
+        <!-- arrow -->
+        <text x="275" y="215" text-anchor="middle" fill="#d4b483" font-size="34" font-family="inherit">→</text>
+        <!-- bucket 2 reset -->
+        <g>
+          <text x="410" y="40" text-anchor="middle" fill="#8fb3d9" font-size="24" font-weight="600" font-family="inherit">可能一：用量重設</text>
+          <path d="M330 90 L490 90 L475 330 L345 330 Z" fill="#191c24" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
+          <path d="M343 318 L477 318 L475 330 L345 330 Z" fill="url(#w1)"/>
+          <line x1="330" y1="90" x2="490" y2="90" stroke="#d4b483" stroke-width="3"/>
+          <text x="410" y="220" text-anchor="middle" fill="#f5f5f7" font-size="30" font-weight="700" font-family="inherit">接近 0%</text>
+          <text x="410" y="375" text-anchor="middle" fill="#a1a1a6" font-size="21" font-family="inherit">水被倒掉，重新開始</text>
+        </g>
+        <!-- bucket 3 bigger -->
+        <g>
+          <text x="665" y="40" text-anchor="middle" fill="#e0b070" font-size="24" font-weight="600" font-family="inherit">可能二：每週總量變大</text>
+          <path d="M555 90 L775 90 L755 330 L575 330 Z" fill="#191c24" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
+          <path d="M566 262 L765 262 L755 330 L575 330 Z" fill="url(#w1)"/>
+          <line x1="555" y1="90" x2="775" y2="90" stroke="#d4b483" stroke-width="3"/>
+          <text x="665" y="200" text-anchor="middle" fill="#f5f5f7" font-size="28" font-weight="700" font-family="inherit">看起來比較少</text>
+          <text x="665" y="375" text-anchor="middle" fill="#a1a1a6" font-size="21" font-family="inherit">水一樣多，桶子變大</text>
+        </g>
+      </svg>
+      <!-- mobile -->
+      <svg class="svg-mobile" viewBox="0 0 360 925" role="img" aria-label="概念示意圖：上方是開啟前的水桶，中間是使用量被重設後水桶幾乎是空的，下方是換成較大的水桶後同樣的水看起來比較少。">
+        <defs>
+          <linearGradient id="w2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb3d9" stop-opacity=".85"/><stop offset="1" stop-color="#5d82ad" stop-opacity=".85"/></linearGradient>
+        </defs>
+        <g>
+          <text x="180" y="36" text-anchor="middle" fill="#f5f5f7" font-size="26" font-weight="600" font-family="inherit">開啟前</text>
+          <path d="M100 58 L260 58 L245 230 L115 230 Z" fill="#191c24" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
+          <path d="M108 112 L252 112 L245 230 L115 230 Z" fill="url(#w2)"/>
+          <line x1="100" y1="58" x2="260" y2="58" stroke="#d4b483" stroke-width="3"/>
+          <text x="180" y="185" text-anchor="middle" fill="#ffffff" font-size="30" font-weight="700" font-family="inherit">偏高</text>
+          <text x="180" y="262" text-anchor="middle" fill="#a1a1a6" font-size="22" font-family="inherit">水桶裝了大半</text>
+        </g>
+        <text x="180" y="300" text-anchor="middle" fill="#d4b483" font-size="32" font-family="inherit">↓</text>
+        <g>
+          <text x="180" y="340" text-anchor="middle" fill="#8fb3d9" font-size="26" font-weight="600" font-family="inherit">可能一：用量重設</text>
+          <path d="M100 360 L260 360 L245 532 L115 532 Z" fill="#191c24" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
+          <path d="M113 520 L247 520 L245 532 L115 532 Z" fill="url(#w2)"/>
+          <line x1="100" y1="360" x2="260" y2="360" stroke="#d4b483" stroke-width="3"/>
+          <text x="180" y="455" text-anchor="middle" fill="#f5f5f7" font-size="30" font-weight="700" font-family="inherit">接近 0%</text>
+          <text x="180" y="564" text-anchor="middle" fill="#a1a1a6" font-size="22" font-family="inherit">水被倒掉，重新開始</text>
+        </g>
+        <text x="180" y="600" text-anchor="middle" fill="#d4b483" font-size="32" font-family="inherit">↓</text>
+        <g>
+          <text x="180" y="640" text-anchor="middle" fill="#e0b070" font-size="26" font-weight="600" font-family="inherit">可能二：每週總量變大</text>
+          <path d="M60 660 L300 660 L285 880 L75 880 Z" fill="#191c24" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
+          <path d="M70 815 L291 815 L285 880 L75 880 Z" fill="url(#w2)"/>
+          <line x1="60" y1="660" x2="300" y2="660" stroke="#d4b483" stroke-width="3"/>
+          <text x="180" y="745" text-anchor="middle" fill="#f5f5f7" font-size="28" font-weight="700" font-family="inherit">看起來比較少</text>
+          <text x="180" y="915" text-anchor="middle" fill="#a1a1a6" font-size="22" font-family="inherit">水一樣多，桶子變大</text>
+        </g>
+      </svg>
+      <figcaption>概念示意，不是官方公布的實際比例或倍數。實際情況以你帳號裡的使用量畫面為準。</figcaption>
+    </figure>
+  </section>
+
+  <hr class="divider">
+
+  <section aria-labelledby="s2">
+    <h2 id="s2">事情的源頭：<span class="nw">馬斯克</span>公開<span class="nw">說明的原則</span></h2>
+    <p>2026 年 12 月 20 日台北時間早上 7:28，Elon Musk 在 X 上發文，說明 Grok Bot 使用量上限背後的原則：</p>
+    <div class="quote">
+      <div class="who">Elon Musk．2026/12/20 07:28（台北時間）</div>
+      <p>關於 Grok Bot 的使用量上限，我們依循的原則是：收入至少要打平成本，不然就是使用者必須允許 Grok 用這些資料來訓練。</p>
+      <p>既虧錢，又沒辦法透過訓練讓 Grok 變得更好，顯然沒辦法長久撐下去。</p>
+      <div class="orig"><span>原文</span>Regarding Grok Bot usage limits, we are operating under the principle that either revenue must be at least break even or the user must allow Grok to train on the data.<br><br>Both losing money AND not being able to train to make Grok better is obviously unsustainable.</div>
+      <p style="margin-top:14px"><a href="https://x.com/elonmusk/status/2134430783687499789" target="_blank" rel="noopener">查看 Elon Musk 的原始貼文</a></p>
+    </div>
+    <p>白話來說：提供 Grok Bot 服務要花錢。如果收的錢不夠付成本，就希望使用者同意讓 Grok 用資料來學習、改進。</p>
+    <p class="muted">要注意的是，這則貼文只講了原則，<strong>沒有提到</strong>打開資料共享後百分比會歸零，也沒有說會多給多少額度。</p>
+    <p>在這則貼文底下，有使用者回覆分享怎麼打開資料共享，也有人貼出自己長期記錄的用量比較，認為這證實了「有沒有開資料共享，分配到的額度不一樣」。</p>
+  </section>
+
+  <hr class="divider">
+
+  <section aria-labelledby="s3">
+    <h2 id="s3">哪些已經確定？<span class="nw">哪些還沒有？</span></h2>
+    <div class="cmp">
+      <div class="col ok">
+        <h3>✓ 比較確定的部分</h3>
+        <ul>
+          <li>馬斯克公開表示，Grok Bot 的使用量上限依循「收入至少打平成本，或使用者允許用資料訓練」的原則。</li>
+          <li>每週的使用額度是共用的：Grok Bot 的用量，和在 Grok、Grok Build 裡使用 Grok 模型的用量，都從同一個每週額度裡扣。</li>
+          <li>官方文件寫明，方案越高，每週額度越大。</li>
+        </ul>
+      </div>
+      <div class="col no">
+        <h3>？ 官方還沒公開確認的部分</h3>
+        <ul>
+          <li>官方定價文件和使用量說明，目前都<strong>沒有寫到</strong>「資料共享」會怎麼影響額度，也沒有寫會放大幾倍。</li>
+          <li>官方<strong>沒有保證</strong>打開資料共享就能無限使用，或完全不計使用量。</li>
+          <li>「打開後使用量歸零」和「開著資料共享的人每週額度比較多」，目前主要是使用者的回報和自行整理的紀錄，官方沒有寫成明文規定。</li>
+          <li>使用者整理的差距大約是兩成多，不是好幾倍；而且不同方案、不同人的情況可能不一樣。</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:22px">所以比較穩當的理解是：<strong>同意提供資料讓 Grok 訓練，可能換來一次使用量重設，或比較寬鬆的每週額度</strong>；但它不是「永久免費、無限使用」。</p>
+  </section>
+
+  <hr class="divider">
+
+  <section aria-labelledby="s4">
+    <h2 id="s4">在哪裡打開或關閉<span class="nw">資料共享</span>？</h2>
+    <p>同一個帳號的資料共享設定，可以在下面三個地方找到。選單名稱是英文，這裡保留原文方便對照。</p>
+    <ol class="paths">
+      <li>
+        <div class="pname">Grok Bot</div>
+        <div class="crumb"><span class="step">Settings</span><span class="pair"><span class="arrow">→</span><span class="step">Permissions</span></span><span class="pair"><span class="arrow">→</span><span class="step">Data Sharing</span></span></div>
+        <p class="extra">從左下角你的名字進入設定，再往下捲就能看到「Data Sharing」。</p>
+      </li>
+      <li>
+        <div class="pname">X</div>
+        <div class="crumb"><span class="step">Settings</span><span class="pair"><span class="arrow">→</span><span class="step">Privacy &amp; Safety</span></span><span class="pair"><span class="arrow">→</span><span class="step">Data sharing and personalization</span></span><span class="pair"><span class="arrow">→</span><span class="step">Grok &amp; Third-party Collaborators</span></span></div>
+      </li>
+      <li>
+        <div class="pname">Grok App <small>（或 grok.com 網頁版）</small></div>
+        <div class="crumb"><span class="step">Settings</span><span class="pair"><span class="arrow">→</span><span class="step">Data Controls</span></span><span class="pair"><span class="arrow">→</span><span class="step">Improve the model</span></span></div>
+      </li>
+    </ol>
+  </section>
+
+  <hr class="divider">
+
+  <section class="privacy" aria-labelledby="s5">
+    <h2 id="s5">打開之前，<span class="nw">先想一下隱私</span></h2>
+    <p>打開資料共享後，你和 Grok 的對話、輸入的內容，可能會被拿去訓練模型。</p>
+    <p>如果你平常會把公司機密、客戶資料，或個人的敏感資訊交給 Grok Bot 處理，建議先想清楚風險，再決定要不要打開。如果不想提供資料，也可以選擇繼續維持關閉。</p>
+  </section>
+
+  <hr class="divider">
+
+  <section aria-labelledby="s6">
+    <h2 id="s6">資料來源</h2>
+    <ul class="sources">
+      <li><span class="label">Elon Musk 說明 Grok Bot 使用量上限原則的貼文（2026/12/20 07:28 台北時間）</span><a href="https://x.com/elonmusk/status/2134430783687499789" target="_blank" rel="noopener">x.com/elonmusk/status/2134430783687499789</a></li>
+      <li><span class="label">使用者分享如何在 Grok Bot 打開資料共享</span><a href="https://x.com/DevinSoto/status/2134433735592624517" target="_blank" rel="noopener">x.com/DevinSoto/status/2134433735592624517</a></li>
+      <li><span class="label">使用者回覆，並附上資料共享開啟與關閉的用量比較圖</span><a href="https://x.com/Hold2LLC/status/2134433113635762178" target="_blank" rel="noopener">x.com/Hold2LLC/status/2134433113635762178</a></li>
+      <li><span class="label">同一位使用者說明自己遇到「打開資料共享可免費重設」的經過</span><a href="https://x.com/Hold2LLC/status/2134448355598012780" target="_blank" rel="noopener">x.com/Hold2LLC/status/2134448355598012780</a></li>
+      <li><span class="label">xAI 官方文件：定價（Pricing）</span><a href="https://docs.x.ai/x-subscription/pricing" target="_blank" rel="noopener">docs.x.ai/x-subscription/pricing</a></li>
+      <li><span class="label">xAI 官方文件：使用量上限（Usage limits）</span><a href="https://docs.x.ai/x-subscription/usage-limits" target="_blank" rel="noopener">docs.x.ai/x-subscription/usage-limits</a></li>
+      <li><span class="label">xAI 官方文件：Grok Bot 與訂閱方案</span><a href="https://docs.x.ai/x-subscription/grok-bot" target="_blank" rel="noopener">docs.x.ai/x-subscription/grok-bot</a></li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>本頁整理於 2026 年 12 月 20 日（台北時間）。方案與使用量規則可能調整，請以官方最新說明和你帳號裡的使用量畫面為準。使用者的回覆與整理屬於個人觀察，未經官方證實。</p>
+  </footer>
+
+</main>
+</body>
+</html>
