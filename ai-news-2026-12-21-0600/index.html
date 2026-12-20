@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+<title>AI 新聞、產品更新與資安｜2026-12-21 06:00</title>
+<meta name="description" content="2026-12-21 06:00（台灣時間）AI 新聞、產品更新與資安每日摘要，共 8 則。">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#141824;--muted:#4a5266;--line:#e3e6ef;--chip:#fff;--navbg:rgba(246,247,251,.94);
+--openai:#0b8a6b;--xai:#3b3f4a;--anthropic:#b4532a;--google:#1a5fd6;--meta:#0866ff;--nvidia:#4d8b00;--grokbot:#6d28d9;--claudecode:#c2410c;--other:#b45309;--security:#b91c1c;--hero1:#ede9fe;--hero2:#e0f2fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b26;--ink:#eef1f7;--muted:#b3bacb;--line:#2a3142;--chip:#1b2130;--navbg:rgba(13,17,23,.94);
+--openai:#34d399;--xai:#d4d8e1;--anthropic:#f0a37f;--google:#7aa7ff;--meta:#6ea8ff;--nvidia:#84cc16;--grokbot:#c4b5fd;--claudecode:#fb923c;--other:#fbbf24;--security:#f87171;--hero1:#2a1f55;--hero2:#0f3346}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+font-size:19px;line-height:1.75;overflow-x:hidden;overflow-wrap:anywhere;word-break:break-word}
+.wrap{max-width:500px;margin:0 auto;padding:0 12px calc(28px + env(safe-area-inset-bottom))}
+header{margin:12px 0 0;padding:18px 16px;border-radius:18px;background:linear-gradient(135deg,var(--hero1),var(--hero2));border:1px solid var(--line)}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:700;line-height:1.5;color:#b91c1c;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);padding:3px 12px;border-radius:999px}
+@media (prefers-color-scheme:dark){.live{color:#fca5a5}}
+.dot{width:9px;height:9px;border-radius:50%;background:#ef4444;animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.3}}
+h1{margin:10px 0 6px;font-size:28px;line-height:1.3;font-weight:800}
+h1 small{display:block;font-size:19px;font-weight:600;color:var(--muted);margin-top:4px;line-height:1.5}
+.intro{margin:0;color:var(--muted);font-size:19px;line-height:1.75}
+.total{display:inline-block;margin-top:10px;font-weight:700;font-size:17px;background:var(--card);border:1px solid var(--line);padding:4px 14px;border-radius:999px}
+nav{position:sticky;top:0;z-index:10;margin:10px -12px 0;padding:8px 12px;background:var(--navbg);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 14px;border-radius:999px;background:var(--chip);
+border:1.5px solid var(--c);color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;white-space:nowrap}
+.chip b{min-width:28px;height:28px;padding:0 8px;display:inline-grid;place-items:center;border-radius:999px;background:var(--c);color:var(--bg);font-size:16px}
+.chip:active{transform:scale(.97)}
+.c-openai{--c:var(--openai)}.c-google{--c:var(--google)}.c-nvidia{--c:var(--nvidia)}.c-grokbot{--c:var(--grokbot)}.c-other{--c:var(--other)}.c-security{--c:var(--security)}
+.sec{margin-top:24px}
+h2{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:24px;line-height:1.3;font-weight:800}
+.ico{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;font-size:22px;background:color-mix(in srgb,var(--c) 18%,transparent);border:1.5px solid var(--c)}
+.cnt{margin-left:auto;font-size:16px;font-weight:700;color:var(--c);border:1.5px solid var(--c);padding:1px 10px;border-radius:999px;white-space:nowrap}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.card{display:flex;flex-direction:column;gap:8px;padding:14px 14px 12px 15px;border-radius:16px;background:var(--card);border:1px solid var(--line);
+border-left:5px solid var(--c);color:var(--ink);text-decoration:none;box-shadow:0 2px 10px -6px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent}
+.card:active{transform:scale(.99);background:color-mix(in srgb,var(--c) 8%,var(--card))}
+.card:focus-visible,.chip:focus-visible,.top:focus-visible{outline:3px solid var(--c,currentColor);outline-offset:2px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:16px;line-height:1.5;color:var(--muted)}
+.date{font-weight:700;color:var(--c);font-variant-numeric:tabular-nums}
+.tag{border:1px solid var(--line);padding:0 9px;border-radius:999px}
+.ttl{font-size:22px;font-weight:800;line-height:1.4}
+.em{margin-right:6px}
+.sum{font-size:19px;line-height:1.75}
+.btn{display:flex;align-items:center;gap:6px;min-height:50px;margin-top:2px;padding:8px 14px;border-radius:12px;font-weight:700;font-size:17px;line-height:1.4;
+color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent)}
+.arr{margin-left:auto;padding-left:8px;font-size:20px}
+footer{margin-top:28px;padding:14px;border-radius:14px;border:1px dashed var(--line);color:var(--muted);font-size:17px;line-height:1.7}
+footer p{margin:6px 0}
+.top{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:12px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:17px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<header>
+<span class="live"><span class="dot" aria-hidden="true"></span>每日晨報</span>
+<h1>🤖 AI 新聞、產品更新與資安<small>2026-12-21 06:00（台灣時間）</small></h1>
+<p class="intro">過去 24 小時焦點：OpenAI 宣稱以內部模型解出千禧年數學難題「伯奇和斯溫納頓-戴爾猜想」、Google DeepMind 可解釋性團隊負責人 Neel Nanda 辭職警示 AI 風險、NVIDIA 發布電腦操作代理安全研究架構 NOCA、OpenRouter MCP 支援非同步任務；產品面有 Grok Bot 桌面版 1.14.0 更新；資安面聚焦 GitHub Fork PR 供應鏈攻擊捲土重來（波及 Gemini CLI、Supabase 等專案）、俄籍駭客攻擊美國能源設施遭判刑 100 個月，以及美國參議院通過 FISA 第 702 條短期展延。</p>
+<span class="total">📰 共 8 則</span>
+</header>
+
+<nav aria-label="分類導覽"><div class="chips">
+<a class="chip c-openai" href="#openai"><span aria-hidden="true">🟢</span>OpenAI<b>1</b></a>
+<a class="chip c-google" href="#google"><span aria-hidden="true">🔵</span>Google<b>1</b></a>
+<a class="chip c-nvidia" href="#nvidia"><span aria-hidden="true">🟩</span>NVIDIA<b>1</b></a>
+<a class="chip c-grokbot" href="#grokbot"><span aria-hidden="true">🤖</span>Grok Bot<b>1</b></a>
+<a class="chip c-other" href="#other"><span aria-hidden="true">🌐</span>其他<b>1</b></a>
+<a class="chip c-security" href="#security"><span aria-hidden="true">🛡️</span>資安<b>3</b></a>
+</div></nav>
+
+<section id="openai" class="sec c-openai" aria-labelledby="h-openai">
+<h2 id="h-openai"><span class="ico" aria-hidden="true">🟢</span>OpenAI<span class="cnt">1 則</span></h2>
+<ul class="list">
+<li><a class="card" href="https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem" target="_blank" rel="noopener noreferrer">
+<div class="meta"><span class="date">12/20</span><span class="tag">數學研究</span><span class="tag">待獨立驗證</span></div>
+<div class="ttl"><span class="em" aria-hidden="true">🧮</span>OpenAI 宣稱以內部模型解出千禧年難題「伯奇和斯溫納頓-戴爾猜想」</div>
+<div class="sum">OpenAI 科學家 Dan Roberts 在 X 上宣布，團隊在數學成果庫提交 900 頁論文與 Lean 形式化證明，宣稱透過未公開的內部模型解開懸宕約 60 年的橢圓曲線千禧年大獎難題。此成果尚未經過獨立學界驗證，依克雷數學研究所規定須發表並通過至少兩年檢驗才具評獎資格。</div>
+<div class="btn"><span>閱讀 The Verge 報導</span><span class="arr" aria-hidden="true">↗</span></div>
+</a></li>
+</ul>
+</section>
+
+<section id="google" class="sec c-google" aria-labelledby="h-google">
+<h2 id="h-google"><span class="ico" aria-hidden="true">🔵</span>Google<span class="cnt">1 則</span></h2>
+<ul class="list">
+<li><a class="card" href="https://www.washingtonpost.com/technology/2026/12/20/google-researcher-neel-nanda-quit-warn-world-about-danger-ai/" target="_blank" rel="noopener noreferrer">
+<div class="meta"><span class="date">12/20</span><span class="tag">AI 安全</span><span class="tag">人事動態</span></div>
+<div class="ttl"><span class="em" aria-hidden="true">⚠️</span>Google DeepMind 可解釋性團隊負責人 Neel Nanda 辭職警示 AI 風險</div>
+<div class="sum">領導 Google DeepMind 機械可解釋性團隊三年的研究員 Neel Nanda 辭職並將轉往非營利評估機構 METR；《華盛頓郵報》報導，他警告透過讀取模型思維鏈（推理過程）來監控 AI 是否欺騙的做法恐在未來 6 至 12 個月內失效，並呼籲監管機構放緩前沿 AI 發展步調。</div>
+<div class="btn"><span>閱讀 The Washington Post 報導</span><span class="arr" aria-hidden="true">↗</span></div>
+</a></li>
+</ul>
+</section>
+
+<section id="nvidia" class="sec c-nvidia" aria-labelledby="h-nvidia">
+<h2 id="h-nvidia"><span class="ico" aria-hidden="true">🟩</span>NVIDIA<span class="cnt">1 則</span></h2>
+<ul class="list">
+<li><a class="card" href="https://research.nvidia.com/ai-security/five-controls-help-keep-computer-use-agents-within-scope" target="_blank" rel="noopener noreferrer">
+<div class="meta"><span class="date">12/20</span><span class="tag">代理安全</span><span class="tag">開放研究</span></div>
+<div class="ttl"><span class="em" aria-hidden="true">🔒</span>NVIDIA 發布電腦操作代理安全研究與測試架構 NOCA</div>
+<div class="sum">NVIDIA Research 發表 NVIDIA-Labs Open Computer Agent（NOCA）開放研究與測試架構，提出五項設於模型外部的工程控制機制——包括最小權限隔離、操作前確認畫面未變動、防重複執行與將人類核准綁定至特定操作，讓代理安全不再只仰賴模型自身判斷。</div>
+<div class="btn"><span>閱讀 NVIDIA Research 原文</span><span class="arr" aria-hidden="true">↗</span></div>
+</a></li>
+</ul>
+</section>
+
+<section id="grokbot" class="sec c-grokbot" aria-labelledby="h-grokbot">
+<h2 id="h-grokbot"><span class="ico" aria-hidden="true">🤖</span>Grok Bot<span class="cnt">1 則</span></h2>
+<ul class="list">
+<li><a class="card" href="https://grok.com/product/bot/changelog" target="_blank" rel="noopener noreferrer">
+<div class="meta"><span class="date">12/20</span><span class="tag">Desktop 1.14.0</span><span class="tag">官方更新</span></div>
+<div class="ttl"><span class="em" aria-hidden="true">✨</span>Grok Bot 1.14.0 推出：Point and Chat 釘選最上層、輸入 @ 直接連接應用、重置電腦</div>
+<div class="sum">官方更新日誌與開發者 @ericzakariasson 宣布推出桌面版 1.14.0：Point and Chat 送出訊息後可持續釘選在視窗最上層方便跨應用操作；在訊息框輸入 @ 加應用名稱即可直接尋找並連接尚未綁定的服務；設定新增「清除電腦」隨時重置代理電腦，並加入 Tailscale 金鑰即將過期提醒，同時修正受限網路附件上傳、單按 Esc 關閉側邊欄與外幣機票同步顯示美元標價等項目。</div>
+<div class="btn"><span>查看 Grok Bot 官方更新日誌</span><span class="arr" aria-hidden="true">↗</span></div>
+</a></li>
+</ul>
+</section>
+
+<section id="other" class="sec c-other" aria-labelledby="h-other">
+<h2 id="h-other"><span class="ico" aria-hidden="true">🌐</span>其他<span class="cnt">1 則</span></h2>
+<ul class="list">
+<li><a class="card" href="https://x.com/OpenRouter/status/2134437387875045552" target="_blank" rel="noopener noreferrer">
+<div class="meta"><span class="date">12/20</span><span class="tag">開發者工具</span><span class="tag">MCP</span></div>
+<div class="ttl"><span class="em" aria-hidden="true">⚡</span>OpenRouter MCP 支援非同步任務，長耗時影音生成不再逾時</div>
+<div class="sum">OpenRouter 宣布旗下 MCP 伺服器現已原生支援 MCP Async Tasks（無需更改設定），代理呼叫圖片、語音、影片生成或批次作業時會立即回傳任務代碼，避免卡住對話回合或觸發 HTTP 連線逾時。</div>
+<div class="btn"><span>查看 OpenRouter 官方貼文</span><span class="arr" aria-hidden="true">↗</span></div>
+</a></li>
+</ul>
+</section>
+
+<section id="security" class="sec c-security" aria-labelledby="h-security">
+<h2 id="h-security"><span class="ico" aria-hidden="true">🛡️</span>資安<span class="cnt">3 則</span></h2>
+<ul class="list">
+<li><a class="card" href="https://corgea.com/research/massimotest2028-fork-pull-request-ci-preview-secret-theft-december-2026" target="_blank" rel="noopener noreferrer">
+<div class="meta"><span class="date">12/20</span><span class="tag">供應鏈攻擊</span><span class="tag">CI/CD</span></div>
+<div class="ttl"><span class="em" aria-hidden="true">🪝</span>GitHub Fork PR 供應鏈攻擊再起：Gemini CLI 金鑰外洩，波及 Supabase、MUI、tRPC 等專案</div>
+<div class="sum">資安研究機構 Corgea 揭露，攻擊者先後以兩個 GitHub 帳號（含 12/20 發動第二波的 nespresso2020）提交 34 個惡意 Fork Pull Request，在 CI 與預覽建置流程執行竊密程式碼；首波已造成 Google gemini-cli 的 GEMINI_API_KEY 外洩與 genesis-world 機密名稱暴露，第二波再度鎖定 tRPC、Chakra UI、Mermaid 與 StackBlitz 文件等預覽環境。</div>
+<div class="btn"><span>閱讀 Corgea 研究報告</span><span class="arr" aria-hidden="true">↗</span></div>
+</a></li>
+<li><a class="card" href="https://www.bleepingcomputer.com/news/security/hacker-sentenced-for-russian-backed-attacks-on-us-energy-sector/" target="_blank" rel="noopener noreferrer">
+<div class="meta"><span class="date">12/20</span><span class="tag">APT／關鍵基礎設施</span><span class="tag">司法判決</span></div>
+<div class="ttl"><span class="em" aria-hidden="true">⚖️</span>協助俄國駭客組織攻擊美國油氣工控系統，俄籍駭客遭判刑 100 個月</div>
+<div class="sum">美國司法部公布，網名「Digit」的俄籍駭客 Artem Vladimirovich Revenskii 因於 2025 年與俄國政府支持的駭客組織 Sector16 合作，入侵並干擾美國油氣基礎設施的工業控制系統（ICS／SCADA），遭美國法院判處 100 個月有期徒刑。</div>
+<div class="btn"><span>閱讀 BleepingComputer 報導</span><span class="arr" aria-hidden="true">↗</span></div>
+</a></li>
+<li><a class="card" href="https://therecord.media/senate-approves-fisa-renewal-sending-it-to-trump" target="_blank" rel="noopener noreferrer">
+<div class="meta"><span class="date">12/21</span><span class="tag">資安政策</span><span class="tag">美國</span></div>
+<div class="ttl"><span class="em" aria-hidden="true">🏛️</span>美國參議院通過《外國情報監視法》第 702 條短期展延，送交川普簽署</div>
+<div class="sum">美國參議院於美東時間 12/20 以 73 比 25 票通過《外國情報監視法》（FISA）第 702 條的短期展延法案並送交總統簽署，恢復這項今年稍早因黨派僵局而失效的海外數位情報監控授權。</div>
+<div class="btn"><span>閱讀 The Record 報導</span><span class="arr" aria-hidden="true">↗</span></div>
+</a></li>
+</ul>
+</section>
+
+<footer>
+<p>彙整時間：2026-12-21 06:00（台灣時間，UTC+8）。</p>
+<p>本頁僅收錄已查證之官方發布、研究報告與可靠媒體報導；OpenAI 數學證明仍待學界獨立檢驗。當日無新版本或重大更新之公司與產品已略過。</p>
+<a class="top" href="#top">↑ 回到頁首</a>
+</footer>
+</div>
+</body>
+</html>
