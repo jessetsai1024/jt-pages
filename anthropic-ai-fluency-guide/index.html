@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>譯文：如何以 Anthropic 的方式與 AI 協作（完整 5 頁圖文）</title>
+<meta name="description" content="《How to Work with AI the Anthropic Way》5 頁圖文完整台灣繁體中文譯文。內容為原作者觀點，未經查證。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f7f3ee; --paper-out:#ece6dc; --ink:#26231f; --ink2:#33302c;
+  --muted:#5a5752; --gray:#6b6862; --orange:#c2620a; --orange-orig:#d97706;
+  --blue:#89bee5; --rulebg:#e6f1fa; --line:#26231f; --hair:#cfcac2; --white:#fff;
+  --serif:"Playfair Display","Noto Serif TC","Source Han Serif TC","Songti TC","PMingLiU",Georgia,serif;
+  --serifcn:"Noto Serif TC","Source Han Serif TC","Songti TC","PMingLiU",Georgia,serif;
+  --sans:"SF Pro Text","SF Pro TC","PingFang TC",-apple-system,BlinkMacSystemFont,"Inter","Noto Sans TC",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--paper-out);color:var(--ink);font-family:var(--sans);
+  font-size:21px;line-height:1.8;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  font-synthesis:none;font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+.mbr{display:none}
+@media (max-width:520px){.mbr{display:inline}}
+img{max-width:100%;height:auto;display:block}
+a{color:#1f5f8b;text-underline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 14px 60px}
+
+/* editorial note */
+.note{max-width:1180px;margin:0 auto 18px;padding:16px 18px;background:#fffdf9;border:1px solid #ddd6ca;border-left:5px solid var(--orange);
+  font-size:17px;line-height:1.7;color:var(--ink2)}
+.note strong{color:var(--ink)}
+
+/* spreads */
+.spread{position:relative;background:var(--paper);margin:0 auto 34px;padding:34px 22px 22px;
+  box-shadow:0 1px 0 #d9d2c6,0 10px 30px rgba(60,50,35,.08);border:1px solid #e3dcd0}
+.runhead{font-family:var(--serif);font-size:17px;letter-spacing:.06em;color:var(--gray);text-transform:uppercase;margin:0 0 26px}
+.cols{display:block}
+.col>*:first-child{margin-top:0}
+@media (min-width:960px){
+  .spread{padding:56px 64px 30px}
+  .cols{display:grid;grid-template-columns:1fr 1fr;column-gap:0}
+  .col-l{padding-right:48px;border-right:1px solid var(--hair)}
+  .col-r{padding-left:48px}
+}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:40px;padding-top:14px;
+  font-family:var(--serif);font-size:17px;letter-spacing:.12em;color:var(--gray)}
+
+/* masthead page 1 */
+.mast-top{border-top:7px solid var(--line);padding-top:26px}
+h1.title{font-family:var(--serif);font-weight:600;margin:0 0 22px;line-height:1.08;letter-spacing:-.005em;color:var(--ink)}
+h1.title .l1{display:block;font-size:44px}
+h1.title .l2{display:block;font-size:44px;font-style:italic;color:var(--orange);font-family:var(--serif)}
+h1.title .l3{display:block;font-size:40px}
+h1.title .en{display:block;margin-top:14px;font-family:var(--serif);font-style:italic;font-weight:500;font-size:18px;color:var(--muted);letter-spacing:.01em}
+.mast-bottom{border-top:1.5px solid var(--line);margin-bottom:30px}
+@media (min-width:960px){
+  h1.title .l1{font-size:96px}
+  h1.title .l2{font-size:96px}
+  h1.title .l3{font-size:92px}
+  h1.title .en{font-size:24px}
+}
+
+/* text */
+p{margin:0 0 1.05em}
+.lead::first-letter{font-family:var(--serifcn);font-weight:600;float:left;font-size:3.3em;line-height:.82;padding:6px 10px 0 0;color:var(--ink)}
+.kicker{font-family:var(--serif);font-weight:600;font-size:17px;letter-spacing:.2em;color:var(--orange);margin:2.1em 0 .25em}
+h2.sec{font-family:var(--serifcn);font-weight:700;font-size:28px;line-height:1.35;margin:0 0 .55em;color:var(--ink)}
+.col>h2.sec:first-child,.col>.kicker:first-child{margin-top:0}
+@media (min-width:960px){ h2.sec{font-size:32px} }
+
+/* RULE box */
+.rule{background:var(--rulebg);padding:20px 22px;margin:1.5em 0 1.8em}
+.rule .lbl{font-family:var(--serif);font-weight:600;font-size:17px;letter-spacing:.2em;color:var(--orange);margin:0 0 .35em}
+.rule p{font-family:var(--serifcn);font-style:italic;font-size:20px;line-height:1.7;margin:0;color:var(--ink2)}
+.rule p+p{margin-top:.4em}
+@media (min-width:960px){ .rule p{font-size:21px} }
+
+.caption{font-family:var(--serifcn);font-style:italic;font-size:17px;line-height:1.6;color:var(--gray);margin:.7em 0 1.6em}
+
+/* diagram 1: 4D 2x2 */
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:1.4em 0 0}
+.card{border:1.5px solid var(--ink);border-radius:6px;background:var(--white);padding:14px 14px 16px;min-height:118px}
+.card .t{font-weight:700;font-size:21px;line-height:1.35;color:var(--ink)}
+.card .en{display:block;font-family:var(--serif);font-style:italic;font-weight:500;font-size:17px;color:var(--muted);line-height:1.3}
+.card .d{font-size:18px;line-height:1.5;color:var(--ink2);margin-top:6px}
+.card.hl{background:var(--blue);border-color:var(--blue)}
+.card.hl .en{color:#1f3342}
+.card.hl .d{color:#14222c}
+@media (max-width:420px){ .grid4 .card{padding:12px 11px 14px} }
+
+/* diagram 2: 3 ways */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:1.4em 0 0}
+@media (max-width:640px){ .grid3{grid-template-columns:1fr} }
+@media (min-width:960px) and (max-width:1199px){ .grid3{grid-template-columns:1fr} }
+
+/* diagram 3: six techniques */
+.tech{list-style:none;margin:1.3em 0 0;padding:0}
+.tech li{display:grid;grid-template-columns:40px 1fr;column-gap:14px;row-gap:2px;align-items:start;padding:12px 0;border-bottom:1px solid #e4ded4}
+.tech li:last-child{border-bottom:0}
+.tech .n{grid-row:1 / span 2;width:38px;height:38px;border:1.5px solid var(--ink);border-radius:4px;background:var(--white);
+  display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:600;font-size:19px;margin-top:3px}
+.tech li:first-child .n{background:var(--blue);border-color:var(--blue)}
+.tech .name{font-weight:700;font-size:21px;line-height:1.4}
+.tech .name small{display:block;font-weight:500;font-size:17px;color:var(--muted);font-family:var(--serif);font-style:italic;margin-left:0}
+.tech .desc{font-size:18px;color:var(--muted);line-height:1.5}
+@media (min-width:960px){
+  .tech li{grid-template-columns:40px minmax(0,1.15fr) minmax(0,1fr);align-items:center}
+  .tech .n{grid-row:auto}
+}
+
+/* diagram 4: loop */
+.loop{display:flex;align-items:center;justify-content:center;gap:8px;margin:1.4em 0 0}
+.loop .box{flex:1 1 0;min-width:0;border:1.5px solid var(--ink);border-radius:6px;background:var(--white);text-align:center;padding:12px 4px}
+.loop .box .t{display:block;font-weight:700;font-size:21px}
+.loop .box .en{display:block;font-family:var(--serif);font-style:italic;font-size:17px;color:var(--muted)}
+.loop .box.hl{background:var(--blue);border-color:var(--blue)}
+.loop .box.hl .en{color:#1f3342}
+.loop .arr{flex:0 0 auto;font-size:24px;color:var(--ink);line-height:1}
+@media (max-width:420px){
+  .loop{flex-direction:column}
+  .loop .box{width:100%}
+  .loop .arr{transform:rotate(90deg)}
+}
+
+/* diagram 5: lesson 3 table */
+.tbl{width:100%;border-collapse:separate;border-spacing:0 10px;margin:1em 0 0}
+.tbl th{display:none}
+.tbl td{padding:12px 14px;font-size:19px;line-height:1.5;vertical-align:middle}
+.tbl tr td:first-child{font-weight:700;white-space:nowrap;border:1.5px solid var(--ink);border-right:0;border-radius:6px 0 0 6px;background:var(--white)}
+.tbl tr td:last-child{border:1.5px solid var(--ink);border-left:0;border-radius:0 6px 6px 0;background:var(--white)}
+.tbl tr.alt td{background:var(--rulebg);border-color:#c9ddec}
+.tbl td .en{display:block;font-family:var(--serif);font-style:italic;font-weight:500;font-size:17px;color:var(--muted)}
+@media (max-width:520px){
+  .tbl, .tbl tbody, .tbl tr, .tbl td{display:block;width:100%}
+  .tbl tr{margin:0 0 12px}
+  .tbl tr td:first-child{border:1.5px solid var(--ink);border-bottom:0;border-radius:6px 6px 0 0}
+  .tbl tr td:last-child{border:1.5px solid var(--ink);border-top:0;border-radius:0 0 6px 6px}
+  .tbl tr.alt td{border-color:#c9ddec}
+}
+
+/* sources */
+.sources{font-family:var(--serifcn);font-style:italic;font-size:19px;line-height:1.75;color:var(--ink2);margin:1.6em 0 0}
+
+/* originals drawer */
+.drawer{background:#fffdf9;border:1px solid #ddd6ca;padding:6px 18px 18px;margin-top:10px}
+.drawer summary{cursor:pointer;font-family:var(--serifcn);font-weight:700;font-size:22px;padding:14px 0;color:var(--ink)}
+.drawer .hint{font-size:17px;color:var(--muted);margin:0 0 14px}
+.thumbs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media (min-width:720px){ .thumbs{grid-template-columns:repeat(5,1fr)} }
+.thumbs button{all:unset;cursor:pointer;display:block;border:1px solid #cfc8bb;background:#fff}
+.thumbs button:focus-visible{outline:3px solid var(--orange)}
+.thumbs .cap{display:block;text-align:center;font-size:17px;padding:6px 0;color:var(--ink2)}
+
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(10,9,8,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:60px 10px 20px}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.lb button{position:absolute;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;
+  width:52px;height:52px;font-size:28px;line-height:1;cursor:pointer;font-family:var(--sans)}
+.lb .close{top:10px;right:12px}
+.lb .prev{left:8px;top:50%;transform:translateY(-50%)}
+.lb .next{right:8px;top:50%;transform:translateY(-50%)}
+.lb .count{position:absolute;top:20px;left:16px;color:#fff;font-size:18px;letter-spacing:.1em}
+body.noscroll{overflow:hidden}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="note">
+  <strong>譯者說明：</strong>本頁是 X 帳號 @free_ai_guides 發布的 5 頁圖文〈How to Work with AI the Anthropic Way〉完整中文翻譯，原文的段落、原則框、圖表與資料來源都照原樣保留。<strong>內容為原作者觀點，未經查證。</strong>
+  <a href="https://x.com/free_ai_guides/status/2133864895292776809" target="_blank" rel="noopener">查看原始 X 貼文 ↗</a>
+</div>
+
+<!-- ===================== 1 / 5 ===================== -->
+<article class="spread" id="p1">
+  <header class="mast-top">
+    <h1 class="title">
+      <span class="l1">如何</span>
+      <span class="l2">與 AI 協作</span>
+      <span class="l3">Anthropic 的方法</span>
+      <span class="en">How to Work <em>with AI</em><br class="mbr"> the Anthropic Way</span>
+    </h1>
+  </header>
+  <div class="mast-bottom"></div>
+
+  <div class="cols">
+    <div class="col col-l">
+      <p class="lead">大多數人打開聊天機器人，輸入一個簡短的問題，然後照單全收它回傳的內容。打造 Claude 的公司 Anthropic，則教大家一種不同的協作方式。它的免費課程「AI 素養：框架與基礎」（AI Fluency: Framework and Foundations）共有 14 堂課，大約需要 4 小時。</p>
+      <p>這門課程建立在四項能力之上，稱為「4D」：委派（Delegation）、描述（Description）、辨識（Discernment）與盡責（Diligence）。這套框架來自兩位教授：Ringling College of Art and Design 的 Rick Dakan，以及 University College Cork 的 Joseph Feller，他們在 2023 年和 2024 年發展出這套框架。它適用於任何聊天機器人，不只限於 Claude。</p>
+
+      <div class="grid4">
+        <div class="card hl"><div class="t">委派<span class="en">Delegation</span></div><div class="d">決定要把什麼交出去</div></div>
+        <div class="card"><div class="t">描述<span class="en">Description</span></div><div class="d">說清楚你要什麼</div></div>
+        <div class="card"><div class="t">辨識<span class="en">Discernment</span></div><div class="d">檢查回傳的內容</div></div>
+        <div class="card"><div class="t">盡責<span class="en">Diligence</span></div><div class="d">對你分享出去的成果負責</div></div>
+      </div>
+      <p class="caption">Anthropic 課程所稱的 AI 素養四項能力。</p>
+
+      <p>課程表示，這些能力要靠練習慢慢培養，不是一夜之間就能練成，而且能讓你為 AI 接下來無論能做到什麼做好準備。</p>
+    </div>
+
+    <div class="col col-r">
+      <p class="kicker">第 01 節 · SECTION 01</p>
+      <h2 class="sec">認識使用 AI 的三種方式</h2>
+      <p>課程一開始就點出人們使用 AI 的三種方式。「自動化」（Automation）是指 AI 依照你的指示完成一項任務。「增強」（Augmentation）是指你和 AI 一起思考、一起處理。「代理」（Agency）是指你把 AI 設定好，讓它替你自行作業。</p>
+
+      <div class="grid3">
+        <div class="card"><div class="t">自動化<span class="en">Automation</span></div><div class="d">AI 完成任務</div></div>
+        <div class="card hl"><div class="t">增強<span class="en">Augmentation</span></div><div class="d">你們一起合作</div></div>
+        <div class="card"><div class="t">代理<span class="en">Agency</span></div><div class="d">AI 替你做事</div></div>
+      </div>
+      <p class="caption">第 2 堂與第 3 堂課所提到的三種與 AI 協作方式。</p>
+
+      <p>這四項能力適用於這三種方式。Anthropic 將 AI 素養定義為：以有效、有效率、合乎倫理且安全的方式與 AI 協作。</p>
+
+      <p class="kicker">第 02 節 · SECTION 02</p>
+      <h2 class="sec">了解聊天機器人如何寫出內容</h2>
+      <p>有兩堂課用淺顯的方式說明這項技術。生成式 AI 會創造新的內容。較早期的 AI 可能會把一封電子郵件歸類為垃圾郵件，而生成式 AI 則能寫出一封新的郵件。模型分兩個階段學習。在預訓練階段，它透過預測接下來會出現什麼來掌握規律。在微調階段，它</p>
+    </div>
+  </div>
+  <div class="foot"><span>1 / 5</span><span>@free_ai_guides</span></div>
+</article>
+
+<!-- ===================== 2 / 5 ===================== -->
+<article class="spread" id="p2">
+  <p class="runhead">如何以 Anthropic 的方式與 AI 協作</p>
+  <div class="cols">
+    <div class="col col-l">
+      <p>學會遵循指示並提供幫助。</p>
+      <p>聊天機器人並不是去查找別人先前寫好的答案。它是根據你的提示詞，一邊寫一邊產生答案。它的脈絡視窗就是它的工作記憶，除非它有網路搜尋這類工具，否則只能運用放得進這個視窗的內容。</p>
+
+      <div class="rule"><p class="lbl">原則 · RULE</p><p>把重要的事實貼進去。AI 只能運用眼前看得到的內容。</p></div>
+
+      <p class="kicker">第 03 節 · SECTION 03</p>
+      <h2 class="sec">了解它的長處與限制</h2>
+      <p>課程列出目前 AI 擅長的事：各種語言任務、掌握對話脈絡、在不同任務之間切換，以及連結外部工具。它也列出限制：知識截止日期、被稱為「幻覺」的捏造事實、有限的脈絡視窗，以及複雜推理上的困難。</p>
+      <p>面對這些限制，它提出的答案是合作。課程表示，最好的用法是把兩者結合起來，由人提供批判思考、判斷、創意與倫理監督。</p>
+
+      <div class="rule"><p class="lbl">原則 · RULE</p><p>在你親自查核之前，把 AI 給的每一項事實、數字和日期都當成尚未查核。</p></div>
+
+      <p class="kicker">第 04 節 · SECTION 04</p>
+      <h2 class="sec">決定要把什麼交出去</h2>
+      <p>委派是第一項能力。意思是決定哪些事你自己做、哪些事你和 AI 一起做、哪些事交給 AI 單獨做。課程把它分成三個部分。「問題意識」（Problem Awareness）是</p>
+    </div>
+
+    <div class="col col-r">
+      <p>清楚知道你的目標，以及達成目標需要哪些工作。「平台意識」（Platform Awareness）是知道每一種 AI 工具能做什麼、不能做什麼。「任務委派」（Task Delegation）是在你和 AI 之間分配工作。</p>
+      <p>這需要兩種知識：你自己的專業領域，以及 AI 擅長什麼。課程表示，目標不是把所有事情都自動化，而是針對眼前這項任務，找出人與 AI 之間最合適的分工。</p>
+
+      <div class="rule"><p class="lbl">原則 · RULE</p><p>打開對話之前，先寫下好的成果應該是什麼樣子，以及哪些部分需要你自己的判斷。</p></div>
+
+      <p class="kicker">第 05 節 · SECTION 05</p>
+      <h2 class="sec">規劃一個真實專案</h2>
+      <p>接著，課程要你挑一個專案，貫穿後面剩下的課程。這個專案應該包含好幾種任務、大約需要一小時的工作量，而且是你在乎的事情。範例包括簡報、產品比較、短篇故事大綱，以及學習新技能的計畫。</p>
+      <p>你把想法告訴 AI，並邀請它向你提問，直到你們雙方都清楚成功是什麼樣子。然後你們一起列出主要任務，並逐一決定哪些部分需要人來做、哪些適合交給 AI，以及哪些地方一起合作最有幫助。</p>
+
+      <div class="rule"><p class="lbl">原則 · RULE</p><p>在 AI 開始動手做任何工作之前，先讓它針對這個專案向你提問。</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>2 / 5</span><span>@free_ai_guides</span></div>
+</article>
+
+<!-- ===================== 3 / 5 ===================== -->
+<article class="spread" id="p3">
+  <p class="runhead">如何以 Anthropic 的方式與 AI 協作</p>
+  <div class="cols">
+    <div class="col col-l">
+      <p class="kicker">第 06 節 · SECTION 06</p>
+      <h2 class="sec">說清楚你要什麼</h2>
+      <p>描述是你說明工作內容的方式。課程把 AI 稱為互動的夥伴，而不是資料庫或自動販賣機，並提醒你它讀不懂你的心思。好的描述包含三個部分。</p>
+      <p>「成果描述」（Product Description）說明你想做出什麼：產出內容、格式、對象和風格。「過程描述」（Process Description）說明 AI 應該如何著手這項任務。「表現描述」（Performance Description）說明它和你互動時應該怎麼表現：簡短或詳細、提出質疑或給予支持。</p>
+
+      <div class="rule"><p class="lbl">原則 · RULE</p><p>告訴 AI 要做出什麼、該怎麼進行，以及和你合作時該怎麼表現。</p></div>
+
+      <p class="kicker">第 07 節 · SECTION 07</p>
+      <h2 class="sec">運用六種提示技巧</h2>
+      <p>有一堂課把「描述」化成六種技巧。課程將「提示工程」（prompt engineering）定義為替 AI 設計有效的指示，並表示這套做法源自人們彼此說明事情的方式。</p>
+
+      <ol class="tech">
+        <li><span class="n">1</span><span class="name">提供脈絡<small>Give context</small></span><span class="desc">做什麼、為什麼，以及背景</span></li>
+        <li><span class="n">2</span><span class="name">示範例子<small>Show examples</small></span><span class="desc">你想要的風格或格式</span></li>
+        <li><span class="n">3</span><span class="name">說明限制條件<small>Specify constraints</small></span><span class="desc">格式、長度和其他需求</span></li>
+        <li><span class="n">4</span><span class="name">把任務拆成步驟<small>Break tasks into steps</small></span><span class="desc">引導它逐步完成每個部分</span></li>
+        <li><span class="n">5</span><span class="name">請 AI 先思考<small>Ask the AI to think first</small></span><span class="desc">給它空間把事情想清楚</span></li>
+        <li><span class="n">6</span><span class="name">設定它的角色或語氣<small>Define its role or tone</small></span><span class="desc">它應該如何溝通</span></li>
+      </ol>
+      <p class="caption">第 9 堂課的六種技巧，以及每一種技巧帶來的作用。</p>
+    </div>
+
+    <div class="col col-r">
+      <p>這堂課還加上它所謂的秘密武器：請 AI 自己幫忙改進你的提示詞。它也表示，好的提示通常要經過好幾輪，所以看到第一次的結果後，就要預期需要調整提示詞。</p>
+
+      <div class="rule"><p class="lbl">原則 · RULE</p><p>提示詞不管用時，把它貼回去，請 AI 告訴你怎麼改進。</p></div>
+
+      <p class="kicker">第 08 節 · SECTION 08</p>
+      <h2 class="sec">檢查回傳的內容</h2>
+      <p>辨識是這段對話的另一半。「成果辨識」（Product Discernment）檢查產出：內容是否正確、相關，而且適合這項工作？「過程辨識」（Process Discernment）檢查 AI 是怎麼得到這個結果的，找出邏輯錯誤和遺漏之處。「表現辨識」（Performance Discernment）檢查它的表現，以及它的合作方式是否對你有幫助。</p>
+      <p>這個練習說明了為什麼你自己的知識很重要。你請 AI 針對一個你很熟悉的主題提出三種說明，然後判斷哪一種最正確，以及每一種各自錯在哪裡。沒有你這份知識的人，會比較難看出其中較弱的說明。</p>
+
+      <div class="rule"><p class="lbl">原則 · RULE</p><p>檢查答案、推理過程和表現方式，然後明確告訴 AI 要修正什麼。</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>3 / 5</span><span>@free_ai_guides</span></div>
+</article>
+
+<!-- ===================== 4 / 5 ===================== -->
+<article class="spread" id="p4">
+  <p class="runhead">如何以 Anthropic 的方式與 AI 協作</p>
+  <div class="cols">
+    <div class="col col-l">
+      <p class="kicker">第 09 節 · SECTION 09</p>
+      <h2 class="sec">每一項任務都跑一遍這個循環</h2>
+      <p>描述和辨識會形成一個循環。你描述自己需要什麼、檢查回傳的內容、說明哪些地方有效、哪些沒有，然後再次提出要求，直到結果正確為止。課程指出，即使是最先進的 AI 系統，也能從人的判斷中受益。</p>
+
+      <div class="loop">
+        <div class="box"><span class="t">描述</span><span class="en">Describe</span></div>
+        <span class="arr" aria-hidden="true">→</span>
+        <div class="box hl"><span class="t">辨識</span><span class="en">Discern</span></div>
+        <span class="arr" aria-hidden="true">→</span>
+        <div class="box"><span class="t">修正</span><span class="en">Refine</span></div>
+      </div>
+      <p class="caption">第 11 堂課的循環：描述任務、檢查結果、提供回饋、重複進行。</p>
+
+      <p>最後一步由你來做。你加上自己的觀點和知識，並由你最後決定哪些要保留、哪些要修改、哪些要捨棄。</p>
+
+      <div class="rule"><p class="lbl">原則 · RULE</p><p>AI 負責起草，由你做決定。沒有經過你選定的內容，都不能放進最終版本。</p></div>
+
+      <p class="kicker">第 10 節 · SECTION 10</p>
+      <h2 class="sec">對你分享出去的成果負責</h2>
+      <p>盡責涵蓋倫理與安全這一面。「創作盡責」（Creation Diligence）是審慎思考你使用哪些 AI 工具，以及和它們分享了什麼。「透明盡責」（Transparency Diligence）是對所有需要知道的人，誠實說明 AI 在其中扮演的角色。「部署盡責」（Deployment Diligence）是在你使用成果或把它交給別人之前，先檢查並為它背書。</p>
+      <p>課程要你寫一份盡責聲明：一段簡短的說明，寫明你使用了哪個 AI、它幫了哪些忙、你如何檢查結果，以及你會為成果負責。學校、工作和個人專案可能有不同的要求，而弄清楚哪些規定適用，是你的責任。</p>
+    </div>
+
+    <div class="col col-r">
+      
+
+      <div class="rule"><p class="lbl">原則 · RULE</p><p>分享之前先檢查，因為你要為它負責。</p></div>
+
+      <p class="kicker">第 11 節 · SECTION 11</p>
+      <h2 class="sec">用兩個練習來實作</h2>
+      <p>每一項能力都附有練習。練習委派時，挑一個小任務，例如草擬一封電子郵件或規劃一場活動。把這件事告訴 AI，請它幫你想清楚哪些部分可以交出去、哪些要自己保留。課程建議要真正來回討論，因為你們各自可能看見對方沒注意到的地方。</p>
+      <p>練習描述時，可以試試「爛提示詞改造」（Bad Prompt Makeover）。請 AI 給你一些寫得很差的提示詞，並針對成果、過程和表現三方面，逐一改進每一則。大約五分鐘後交換角色：換你來寫爛提示詞，看看 AI 會補上什麼來修正它們。</p>
+
+      <div class="rule"><p class="lbl">原則 · RULE</p><p>先從一個小型的真實任務開始，例如一封電子郵件，並和 AI 一起規劃分工。</p></div>
+
+      <p class="kicker">第 12 節 · SECTION 12</p>
+      <h2 class="sec">課程結束後繼續練習</h2>
+      <p>最後一堂課建議持續做三件事。第一件是擬定個人計畫。針對四項能力，分別評估自己是新手、正在進步，還是已經有信心，然後挑一兩項先加強，並安排練習的時間。</p>
+    </div>
+  </div>
+  <div class="foot"><span>4 / 5</span><span>@free_ai_guides</span></div>
+</article>
+
+<!-- ===================== 5 / 5 ===================== -->
+<article class="spread" id="p5">
+  <p class="runhead">如何以 Anthropic 的方式與 AI 協作</p>
+  <div class="cols">
+    <div class="col col-l">
+      <p>第二件是建立提示詞庫。列出 5 到 10 項你常用 AI 處理的任務，替每一項寫一個範本提示詞，並為會變動的細節留下空格。在旁邊保留效果好的成果範例，找到更好的做法時就更新這個提示詞庫。</p>
+      <p>第三件是來一場遊戲之夜。和 AI 互相出謎語和文字謎題，因為精確的規則能訓練你下清楚的指示，並仔細檢查。</p>
+
+      <div class="rule"><p class="lbl">原則 · RULE</p><p>把每一則有效的提示詞存起來，當成之後可以再用的範本。</p></div>
+
+      <p class="kicker">第 13 節 · SECTION 13</p>
+      <h2 class="sec">用同一項任務練習全部四項能力</h2>
+      <p>第 3 堂課提供一個完整示範。你正和 AI 助理一起撰寫一組行銷電子郵件，而每一項能力都會給你一個要回答的問題。</p>
+
+      <table class="tbl">
+        <tbody>
+          <tr class="alt"><td>委派<span class="en">Delegation</span></td><td>哪些部分由我自己寫？</td></tr>
+          <tr><td>描述<span class="en">Description</span></td><td>我要給它什麼語氣和目的？</td></tr>
+          <tr class="alt"><td>辨識<span class="en">Discernment</span></td><td>我要怎麼判斷這些草稿？</td></tr>
+          <tr><td>盡責<span class="en">Diligence</span></td><td>應該讓誰知道 AI 有幫忙？</td></tr>
+        </tbody>
+      </table>
+      <p class="caption">取自第 3 堂課的練習，問題經過縮短。</p>
+
+      <div class="rule"><p class="lbl">原則 · RULE</p><p>進行重大任務之前，從四項能力中各挑一個問題問自己。</p></div>
+    </div>
+
+    <div class="col col-r">
+      <p class="kicker">第 14 節 · SECTION 14</p>
+      <h2 class="sec">記住它不是魔法</h2>
+      <p>課程最後提出一個提醒。AI 系統很強大，但它們不是魔法。它們有多好用、多安全，取決於你和它們合作的方式。當人和 AI 各自發揮所長、互相補足時，成果最出色。</p>
+
+      <div class="rule"><p class="lbl">原則 · RULE</p><p>把 AI 當成一起思考的夥伴，並讓你自己的判斷掌握主導權。</p></div>
+
+      <p class="kicker">第 15 節 · SECTION 15</p>
+      <h2 class="sec">免費修這門課</h2>
+      <p>這門課放在 Anthropic 的學習網站 Claude Academy。Anthropic 表示，這門課適合所有人，不論你使用 AI 的經驗到哪個階段。你需要一個可以拿來練習的聊天機器人，免費的 Claude 帳號或其他 AI 聊天機器人就夠了，不需要付費方案。</p>
+      <p>課程最後有一份 10 題的測驗。答對 80% 以上即通過，你會得到一枚完成徽章，並附上別人可以查證的連結。</p>
+
+      <p class="kicker">第 16 節 · SECTION 16</p>
+      <h2 class="sec">簡而言之</h2>
+      <div class="rule"><p class="lbl">原則 · RULE</p>
+        <p>委派：決定要把什麼交出去。</p>
+        <p>描述：說清楚你要什麼。辨識：檢查回傳的內容。盡責：對你分享出去的成果負責。</p>
+      </div>
+
+      <p class="sources">資料來源：Anthropic，「AI 素養：框架與基礎」（AI Fluency: Framework and Foundations），Claude Academy，課程頁面、第 1 至 14 堂課與測驗，閱覽日期 2026 年 12 月 17 日。</p>
+    </div>
+  </div>
+  <div class="foot"><span>5 / 5</span><span>@free_ai_guides</span></div>
+</article>
+
+<details class="drawer" id="originals">
+  <summary>原文 5 頁圖卡對照（點擊可放大檢視）</summary>
+  <p class="hint">以下是 @free_ai_guides 發布的英文原文圖卡。點一下任一張即可放大，可用左右按鈕或鍵盤方向鍵翻頁，按 Esc 或點圖片以外的地方關閉。</p>
+  <div class="thumbs">
+    <button type="button" data-i="0"><img src="originals/1.png" alt="原文第 1 頁" loading="lazy"><span class="cap">原文 1 / 5</span></button>
+    <button type="button" data-i="1"><img src="originals/2.png" alt="原文第 2 頁" loading="lazy"><span class="cap">原文 2 / 5</span></button>
+    <button type="button" data-i="2"><img src="originals/3.png" alt="原文第 3 頁" loading="lazy"><span class="cap">原文 3 / 5</span></button>
+    <button type="button" data-i="3"><img src="originals/4.png" alt="原文第 4 頁" loading="lazy"><span class="cap">原文 4 / 5</span></button>
+    <button type="button" data-i="4"><img src="originals/5.png" alt="原文第 5 頁" loading="lazy"><span class="cap">原文 5 / 5</span></button>
+  </div>
+</details>
+
+<p class="note" style="margin-top:18px">內容為原作者觀點，未經查證。原文：<a href="https://x.com/free_ai_guides/status/2133864895292776809" target="_blank" rel="noopener">@free_ai_guides 的 X 貼文 ↗</a></p>
+
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="原文圖卡放大檢視">
+  <span class="count" id="lbcount"></span>
+  <button type="button" class="close" id="lbclose" aria-label="關閉">×</button>
+  <button type="button" class="prev" id="lbprev" aria-label="上一張">‹</button>
+  <img id="lbimg" src="" alt="">
+  <button type="button" class="next" id="lbnext" aria-label="下一張">›</button>
+</div>
+
+<script>
+(function(){
+  var lb = document.getElementById('lb');
+  var img = document.getElementById('lbimg');
+  var count = document.getElementById('lbcount');
+  var cur = 0, lastFocus = null;
+  function show(i){
+    cur = (i + 5) % 5;
+    img.src = 'originals/' + (cur + 1) + '.png';
+    img.alt = '原文第 ' + (cur + 1) + ' 頁';
+    count.textContent = (cur + 1) + ' / 5';
+  }
+  function open(i, btn){
+    lastFocus = btn || null;
+    show(i);
+    lb.classList.add('open');
+    document.body.classList.add('noscroll');
+    document.getElementById('lbclose').focus();
+  }
+  function close(){
+    lb.classList.remove('open');
+    document.body.classList.remove('noscroll');
+    if (lastFocus) lastFocus.focus();
+  }
+  var btns = document.querySelectorAll('.thumbs button');
+  for (var k = 0; k < btns.length; k++){
+    (function(b){ b.addEventListener('click', function(){ open(parseInt(b.getAttribute('data-i'), 10), b); }); })(btns[k]);
+  }
+  document.getElementById('lbclose').addEventListener('click', close);
+  document.getElementById('lbprev').addEventListener('click', function(e){ e.stopPropagation(); show(cur - 1); });
+  document.getElementById('lbnext').addEventListener('click', function(e){ e.stopPropagation(); show(cur + 1); });
+  lb.addEventListener('click', function(e){ if (e.target === lb) close(); });
+  document.addEventListener('keydown', function(e){
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowLeft') show(cur - 1);
+    else if (e.key === 'ArrowRight') show(cur + 1);
+  });
+})();
+</script>
+</body>
+</html>
