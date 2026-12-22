@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+<title>AI 新聞、產品更新與資安｜2026-12-23 06:00</title>
+<meta name="description" content="2026-12-23 06:00（台灣時間）AI 新聞、產品更新與資安每日摘要，共 23 則。">
+<style>
+/* AI 新聞速報 shared mobile-first style (v2, large type) — inline this inside <style> */
+:root{--bg:#f6f7fb;--card:#fff;--ink:#141824;--muted:#4a5266;--line:#e3e6ef;--chip:#fff;--navbg:rgba(246,247,251,.94);
+--openai:#0b8a6b;--xai:#3b3f4a;--anthropic:#b4532a;--google:#1a5fd6;--meta:#0866ff;--other:#b45309;--hero1:#ede9fe;--hero2:#e0f2fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b26;--ink:#eef1f7;--muted:#b3bacb;--line:#2a3142;--chip:#1b2130;--navbg:rgba(13,17,23,.94);
+--openai:#34d399;--xai:#d4d8e1;--anthropic:#f0a37f;--google:#7aa7ff;--meta:#6ea8ff;--other:#fbbf24;--hero1:#2a1f55;--hero2:#0f3346}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+font-size:19px;line-height:1.75;overflow-x:hidden;overflow-wrap:anywhere;word-break:break-word}
+.wrap{max-width:500px;margin:0 auto;padding:0 12px calc(28px + env(safe-area-inset-bottom))}
+header{margin:12px 0 0;padding:18px 16px;border-radius:18px;background:linear-gradient(135deg,var(--hero1),var(--hero2));border:1px solid var(--line)}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:700;line-height:1.5;color:#b91c1c;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);padding:3px 12px;border-radius:999px}
+@media (prefers-color-scheme:dark){.live{color:#fca5a5}}
+.dot{width:9px;height:9px;border-radius:50%;background:#ef4444;animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.3}}
+h1{margin:10px 0 6px;font-size:30px;line-height:1.3;font-weight:800}
+h1 small{display:block;font-size:19px;font-weight:600;color:var(--muted);margin-top:4px;line-height:1.5}
+.intro{margin:0;color:var(--muted);font-size:19px;line-height:1.75}
+.total{display:inline-block;margin-top:10px;font-weight:700;font-size:17px;background:var(--card);border:1px solid var(--line);padding:4px 14px;border-radius:999px}
+nav{position:sticky;top:0;z-index:10;margin:10px -12px 0;padding:8px 12px;background:var(--navbg);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 14px;border-radius:999px;background:var(--chip);
+border:1.5px solid var(--c);color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;white-space:nowrap}
+.chip b{min-width:28px;height:28px;padding:0 8px;display:inline-grid;place-items:center;border-radius:999px;background:var(--c);color:var(--bg);font-size:16px}
+.chip:active{transform:scale(.97)}
+.c-openai{--c:var(--openai)}.c-xai{--c:var(--xai)}.c-anthropic{--c:var(--anthropic)}.c-google{--c:var(--google)}.c-meta{--c:var(--meta)}.c-other{--c:var(--other)}
+.sec{margin-top:24px}
+h2{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:24px;line-height:1.3;font-weight:800}
+.ico{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;font-size:22px;background:color-mix(in srgb,var(--c) 18%,transparent);border:1.5px solid var(--c)}
+.cnt{margin-left:auto;font-size:16px;font-weight:700;color:var(--c);border:1.5px solid var(--c);padding:1px 10px;border-radius:999px;white-space:nowrap}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.card{display:flex;flex-direction:column;gap:8px;padding:14px 14px 12px 15px;border-radius:16px;background:var(--card);border:1px solid var(--line);
+border-left:5px solid var(--c);color:var(--ink);text-decoration:none;box-shadow:0 2px 10px -6px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent}
+.card:active{transform:scale(.99);background:color-mix(in srgb,var(--c) 8%,var(--card))}
+.card:focus-visible,.chip:focus-visible,.top:focus-visible{outline:3px solid var(--c,currentColor);outline-offset:2px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:16px;line-height:1.5;color:var(--muted)}
+.date{font-weight:700;color:var(--c);font-variant-numeric:tabular-nums}
+.tag{border:1px solid var(--line);padding:0 9px;border-radius:999px}
+.ttl{font-size:22px;font-weight:800;line-height:1.4}
+.em{margin-right:6px}
+.sum{font-size:19px;line-height:1.75}
+.btn{display:flex;align-items:center;gap:6px;min-height:50px;margin-top:2px;padding:8px 14px;border-radius:12px;font-weight:700;font-size:17px;line-height:1.4;
+color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent)}
+.arr{margin-left:auto;padding-left:8px;font-size:20px}
+footer{margin-top:28px;padding:14px;border-radius:14px;border:1px dashed var(--line);color:var(--muted);font-size:17px;line-height:1.7}
+footer p{margin:6px 0}
+.top{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:12px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:17px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="badge">每日晨報 · 台灣時間 2026-12-23 06:00</div>
+<h1>AI 新聞、產品更新與資安</h1>
+<p class="sub">彙整過去 24 小時（12/22–12/23）AI 產業重點、Grok Bot 產品更新與重大資安事件，共 23 則經核實消息。</p>
+</header>
+
+<nav class="nav" aria-label="快速導覽"><div class="chips">
+<a class="chip c-openai" href="#openai"><span aria-hidden="true">🟢</span>OpenAI<b>3</b></a>
+<a class="chip c-anthropic" href="#anthropic"><span aria-hidden="true">🟠</span>Anthropic<b>5</b></a>
+<a class="chip c-google" href="#google"><span aria-hidden="true">🔵</span>Google<b>1</b></a>
+<a class="chip c-nvidia" href="#nvidia"><span aria-hidden="true">💚</span>NVIDIA<b>1</b></a>
+<a class="chip c-grokbot" href="#grokbot"><span aria-hidden="true">🤖</span>Grok Bot<b>1</b></a>
+<a class="chip c-other" href="#other"><span aria-hidden="true">🌐</span>其他<b>4</b></a>
+<a class="chip c-security" href="#security"><span aria-hidden="true">🚨</span>資安<b>8</b></a>
+</div></nav>
+
+<main>
+<section class="sec c-openai" id="openai">
+<h2><span class="ico" aria-hidden="true">🟢</span>OpenAI<span class="cnt">3 則</span></h2>
+<ul class="list">
+<li><a class="card" href="https://openai.com/index/chatgpt-financial-services-updates" target="_blank" rel="noopener noreferrer">
+<div class="meta"><span class="date">12/23</span><span class="tag">產品更新</span></div>
+<div class="ttl"><span class="em" aria-hidden="true">💼</span>ChatGPT 金融服務版導入 GPT-6.3 Astra，新增公司篩選與進階財經搜尋</div>
+<div class="sum">OpenAI 升級 ChatGPT for Financial Services，結合 GPT-6.3 Astra 更強的財務推理與判斷能力，推出公司篩選工具（Company Screeners）、更精準的財經搜尋與更豐富的內建資料，協助金融專業人士深入評估投資機會。</div>
+<div class="btn"><span>閱讀原文：OpenAI 官方公告</span><span class="arr" aria-hidden="true">↗</span></div>
+</a></li>
+<li><a class="card" href="https://openai.com/index/openai-safety-cases-update" target="_blank" rel="noopener noreferrer">
+<div class="meta"><span class="date">12/23</span><span class="tag">AI 安全</span></div>
+<div class="ttl"><span class="em" aria-hidden="true">🛡️</span>強化「安全論證」制度：所有涉及推論的研究工作皆須事先核准</div>
+<div class="sum">OpenAI 更新安全論證（Safety Cases）流程，宣布即日起公司內部每一項涉及模型推論的研究工作，都必須先取得核准的安全論證才能執行，確保對齊、監控與資安防護足以控管新能力風險。</div>
+<div class="btn"><span>閱讀原文：OpenAI 官方公告</span><span class="arr" aria-hidden="true">↗</span></div>
+</a></li>
+<li><a class="card" href="https://openai.com/index/opening-an-openai-office-in-canada" target="_blank" rel="noopener noreferrer">
+<div class="meta"><span class="date">12/22</span><span class="tag">公司動態</span></div>
+<div class="ttl"><span class="em" aria-hidden="true">🍁</span>宣布於加拿大多倫多設立新辦公室</div>
+<div class="sum">OpenAI 宣布在加拿大多倫多成立新辦公室，深化對當地科技社群與經濟的投入，並擴大招募加拿大在地人才投入前沿 AI 研發。</div>
+<div class="btn"><span>閱讀原文：OpenAI 官方公告</span><span class="arr" aria-hidden="true">↗</span></div>
+</a></li>
+</ul>
+</section>
+
+<section class="sec c-anthropic" id="anthropic">
+<h2><span class="ico" aria-hidden="true">🟠</span>Anthropic<span class="cnt">5 則</span></h2>
+<ul class="list">
+<li><a class="card" href="https://x.com/claudeai/status/2135407515081064800" target="_blank" rel="noopener noreferrer">
+<div class="meta"><span class="date">12/23</span><span class="tag">產品更新</span></div>
+<div class="ttl"><span class="em" aria-hidden="true">🔑</span>Claude 推出網站登入資訊儲存功能（美國區測試版）</div>
+<div class="sum">Anthropic 宣布使用者現可在 Claude 中儲存常用網站的登入資訊，任務需要時 Claude 可自動登入並繼續作業，預設每次登入皆須使用者核准；目前於美國區 Pro、Max 與 Ultra 方案的 Mac 及 iOS 版 Claude 與 Claude Duet 展開測試。</div>
+<div class="btn"><span>閱讀原文：@claudeai（X）</span><span class="arr" aria-hidden="true">↗</span></div>
+</a></li>
+<li><a class="card" href="https://x.com/ClaudeDevs/status/2135482569533657371" target="_blank" rel="noopener noreferrer">
+<div class="meta"><span class="date">12/23</span><span class="tag">功能更新</span></div>
+<div class="ttl"><span class="em" aria-hidden="true">🎥</span>Artifacts 支援取用攝影機與麥克風，打造互動式應用程式</div>
+<div class="sum">Anthropic 宣布 Claude Artifacts 現已開放使用裝置的攝影機與麥克風，可製作追蹤動作、回應語音或隨音樂互動的應用程式；每個 Artifact 都會先請求存取權限，網頁版與桌面版所有方案皆可使用（企業版須選擇啟用）。</div>
+<div class="btn"><span>閱讀原文：@ClaudeDevs（X）</span><span class="arr" aria-hidden="true">↗</span></div>
+</a></li>
+<li><a class="card" href="https://x.com/ClaudeDevs/status/2135465622318596371" target="_blank" rel="noopener noreferrer">
+<div class="meta"><span class="date">12/23</span><span class="tag">API 更新</span></div>
+<div class="ttl"><span class="em" aria-hidden="true">🔁</span>Messages API 推出「可續傳訊息」，長任務達上限後可接續完成</div>
+<div class="sum">Anthropic 在 Messages API 推出可續傳訊息（Resumable Messages）功能；當模型回應因觸及輸出長度或時間上限而暫停時，Claude 可直接從中斷處接續執行，無須重新開始。</div>
+<div class="btn"><span>閱讀原文：@ClaudeDevs（X）</span><span class="arr" aria-hidden="true">↗</span></div>
+</a></li>
+<li><a class="card" href="https://x.com/ClaudeDevs/status/2135437432845750523" target="_blank" rel="noopener noreferrer">
+<div class="meta"><span class="date">12/23</span><span class="tag">開源資安</span></div>
+<div class="ttl"><span class="em" aria-hidden="true">🔍</span>免費開源資安工具 OSS Scanner 上線兩個月，協助修補逾 2.1 萬個問題</div>
+<div class="sum">Anthropic 公布免費開源資安掃描計畫 OSS Scanner 上線兩個月的成果，近 600 個重要開源專案的維護者已藉此修補超過 21,000 個問題，其中包含逾 4,000 個高風險或重大漏洞。</div>
+<div class="btn"><span>閱讀原文：@ClaudeDevs（X）</span><span class="arr" aria-hidden="true">↗</span></div>
+</a></li>
+<li><a class="card" href="https://www.anthropic.com/news/piloting-a-speed-limit" target="_blank" rel="noopener noreferrer">
+<div class="meta"><span class="date">12/22</span><span class="tag">AI 安全</span></div>
+<div class="ttl"><span class="em" aria-hidden="true">⏱️</span>完成首度「AI 自我改進速限」試行：14 天等待期報告出爐</div>
+<div class="sum">Anthropic 公開首度試行「AI 自我改進速限」的經驗報告；在為期 14 天的等待期間內，內部新前沿模型僅能用於安全研究等工作，不得用來開發更強大的模型，藉此為其他實驗室與政策制定者提供參考。</div>
+<div class="btn"><span>閱讀原文：Anthropic 官方公告</span><span class="arr" aria-hidden="true">↗</span></div>
+</a></li>
+</ul>
+</section>
+
+<section class="sec c-google" id="google">
+<h2><span class="ico" aria-hidden="true">🔵</span>Google（Gemini / DeepMind）<span class="cnt">1 則</span></h2>
+<ul class="list">
+<li><a class="card" href="https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/" target="_blank" rel="noopener noreferrer">
+<div class="meta"><span class="date">12/22</span><span class="tag">AI 代理安全</span></div>
+<div class="ttl"><span class="em" aria-hidden="true">🛡️</span>DeepMind 發表 AI 代理即時「安全監督代理」早期評估</div>
+<div class="sum">Google DeepMind 分享內建安全監督代理（Security Oversight Agent）的早期評估，能在代理動作執行前即時檢查，結合規則式程式碼、Open Source Insights 與選擇性 AI 推理；在 Gemini 3.8 Flash 測試中，與既有防護併用可將提示注入成功率降低近 3 倍，且內部工作流程近 99% 正常操作不受阻礙。</div>
+<div class="btn"><span>閱讀原文：Google 官方部落格</span><span class="arr" aria-hidden="true">↗</span></div>
+</a></li>
+</ul>
+</section>
+
+<section class="sec c-nvidia" id="nvidia">
+<h2><span class="ico" aria-hidden="true">💚</span>NVIDIA<span class="cnt">1 則</span></h2>
+<ul class="list">
+<li><a class="card" href="https://x.com/nvidia/status/2135433598224195809" target="_blank" rel="noopener noreferrer">
+<div class="meta"><span class="date">12/23</span><span class="tag">專訪觀點</span></div>
+<div class="ttl"><span class="em" aria-hidden="true">🎙️</span>黃仁勳登 No Priors 節目談開放模型重要性與技術安全防護</div>
+<div class="sum">NVIDIA 執行長黃仁勳（Jensen Huang）接受 No Priors Podcast 專訪，探討美國 AI 領導地位、為何開放模型對 AI 未來至關重要，以及 NVIDIA 如何持續強化技術防護機制。</div>
+<div class="btn"><span>閱讀原文：@nvidia（X）</span><span class="arr" aria-hidden="true">↗</span></div>
+</a></li>
+</ul>
+</section>
+
+<section class="sec c-grokbot" id="grokbot">
+<h2><span class="ico" aria-hidden="true">🤖</span>Grok Bot 產品更新<span class="cnt">1 則</span></h2>
+<ul class="list">
+<li><a class="card" href="https://x.com/bot/status/2135437161763844393" target="_blank" rel="noopener noreferrer">
+<div class="meta"><span class="date">12/23</span><span class="tag">新平台整合</span></div>
+<div class="ttl"><span class="em" aria-hidden="true">💬</span>Grok Bot 正式支援 iMessage：可直接傳訊或加入好友群組</div>
+<div class="sum">Grok Bot 官方宣布正式進駐 iMessage，使用者現可直接傳送訊息與自己的 Bot 一對一對話，或將 Bot 加入與朋友的群組聊天室協作互動。（註：官方更新日誌目前最新仍為 12/20 的 Desktop 1.14.0+；Claude Code 僅釋出 2.1.355 與 2.1.356 例行錯誤修正，無重大新功能。）</div>
+<div class="btn"><span>閱讀原文：@bot（X）</span><span class="arr" aria-hidden="true">↗</span></div>
+</a></li>
+</ul>
+</section>
+
+<section class="sec c-other" id="other">
+<h2><span class="ico" aria-hidden="true">🌐</span>其他<span class="cnt">4 則</span></h2>
+<ul class="list">
+<li><a class="card" href="https://x.com/arena/status/2135240297693266172" target="_blank" rel="noopener noreferrer">
+<div class="meta"><span class="date">12/22</span><span class="tag">模型評測</span></div>
+<div class="ttl"><span class="em" aria-hidden="true">🏆</span>Kimi K3.2 Flash (Max) 奪下 Code Arena 與 Agent Arena 開放權重雙料冠軍</div>
+<div class="sum">根據 Arena 排行榜最新評測，Moonshot AI 推出的 Kimi K3.2 Flash (Max) 在 Code Arena: WebDev 以領先第二名 70 分登上開放權重第 1 名（總榜第 5），同時在 Agent Arena Index 以 1,245 分奪得開放權重冠軍，單次任務中位數成本僅約 0.30 至 0.33 美元。</div>
+<div class="btn"><span>閱讀原文：@arena（X）</span><span class="arr" aria-hidden="true">↗</span></div>
+</a></li>
+<li><a class="card" href="https://x.com/OpenRouter/status/2135423956790513925" target="_blank" rel="noopener noreferrer">
+<div class="meta"><span class="date">12/23</span><span class="tag">開發者工具</span></div>
+<div class="ttl"><span class="em" aria-hidden="true">💳</span>OpenRouter 導入機器支付協定 MPP，AI 代理可在對話中直接儲值</div>
+<div class="sum">OpenRouter 宣布整合 Tempo 與 Stripe 的機器支付協定（Machine Payments Protocol, MPP），使用者現可直接請 AI 代理在不離開對話的情況下，透過 OUSD 等穩定幣或信用卡為 OpenRouter 帳戶儲值。</div>
+<div class="btn"><span>閱讀原文：@OpenRouter（X）</span><span class="arr" aria-hidden="true">↗</span></div>
+</a></li>
+<li><a class="card" href="https://x.com/suno/status/2135434314229919990" target="_blank" rel="noopener noreferrer">
+<div class="meta"><span class="date">12/23</span><span class="tag">多媒體工具</span></div>
+<div class="ttl"><span class="em" aria-hidden="true">🎬</span>Suno 網頁版整合多款主流 AI 影片生成模型</div>
+<div class="sum">Suno 宣布使用者現已可直接在 Suno 網頁版取用 HappyWan、Seedance 2.5、Seedance 2.6、Kling 4.5 與 Muse Video 2 等多款影片生成模型。</div>
+<div class="btn"><span>閱讀原文：@suno（X）</span><span class="arr" aria-hidden="true">↗</span></div>
+</a></li>
+<li><a class="card" href="https://x.com/NVIDIAAI/status/2135487821628752302" target="_blank" rel="noopener noreferrer">
+<div class="meta"><span class="date">12/23</span><span class="tag">開放模型</span></div>
+<div class="ttl"><span class="em" aria-hidden="true">🗣️</span>Zyphra 推出開放語音代理模型 ZONOS3-Small</div>
+<div class="sum">獲 NVIDIA AI 官方轉發祝賀，Zyphra 推出開放模型 ZONOS3-Small，將語音生成、語音轉文字與音訊理解整合至單一模型，支援可接受指令引導的語音代理應用。</div>
+<div class="btn"><span>閱讀原文：@NVIDIAAI（X）</span><span class="arr" aria-hidden="true">↗</span></div>
+</a></li>
+</ul>
+</section>
+
+<section class="sec c-security" id="security">
+<h2><span class="ico" aria-hidden="true">🚨</span>資安<span class="cnt">8 則</span></h2>
+<ul class="list">
+<li><a class="card" href="https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html" target="_blank" rel="noopener noreferrer">
+<div class="meta"><span class="date">12/23</span><span class="tag">重大入侵</span></div>
+<div class="ttl"><span class="em" aria-hidden="true">🌐</span>W3C 遭駭客利用 CVSS 9.8 重大漏洞入侵 32 小時，全面重設帳號密碼</div>
+<div class="sum">據 The Hacker News 報導，制定網路標準的全球資訊網協會（W3C）遭駭客利用 HTML 驗證器重大漏洞（CVSS 9.8）入侵內部網路達 32 小時並竊取密碼雜湊值，W3C 已緊急重設所有帳號密碼。</div>
+<div class="btn"><span>閱讀原文：The Hacker News</span><span class="arr" aria-hidden="true">↗</span></div>
+</a></li>
+<li><a class="card" href="https://www.bleepingcomputer.com/news/security/vercel-removes-9-100-malicious-ai-skills-stealing-windows-credentials/" target="_blank" rel="noopener noreferrer">
+<div class="meta"><span class="date">12/23</span><span class="tag">供應鏈攻擊</span></div>
+<div class="ttl"><span class="em" aria-hidden="true">⚠️</span>Vercel 緊急下架 9,100 個惡意 AI 代理技能，專竊 Windows 憑證與加密錢包</div>
+<div class="sum">據 BleepingComputer 與 The Hacker News 報導，駭客在 Vercel 旗下 skills.sh 排行榜大量上架偽裝成熱門工具的惡意 AI 代理技能，規模暴增至 9,100 個，藉此散布竊取瀏覽器資料、加密貨幣錢包及 Steam／Roblox 工作階段的 Windows 惡意程式，Vercel 已迅速全數移除。</div>
+<div class="btn"><span>閱讀原文：BleepingComputer</span><span class="arr" aria-hidden="true">↗</span></div>
+</a></li>
+<li><a class="card" href="https://www.bleepingcomputer.com/news/security/usps-confirms-cyberattack-after-the-cabal-claims-data-theft/" target="_blank" rel="noopener noreferrer">
+<div class="meta"><span class="date">12/22</span><span class="tag">網路攻擊</span></div>
+<div class="ttl"><span class="em" aria-hidden="true">📮</span>美國郵政（USPS）證實遭網路攻擊，勒索組織「The Cabal」宣稱竊資</div>
+<div class="sum">據 BleepingComputer 與 The Record 報導，勒索組織「The Cabal」宣稱竊得美國郵政（USPS）客戶、員工與財務資料；USPS 證實偵測到伺服器可疑活動並已遏止事件，假期配送系統維持正常，惟對方宣稱的竊資規模尚未獲證實。</div>
+<div class="btn"><span>閱讀原文：BleepingComputer</span><span class="arr" aria-hidden="true">↗</span></div>
+</a></li>
+<li><a class="card" href="https://www.securityweek.com/hackers-accessed-data-of-26-5-million-yazio-users/" target="_blank" rel="noopener noreferrer">
+<div class="meta"><span class="date">12/23</span><span class="tag">資料外洩</span></div>
+<div class="ttl"><span class="em" aria-hidden="true">🔓</span>營養追蹤 App Yazio 爆發資料外洩，2,650 萬名使用者個資恐受波及</div>
+<div class="sum">據 SecurityWeek 報導，德國熱量與營養追蹤 App 開發商 Yazio GmbH 通知使用者，駭客入侵其內部系統並存取約 2,650 萬名使用者的姓名、電子郵件及營養與健身檔案資訊。</div>
+<div class="btn"><span>閱讀原文：SecurityWeek</span><span class="arr" aria-hidden="true">↗</span></div>
+</a></li>
+<li><a class="card" href="https://therecord.media/guitar-center-says-credit-cards-stolen-data-breach" target="_blank" rel="noopener noreferrer">
+<div class="meta"><span class="date">12/23</span><span class="tag">資料外洩</span></div>
+<div class="ttl"><span class="em" aria-hidden="true">💳</span>美國樂器零售商 Guitar Center 遭駭，430 萬名客戶付款卡資料外洩</div>
+<div class="sum">據 The Record 報導，Guitar Center 向美國四州監管機構通報，駭客於黑色星期五期間入侵其舊版伺服器，竊取過去十年內超過 430 萬名客戶的付款卡資訊（通報指出多數卡片資料已過期）。</div>
+<div class="btn"><span>閱讀原文：The Record</span><span class="arr" aria-hidden="true">↗</span></div>
+</a></li>
+<li><a class="card" href="https://www.bleepingcomputer.com/news/security/hackers-breach-microsoft-cloud-partner-environments-at-dicker-data/" target="_blank" rel="noopener noreferrer">
+<div class="meta"><span class="date">12/23</span><span class="tag">雲端入侵</span></div>
+<div class="ttl"><span class="em" aria-hidden="true">☁️</span>澳洲科技代理商 Dicker Data 遭入侵，波及 53 家合作夥伴的微軟雲端租戶</div>
+<div class="sum">據 BleepingComputer 報導，澳洲大型科技代理商 Dicker Data 證實其 Microsoft Cloud Solution Provider（CSP）管理環境於 12/19 至 12/20 遭駭客入侵，鎖定 53 家合作夥伴管理的 62 個租戶並成功存取其中數個環境。</div>
+<div class="btn"><span>閱讀原文：BleepingComputer</span><span class="arr" aria-hidden="true">↗</span></div>
+</a></li>
+<li><a class="card" href="https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">
+<div class="meta"><span class="date">12/22</span><span class="tag">高危漏洞</span></div>
+<div class="ttl"><span class="em" aria-hidden="true">🚨</span>CISA 新增兩項已遭實戰利用漏洞：ServiceNow AI 平台與 Apple iOS／iPadOS</div>
+<div class="sum">美國網路安全暨基礎設施安全局（CISA）於 12/22 將 ServiceNow AI Platform 不安全反射漏洞（CVE-2026-138442）與 Apple iOS／iPadOS SQL 注入漏洞（CVE-2026-145459）列入已知遭利用漏洞清單（KEV），要求聯邦機構限期修補。</div>
+<div class="btn"><span>閱讀原文：CISA 官方公告</span><span class="arr" aria-hidden="true">↗</span></div>
+</a></li>
+<li><a class="card" href="https://www.cna.com.tw/news/afe/202612220024.aspx" target="_blank" rel="noopener noreferrer">
+<div class="meta"><span class="date">12/22</span><span class="tag">台灣資安</span></div>
+<div class="ttl"><span class="em" aria-hidden="true">🇹🇼</span>國巨公告部分雲端資料庫疑遭非法侵入，稱個資未外洩、營運無重大影響</div>
+<div class="sum">據中央社報導，被動元件大廠國巨公告 12/20 偵測到部分雲端資料庫系統疑遭非法侵入，已第一時間啟動資安防禦、系統備援並協同外部資安團隊處置，目前已獲有效控制，未發現個資外洩或重大營運影響（如遇疑似詐騙請撥打 165 反詐騙諮詢專線）。</div>
+<div class="btn"><span>閱讀原文：中央社 CNA</span><span class="arr" aria-hidden="true">↗</span></div>
+</a></li>
+</ul>
+</section>
+</main>
+
+<footer class="foot">
+<p>整理時間：2026-12-23 06:00（台灣時間 UTC+8）｜資料來源均經官方公告、官方 X 帳號或可靠科技與資安媒體核實。</p>
+</footer>
+</body>
+</html>
