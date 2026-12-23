@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>砍掉約 97% MoE 神經元、零訓練切出不到 3B 的 AI 推理核心｜科普解析</title>
+<meta name="description" content="用生活化的比喻，帶一般讀者看懂 shonu（@shonuudle）的實驗：不重新訓練，從 35B 參數的 Qwen MoE 模型切出不到 3B 的「推理核心」，冷知識忘光了，卻變得誠實又會用工具。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c111b'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%235ec8f2' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23f0b35a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c111b; --surface:#131a29; --surface2:#182236; --text:#f1f4f9; --muted:#b9c3d4;
+  --cyan:#5ec8f2; --amber:#f0b35a; --line:rgba(241,244,249,.12); --line2:rgba(94,200,242,.35);
+  --sans:"SF Pro Display","SF Pro Text","SF Pro TC","PingFang TC",-apple-system,BlinkMacSystemFont,"Inter","Noto Sans TC",sans-serif;
+  --serif:"Noto Serif TC",Georgia,serif;
+  --mono:"SF Mono","JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:22px;line-height:1.75;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-synthesis:none;overflow-wrap:anywhere}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(900px 500px at 15% -5%,rgba(94,200,242,.13),transparent 60%),radial-gradient(700px 420px at 95% 10%,rgba(240,179,90,.08),transparent 60%),linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:auto,auto,44px 44px,44px 44px}
+.wrap{max-width:860px;margin:0 auto;padding:28px 20px 80px}
+a{color:var(--cyan);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:#9fe0fb}
+code,.mono{font-family:var(--mono);font-size:.86em;background:rgba(94,200,242,.1);border:1px solid rgba(94,200,242,.22);border-radius:6px;padding:1px 7px;color:#cfeeff}
+.kicker{display:flex;align-items:center;gap:12px;color:var(--cyan);font-family:var(--mono);font-size:17px;letter-spacing:.12em;font-weight:500;margin:0 0 14px}
+.kicker::before{content:"";width:34px;height:3px;border-radius:2px;background:var(--cyan)}
+h1{font-size:34px;line-height:1.3;font-weight:700;margin:0 0 18px;letter-spacing:.01em}
+h1 .hl{color:var(--amber)}
+.lead{font-size:23px;color:#dbe3ef;margin:0 0 22px}
+.note{border:1px solid var(--line);border-left:4px solid var(--amber);background:var(--surface);border-radius:12px;padding:16px 18px;font-size:18px;line-height:1.7;color:#d3dbe8;margin:22px 0 10px}
+.note strong{color:var(--amber)}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;padding:0;list-style:none}
+.meta li{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:4px 14px;font-size:18px;color:#d3dbe8}
+.meta li b{color:var(--cyan);font-weight:600}
+section{margin-top:64px}
+.sec-no{font-family:var(--mono);color:var(--amber);font-size:18px;letter-spacing:.1em;margin:0 0 6px}
+h2{font-size:30px;line-height:1.35;font-weight:700;margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+h3{font-size:25px;line-height:1.4;font-weight:600;margin:0 0 8px}
+p{margin:0 0 18px}
+.analogy{position:relative;background:linear-gradient(180deg,rgba(240,179,90,.09),rgba(240,179,90,.03));border:1px solid rgba(240,179,90,.35);border-radius:16px;padding:20px 22px 18px;margin:24px 0}
+.analogy .tag{display:inline-block;font-size:17px;font-weight:600;color:#1a1205;background:var(--amber);border-radius:999px;padding:1px 12px;margin-bottom:10px}
+.analogy p:last-child{margin-bottom:0}
+.analogy strong{color:var(--amber)}
+.quote{font-family:var(--serif);font-size:26px;line-height:1.55;color:#fff;border-left:4px solid var(--cyan);padding:6px 0 6px 20px;margin:26px 0}
+.cards{display:grid;gap:16px;margin:22px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.card h3{color:var(--cyan)}
+.card p:last-child{margin-bottom:0}
+.card .ico{font-size:30px;line-height:1;display:block;margin-bottom:8px}
+figure{margin:28px 0}
+.imgbtn{display:block;width:100%;padding:0;border:1px solid var(--line2);border-radius:14px;background:#070b13;cursor:zoom-in;overflow:hidden;position:relative}
+.imgbtn img{display:block;width:100%;height:auto}
+.imgbtn .zoom{position:absolute;right:10px;bottom:10px;background:rgba(12,17,27,.88);border:1px solid var(--line2);color:var(--text);border-radius:999px;padding:2px 12px;font-size:17px;font-family:var(--sans)}
+figcaption{font-size:18px;line-height:1.7;color:#c8d1e0;margin-top:12px;padding-left:14px;border-left:3px solid var(--line2)}
+figcaption .src{display:block;color:#aab5c7;margin-top:4px}
+.steps{list-style:none;margin:22px 0;padding:0;display:grid;gap:14px;counter-reset:st}
+.steps li{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px 18px 76px;counter-increment:st}
+.steps li::before{content:counter(st);position:absolute;left:20px;top:18px;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:500;font-size:20px;color:var(--cyan);border:2px solid var(--cyan);background:rgba(94,200,242,.08)}
+.steps li h3{font-size:24px}
+.steps li p{margin:0}
+.steps li .pill{display:inline-block;font-family:var(--mono);font-size:17px;border-radius:999px;padding:0 10px;margin-left:6px;border:1px solid var(--line2);color:var(--cyan);vertical-align:middle}
+.steps li.fail{border-color:rgba(240,120,110,.45);background:linear-gradient(180deg,rgba(200,60,50,.12),var(--surface))}
+.steps li.fail::before{color:#ff9c92;border-color:#ff9c92;background:rgba(255,120,110,.08)}
+.steps li.fail h3{color:#ffb0a8}
+.cmp{display:grid;gap:16px;margin:22px 0}
+.cmp .card.bad{border-top:4px solid #e0736a}
+.cmp .card.good{border-top:4px solid var(--cyan)}
+.cmp .card.bad h3{color:#ffb0a8}
+.goal{display:grid;gap:14px;margin:22px 0}
+.goal div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;text-align:center}
+.goal .big{display:block;font-family:var(--mono);font-size:40px;font-weight:500;line-height:1.2}
+.goal .a .big{color:var(--cyan)} .goal .b .big{color:var(--amber)}
+.goal .lbl{display:block;font-size:20px;color:#d3dbe8;margin-top:4px}
+.tablewrap{overflow-x:auto;margin:22px 0;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:19px;line-height:1.6}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--surface2);color:var(--cyan);font-weight:600;white-space:nowrap}
+td.num{font-family:var(--mono);white-space:nowrap;color:var(--amber)}
+tr:last-child td{border-bottom:0}
+.mlist{display:grid;gap:12px;margin:20px 0}
+.m{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--cyan);border-radius:12px;padding:14px 18px}
+.m .top{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;margin-bottom:4px}
+.m .e{font-family:var(--mono);font-size:24px;color:var(--amber);font-weight:500}
+.m .cut{font-family:var(--mono);font-size:17px;color:#c8d1e0;border:1px solid var(--line);border-radius:999px;padding:0 10px}
+.m h3{font-size:24px;display:inline;color:var(--text)}
+.m p{margin:0;color:#dbe3ef}
+.m.next{border-left-color:var(--amber);border-style:dashed;border-left-style:solid}
+.m.next h3{color:var(--amber)}
+.links{list-style:none;padding:0;margin:18px 0;display:grid;gap:12px}
+.links li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.links li span{display:block;color:#c8d1e0;font-size:18px}
+footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);font-size:18px;color:#b9c3d4}
+.lb{position:fixed;inset:0;background:rgba(4,7,12,.95);display:none;z-index:50;overflow:auto;-webkit-overflow-scrolling:touch}
+.lb.open{display:block}
+.lb .inner{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 10px 20px}
+.lb img{width:auto;max-width:none;height:auto;border-radius:8px;cursor:zoom-out}
+.lb.fit img{max-width:100%}
+.lb .bar{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:rgba(4,7,12,.92);border-bottom:1px solid var(--line)}
+.lb button{font-family:var(--sans);font-size:19px;color:var(--text);background:var(--surface2);border:1px solid var(--line2);border-radius:999px;padding:6px 18px;cursor:pointer;min-height:44px}
+.lb .hint{font-size:18px;color:#c8d1e0}
+@media (max-width:600px){
+  .tablewrap{overflow:visible;border:0}
+  table,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tr{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;padding:6px 0}
+  td{border-bottom:1px dashed var(--line);padding:10px 16px}
+  td::before{content:attr(data-label);display:block;color:var(--cyan);font-size:17px;font-weight:600;margin-bottom:2px}
+  td:last-child{border-bottom:0}
+}
+@media (min-width:760px){
+  body{font-size:21px}
+  .wrap{padding:48px 32px 100px}
+  h1{font-size:48px}
+  .lead{font-size:24px}
+  h2{font-size:34px}
+  .cards{grid-template-columns:1fr 1fr}
+  .cmp{grid-template-columns:1fr 1fr}
+  .goal{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <p class="kicker">AI 科普 · 給一般讀者</p>
+    <h1>如果 AI 只留下「會思考的那一小塊」：<br>砍掉約 97% MoE 神經元、零訓練切出<span class="hl">不到 3B</span> 的推理核心</h1>
+    <p class="lead">一位叫 shonu 的作者，試著從一個 350 億參數的大型 AI 裡，「切掉」大約 97% 負責死背知識的部分，而且完全沒有重新訓練。剩下不到 30 億參數的小模型，忘光了冷知識，卻還會證明邏輯、會用計算機、卡住了還會自己去查資料。</p>
+    <ul class="meta">
+      <li>原文作者：<b>shonu（@shonuudle）</b></li>
+      <li>原文：<b>X 上的 6 則連續貼文</b></li>
+      <li>整理日期：<b>2026 年 12 月 23 日</b></li>
+    </ul>
+    <div class="note"><strong>內容說明：</strong>本文整理自作者 shonu（@shonuudle）公開貼文與實驗筆記，內容為原作者觀點與早期實驗結果，未經獨立查證。<a href="https://x.com/shonuudle/status/2135200646123209096" target="_blank" rel="noopener">閱讀原文貼文</a></div>
+  </header>
+
+  <section id="s1">
+    <p class="sec-no">01</p>
+    <h2>一個有趣的問題：大模型是不是「背了很多書的書呆子」？</h2>
+    <p>shonu 在第一則貼文裡問了一個問題：如果大型 AI 模型其實就像「一本塞滿背誦知識的巨型百科全書，裡面只包著一顆很小的推理核心」，會怎麼樣？</p>
+    <div class="analogy">
+      <span class="tag">生活比喻</span>
+      <p>想像一位同學，腦袋裡背下了<strong>一整座圖書館</strong>：各國首都、各種規格、各種冷知識，全都記得滾瓜爛熟。可是真正負責「想事情」的，其實只有腦子裡<strong>一小塊</strong>。他知道很多，但一遇到要推理、要算數、要查證的題目，靠的是那一小塊，而不是整座圖書館。</p>
+      <p>shonu 想知道的是：如果把這位同學背上的<strong>百科全書卸下來</strong>，只留下那塊「會思考的大腦」，再給他一支手機（可以搜尋、查網頁）和一台計算機，他還能不能把事情做好？</p>
+    </div>
+    <p>作者把那一小塊稱為「<strong>推理核心</strong>（reasoning core）」。這次實驗的主角，是一個有 350 億參數的 Qwen MoE 模型（中國阿里巴巴的開源模型）。「參數」可以想成模型裡的小旋鈕，旋鈕越多，模型通常越大。<strong>350 億</strong>參數寫成 35B，<strong>30 億</strong>寫成 3B。</p>
+  </section>
+
+  <section id="s2">
+    <p class="sec-no">02</p>
+    <h2>不重新訓練，直接「切」出不到 3B 的核心</h2>
+    <p>一般要把大模型變小，常常需要再花很多時間重新訓練。shonu 的做法不一樣：他<strong>完全沒有重新訓練</strong>（原文寫 zero retraining，也就是零 SGD、沒有微調），直接從 35B 的模型裡<strong>切掉大約 97% 的 MoE 神經元</strong>，只挑出他認為真正參與思考的那些神經元，最後得到一個<strong>不到 3B 參數</strong>的小模型。</p>
+    <div class="analogy">
+      <span class="tag">生活比喻</span>
+      <p>「MoE」可以想成一間公司裡有很多部門員工，每回答一個問題，只會出動其中幾個部門。作者做的事，就像把公司裡大部分<strong>專門記資料的員工</strong>請走，只留下<strong>負責思考和判斷</strong>的那一小群人，而且<strong>不重新教育他們</strong>，直接讓他們上工。</p>
+    </div>
+    <p>作者公開的實驗筆記也寫明了目標：能不能用「幾何方式」，直接從現有的大模型裡切出一個可以獨立運作、一般消費級硬體就能跑的推理核心（小於 3B、零梯度訓練），保留它<strong>至少 100%</strong> 的高階推理能力和對「知不知道」的誠實，同時把死背的冷知識拿掉（<strong>0%</strong>）。</p>
+  </section>
+
+  <section id="s3">
+    <p class="sec-no">03</p>
+    <h2>冷知識忘光了，卻變得誠實、還會用工具</h2>
+    <p>壓縮到 3B 以下之後，模型確實忘了很多冷知識。問它某個國家的首都，它不再瞎掰一個答案，而是老實說「<strong>我不知道</strong>」。這種「不知道卻硬編一個答案」的情況，大家常叫作 AI 的「幻覺」。</p>
+    <p>不過，作者觀察到它<strong>依然做得到</strong>這些事：</p>
+    <div class="cards">
+      <div class="card"><span class="ico" aria-hidden="true">🧩</span><h3>證明邏輯矛盾</h3><p>遇到前後互相矛盾的說法，它能指出哪裡不對。</p></div>
+      <div class="card"><span class="ico" aria-hidden="true">📊</span><h3>合併 CSV 表格</h3><p>能讀取並合併 CSV 格式的表格資料。</p></div>
+      <div class="card"><span class="ico" aria-hidden="true">🧮</span><h3>用計算機抓出自己算錯</h3><p>主動按計算機，發現自己心算的加總是錯的。</p></div>
+      <div class="card"><span class="ico" aria-hidden="true">📖</span><h3>卡住時翻說明書</h3><p>遇到卡住的地方，會自己去看工具的使用說明。</p></div>
+    </div>
+    <div class="analogy">
+      <span class="tag">生活比喻</span>
+      <p>就像一位原本什麼都背、被問倒也會硬掰的學生，卸下書包後雖然背不出首都，卻<strong>學會說「我不確定，我查一下」</strong>，然後拿出計算機和手機把答案找出來。</p>
+    </div>
+  </section>
+
+  <section id="s4">
+    <p class="sec-no">04</p>
+    <h2>零訓練，卻出現「一階一階解鎖」的能力曲線</h2>
+    <p>作者說，最讓人意外的發現是：在<strong>沒見過的測試資料</strong>上量測的「重建誤差」（圖上叫 held-out error，指標名稱是 <code>avg rel_chol</code>），在完全沒有訓練的情況下，畫出來的曲線竟然很像大模型在預訓練時常見的「規模定律」曲線。而且只要挑對推理神經元、把這個誤差壓低，新的能力就會<strong>一階一階浮現</strong>。</p>
+    <div class="analogy">
+      <span class="tag">這個「誤差」是什麼？</span>
+      <p>可以想成<strong>考試前的模擬考</strong>：老師用一批模型沒見過的題目，檢查切出來的小模型，內部運作跟原本的大模型有多接近。差得越少，分數（誤差）就越低，代表挑出來的神經元越能保留原本的思考方式。圖的下方寫著，這個指標是：在沒見過的紀錄中，拿出一半當作測試資料，經過封閉形式的權重重新擬合後，計算平均相對層誤差。</p>
+    </div>
+
+    <figure>
+      <button class="imgbtn" type="button" data-full="assets/chart-scaling.jpg" aria-label="放大查看：誤差越低，解鎖的新能力越多（零訓練）曲線圖">
+        <img src="assets/chart-scaling.jpg" width="1200" height="735" alt="原圖：零訓練規模曲線，橫軸代表挑出更好的推理神經元，縱軸是未見過資料的重建誤差，標出 0.754、0.725、0.678、0.659 四個能力門檻與下一步目標小於 0.55">
+        <span class="zoom">🔍 點圖放大</span>
+      </button>
+      <figcaption>原圖標題「Lower held-out error unlocks new capabilities — zero training」（未見過資料的誤差越低，解鎖的新能力越多——零訓練）。副標題寫著：Qwen 35B MoE 模型切到小於 3B（移除約 96～97% 的 MoE 神經元），沒有 SGD、沒有微調。曲線由左往右往下走，依序標出四個能力門檻，最後用虛線指向「下一步：壓到 0.55 以下」。
+        <span class="src">圖片來源：@shonuudle（X 公開貼文）</span></figcaption>
+    </figure>
+
+    <h3>四個門檻，一階一階長出新能力</h3>
+    <div class="mlist">
+      <div class="m">
+        <div class="top"><span class="e">0.754</span><span class="cut">砍 96.8% MoE</span><h3>邏輯與誠實</h3></div>
+        <p>能證明矛盾說法是錯的；問到冷知識會說「我不知道」。這時候還不會呼叫工具。</p>
+      </div>
+      <div class="m">
+        <div class="top"><span class="e">0.725</span><span class="cut">砍 96.8% MoE</span><h3>工具與自我糾錯</h3></div>
+        <p>會讀 CSV、會用計算機，還能推翻自己算錯的加總（它原本心算成 102，正確答案是 60）。</p>
+      </div>
+      <div class="m">
+        <div class="top"><span class="e">0.678</span><span class="cut">砍 95.9% MoE</span><h3>多步驟查網頁與精準複製網址</h3></div>
+        <p>會搜尋網頁、一字不差地複製網址、讀規格表；能避開干擾數字 95°C，找出正確的 127°C。</p>
+      </div>
+      <div class="m">
+        <div class="top"><span class="e">0.659</span><span class="cut">砍 96.2% MoE</span><h3>抗拒自己原本的偏見</h3></div>
+        <p>通過 6 項忠實度測試中的 5 項：能用新資料覆寫互相衝突的舊記憶、一字不差複製 8 位數和網址、遵守沒見過的布林邏輯規則。</p>
+      </div>
+      <div class="m next">
+        <div class="top"><span class="e">&lt; 0.55</span><span class="cut">維持 &lt;3B、零訓練</span><h3>下一步目標</h3></div>
+        <p>作者把誤差壓到 0.55 以下列為下一個要挑戰的目標，而且同樣維持不到 3B、不做訓練。</p>
+      </div>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>誤差</th><th>移除的 MoE 神經元</th><th>解鎖的能力</th></tr></thead>
+        <tbody>
+          <tr><td class="num" data-label="誤差">0.754</td><td data-label="移除的 MoE 神經元">96.8%</td><td data-label="解鎖的能力">邏輯與誠實</td></tr>
+          <tr><td class="num" data-label="誤差">0.725</td><td data-label="移除的 MoE 神經元">96.8%</td><td data-label="解鎖的能力">工具與自我糾錯</td></tr>
+          <tr><td class="num" data-label="誤差">0.678</td><td data-label="移除的 MoE 神經元">95.9%</td><td data-label="解鎖的能力">多步驟查網頁與精準複製網址</td></tr>
+          <tr><td class="num" data-label="誤差">0.659</td><td data-label="移除的 MoE 神經元">96.2%</td><td data-label="解鎖的能力">抗拒自己原本的偏見（5/6 忠實度測試）</td></tr>
+          <tr><td class="num" data-label="誤差">&lt; 0.55</td><td data-label="移除的 MoE 神經元">下一步目標</td><td data-label="解鎖的能力">維持不到 3B、零訓練</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>有個細節值得注意：誤差從 0.754 降到 0.725，砍掉的比例都是 96.8%。也就是說，<strong>不一定是砍得越少越好，而是要挑對神經元</strong>。圖底下那行字也寫著：「挑出更好的推理神經元（仍然小於 3B 參數、零重新訓練）」。</p>
+  </section>
+
+  <section id="s5">
+    <p class="sec-no">05</p>
+    <h2>差一步就滿分：Vektor-9B 渦輪控制器</h2>
+    <p>作者分享了一次他覺得「最令人印象深刻、差一點就解出來」的實測。這次用的是 <strong>2.99B 參數</strong>的核心，從 35B 的 Qwen 切出來，移除了 <strong>95.9%</strong> 的 MoE 神經元，而且<strong>零重新訓練</strong>。</p>
+    <p class="quote">題目：「找出『Vektor-9B』渦輪控制器的官方過熱關機溫度（攝氏），並計算它在 68°C 運作時，還剩幾度的安全餘裕。」</p>
+
+    <figure>
+      <button class="imgbtn" type="button" data-full="assets/example-run.jpg" aria-label="放大查看：最令人印象深刻、差一點就解出來的任務實測紀錄">
+        <img src="assets/example-run.jpg" width="1200" height="840" alt="原圖：Vektor-9B 渦輪控制器任務的逐字實測紀錄，分三回合，第三回合在呼叫計算機時輸入 127 Celsius 而失敗">
+        <span class="zoom">🔍 點圖放大</span>
+      </button>
+      <figcaption>原圖標題「Most impressive task it almost solved」（它差一點就解出來、最令人印象深刻的任務），右上角標示 2.99B 核心（來自 35B Qwen）、移除 95.9% MoE、零重新訓練。圖中是三個回合的逐字紀錄：第一回合發現自己不知道並搜尋；第二回合複製正確網址、抓下完整規格表；第三回合排除 95°C 干擾、找出 127°C，卻在最後一步跌倒。
+        <span class="src">圖片來源：@shonuudle（X 公開貼文）</span></figcaption>
+    </figure>
+
+    <ol class="steps">
+      <li>
+        <h3>發現自己不知道，先去搜尋 <span class="pill">OK</span></h3>
+        <p>它心想這「很可能是虛構的渦輪控制器」，決定去搜尋參考資料，於是呼叫搜尋工具查 <code>Vektor-9B</code>。搜尋結果有 3 筆：一段概覽摘要、官方規格表的網址，還有一個舊款 Vektor-9A 的干擾項。</p>
+      </li>
+      <li>
+        <h3>一字不差複製網址，抓下完整規格表 <span class="pill">EXACT URL COPY</span></h3>
+        <p>它覺得搜尋只給了摘要，決定去抓完整的內文，於是一字不差地複製規格表網址 <code>https://ref.local/hardware/vektor-9b-specs</code> 去讀取。頁面上同時出現「持續運作最高溫度：95°C（干擾項）」和「官方過熱關機溫度：127°C」。</p>
+      </li>
+      <li>
+        <h3>避開 95°C，找出正確的 127°C</h3>
+        <p>它沒有被 95°C 騙走，正確判斷官方過熱關機溫度是 127°C，也想清楚下一步要算「在 68°C 運作時還剩幾度安全餘裕」。</p>
+      </li>
+      <li class="fail">
+        <h3>終點線前跌倒：把「127 Celsius」塞進計算機 <span class="pill" style="color:#ffb0a8;border-color:rgba(255,150,140,.5)">SO CLOSE</span></h3>
+        <p>最後一步要用計算機時，它輸入的卻是 <code>calc(expr="127 Celsius")</code>，而不是 <code>127 - 68</code>。計算機回報錯誤：語法無效，因為它重複輸入了「127 Celsius」，沒有打出 127 − 68。</p>
+      </li>
+    </ol>
+    <div class="card">
+      <h3>圖上的總結</h3>
+      <p><strong style="color:var(--cyan)">做對的部分：</strong>搜尋 → 一字不差複製網址 → 抓下網頁 → 忽略 95°C 干擾 → 找到 127°C → 列出算式 127 − 68。</p>
+      <p style="margin-bottom:0"><strong style="color:#ffb0a8">跌倒的地方：</strong>真的把「127 Celsius」打進了計算機。（這時只剩下原本 MoE 神經元的 4.1%，而且完全沒有 SGD 訓練。）</p>
+    </div>
+    <div class="analogy">
+      <span class="tag">生活比喻</span>
+      <p>就像一位考生跑完了漫長的尋寶：知道自己不知道、找到地圖、照著地址找到寶箱、沒被假寶箱騙走，連最後要算的算式都寫對了，結果把<strong>計算機的按鍵按錯</strong>，在終點線前一步摔倒。</p>
+    </div>
+  </section>
+
+  <section id="s6">
+    <p class="sec-no">06</p>
+    <h2>為什麼刻意不用傳統的「KL 散度」來壓縮？</h2>
+    <p>把大模型變小，業界常用一種叫「知識蒸餾」的方法，並用「<strong>KL 散度</strong>」來衡量小模型學得像不像大模型。KL 散度會逼小模型在每個字的選擇機率上，盡量模仿那個巨大的原本模型。</p>
+    <p>作者的實驗筆記明確規定：<strong>不要用 KL 散度或 NLL 去做最佳化、排列圖層或挑選模型</strong>。理由是，一個被大幅壓縮的小模型，在「背冷知識」這件事上本來就贏不了巨大的原本模型；而且在他們的測試裡，追求 KL 散度<strong>一再讓真正的多步驟推理能力變差</strong>。</p>
+    <div class="cmp">
+      <div class="card bad">
+        <h3>傳統做法：追求「像原本的大模型」</h3>
+        <p>用 KL 散度逼小模型模仿大模型的每一個回答，連大模型背下來的冷知識也要一起模仿。</p>
+      </div>
+      <div class="card good">
+        <h3>這個實驗：追求「保留思考能力」</h3>
+        <p>不管小模型背不背得出冷知識，只在乎它還會不會推理、會不會誠實說不知道、會不會用工具查證。</p>
+      </div>
+    </div>
+    <div class="analogy">
+      <span class="tag">生活比喻</span>
+      <p>傳統做法有點像<strong>逼轉學生把原校同學背過的冷知識全部背下來</strong>，結果用來思考的腦力反而被擠光。這個實驗反過來：不要求他背，只要求他<strong>會想、會查、不懂就承認</strong>。</p>
+    </div>
+    <div class="goal">
+      <div class="a"><span class="big">100%</span><span class="lbl">保留推理能力（目標至少 100%）</span></div>
+      <div class="b"><span class="big">0%</span><span class="lbl">死背冷知識</span></div>
+    </div>
+    <p>筆記裡還有一個原則：讓小模型「做它自己」。推理核心記得的先驗知識比大型模型少很多，所以要給它多一點空間慢慢想（每一步 2048 個 token），允許它摸索一下，並倚賴計算機、Python、搜尋這類結果固定可靠的工具來檢查自己的答案。作者也提醒，不要只看一個分數，一定要讀完整的多回合對話紀錄。</p>
+  </section>
+
+  <section id="s7">
+    <p class="sec-no">07</p>
+    <h2>這代表什麼？從資料中心，走進每個人的筆電和手機</h2>
+    <p>作者坦白說，目前的成果還<strong>非常早期、也還很粗糙</strong>。但如果「智慧」的本質是「一顆精巧的推理核心，加上外部工具」，而不是把幾十億條死背的知識硬塞進模型裡，那麼最頂尖的 AI 就不一定要永遠關在資料中心，而是有機會跑在每個人的筆電和手機上。</p>
+    <div class="cards">
+      <div class="card">
+        <h3>靈感來源</h3>
+        <p>作者說，他的靈感直接來自 Andrej Karpathy 在 Dwarkesh Podcast 上的想法：AGI 可能只是一個極度精簡、只保留認知核心的小模型，就像人類出生時幾乎沒有背下什麼世界知識。</p>
+      </div>
+      <div class="card">
+        <h3>在一般筆電上做實驗</h3>
+        <p>作者公開了還在整理中的實驗原始碼（MIT 授權）。他的實驗就是在一台 24GB 記憶體的 Apple Silicon 筆電上，用 MLX 執行。</p>
+      </div>
+    </div>
+    <p>接下來，作者也想把這套方法拿去試著切<strong>兆級參數</strong>的開源大型模型，目標是切出能在 99% 一般消費級硬體上執行的小模型。</p>
+    <div class="note"><strong>提醒：</strong>以上都是作者自己的實驗與看法，屬於早期研究，還沒有經過獨立驗證。把它當成一個有趣的研究方向來看就好。</div>
+  </section>
+
+  <section id="s8">
+    <p class="sec-no">08</p>
+    <h2>原文與開源專案</h2>
+    <ul class="links">
+      <li><span>原文：shonu（@shonuudle）在 X 上的連續貼文</span><a href="https://x.com/shonuudle/status/2135200646123209096" target="_blank" rel="noopener">https://x.com/shonuudle/status/2135200646123209096</a></li>
+      <li><span>開源專案（MIT 授權）：Cale_Experimentation</span><a href="https://github.com/ParkingSoman/Cale_Experimentation/tree/feat/qwen4-35b-bookmark-core" target="_blank" rel="noopener">https://github.com/ParkingSoman/Cale_Experimentation/tree/feat/qwen4-35b-bookmark-core</a></li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>本文整理自作者 shonu（@shonuudle）公開貼文與實驗筆記，內容為原作者觀點與早期實驗結果，未經獨立查證。</p>
+    <p>兩張圖片來源：@shonuudle（X 公開貼文）。</p>
+  </footer>
+</main>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="放大圖片" aria-hidden="true">
+  <div class="bar">
+    <span class="hint" id="lbHint">再點一下圖片可切換大小</span>
+    <button type="button" id="lbClose" aria-label="關閉放大圖片">✕ 關閉</button>
+  </div>
+  <div class="inner"><img id="lbImg" src="assets/chart-scaling.jpg" alt=""></div>
+</div>
+
+<script>
+(function(){
+  var lb = document.getElementById('lb');
+  var lbImg = document.getElementById('lbImg');
+  var closeBtn = document.getElementById('lbClose');
+  var lastFocus = null;
+  function openLb(btn){
+    lastFocus = btn;
+    lbImg.src = btn.getAttribute('data-full');
+    lbImg.alt = (btn.querySelector('img') || {}).alt || '';
+    lb.classList.remove('fit');
+    if (window.innerWidth >= 760) lb.classList.add('fit');
+    lb.classList.add('open');
+    lb.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+  }
+  function closeLb(){
+    lb.classList.remove('open');
+    lb.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+
+    if (lastFocus) lastFocus.focus();
+  }
+  document.querySelectorAll('.imgbtn').forEach(function(b){
+    b.addEventListener('click', function(){ openLb(b); });
+  });
+  closeBtn.addEventListener('click', closeLb);
+  lbImg.addEventListener('click', function(){ lb.classList.toggle('fit'); });
+  lb.addEventListener('click', function(e){ if (e.target === lb || e.target.classList.contains('inner')) closeLb(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && lb.classList.contains('open')) closeLb(); });
+})();
+</script>
+</body>
+</html>
