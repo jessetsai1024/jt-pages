@@ -1,0 +1,2212 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Opus 5.6 Agent Team｜8 頁圖解攻略與完整課程繁體中文譯文</title>
+  <meta name="description" content="Vox（@Voxyz_ai）《Opus 5.6 Agent Team》8 頁高解析度圖解攻略完整台灣繁體中文翻譯，保留全部 12 張原圖與一鍵複製英文提示詞、設定檔與完整課程重點。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111113'/%3E%3Ccircle cx='22' cy='22' r='6' fill='%23E8641C'/%3E%3Ccircle cx='42' cy='42' r='6' fill='%23E8641C'/%3E%3Cpath d='M42 18L22 46' stroke='%23F5F2EB' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #111113;
+      --bg-dark-card: #1b1815;
+      --bg-paper: #F5F2EB;
+      --bg-card: #FFFFFF;
+      --bg-ivory: #EFEAE0;
+      --border: #DCD5C7;
+      --border-dark: #332c26;
+      --ink: #1B1C1F;
+      --ink-muted: #524E47;
+      --ink-light: #F5F2EB;
+      --ink-light-muted: #CFC7BB;
+      --accent: #E8641C;
+      --accent-soft: #FDE8D8;
+      --lead-bg: #FDE8D8; --lead-fg: #9C3A06; --lead-bd: #E8641C;
+      --board-bg: #FDF3D0; --board-fg: #855B04; --board-bd: #D99B16;
+      --scout-bg: #D9F3E6; --scout-fg: #0E633C; --scout-bd: #1D9E63;
+      --builder-bg: #DCEBFF; --builder-fg: #134A94; --builder-bd: #2B7DE9;
+      --tester-bg: #FCE0EC; --tester-fg: #961E4E; --tester-bd: #D9407B;
+      --reviewer-bg: #EAE3FF; --reviewer-fg: #4B2BB8; --reviewer-bd: #7C5CFA;
+      --font-sans: "SF Pro Display", "SF Pro Text", "SF Pro TC", "PingFang TC", -apple-system, BlinkMacSystemFont, "Inter", "Noto Sans TC", sans-serif;
+      --font-serif: "Noto Serif TC", Georgia, serif;
+      --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 6px 24px rgba(17, 17, 19, 0.06);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      overflow-x: clip;
+    }
+    body {
+      margin: 0;
+      background: var(--bg-paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 21px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      font-synthesis: none;
+      overflow-x: clip;
+    }
+    @media (min-width: 900px) {
+      body { font-size: 20px; }
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: #B8470A; text-decoration: underline; text-underline-offset: 4px; }
+    a:hover { color: var(--accent); }
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: var(--bg-ivory);
+      padding: 2px 7px;
+      border-radius: 6px;
+      word-break: break-word;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+    @media (min-width: 768px) {
+      .container { padding: 0 32px; }
+    }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at 85% 15%, rgba(232, 100, 28, 0.24), transparent 52%), var(--bg-dark);
+      color: var(--ink-light);
+      padding: 36px 0 48px;
+      border-bottom: 4px solid var(--accent);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      font-size: 17px;
+      color: var(--ink-light-muted);
+    }
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(232, 100, 28, 0.16);
+      border: 1px solid rgba(232, 100, 28, 0.45);
+      color: #FFAE7F;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 17px;
+    }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      line-height: 1.25;
+      font-weight: 700;
+      margin: 0 0 14px;
+      letter-spacing: -0.01em;
+    }
+    @media (min-width: 768px) {
+      .hero h1 { font-size: 46px; }
+    }
+    .hero-sub {
+      font-size: 22px;
+      color: #FF985C;
+      font-weight: 600;
+      margin: 0 0 22px;
+      line-height: 1.45;
+    }
+    .hero-quote {
+      background: rgba(255, 255, 255, 0.05);
+      border-left: 4px solid var(--accent);
+      padding: 18px 20px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: 0 0 24px;
+      font-size: 19px;
+      color: #F2ECE2;
+    }
+    .hero-quote p { margin: 0 0 8px; }
+    .hero-quote p:last-child { margin-bottom: 0; }
+    .hero-quote .orig-en {
+      font-size: 17px;
+      color: var(--ink-light-muted);
+      font-style: italic;
+      margin-top: 10px;
+    }
+    .disclaimer-bar {
+      background: rgba(245, 242, 235, 0.08);
+      border: 1px solid rgba(245, 242, 235, 0.18);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--ink-light-muted);
+    }
+    .disclaimer-bar a { color: #FFB385; }
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 17px;
+      font-weight: 600;
+      text-decoration: none;
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .hero-btn:hover { background: #cf5513; color: #FFFFFF; }
+    .hero-btn.secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+    .hero-btn.secondary:hover { background: rgba(255, 255, 255, 0.18); }
+
+    /* Role Badges Strip */
+    .role-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 26px 0 12px;
+    }
+    .role-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 17px;
+      font-weight: 600;
+      border: 1.5px solid transparent;
+    }
+    .role-lead { background: var(--lead-bg); color: var(--lead-fg); border-color: var(--lead-bd); }
+    .role-board { background: var(--board-bg); color: var(--board-fg); border-color: var(--board-bd); }
+    .role-scout { background: var(--scout-bg); color: var(--scout-fg); border-color: var(--scout-bd); }
+    .role-builder { background: var(--builder-bg); color: var(--builder-fg); border-color: var(--builder-bd); }
+    .role-tester { background: var(--tester-bg); color: var(--tester-fg); border-color: var(--tester-bd); }
+    .role-reviewer { background: var(--reviewer-bg); color: var(--reviewer-fg); border-color: var(--reviewer-bd); }
+
+    /* TOC */
+    .toc-section {
+      margin: 28px 0 36px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+    }
+    .toc-title {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0 0 16px;
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 720px) {
+      .toc-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .toc-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 600;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .toc-link:hover {
+      border-color: var(--accent);
+      color: #B8470A;
+      transform: translateY(-1px);
+    }
+    .toc-num {
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Chapter Cards */
+    .chapter {
+      margin: 0 0 48px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .chapter-head {
+      background: var(--bg-dark);
+      color: var(--ink-light);
+      padding: 26px 20px 24px;
+      border-bottom: 4px solid var(--accent);
+    }
+    @media (min-width: 768px) {
+      .chapter-head { padding: 32px 34px 28px; }
+    }
+    .chapter-head.theme-board { border-bottom-color: var(--board-bd); }
+    .chapter-head.theme-scout { border-bottom-color: var(--scout-bd); }
+    .chapter-head.theme-builder { border-bottom-color: var(--builder-bd); }
+    .chapter-head.theme-tester { border-bottom-color: var(--tester-bd); }
+    .chapter-head.theme-reviewer { border-bottom-color: var(--reviewer-bd); }
+
+    .chapter-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-family: var(--font-mono);
+      font-size: 17px;
+      color: var(--ink-light-muted);
+    }
+    .chapter-num {
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--accent);
+    }
+    .theme-board .chapter-num { color: #F2B729; }
+    .theme-scout .chapter-num { color: #38C984; }
+    .theme-builder .chapter-num { color: #5BA3FF; }
+    .theme-tester .chapter-num { color: #FF6CA3; }
+    .theme-reviewer .chapter-num { color: #A68CFF; }
+
+    .chapter-head h2 {
+      font-family: var(--font-serif);
+      font-size: 29px;
+      line-height: 1.3;
+      margin: 0 0 8px;
+      font-weight: 700;
+    }
+    @media (min-width: 768px) {
+      .chapter-head h2 { font-size: 34px; }
+    }
+    .chapter-tagline {
+      font-size: 22px;
+      font-weight: 600;
+      margin: 0 0 12px;
+      color: #FF985C;
+    }
+    .theme-board .chapter-tagline { color: #F5C74C; }
+    .theme-scout .chapter-tagline { color: #5CE0A0; }
+    .theme-builder .chapter-tagline { color: #7EB8FF; }
+    .theme-tester .chapter-tagline { color: #FF8AB8; }
+    .theme-reviewer .chapter-tagline { color: #BCA6FF; }
+
+    .chapter-lead {
+      margin: 0 0 16px;
+      color: #E7E0D5;
+      font-size: 19px;
+    }
+    .head-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .head-tag {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #F5F2EB;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 17px;
+      font-weight: 500;
+    }
+
+    .chapter-body {
+      padding: 24px 18px 28px;
+    }
+    @media (min-width: 768px) {
+      .chapter-body { padding: 32px 34px 36px; }
+    }
+
+    .sub-heading {
+      font-size: 24px;
+      font-weight: 700;
+      margin: 28px 0 14px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sub-heading:first-child { margin-top: 0; }
+
+    /* Diagrams rebuilt in HTML */
+    .diagram-box {
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+      margin: 16px 0 22px;
+    }
+    .diagram-label {
+      display: inline-block;
+      background: var(--bg-dark);
+      color: #FFFFFF;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .flow-steps {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 768px) {
+      .flow-steps.cols-2 { grid-template-columns: repeat(2, 1fr); }
+      .flow-steps.cols-3 { grid-template-columns: repeat(3, 1fr); }
+      .flow-steps.cols-4 { grid-template-columns: repeat(4, 1fr); }
+      .flow-steps.cols-5 { grid-template-columns: repeat(5, 1fr); }
+    }
+    .flow-node {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: 18px;
+      line-height: 1.55;
+    }
+    .flow-node strong { display: block; font-size: 19px; margin-bottom: 4px; }
+    .flow-node.n-lead { background: var(--lead-bg); border-color: var(--lead-bd); }
+    .flow-node.n-board { background: var(--board-bg); border-color: var(--board-bd); }
+    .flow-node.n-scout { background: var(--scout-bg); border-color: var(--scout-bd); }
+    .flow-node.n-builder { background: var(--builder-bg); border-color: var(--builder-bd); }
+    .flow-node.n-tester { background: var(--tester-bg); border-color: var(--tester-bd); }
+    .flow-node.n-reviewer { background: var(--reviewer-bg); border-color: var(--reviewer-bd); }
+    .flow-node.n-dark { background: var(--bg-dark); color: #FFFFFF; border-color: var(--bg-dark); }
+    .diagram-caption {
+      margin: 14px 0 0;
+      font-size: 17px;
+      color: var(--ink-muted);
+    }
+
+    /* Role Cards / Who does what */
+    .who-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin: 12px 0 20px;
+    }
+    .who-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+    @media (min-width: 720px) {
+      .who-item {
+        flex-direction: row;
+        align-items: center;
+        gap: 18px;
+      }
+      .who-left { width: 290px; flex-shrink: 0; }
+    }
+    .who-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .who-desc { font-size: 19px; margin: 0; }
+
+    /* Ordered Steps */
+    .step-list {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .step-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 19px;
+    }
+    .step-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--bg-dark);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 17px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    /* Pick / Skip Grid */
+    .pick-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin: 18px 0 22px;
+    }
+    @media (min-width: 720px) {
+      .pick-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .pick-card {
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+      border: 1px solid var(--border);
+    }
+    .pick-card.yes { background: var(--accent-soft); border-color: #F0B796; }
+    .pick-card.yes-board { background: var(--board-bg); border-color: #E3C26B; }
+    .pick-card.yes-scout { background: var(--scout-bg); border-color: #8CD3AF; }
+    .pick-card.yes-builder { background: var(--builder-bg); border-color: #96C1FA; }
+    .pick-card.yes-tester { background: var(--tester-bg); border-color: #EB9EC0; }
+    .pick-card.yes-reviewer { background: var(--reviewer-bg); border-color: #BEA8FA; }
+    .pick-card.no { background: var(--bg-ivory); border-color: var(--border); }
+    .pick-card h4 {
+      margin: 0 0 10px;
+      font-size: 21px;
+      font-weight: 700;
+    }
+    .pick-card ul {
+      margin: 0;
+      padding-left: 22px;
+      font-size: 19px;
+    }
+    .pick-card li { margin-bottom: 6px; }
+    .pick-card li:last-child { margin-bottom: 0; }
+
+    /* Plain settings grid */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin: 14px 0 22px;
+    }
+    @media (min-width: 720px) {
+      .settings-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .setting-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+    }
+    .setting-card code {
+      display: inline-block;
+      font-size: 17px;
+      font-weight: 600;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      margin-bottom: 6px;
+    }
+    .setting-card p { margin: 0; font-size: 18px; }
+
+    /* Team Rule Banner */
+    .team-rule {
+      border-left: 5px solid var(--accent);
+      background: var(--bg-paper);
+      padding: 16px 20px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: 20px 0 24px;
+    }
+    .team-rule.r-board { border-left-color: var(--board-bd); }
+    .team-rule.r-scout { border-left-color: var(--scout-bd); }
+    .team-rule.r-builder { border-left-color: var(--builder-bd); }
+    .team-rule.r-tester { border-left-color: var(--tester-bd); }
+    .team-rule.r-reviewer { border-left-color: var(--reviewer-bd); }
+    .team-rule-label {
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .r-board .team-rule-label { color: var(--board-fg); }
+    .r-scout .team-rule-label { color: var(--scout-fg); }
+    .r-builder .team-rule-label { color: var(--builder-fg); }
+    .r-tester .team-rule-label { color: var(--tester-fg); }
+    .r-reviewer .team-rule-label { color: var(--reviewer-fg); }
+    .team-rule p { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.45; }
+
+    /* Copyable Code / Prompt Block */
+    .code-wrap {
+      background: var(--bg-dark);
+      color: #F5F2EB;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      margin: 20px 0 14px;
+      border: 1px solid #2b2622;
+    }
+    .code-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      background: #1B1815;
+      border-bottom: 1px solid #2E2924;
+    }
+    .code-label {
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 700;
+      color: #FF985C;
+    }
+    .copy-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 17px;
+      font-weight: 600;
+      padding: 7px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: #cf5513; }
+    .copy-btn.copied { background: #1D9E63; border-color: #1D9E63; }
+    .code-wrap pre {
+      margin: 0;
+      padding: 18px 16px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 17px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #F3EDE3;
+    }
+    .code-zh-note {
+      background: var(--bg-ivory);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      margin: 0 0 24px;
+      font-size: 18px;
+      color: var(--ink);
+    }
+
+    /* Slide Original Image Figure */
+    .slide-figure {
+      margin: 26px 0 0;
+      background: var(--bg-paper);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+    }
+    .slide-figure-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .zoom-hint {
+      font-size: 17px;
+      color: #B8470A;
+      font-weight: 600;
+    }
+    .slide-thumb-btn {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #111113;
+      cursor: zoom-in;
+      text-align: left;
+    }
+    .slide-thumb-btn img {
+      width: 100%;
+      max-height: 620px;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .slide-thumb-btn.landscape img {
+      max-height: none;
+      object-fit: contain;
+    }
+    .slide-figure figcaption {
+      margin-top: 12px;
+      font-size: 17px;
+      color: var(--ink-muted);
+    }
+
+    /* Timeline Table (Slide 08) */
+    .timeline-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tl-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    @media (min-width: 720px) {
+      .tl-row { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+    .tl-bar {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 17px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+    .tl-lead { background: #B8470A; }
+    .tl-scout { background: #167A4C; }
+    .tl-builder { background: #1F63C6; }
+    .tl-tester { background: #B52A62; }
+    .tl-reviewer { background: #5D3FD3; }
+
+    /* Responsive Cards for Course Section */
+    .course-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin: 18px 0 24px;
+    }
+    @media (min-width: 768px) {
+      .course-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .course-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+    }
+    .course-card h4 {
+      margin: 0 0 8px;
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .course-card p { margin: 0; font-size: 18px; }
+
+    /* Footer */
+    .site-footer {
+      background: var(--bg-dark);
+      color: var(--ink-light-muted);
+      padding: 36px 0 48px;
+      margin-top: 24px;
+      font-size: 17px;
+    }
+    .site-footer a { color: #FFB385; }
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0 20px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(12, 12, 14, 0.94);
+      display: none;
+      flex-direction: column;
+    }
+    .lightbox.open { display: flex; }
+    .lb-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      background: #1A1A1D;
+      border-bottom: 1px solid #333;
+      color: #FFFFFF;
+      font-size: 17px;
+    }
+    .lb-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .lb-btn {
+      appearance: none;
+      background: #2C2C31;
+      color: #FFFFFF;
+      border: 1px solid #4A4A52;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 17px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lb-btn:hover { background: var(--accent); border-color: var(--accent); }
+    .lb-stage {
+      flex: 1;
+      overflow: auto;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px;
+    }
+    .lb-stage img {
+      max-width: 100%;
+      max-height: calc(100vh - 140px);
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+    }
+    .lb-stage.actual-size img {
+      max-width: none;
+      max-height: none;
+      width: auto;
+      height: auto;
+    }
+    .lb-caption {
+      padding: 12px 18px;
+      background: #1A1A1D;
+      border-top: 1px solid #333;
+      color: #E2DDD5;
+      font-size: 17px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <span class="brand-pill">Opus 5.6 Agent Team · 完整圖解繁體中文版</span>
+        <span>原作者：Vox（@Voxyz_ai）｜2026 年 12 月 22 日</span>
+      </div>
+      <h1>Opus 5.6 Agent Team：打造會在你睡覺時自動寫程式的 AI 開發團隊</h1>
+      <p class="hero-sub">8 頁高解析度圖解攻略完整逐頁翻譯＋全部 12 張原圖保留＋可一鍵複製英文提示詞與設定檔</p>
+      <div class="hero-quote">
+        <p><strong>原貼文導言（台灣繁體中文翻譯）：</strong></p>
+        <p>「這份攻略簡直神到不行……拜託你今晚就把它貼進搭配 Opus 5.6 的 Claude Code 裡試試看。它會幫你組建一支在你睡覺時持續寫程式的開發團隊，而且在測試員（Tester）與審查員（Reviewer）雙雙簽核通過之前，絕不會合併任何程式碼。趁它洗版你的時間軸之前，先收藏起來吧！」</p>
+        <p class="orig-en">“THIS IS F**KING GOLD... I am begging you to paste this into Claude Code with Opus 5.6 tonight... it builds you a dev team that codes while you sleep. nothing merges until the tester and reviewer both sign off. save this before it takes over your timeline:”</p>
+      </div>
+      <div class="disclaimer-bar">
+        <strong>譯者說明與免責聲明：</strong>本文為 Vox（<a href="https://x.com/Voxyz_ai/status/2135465402276982882" target="_blank" rel="noopener noreferrer">@Voxyz_ai</a>）原貼文與 8 頁圖解攻略之完整台灣繁體中文翻譯（並整理原貼文引用之完整課程文章重點），內容為原作者觀點與實戰整理，未經獨立查證。所有英文提示詞與設定檔皆保留原文並附一鍵複製功能，方便直接貼入 Claude Code 使用。
+      </div>
+      <div class="hero-links">
+        <a class="hero-btn" href="#ch-01">從第 01 頁開始閱讀</a>
+        <a class="hero-btn secondary" href="https://x.com/Voxyz_ai/status/2135465402276982882" target="_blank" rel="noopener noreferrer">檢視原 X 貼文 ↗</a>
+        <a class="hero-btn secondary" href="https://x.com/Voxyz_ai/status/2135389962178634098" target="_blank" rel="noopener noreferrer">引用之完整課程文章 ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="role-strip" aria-label="團隊角色總覽">
+      <span class="role-pill role-lead">Lead 領隊（Opus · high）</span>
+      <span class="role-pill role-board">BOARD.md 看板</span>
+      <span class="role-pill role-scout">Scout 偵察兵（Sonnet · low）</span>
+      <span class="role-pill role-builder">Builder 建置者（Opus · medium）</span>
+      <span class="role-pill role-tester">Tester 測試員（Sonnet · medium）</span>
+      <span class="role-pill role-reviewer">Reviewer 審查員（Opus · high）</span>
+    </div>
+
+    <nav class="toc-section" aria-label="快速目錄">
+      <h2 class="toc-title">快速跳轉目錄（8 頁圖解攻略＋延伸閱讀）</h2>
+      <div class="toc-grid">
+        <a class="toc-link" href="#ch-01"><span class="toc-num">01</span><span>團隊架構總覽</span></a>
+        <a class="toc-link" href="#ch-02"><span class="toc-num">02</span><span>一鍵建置提示詞</span></a>
+        <a class="toc-link" href="#ch-03"><span class="toc-num">03</span><span>BOARD.md 看板</span></a>
+        <a class="toc-link" href="#ch-04"><span class="toc-num">04</span><span>Scout 偵察兵</span></a>
+        <a class="toc-link" href="#ch-05"><span class="toc-num">05</span><span>Builder 建置者</span></a>
+        <a class="toc-link" href="#ch-06"><span class="toc-num">06</span><span>Tester 測試員</span></a>
+        <a class="toc-link" href="#ch-07"><span class="toc-num">07</span><span>Reviewer 審查員</span></a>
+        <a class="toc-link" href="#ch-08"><span class="toc-num">08</span><span>過夜自動執行</span></a>
+        <a class="toc-link" href="#ch-course"><span class="toc-num">＋</span><span>延伸閱讀：完整課程重點</span></a>
+      </div>
+    </nav>
+
+    <!-- ==================== CHAPTER 01 ==================== -->
+    <article class="chapter" id="ch-01">
+      <div class="chapter-head">
+        <div class="chapter-meta">
+          <span class="chapter-num">01</span>
+          <span>Opus 5.6 Agent Team · Dec 2026 · 01 / 08</span>
+        </div>
+        <h2>團隊架構總覽（Team Architecture）</h2>
+        <p class="chapter-tagline">一位領隊、四個角色、一張看板。</p>
+        <p class="chapter-lead">透過 Claude Code 的子代理（subagents）將開發工作拆成 4 個角色。你只需要跟「領隊（Lead）」對話，它會負責規劃、派工、合併，並把整個執行狀態集中記錄在單一頁面 <code>BOARD.md</code> 上。</p>
+        <div class="head-tags">
+          <span class="head-tag">Opus 5.6 領隊工作階段</span>
+          <span class="head-tag">4 個角色代理</span>
+          <span class="head-tag">1 份 BOARD.md 看板</span>
+        </div>
+      </div>
+
+      <div class="chapter-body">
+        <h3 class="sub-heading">系統架構圖解（圖 1）</h3>
+        <div class="diagram-box">
+          <span class="diagram-label">你的專案（在 Claude Code 裡運作）</span>
+          <div class="flow-steps cols-2" style="margin-bottom: 12px;">
+            <div class="flow-node n-dark">
+              <strong>你（You）</strong>
+              提供目標、必須通過的檢查指令、以及禁止碰觸的範圍。
+            </div>
+            <div class="flow-node n-board">
+              <strong>BOARD.md（五張表、單一頁面）</strong>
+              僅限 Lead 編輯寫入，集中管理整場進度。
+            </div>
+          </div>
+          <div class="flow-steps" style="margin-bottom: 12px;">
+            <div class="flow-node n-lead">
+              <strong>Lead 領隊（Opus 5.6 · high）</strong>
+              負責規劃、派工與合併，絕不親自撰寫功能程式碼。
+            </div>
+          </div>
+          <div class="flow-steps cols-4" style="margin-bottom: 12px;">
+            <div class="flow-node n-scout">
+              <strong>Scout 偵察兵</strong>
+              清點檔案、拆解任務<br><code>Sonnet 5.6 · low</code>
+            </div>
+            <div class="flow-node n-builder">
+              <strong>Builder 建置者</strong>
+              一次交付一個小 commit<br><code>Opus 5.6 · medium</code>
+            </div>
+            <div class="flow-node n-tester">
+              <strong>Tester 測試員</strong>
+              在真實瀏覽器裡試圖把它玩壞<br><code>Sonnet 5.6 · medium</code>
+            </div>
+            <div class="flow-node n-reviewer">
+              <strong>Reviewer 審查員</strong>
+              逐行審查 diff 差異<br><code>Opus 5.6 · high</code>
+            </div>
+          </div>
+          <div class="flow-steps cols-2">
+            <div class="flow-node n-dark">
+              <strong>✓ 已合併上岸（Landed）</strong>
+              Tester 與 Reviewer 雙雙通過同一個 commit → 隔天早上先看 <code>Waiting for the human</code>，再看 <code>Landed</code>。
+            </div>
+            <div class="flow-node">
+              <strong>↩ 退回修改（Sent back）</strong>
+              交回給同一位 Builder，附上確切失敗原因，修完後新 commit 必須再重跑兩關驗證。
+            </div>
+          </div>
+          <p class="diagram-caption"><strong>圖 1（Fig. 1）：</strong>你只需要和同一個工作階段對話。Lead 負責維護看板、Scout 拆解工作、Builder 提交 commit，再由兩道獨立關卡決定哪些程式碼能正式合併。</p>
+        </div>
+
+        <h3 class="sub-heading">各角色分工（Who Does What）</h3>
+        <div class="who-list">
+          <div class="who-item">
+            <div class="who-left"><span class="role-pill role-lead">Lead · Opus 5.6 high</span><span>【規劃 PLANS】</span></div>
+            <p class="who-desc">負責規劃、派工與合併。唯一有權編輯 <code>BOARD.md</code> 的角色。</p>
+          </div>
+          <div class="who-item">
+            <div class="who-left"><span class="role-pill role-scout">Scout · Sonnet 5.6 low</span><span>【勘查 MAPS】</span></div>
+            <p class="who-desc">找出哪些檔案需要動，並把工作拆解成互不衝突的任務。</p>
+          </div>
+          <div class="who-item">
+            <div class="who-left"><span class="role-pill role-builder">Builder · Opus 5.6 medium</span><span>【實作 BUILDS】</span></div>
+            <p class="who-desc">每次只交付一個精簡的小型 commit。</p>
+          </div>
+          <div class="who-item">
+            <div class="who-left"><span class="role-pill role-tester">Tester · Sonnet 5.6 medium</span><span>【找碴 BREAKS IT】</span></div>
+            <p class="who-desc">在真實瀏覽器開啟你的應用程式，模擬心急使用者把它玩壞。</p>
+          </div>
+          <div class="who-item">
+            <div class="who-left"><span class="role-pill role-reviewer">Reviewer · Opus 5.6 high</span><span>【簽核 SIGNS OFF】</span></div>
+            <p class="who-desc">逐行檢查 diff，只要有問題就退回重改。</p>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">運作方式（How It Works）</h3>
+        <ol class="step-list">
+          <li><span class="step-badge">1</span><span>告訴 Lead 要交付什麼功能、哪個檢查指令必須通過，以及哪些地方禁止碰觸。</span></li>
+          <li><span class="step-badge">2</span><span>Scout 拆解工作；Builder 寫完並 commit；Tester 與 Reviewer 針對<strong>同一個確切 commit</strong> 分別檢查。</span></li>
+          <li><span class="step-badge">3</span><span>兩關都通過？Lead 就執行合併。被退回？就把確切失敗原因交回給同一位 Builder 修正。</span></li>
+        </ol>
+
+        <div class="pick-grid">
+          <div class="pick-card yes">
+            <h4>✓ 適合使用的時機（Pick it when）</h4>
+            <ul>
+              <li>你正在開發完整的功能（feature work）</li>
+              <li>單一大型工作階段同時包辦規劃、寫程式、測試與審查，已經越跑越慢</li>
+            </ul>
+          </div>
+          <div class="pick-card no">
+            <h4>× 可以跳過的時機（Skip it when）</h4>
+            <ul>
+              <li>你只是要改一顆按鈕的顏色——開一個普通工作階段就綽綽有餘了</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">會建立的 5 個檔案 ＆ 3 線分流省額度策略</h3>
+        <div class="pick-grid">
+          <div class="code-wrap" style="margin: 0;">
+            <div class="code-header">
+              <span class="code-label">檔案結構（What it creates）</span>
+              <button type="button" class="copy-btn" data-copy="code-tree-01">複製</button>
+            </div>
+            <pre id="code-tree-01">your-project/
+  BOARD.md
+  .claude/
+    agents/
+      scout.md
+      builder.md
+      tester.md
+      reviewer.md</pre>
+          </div>
+          <div class="course-card">
+            <h4>3 線模型分流，讓每週額度撐更久</h4>
+            <p style="margin-bottom: 10px;"><strong>跑腿線（Legwork）：</strong><span class="role-pill role-scout">Scout</span> <span class="role-pill role-tester">Tester</span><br>使用 <code>Sonnet 5.6</code>（low 或 medium），單價只有 Opus 一半。</p>
+            <p style="margin-bottom: 10px;"><strong>開發線（Development）：</strong><span class="role-pill role-builder">Builder</span><br>使用 <code>Opus 5.6</code>（medium），專攻功能實作、修 bug 與重構。</p>
+            <p><strong>簽核線（Sign-off）：</strong><span class="role-pill role-reviewer">Reviewer</span> <span class="role-pill role-lead">Lead</span><br>使用 <code>Opus 5.6</code>（high），把關規劃拆解與最終審查。</p>
+          </div>
+        </div>
+
+        <div class="team-rule">
+          <div class="team-rule-label">團隊鐵律 · TEAM RULE</div>
+          <p>在 Tester 與 Reviewer 雙雙通過同一個確切 commit 之前，任何程式碼都不得合併。</p>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header">
+            <span class="code-label">PASTE THIS INTO OPUS 5.6 · 從這裡開始（start here）</span>
+            <button type="button" class="copy-btn" data-copy="code-prompt-01">複製</button>
+          </div>
+          <pre id="code-prompt-01">Run the setup prompt on page 02 in my repo. Then compare the files with pages 03 to 07 and list any difference. Show me all five files and wait for my ok.</pre>
+        </div>
+        <div class="code-zh-note"><strong>中文說明：</strong>叫 Opus 5.6 先在你的專案執行第 02 頁的建置提示詞，接著把產出的檔案和第 03～07 頁範本比對並列出差異，把全部 5 個檔案秀給你看、等你點頭再繼續。</div>
+
+        <figure class="slide-figure">
+          <div class="slide-figure-head">
+            <span>原始圖解卡片 01 / 08：Team Architecture</span>
+            <span class="zoom-hint">點選圖片放大檢視完整原圖 🔍</span>
+          </div>
+          <button type="button" class="slide-thumb-btn" data-src="assets/slide-01.webp" data-title="01 / 08 · Team Architecture" data-caption="第 01 頁原圖：Opus 5.6 Agent Team 整體架構、角色分工、檔案清單與 3 線省額度分流。">
+            <img src="assets/slide-01.webp" alt="Opus 5.6 Agent Team 第 01 頁原圖：團隊架構總覽" loading="lazy" />
+          </button>
+          <figcaption>第 01 頁高解析度原圖（1560×4096），點圖可開啟燈箱並切換 100% 檢視。</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- ==================== CHAPTER 02 ==================== -->
+    <article class="chapter" id="ch-02">
+      <div class="chapter-head">
+        <div class="chapter-meta">
+          <span class="chapter-num">02</span>
+          <span>Opus 5.6 Agent Team · Dec 2026 · 02 / 08</span>
+        </div>
+        <h2>一鍵建置提示詞（The Setup Prompt）</h2>
+        <p class="chapter-tagline">貼上一次，自動寫好全部 5 個檔案。</p>
+        <p class="chapter-lead">在你的專案根目錄開啟 Claude Code，將思考強度（effort）設為 <code>high</code>，貼上下方提示詞並回答 3 個簡短問題，Lead 就會量身打造整套團隊檔案。</p>
+        <div class="head-tags">
+          <span class="head-tag">Opus 5.6，effort high</span>
+          <span class="head-tag">3 個簡短問題</span>
+          <span class="head-tag">為你的專案量身建立 5 個檔案</span>
+        </div>
+      </div>
+
+      <div class="chapter-body">
+        <h3 class="sub-heading">貼上之後會發生什麼事（圖 2）</h3>
+        <div class="diagram-box">
+          <span class="diagram-label">自動建置流程</span>
+          <div class="flow-steps cols-3" style="margin-bottom: 12px;">
+            <div class="flow-node n-dark"><strong>1. Lead 先檢視專案</strong>檢查技術堆疊、主要資料夾與現有測試指令。</div>
+            <div class="flow-node n-lead"><strong>2. 拋出 3 個問題</strong>要交付什麼、哪個指令必過、哪些區域禁碰。</div>
+            <div class="flow-node"><strong>3. 你一次回答</strong>在單一訊息內回答這三題，等檔案生出來再確認。</div>
+          </div>
+          <div class="flow-steps cols-5">
+            <div class="flow-node n-board"><strong>BOARD.md</strong>目標、負責人與紀錄</div>
+            <div class="flow-node n-scout"><strong>scout.md</strong>找出檔案</div>
+            <div class="flow-node n-builder"><strong>builder.md</strong>撰寫程式碼</div>
+            <div class="flow-node n-tester"><strong>tester.md</strong>試圖玩壞它</div>
+            <div class="flow-node n-reviewer"><strong>reviewer.md</strong>逐行審查 diff</div>
+          </div>
+          <p class="diagram-caption"><strong>圖 2（Fig. 2）：</strong>等你點頭說 ok，Lead 只會把 4 個角色設定檔 commit 進版本庫，<code>BOARD.md</code> 會被排除在外（不會放進 commit）。</p>
+        </div>
+
+        <h3 class="sub-heading">各角色分工（Who Does What）</h3>
+        <div class="who-list">
+          <div class="who-item">
+            <div class="who-left"><span class="role-pill role-lead">Lead（檢視、提問、撰寫）</span><span>【撰寫 WRITES】</span></div>
+            <p class="who-desc">先讀懂你的專案結構，再為每個設定檔量身客製。</p>
+          </div>
+          <div class="who-item">
+            <div class="who-left"><span class="role-pill">你（回答、檢閱、核准）</span><span>【決定 DECIDE】</span></div>
+            <p class="who-desc">在單一訊息裡回答三題；在你說 ok 之前，不會提交任何 commit。</p>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">操作步驟（How It Works）</h3>
+        <ol class="step-list">
+          <li><span class="step-badge">1</span><span>先執行 <code>claude update</code>（升級到 2.1.354 或更新版本），輸入 <code>/model</code> 選擇 <strong>Opus 5.6</strong>，並把 effort 設為 <code>high</code>。若資料夾還不是 Git 版本庫，請讓 Claude 先跑 <code>git init</code> 並建立第一個 commit。</span></li>
+          <li><span class="step-badge">2</span><span>貼上下方完整提示詞。回答第 2 題時，填入你平常使用的測試指令（例如 <code>npm test</code>）。</span></li>
+          <li><span class="step-badge">3</span><span>仔細閱讀產出的 5 個檔案，確認沒問題再回覆 <code>ok</code>。</span></li>
+        </ol>
+
+        <div class="pick-grid">
+          <div class="pick-card yes">
+            <h4>✓ 適合使用的時機（Pick it when）</h4>
+            <ul>
+              <li>你想在今晚就把整支 AI 開發團隊建置起來</li>
+              <li>你已經知道哪個檢查指令必須通過</li>
+            </ul>
+          </div>
+          <div class="pick-card no">
+            <h4>× 可以跳過的時機（Skip it when）</h4>
+            <ul>
+              <li>你只是要改按鈕顏色</li>
+              <li>專案裡已經有這 5 個檔案了 → 請直接跳到第 08 頁</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="team-rule">
+          <div class="team-rule-label">團隊鐵律 · TEAM RULE</div>
+          <p>Lead 必須先把全部 5 個檔案完整展示給你，並等你點頭確認後才能動手。</p>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header">
+            <span class="code-label">PASTE THIS INTO OPUS 5.6 · 完整建置提示詞（5 個檔案）</span>
+            <button type="button" class="copy-btn" data-copy="code-prompt-02">複製</button>
+          </div>
+          <pre id="code-prompt-02">Set up a 4-role AI development team in this repo. This session is the lead.
+
+First inspect the repo: stack, main folders, test commands. Then ask me 3 short questions in one message and wait:
+1. What should the team ship first?
+2. Which command must pass before work counts as done?
+3. Which files or folders are off limits?
+
+After I reply, create these files tailored to my repo:
+- BOARD.md with Rules for the lead, Announce (Goal, Done means, Off limits with deploy and push on it, Base commit, Started / stop at), Assign, Notes, Subtasks, Landed, Waiting for the human
+- .claude/agents/scout.md: tools Read, Grep, Glob / model sonnet / effort low
+- .claude/agents/builder.md: model opus / effort medium / isolation worktree
+- .claude/agents/tester.md: tools Read, Grep, Glob, Bash, Edit, Write, mcp__claude-in-chrome__* / model sonnet / effort medium / isolation worktree
+- .claude/agents/reviewer.md: tools Read, Grep, Glob, Bash / model opus / effort high / isolation worktree
+
+Role files start with --- frontmatter: name, a description that says when to use the role, and the fields above.
+- Scout: reads only, returns the files each task touches, no file in two lists.
+- Builder: one task, only its files, branches from the base commit, runs the check, commits, stops after two failed fixes.
+- Tester: checks out the exact commit, starts the app from its own copy on a free port, uses the product in the browser like a person in a hurry (wrong input, double clicks, back button, small screen), never edits product code, calls a fault users would notice a FAIL even when every check is green, may commit test files on a branch test-&lt;task-id&gt;, reports how many checks ran and how many were skipped.
+- Reviewer: checks out the exact commit, reads the diff and the code that calls it, says PASS or SEND BACK, fixes nothing.
+- Builder, tester and reviewer first run git rev-parse --git-dir and stop if the path has no "worktrees" in it. They install dependencies if their copy has none.
+- Every report ends with DONE, the task id and the commit, written only after every command has ended. The scout has no commit.
+
+Rules for the lead: never write features. Only the lead edits the board. Start every brief with four lines: Goal, Task, Base commit, Check. The tester and the reviewer get a fifth: Commit. One file has one owner. Every task gets a new id. No DONE line means not finished: ask what is still running. 3 to 5 helpers at a time, started with isolation set to worktree. Merge a commit only after the tester and the reviewer both passed that exact commit, then update the base commit. Sent back: the same builder gets the exact failure, and the new commit goes through both again. With several builders, merge only their combined branch. After a stop, read the board, git worktree list, and git status in every copy, then continue the open rows and never redo a landed one.
+
+Show me the five files and wait. When I say ok, add BOARD.md and .claude/worktrees/ to .git/info/exclude, commit the four role files and nothing else, and write that commit on the board as the base commit.</pre>
+        </div>
+        <div class="code-zh-note"><strong>中文說明：</strong>這段完整提示詞會要求 Opus 5.6 先盤點專案架構與測試指令，接著一次問你三個問題（1. 先做什麼功能？ 2. 什麼指令通過才算完成？ 3. 哪些檔案／資料夾禁碰？）。等你回覆後，它會生成客製化的 <code>BOARD.md</code> 與四個 <code>.claude/agents/*.md</code> 角色檔並請你核對；你說 ok 後，它會把 <code>BOARD.md</code> 和 <code>.claude/worktrees/</code> 寫入 <code>.git/info/exclude</code>、只 commit 四個角色檔，並把該 commit 記為看板上的基準 commit（Base commit）。</div>
+
+        <figure class="slide-figure">
+          <div class="slide-figure-head">
+            <span>原始圖解卡片 02 / 08：The Setup Prompt</span>
+            <span class="zoom-hint">點選圖片放大檢視完整原圖 🔍</span>
+          </div>
+          <button type="button" class="slide-thumb-btn" data-src="assets/slide-02.webp" data-title="02 / 08 · The Setup Prompt" data-caption="第 02 頁原圖：一鍵建置 5 個團隊檔案的完整提示詞與流程說明。">
+            <img src="assets/slide-02.webp" alt="Opus 5.6 Agent Team 第 02 頁原圖：一鍵建置提示詞" loading="lazy" />
+          </button>
+          <figcaption>第 02 頁高解析度原圖（1560×4096），點圖可開啟燈箱並切換 100% 檢視。</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- ==================== CHAPTER 03 ==================== -->
+    <article class="chapter" id="ch-03">
+      <div class="chapter-head theme-board">
+        <div class="chapter-meta">
+          <span class="chapter-num">03</span>
+          <span>Opus 5.6 Agent Team · Dec 2026 · 03 / 08</span>
+        </div>
+        <h2>BOARD.md 看板（單頁五表控制中心）</h2>
+        <p class="chapter-tagline">單一頁面。只有領隊可以編輯。</p>
+        <p class="chapter-lead">如果你的代理們各自寫各自的進度筆記，今天就把全部資訊收斂到這同一頁上：目標、誰負責哪些檔案、途中學到什麼、以及哪些程式碼已經正式合併。</p>
+        <div class="head-tags">
+          <span class="head-tag">只有 Lead 能寫入</span>
+          <span class="head-tag">單頁五張表格</span>
+          <span class="head-tag">附「等待人類決策」專區</span>
+        </div>
+      </div>
+
+      <div class="chapter-body">
+        <h3 class="sub-heading">BOARD.md 運作流程（圖 3）</h3>
+        <div class="diagram-box">
+          <span class="diagram-label">源自 Anthropic 千人代理實驗的五張表</span>
+          <div class="flow-steps cols-5" style="margin-bottom: 12px;">
+            <div class="flow-node n-board"><strong>1. Announce 公告</strong>目標、檢查指令與禁止範圍</div>
+            <div class="flow-node n-board"><strong>2. Assign 分派</strong>每項任務唯一負責人與檔案清單</div>
+            <div class="flow-node n-board"><strong>3. Notes 筆記</strong>各助手發現的要點，每條一行</div>
+            <div class="flow-node n-board"><strong>4. Subtasks 子任務</strong>途中冒出來的小型工作佇列</div>
+            <div class="flow-node n-board"><strong>5. Landed 已合併</strong>每個已合併 commit 與簽核人</div>
+          </div>
+          <div class="flow-steps cols-2">
+            <div class="flow-node n-dark"><strong>每次任務簡報（Every brief）必附四行</strong><code>Goal</code>、<code>Task</code>、<code>Base commit</code>、<code>Check</code>；Tester 與 Reviewer 還要多加第五行 <code>Commit</code>。</div>
+            <div class="flow-node"><strong>助手們（Helpers）看不到看板</strong>因為大家都在各自的 worktree 副本工作，所以 Lead 必須把必要資訊直接貼進每份任務簡報裡。</div>
+          </div>
+          <p class="diagram-caption"><strong>圖 3（Fig. 3）：</strong>Lead 在單一頁面維護五張表，並把助手需要的資訊直接複製進它的任務簡報中。</p>
+        </div>
+
+        <h3 class="sub-heading">各角色分工（Who Does What）</h3>
+        <div class="who-list">
+          <div class="who-item">
+            <div class="who-left"><span class="role-pill role-lead">Lead（規劃、分派、合併）</span><span>【撰寫 WRITES】</span></div>
+            <p class="who-desc">唯一編輯此檔案的角色，每次合併後立即更新 Base commit。</p>
+          </div>
+          <div class="who-item">
+            <div class="who-left"><span class="role-pill">Helpers（依簡報作業）</span><span>【接收簡報 BRIEFED】</span></div>
+            <p class="who-desc">從簡報取得目標、所屬任務列、基準 commit 與檢查指令。</p>
+          </div>
+          <div class="who-item">
+            <div class="who-left"><span class="role-pill role-board">你（隔天早上檢查）</span><span>【檢閱 READ】</span></div>
+            <p class="who-desc">隔天醒來先看 <code>Waiting for the human</code>（等待人類決策），再看 <code>Landed</code>（已合併清單）。</p>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">操作方式（How It Works）</h3>
+        <ol class="step-list">
+          <li><span class="step-badge">1</span><span>將檔案放在專案根目錄（第 02 頁的提示詞會自動幫你寫好）。</span></li>
+          <li><span class="step-badge">2</span><span>每項任務都給予新的 ID、唯一負責人與專屬檔案清單。<strong>一個檔案只有一位擁有者</strong>。</span></li>
+          <li><span class="step-badge">3</span><span>中斷後重啟時，Lead 會先讀這頁看板，接續未完成的列，絕不重做已經合併的項目。</span></li>
+        </ol>
+
+        <div class="pick-grid">
+          <div class="pick-card yes-board">
+            <h4>✓ 適合使用的時機（Pick it when）</h4>
+            <ul>
+              <li>有多個代理同時平行工作</li>
+              <li>任務需要跨夜長時間執行</li>
+            </ul>
+          </div>
+          <div class="pick-card no">
+            <h4>× 可以跳過的時機（Skip it when）</h4>
+            <ul>
+              <li>單一工作階段就能一次做完整件事</li>
+              <li>每個代理都需要自行寫入這份檔案（會互相覆蓋衝突）</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="team-rule r-board">
+          <div class="team-rule-label">團隊鐵律 · TEAM RULE</div>
+          <p>回報裡沒有看到 <code>DONE</code> 那一行，就代表還沒做完——立刻追問還有什麼在跑。</p>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header">
+            <span class="code-label">SAVE AS BOARD.md · 第 02 頁會自動幫你產生</span>
+            <button type="button" class="copy-btn" data-copy="code-board-03">複製</button>
+          </div>
+          <pre id="code-board-03"># BOARD
+
+## Rules for the lead
+1. You plan, assign and merge. You never write features. Only you edit this file.
+2. Helpers cannot see it. Start every brief with four lines: Goal, Task, Base commit, Check. The tester and the reviewer get a fifth: Commit.
+3. One file has one owner. Every task gets a new id. 3 to 5 helpers at a time, each started with isolation set to worktree.
+4. No DONE line means not finished. Ask what is still running.
+5. Merge a commit only after the tester and the reviewer both passed that exact commit. Sent back: the same builder gets the exact failure, and the new commit goes through both again. Several builders? Merge only their combined branch.
+6. After a stop, read this page, then run git worktree list, and git status in every copy. Continue the open rows. Never redo a landed one.
+
+## Announce
+Goal:
+Done means: [check command] passes
+Off limits: deploy, push, [files or folders]
+Base commit: (update after every merge)
+Started / stop at:
+
+## Assign
+| Task | Owner | Files it may edit | Status |
+|---|---|---|---|
+
+## Notes
+## Subtasks
+## Landed
+| Task | Commit | Tester | Reviewer |
+|---|---|---|---|
+
+## Waiting for the human</pre>
+        </div>
+        <div class="code-zh-note"><strong>中文說明：</strong>這份 <code>BOARD.md</code> 範本把領隊的 6 條工作鐵律寫在最上方，下面依序列出「公告（Announce）」「分派（Assign）」「筆記（Notes）」「子任務（Subtasks）」「已合併（Landed）」與「等待人類決策（Waiting for the human）」，讓隔夜中斷續跑時完全不會迷路。</div>
+
+        <figure class="slide-figure">
+          <div class="slide-figure-head">
+            <span>原始圖解卡片 03 / 08：BOARD.md</span>
+            <span class="zoom-hint">點選圖片放大檢視完整原圖 🔍</span>
+          </div>
+          <button type="button" class="slide-thumb-btn" data-src="assets/slide-03.webp" data-title="03 / 08 · BOARD.md" data-caption="第 03 頁原圖：單頁五表看板架構與完整 BOARD.md 範本。">
+            <img src="assets/slide-03.webp" alt="Opus 5.6 Agent Team 第 03 頁原圖：BOARD.md 看板" loading="lazy" />
+          </button>
+          <figcaption>第 03 頁高解析度原圖（1560×4096），點圖可開啟燈箱並切換 100% 檢視。</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- ==================== CHAPTER 04 ==================== -->
+    <article class="chapter" id="ch-04">
+      <div class="chapter-head theme-scout">
+        <div class="chapter-meta">
+          <span class="chapter-num">04</span>
+          <span>Opus 5.6 Agent Team · Dec 2026 · 04 / 08</span>
+        </div>
+        <h2>Scout 偵察兵（找檔案、拆任務）</h2>
+        <p class="chapter-tagline">找出關鍵檔案。把工作拆乾淨。</p>
+        <p class="chapter-lead">Scout 在任何人動手寫程式碼之前第一個出動。它會找出所有相關檔案、呼叫它們的程式碼，以及專案裡可參考的現成寫法，接著把整件工作拆成互不打架的子任務。</p>
+        <div class="head-tags">
+          <span class="head-tag">唯讀權限（Read only）</span>
+          <span class="head-tag">直接向 Lead 回報</span>
+          <span class="head-tag">產出交給 Assign 分派表</span>
+        </div>
+      </div>
+
+      <div class="chapter-body">
+        <h3 class="sub-heading">Scout 偵察流程（圖 4）</h3>
+        <div class="diagram-box">
+          <span class="diagram-label">在專案中唯讀勘查（Read, Grep, Glob）</span>
+          <div class="flow-steps cols-3" style="margin-bottom: 12px;">
+            <div class="flow-node"><strong>1. 要改哪些檔案</strong>列出任務必須碰觸的所有檔案路徑。</div>
+            <div class="flow-node"><strong>2. 誰呼叫了它們（Callers）</strong>追出所有相依呼叫端，避免改壞別處。</div>
+            <div class="flow-node"><strong>3. 現成範本（A pattern）</strong>挑出專案裡已有的一個寫法供 Builder 依樣畫葫蘆。</div>
+          </div>
+          <div class="flow-steps cols-2">
+            <div class="flow-node n-scout"><strong>拆成獨立任務清單</strong>絕不讓同一個檔案出現在兩份清單裡；附上路徑與行號，總長度壓在 40 行以內。</div>
+            <div class="flow-node"><strong>回報給 Lead</strong>若有疑問一併提出；最後一行標註 <code>DONE &lt;task-id&gt;</code>（Scout 不會產生 commit）。</div>
+          </div>
+          <p class="diagram-caption"><strong>圖 4（Fig. 4）：</strong>Scout 只讀不改。它交回來的每項任務都有獨立的檔案清單，確保兩位 Builder 絕不會搶改同一個檔案。</p>
+        </div>
+
+        <h3 class="sub-heading">各角色分工（Who Does What）</h3>
+        <div class="who-list">
+          <div class="who-item">
+            <div class="who-left"><span class="role-pill role-scout">Scout · Sonnet 5.6 low</span><span>【勘查 MAPS】</span></div>
+            <p class="who-desc">列出所有必須修改的檔案，並將工作拆解為獨立任務。</p>
+          </div>
+          <div class="who-item">
+            <div class="who-left"><span class="role-pill role-lead">Lead · Opus 5.6 high</span><span>【分派 ASSIGNS】</span></div>
+            <p class="who-desc">回答 Scout 的問題，並將每個任務連同唯一負責人寫入看板。</p>
+          </div>
+          <div class="who-item">
+            <div class="who-left"><span class="role-pill role-builder">Builder · Opus 5.6 medium</span><span>【實作 BUILDS】</span></div>
+            <p class="who-desc">拿著固定檔案清單與檢查指令正式開工。</p>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">運作方式（How It Works）</h3>
+        <ol class="step-list">
+          <li><span class="step-badge">1</span><span>在任何人寫程式前，Lead 先把目標交給 Scout。</span></li>
+          <li><span class="step-badge">2</span><span>Scout 找出需要更動的地方並拆分任務，確保沒有任何檔案同時落入兩份清單。</span></li>
+          <li><span class="step-badge">3</span><span>在 40 行以內回報（附檔案路徑與行號），最後一行寫 <code>DONE &lt;task-id&gt;</code>。</span></li>
+        </ol>
+
+        <div class="pick-grid">
+          <div class="pick-card yes-scout">
+            <h4>✓ 適合使用的時機（Pick it when）</h4>
+            <ul>
+              <li>還沒有人盤點出要動哪些檔案</li>
+              <li>你想讓多位 Builder 平行同步開工</li>
+            </ul>
+          </div>
+          <div class="pick-card no">
+            <h4>× 可以跳過的時機（Skip it when）</h4>
+            <ul>
+              <li>只是要改一顆按鈕的顏色</li>
+              <li>你要的是直接寫程式碼——那是 Builder 的工作</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">設定欄位白話解說（The Settings, in Plain Words）</h3>
+        <div class="settings-grid">
+          <div class="setting-card"><code>tools: Read, Grep, Glob</code><p>只能四處查看搜尋，完全沒有權限修改任何檔案。</p></div>
+          <div class="setting-card"><code>model: sonnet</code><p>每個 token 的費用只有 Opus 5.6 的一半。</p></div>
+          <div class="setting-card"><code>effort: low</code><p>歸在跑腿線，幫你大幅節省每週額度。</p></div>
+          <div class="setting-card"><code>description:</code><p>Claude 就是靠這段描述來判斷何時該呼叫這個代理。</p></div>
+        </div>
+
+        <div class="team-rule r-scout">
+          <div class="team-rule-label">團隊鐵律 · TEAM RULE</div>
+          <p>一個檔案、一位擁有者。絕不讓同一個檔案出現在兩份清單裡。</p>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header">
+            <span class="code-label">SAVE AS .claude/agents/scout.md · 第 02 頁會自動幫你產生</span>
+            <button type="button" class="copy-btn" data-copy="code-scout-04">複製</button>
+          </div>
+          <pre id="code-scout-04">---
+name: scout
+description: Use before any code is written. Maps the files a task touches and splits them into tasks.
+tools: Read, Grep, Glob
+model: sonnet
+effort: low
+---
+Read only. List the files that must change, the code that calls them, and one existing pattern to copy.
+Split the work into tasks where no file is in two lists.
+Under 40 lines, with file paths and line numbers. Questions go to the lead.
+Last line: DONE &lt;task-id&gt;</pre>
+        </div>
+        <div class="code-zh-note"><strong>中文說明：</strong>這個設定檔把 Scout 限制在 <code>Read</code>、<code>Grep</code>、<code>Glob</code> 三種唯讀工具，並用最省錢的 <code>sonnet + low</code> 負責先摸清專案地圖、拆好檔案邊界，讓後續平行開發不會發生合併衝突。</div>
+
+        <figure class="slide-figure">
+          <div class="slide-figure-head">
+            <span>原始圖解卡片 04 / 08：Scout</span>
+            <span class="zoom-hint">點選圖片放大檢視完整原圖 🔍</span>
+          </div>
+          <button type="button" class="slide-thumb-btn" data-src="assets/slide-04.webp" data-title="04 / 08 · Scout" data-caption="第 04 頁原圖：Scout 偵察兵唯讀勘查流程、欄位說明與 scout.md 設定檔。">
+            <img src="assets/slide-04.webp" alt="Opus 5.6 Agent Team 第 04 頁原圖：Scout 偵察兵" loading="lazy" />
+          </button>
+          <figcaption>第 04 頁高解析度原圖（1560×4096），點圖可開啟燈箱並切換 100% 檢視。</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- ==================== CHAPTER 05 ==================== -->
+    <article class="chapter" id="ch-05">
+      <div class="chapter-head theme-builder">
+        <div class="chapter-meta">
+          <span class="chapter-num">05</span>
+          <span>Opus 5.6 Agent Team · Dec 2026 · 05 / 08</span>
+        </div>
+        <h2>Builder 建置者（一次交付一個小 commit）</h2>
+        <p class="chapter-tagline">一項任務。一個精簡小 commit。</p>
+        <p class="chapter-lead">Builder 負責真正寫程式碼。它會領到一項任務、一份固定檔案清單與一個檢查指令，在自己獨立的專案副本（worktree）裡作業，並以最小幅度改動完成任務。</p>
+        <div class="head-tags">
+          <span class="head-tag">負責撰寫程式碼</span>
+          <span class="head-tag">擁有獨立專案副本（worktree）</span>
+          <span class="head-tag">單一檢查指令</span>
+        </div>
+      </div>
+
+      <div class="chapter-body">
+        <h3 class="sub-heading">Builder 開發與防卡死流程（圖 5）</h3>
+        <div class="diagram-box">
+          <span class="diagram-label">在 Builder 專屬 worktree 副本內執行</span>
+          <div class="flow-steps cols-3" style="margin-bottom: 12px;">
+            <div class="flow-node n-builder"><strong>1. 開新分支（Branch）</strong>先確認路徑含 <code>worktrees</code>，從簡報的基準 commit 切出 <code>git switch -c &lt;task-id&gt;</code>。</div>
+            <div class="flow-node n-builder"><strong>2. 最小改動（Smallest change）</strong>優先沿用專案既有寫法，嚴格只改清單上的檔案。</div>
+            <div class="flow-node n-builder"><strong>3. 跑完檢查（Run the check）</strong>務必等到檢查指令完全執行結束；若失敗，最多修正兩次。</div>
+          </div>
+          <div class="flow-steps cols-2">
+            <div class="flow-node n-dark"><strong>✓ 通過 → Commit 並回報</strong>一項任務對應一個小 commit，最後一行輸出 <code>DONE &lt;task-id&gt; &lt;commit&gt;</code>。</div>
+            <div class="flow-node"><strong>× 修兩次仍出現相同失敗 → 停手回報</strong>不再硬幹浪費額度，直接回報給 Lead 介入處理。</div>
+          </div>
+          <p class="diagram-caption"><strong>圖 5（Fig. 5）：</strong>Builder 一定要等到檢查指令跑完才 commit；如果同一個錯誤修了兩次依然失敗，就會立即停手通知 Lead。</p>
+        </div>
+
+        <h3 class="sub-heading">各角色分工（Who Does What）</h3>
+        <div class="who-list">
+          <div class="who-item">
+            <div class="who-left"><span class="role-pill role-builder">Builder · Opus 5.6 medium</span><span>【實作 BUILDS】</span></div>
+            <p class="who-desc">沿用專案現有架構，絕不碰觸清單之外的任何檔案。</p>
+          </div>
+          <div class="who-item">
+            <div class="who-left"><span class="role-pill role-lead">Lead · Opus 5.6 high</span><span>【介入 STEPS IN】</span></div>
+            <p class="who-desc">當同一錯誤修了兩次還修不好時，接收回報並決定下一步。</p>
+          </div>
+          <div class="who-item">
+            <div class="who-left"><span class="role-pill role-tester">Tester</span> <span class="role-pill role-reviewer">Reviewer</span><span>【雙重把關 CHECK】</span></div>
+            <p class="who-desc">兩位都會針對這個確切的 commit 檢查，通過前絕不合併。</p>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">運作方式（How It Works）</h3>
+        <ol class="step-list">
+          <li><span class="step-badge">1</span><span>Builder 先確認自己身處獨立 worktree 副本，接著從基準 commit 切出新分支。</span></li>
+          <li><span class="step-badge">2</span><span>做出完成任務所需的最小幅度改動，把檢查指令跑完再 commit。</span></li>
+          <li><span class="step-badge">3</span><span>被退回修改？由同一位 Builder 依失敗訊息修正，新 commit 再重走一遍雙關卡驗證。</span></li>
+        </ol>
+
+        <div class="pick-grid">
+          <div class="pick-card yes-builder">
+            <h4>✓ 適合使用的時機（Pick it when）</h4>
+            <ul>
+              <li>要開發新功能、修 bug 或重構程式碼</li>
+              <li>任務已經有明確的檔案清單與檢查指令</li>
+            </ul>
+          </div>
+          <div class="pick-card no">
+            <h4>× 可以跳過的時機（Skip it when）</h4>
+            <ul>
+              <li>Scout 還沒列出檔案清單</li>
+              <li>同一個失敗在修正兩次後依然存在</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">設定欄位白話解說（The Settings, in Plain Words）</h3>
+        <div class="settings-grid">
+          <div class="setting-card"><code>model: opus</code><p>歸在開發線，是真正寫出高品質程式碼的主力。</p></div>
+          <div class="setting-card"><code>effort: medium</code><p>最適合日常功能開發、修 bug 與重構的平衡設定。</p></div>
+          <div class="setting-card"><code>isolation: worktree</code><p>配給它一份獨立的專案副本，和其他代理互不干擾。</p></div>
+          <div class="setting-card"><code>description:</code><p>讓 Claude 知道什麼時候該派出 Builder。</p></div>
+        </div>
+
+        <div class="team-rule r-builder">
+          <div class="team-rule-label">團隊鐵律 · TEAM RULE</div>
+          <p>修了兩次還是同一個失敗？立刻停手並回報。</p>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header">
+            <span class="code-label">SAVE AS .claude/agents/builder.md · 第 02 頁會自動幫你產生</span>
+            <button type="button" class="copy-btn" data-copy="code-builder-05">複製</button>
+          </div>
+          <pre id="code-builder-05">---
+name: builder
+description: Use when a task has a fixed file list and a check command. Writes the code and commits it.
+model: opus
+effort: medium
+isolation: worktree
+---
+Run git rev-parse --git-dir. No "worktrees" in the path? Stop and tell the lead.
+Run git switch -c &lt;task-id&gt; &lt;base commit from your brief&gt;. Install dependencies if this copy has none.
+Make the smallest change that finishes the task. Reuse what the repo has. Never touch a file outside your list.
+Run the check until it ends, then commit. Same failure after two fixes? Stop and report it.
+Last line: DONE &lt;task-id&gt; &lt;commit&gt;</pre>
+        </div>
+        <div class="code-zh-note"><strong>中文說明：</strong>設定檔一開始就加了安全保險：先跑 <code>git rev-parse --git-dir</code> 確認路徑有 <code>worktrees</code>（避免誤改主分支），並要求「最小改動、絕不碰清單外檔案、兩次修不好就停手」，避免代理在過夜執行時陷入無窮迴圈燒光額度。</div>
+
+        <figure class="slide-figure">
+          <div class="slide-figure-head">
+            <span>原始圖解卡片 05 / 08：Builder</span>
+            <span class="zoom-hint">點選圖片放大檢視完整原圖 🔍</span>
+          </div>
+          <button type="button" class="slide-thumb-btn" data-src="assets/slide-05.webp" data-title="05 / 08 · Builder" data-caption="第 05 頁原圖：Builder 建置者獨立 worktree 開發流程、欄位說明與 builder.md 設定檔。">
+            <img src="assets/slide-05.webp" alt="Opus 5.6 Agent Team 第 05 頁原圖：Builder 建置者" loading="lazy" />
+          </button>
+          <figcaption>第 05 頁高解析度原圖（1560×4096），點圖可開啟燈箱並切換 100% 檢視。</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- ==================== CHAPTER 06 ==================== -->
+    <article class="chapter" id="ch-06">
+      <div class="chapter-head theme-tester">
+        <div class="chapter-meta">
+          <span class="chapter-num">06</span>
+          <span>Opus 5.6 Agent Team · Dec 2026 · 06 / 08</span>
+        </div>
+        <h2>Tester 測試員（在真實瀏覽器裡把它玩壞）</h2>
+        <p class="chapter-tagline">像個趕時間的真實使用者那樣操作你的產品。</p>
+        <p class="chapter-lead">Tester 會在真實瀏覽器開啟你的應用程式，專挑同一個確切 commit 來試著玩壞它。它專門抓自動化測試腳本常漏掉的實戰地雷：失效連結、手機版文字被截斷，或少算 1 筆的統計數字。</p>
+        <div class="head-tags">
+          <span class="head-tag">在真實瀏覽器操作</span>
+          <span class="head-tag">鎖定單一確切 commit</span>
+          <span class="head-tag">逛完再跑檢查指令</span>
+        </div>
+      </div>
+
+      <div class="chapter-body">
+        <h3 class="sub-heading">Tester 四大找碴手法與流程（圖 6）</h3>
+        <div class="diagram-box">
+          <span class="diagram-label">在 Tester 獨立副本上，找空閒連接埠啟動應用程式</span>
+          <div class="flow-steps cols-4" style="margin-bottom: 12px;">
+            <div class="flow-node n-tester"><strong>1. 亂打錯誤輸入</strong>輸入你從沒想過的怪資料。</div>
+            <div class="flow-node n-tester"><strong>2. 連續點兩下</strong>對同顆按鈕快速連點兩次。</div>
+            <div class="flow-node n-tester"><strong>3. 按上一頁返回</strong>操作到一半跳走又退回來。</div>
+            <div class="flow-node n-tester"><strong>4. 小螢幕走一輪</strong>切成手機寬度重跑完整流程。</div>
+          </div>
+          <div class="flow-steps cols-2">
+            <div class="flow-node n-dark"><strong>✓ PASS（通過）</strong>回報共跑了幾項檢查、略過了幾項，最後附 <code>DONE &lt;task-id&gt; &lt;commit&gt;</code>。</div>
+            <div class="flow-node"><strong>× FAIL（失敗）</strong>列出每個問題的重現步驟。就算測試全綠燈，只要有使用者會察覺的缺陷也一律判 FAIL！</div>
+          </div>
+          <p class="diagram-caption"><strong>圖 6（Fig. 6）：</strong>Tester 會先用真實操作體驗產品，再跑自動化檢查指令，並明確回報「執行了幾項、略過了幾項」。</p>
+        </div>
+
+        <h3 class="sub-heading">各角色分工（Who Does What）</h3>
+        <div class="who-list">
+          <div class="who-item">
+            <div class="who-left"><span class="role-pill role-tester">Tester · Sonnet 5.6 medium</span><span>【找碴 BREAKS IT】</span></div>
+            <p class="who-desc">從自己的獨立副本把應用程式開起來點點看，<strong>絕不修改產品程式碼</strong>。</p>
+          </div>
+          <div class="who-item">
+            <div class="who-left"><span class="role-pill role-lead">Lead · Opus 5.6 high</span><span>【派返 ROUTES】</span></div>
+            <p class="who-desc">將確切的失敗報告退回給原本那位 Builder。</p>
+          </div>
+          <div class="who-item">
+            <div class="who-left"><span class="role-pill role-builder">Builder · Opus 5.6 medium</span><span>【修正 FIXES】</span></div>
+            <p class="who-desc">修完產出的新 commit，必須再次通過 Tester 與 Reviewer 兩關。</p>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">操作步驟（How It Works）</h3>
+        <ol class="step-list">
+          <li><span class="step-badge">1</span><span>安裝 <strong>Claude in Chrome</strong> 擴充功能，並用 <code>claude --chrome</code> 啟動 Claude Code。</span></li>
+          <li><span class="step-badge">2</span><span>Tester 檢出（checkout）該確切 commit，在空閒連接埠啟動應用程式，像真人一樣操作測試。</span></li>
+          <li><span class="step-badge">3</span><span>回報 <code>PASS</code> 或 <code>FAIL</code>，並附上每個失敗項目的完整重現步驟。</span></li>
+        </ol>
+
+        <div class="pick-grid">
+          <div class="pick-card yes-tester">
+            <h4>✓ 適合使用的時機（Pick it when）</h4>
+            <ul>
+              <li>正要開始開發新功能之前（先建立基準體驗）</li>
+              <li>Builder 剛提交了一個新的 commit</li>
+            </ul>
+          </div>
+          <div class="pick-card no">
+            <h4>× 找錯頁了嗎？（Wrong page?）</h4>
+            <ul>
+              <li>想看程式碼 diff 審查？那是第 07 頁的 Reviewer</li>
+              <li>想修好這個 bug？那是第 05 頁的 Builder</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="team-rule r-tester">
+          <div class="team-rule-label">團隊鐵律 · TEAM RULE</div>
+          <p>被略過的測試（skipped check）絕不算通過！</p>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header">
+            <span class="code-label">SAVE AS .claude/agents/tester.md · 第 02 頁會自動幫你產生</span>
+            <button type="button" class="copy-btn" data-copy="code-tester-06">複製</button>
+          </div>
+          <pre id="code-tester-06">---
+name: tester
+description: Use before a feature starts and after every builder commit. Tries to break one exact commit.
+tools: Read, Grep, Glob, Bash, Edit, Write, mcp__claude-in-chrome__*
+model: sonnet
+effort: medium
+isolation: worktree
+---
+Run git rev-parse --git-dir. No "worktrees" in the path? Stop and tell the lead.
+Run git checkout --detach &lt;commit from your brief&gt;. Install dependencies if this copy has none.
+Start the app from this copy on a free port. The usual port may be serving other code.
+Use the product in the browser like a person in a hurry: wrong input, double clicks, back button, small screen. Then run the check.
+Never edit product code. New test files go on a branch called test-&lt;task-id&gt;.
+Report PASS or FAIL, how many checks ran, how many were skipped, and the steps to repeat each failure. A skipped check is not a pass. A fault in the new feature that a user would notice is a FAIL, even when every check is green.
+Last line: DONE &lt;task-id&gt; &lt;commit you tested&gt;</pre>
+        </div>
+        <div class="code-zh-note"><strong>中文說明：</strong>這個設定檔配給 Tester 瀏覽器操控工具（<code>mcp__claude-in-chrome__*</code>），要求它另找空閒連接埠啟動（避免連到舊版伺服器）、嚴禁修改產品程式碼（新寫的測試檔則存到 <code>test-&lt;task-id&gt;</code> 分支），並防止測試被偷偷 skip 卻報綠燈的陷阱。</div>
+
+        <figure class="slide-figure">
+          <div class="slide-figure-head">
+            <span>原始圖解卡片 06 / 08：Tester</span>
+            <span class="zoom-hint">點選圖片放大檢視完整原圖 🔍</span>
+          </div>
+          <button type="button" class="slide-thumb-btn" data-src="assets/slide-06.webp" data-title="06 / 08 · Tester" data-caption="第 06 頁原圖：Tester 真實瀏覽器測試流程、四種找碴手法與 tester.md 設定檔。">
+            <img src="assets/slide-06.webp" alt="Opus 5.6 Agent Team 第 06 頁原圖：Tester 測試員" loading="lazy" />
+          </button>
+          <figcaption>第 06 頁高解析度原圖（1560×4096），點圖可開啟燈箱並切換 100% 檢視。</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- ==================== CHAPTER 07 ==================== -->
+    <article class="chapter" id="ch-07">
+      <div class="chapter-head theme-reviewer">
+        <div class="chapter-meta">
+          <span class="chapter-num">07</span>
+          <span>Opus 5.6 Agent Team · Dec 2026 · 07 / 08</span>
+        </div>
+        <h2>Reviewer 審查員（審查別人寫的程式碼）</h2>
+        <p class="chapter-tagline">只審自己沒寫過的程式碼。</p>
+        <p class="chapter-lead">Reviewer 會逐行閱讀整個 diff 以及所有呼叫到它的程式碼，針對這個單一 commit 給出 <code>PASS</code> 或 <code>SEND BACK</code> 的裁決，而且絕不自己動手修改任何一行。</p>
+        <div class="head-tags">
+          <span class="head-tag">最終簽核把關</span>
+          <span class="head-tag">鎖定單一確切 commit</span>
+          <span class="head-tag">兩關皆過才由 Lead 合併</span>
+        </div>
+      </div>
+
+      <div class="chapter-body">
+        <h3 class="sub-heading">五大必查項目與裁決流程（圖 7）</h3>
+        <div class="diagram-box">
+          <span class="diagram-label">檢出與 Tester 相同的確切 commit，比對 git diff</span>
+          <div class="flow-steps cols-5" style="margin-bottom: 12px;">
+            <div class="flow-node n-reviewer"><strong>1. 錯誤結果</strong>跑得動，但算出來的答案不對。</div>
+            <div class="flow-node n-reviewer"><strong>2. 遺漏情境</strong>沒處理到的邊界輸入條件。</div>
+            <div class="flow-node n-reviewer"><strong>3. 弄壞呼叫端</strong>原本依賴它的其他程式碼壞了。</div>
+            <div class="flow-node n-reviewer"><strong>4. 金鑰外洩</strong>不小心把密鑰留在 diff 裡。</div>
+            <div class="flow-node n-reviewer"><strong>5. 偷改清單外檔案</strong>動了不屬於該任務的檔案。</div>
+          </div>
+          <div class="flow-steps cols-2">
+            <div class="flow-node n-dark"><strong>✓ PASS（僅限此 commit 有效）</strong>若 Tester 也通過同一個 commit → Lead 執行合併。</div>
+            <div class="flow-node"><strong>↩ SEND BACK（退回修改）</strong>附上檔案、行號與能重現問題的輸入 → 交回同一位 Builder 修正重審。</div>
+          </div>
+          <p class="diagram-caption"><strong>圖 7（Fig. 7）：</strong>鎖定五大真實風險、跳過程式碼風格口水戰，只給單一明確裁決；且一次 PASS 僅對該 commit 有效。</p>
+        </div>
+
+        <h3 class="sub-heading">各角色分工（Who Does What）</h3>
+        <div class="who-list">
+          <div class="who-item">
+            <div class="who-left"><span class="role-pill role-reviewer">Reviewer · Opus 5.6 high</span><span>【簽核 SIGNS OFF】</span></div>
+            <p class="who-desc">針對每個問題明確給出檔案、行號以及可重現該問題的輸入範例。</p>
+          </div>
+          <div class="who-item">
+            <div class="who-left"><span class="role-pill role-builder">Builder · Opus 5.6 medium</span><span>【修正 FIXES】</span></div>
+            <p class="who-desc">由同一位 Builder 收到確切失敗點並提交新 commit。</p>
+          </div>
+          <div class="who-item">
+            <div class="who-left"><span class="role-pill role-lead">Lead · Opus 5.6 high</span><span>【合併 MERGES】</span></div>
+            <p class="who-desc">唯有 Tester 與 Reviewer 雙雙通過同一個 commit 時才執行合併。</p>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">運作方式（How It Works）</h3>
+        <ol class="step-list">
+          <li><span class="step-badge">1</span><span>Reviewer 在自己獨立的專案副本裡檢出那個確切的 commit。</span></li>
+          <li><span class="step-badge">2</span><span>逐行閱讀所有變更與呼叫端程式碼，直接略過風格偏好問題。</span></li>
+          <li><span class="step-badge">3</span><span>報告結尾給出 <code>PASS</code> 或 <code>SEND BACK</code>，最後一行寫上 <code>DONE &lt;task-id&gt; &lt;commit&gt;</code>。</span></li>
+        </ol>
+
+        <div class="pick-grid">
+          <div class="pick-card yes-reviewer">
+            <h4>✓ 適合使用的時機（Pick it when）</h4>
+            <ul>
+              <li>Builder 剛交出一個新的 commit</li>
+              <li>你正準備將程式碼合併進主分支</li>
+            </ul>
+          </div>
+          <div class="pick-card no">
+            <h4>× 找錯頁了嗎？（Wrong page?）</h4>
+            <ul>
+              <li>想實際操作測試應用程式？那是第 06 頁的 Tester</li>
+              <li>想把 bug 修好？那是第 05 頁的 Builder</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">設定欄位白話解說（The Settings, in Plain Words）</h3>
+        <div class="settings-grid">
+          <div class="setting-card"><code>model: opus</code><p>歸在最高等級的簽核線，和 Lead 同級。</p></div>
+          <div class="setting-card"><code>effort: high</code><p>思考深度比 Builder 高一階，專門揪出隱蔽漏洞。</p></div>
+          <div class="setting-card"><code>isolation: worktree</code><p>在獨立專案副本中檢閱，避免受工作區未提交改動干擾。</p></div>
+          <div class="setting-card"><code>涉及登入或付款？</code><p>建議交給<strong>兩種不同模型</strong>各自獨立審查（不互看彼此筆記）。</p></div>
+        </div>
+
+        <div class="team-rule r-reviewer">
+          <div class="team-rule-label">團隊鐵律 · TEAM RULE</div>
+          <p>通過審查後哪怕只多改了一行，都必須重新審查一次！</p>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header">
+            <span class="code-label">SAVE AS .claude/agents/reviewer.md · 第 02 頁會自動幫你產生</span>
+            <button type="button" class="copy-btn" data-copy="code-reviewer-07">複製</button>
+          </div>
+          <pre id="code-reviewer-07">---
+name: reviewer
+description: Use after every builder commit, before anything is merged. Reviews code it did not write.
+tools: Read, Grep, Glob, Bash
+model: opus
+effort: high
+isolation: worktree
+---
+Run git rev-parse --git-dir. No "worktrees" in the path? Stop and tell the lead.
+Run git checkout --detach &lt;commit from your brief&gt;, then git diff &lt;base commit&gt;...HEAD. Read every changed line and the code that calls it.
+Hunt for wrong results, missing cases, broken callers, leaked secrets and files outside the task's list. Skip style. Fix nothing.
+For each problem: file, line, and an input that shows it. Verdict: PASS or SEND BACK, for this commit only.
+Last line: DONE &lt;task-id&gt; &lt;commit you reviewed&gt;</pre>
+        </div>
+        <div class="code-zh-note"><strong>中文說明：</strong>Reviewer 只給 <code>Read</code>、<code>Grep</code>、<code>Glob</code>、<code>Bash</code>（沒有 Edit／Write），強制它只負責挑毛病、不越權幫改，並明確排除無意義的排版風格爭論，把高階推理額度全集中在邏輯錯誤、漏接情境、相依破壞與密鑰外洩上。</div>
+
+        <figure class="slide-figure">
+          <div class="slide-figure-head">
+            <span>原始圖解卡片 07 / 08：Reviewer</span>
+            <span class="zoom-hint">點選圖片放大檢視完整原圖 🔍</span>
+          </div>
+          <button type="button" class="slide-thumb-btn" data-src="assets/slide-07.webp" data-title="07 / 08 · Reviewer" data-caption="第 07 頁原圖：Reviewer 審查員五大必查項目、欄位說明與 reviewer.md 設定檔。">
+            <img src="assets/slide-07.webp" alt="Opus 5.6 Agent Team 第 07 頁原圖：Reviewer 審查員" loading="lazy" />
+          </button>
+          <figcaption>第 07 頁高解析度原圖（1560×4096），點圖可開啟燈箱並切換 100% 檢視。</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- ==================== CHAPTER 08 ==================== -->
+    <article class="chapter" id="ch-08">
+      <div class="chapter-head">
+        <div class="chapter-meta">
+          <span class="chapter-num">08</span>
+          <span>Opus 5.6 Agent Team · Dec 2026 · 08 / 08</span>
+        </div>
+        <h2>過夜自動執行（The Overnight Run）</h2>
+        <p class="chapter-tagline">貼上、點頭一次，安心去睡覺。</p>
+        <p class="chapter-lead">先把現有進度 commit 起來，用 <code>claude --chrome</code> 啟動、把 effort 調到 <code>xhigh</code>、按 <code>Shift+Tab</code> 切換為 auto mode（自動模式），再把底下整段任務與計時器一次貼進去。</p>
+        <div class="head-tags">
+          <span class="head-tag">端到端交付一項功能</span>
+          <span class="head-tag">明確起訖時間控管</span>
+          <span class="head-tag">只問你一次權限核准</span>
+        </div>
+      </div>
+
+      <div class="chapter-body">
+        <h3 class="sub-heading">過夜執行排程時間軸（圖 8 · 21:00 → 23:00 範例）</h3>
+        <div class="diagram-box">
+          <span class="diagram-label">最後 15 分鐘（或最後 1/4 時間）：不再開新任務，專心收尾合併</span>
+          <div class="timeline-rows">
+            <div class="tl-row">
+              <strong>Lead（Opus · xhigh）</strong>
+              <div><span class="tl-bar tl-lead">一次問完權限</span> → <span class="tl-bar tl-lead">填看板、派工、合併通過項目</span> → <span class="tl-bar tl-lead">最後收尾</span></div>
+            </div>
+            <div class="tl-row">
+              <strong>Scout（Sonnet · low）</strong>
+              <div><span class="tl-bar tl-scout">先行拆解任務與檔案清單</span></div>
+            </div>
+            <div class="tl-row">
+              <strong>Builder（Opus · medium）</strong>
+              <div><span class="tl-bar tl-builder">最多同時開 3 個任務</span> → <span class="tl-bar tl-builder">依退回意見修正</span></div>
+            </div>
+            <div class="tl-row">
+              <strong>Tester（Sonnet · medium）</strong>
+              <div><span class="tl-bar tl-tester">瀏覽器實測找碴</span> → <span class="tl-bar tl-tester">修正後再測一輪</span></div>
+            </div>
+            <div class="tl-row">
+              <strong>Reviewer（Opus · high）</strong>
+              <div><span class="tl-bar tl-reviewer">逐行審查 diff</span> → <span class="tl-bar tl-reviewer">修正後再審一輪</span></div>
+            </div>
+          </div>
+          <p class="diagram-caption"><strong>圖 8（Fig. 8）：</strong>長條代表各角色銜接順序，實際起訖則由你填入的計時器決定；最後 15 分鐘嚴禁開啟新項目，只把已過關的合併上岸並列出未完成項目。</p>
+        </div>
+
+        <h3 class="sub-heading">各角色分工（Who Does What）</h3>
+        <div class="who-list">
+          <div class="who-item">
+            <div class="who-left"><span class="role-pill">你（睡前與隔早）</span><span>【核准 SAYS YES】</span></div>
+            <p class="who-desc">睡前只回答那一次權限確認；隔天早上先看有哪些項目在等你拍板。</p>
+          </div>
+          <div class="who-item">
+            <div class="who-left"><span class="role-pill role-lead">Lead · Opus 5.6 xhigh</span><span>【全程主導 RUNS IT】</span></div>
+            <p class="who-desc">持續推進，直到看板上每一列不是已合併上岸，就是排進「等待人類決策」。</p>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">操作步驟（How It Works）</h3>
+        <ol class="step-list">
+          <li><span class="step-badge">1</span><span>先填好下方提示詞裡所有 <code>[方括號]</code> 欄位，整段一次貼上，並回答那唯一的權限確認問題。</span></li>
+          <li><span class="step-badge">2</span><span>睡前確認三件事：團隊已經開始跑了、畫面上沒有卡住等你的權限提示框、而且電腦不會進入休眠。</span></li>
+          <li><span class="step-badge">3</span><span>隔天起床，先讀 <code>Waiting for the human</code>，再檢視 <code>Landed</code> 清單。</span></li>
+        </ol>
+
+        <div class="pick-grid">
+          <div class="pick-card yes">
+            <h4>✓ 適合使用的時機（Pick it when）</h4>
+            <ul>
+              <li>你有明確且必須通過的檢查指令</li>
+              <li>你能用一句話把想交付的功能講清楚</li>
+            </ul>
+          </div>
+          <div class="pick-card no">
+            <h4>× 可以跳過的時機（Skip it when）</h4>
+            <ul>
+              <li>目標寫得很模糊（例如「改善儀表板」）</li>
+              <li>專案裡還沒建立那 5 個團隊檔案 → 請先回第 02 頁</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="team-rule">
+          <div class="team-rule-label">團隊鐵律 · TEAM RULE</div>
+          <p>任何工作只要卡住超過 10 分鐘，就必須立刻停下來回報！</p>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-header">
+            <span class="code-label">PASTE THIS INTO OPUS 5.6 · 先填好 [方括號] 再整段貼上（含計時器）</span>
+            <button type="button" class="copy-btn" data-copy="code-prompt-08">複製</button>
+          </div>
+          <pre id="code-prompt-08">Run our 4-role team (scout -&gt; builder -&gt; tester -&gt; reviewer) to ship [ONE FEATURE IN ONE SENTENCE]. You are the lead. Follow the rules in BOARD.md.
+
+Done means: [CHECK COMMAND] passes
+
+Constraints:
+- Off limits: [FILES OR FOLDERS]
+- No deploy, no push, no deleting anything outside the task
+
+Run it like this:
+1. List every command and permission you will need tonight. Ask me once, then wait for my yes.
+2. Turn the scout's list into builder tasks, 3 at most (one is fine if they would share files), and fill in the board. If there is a ROBOT.md, add this feature to the walk first. Give each builder a check for its own part. Start the builders together.
+3. Give every DONE commit to the tester and the reviewer. Put the ones that pass on one local branch. The tester walks ROBOT.md there if you have one, and both check its last commit too. All green: merge it and add it to Landed.
+4. Sent back: the same builder gets the exact failure, and the new commit goes through both again.
+
+Small choice that is easy to undo? Make it, write it in Notes and keep going.
+Keep going until every row is landed or waiting for me. Then show me, in this order: what needs my yes, what only I can give you, what you decided without me, and the Landed table.
+
+Time matters here: do not spend time that can be avoided, and the earlier a correct result is obtained, the better.
+
+Team clock: started [21:00], stop at [23:00].
+- If you can run commands, run date before each big step and note how much time is left.
+- Stuck for more than 10 minutes? Stop and report the task id and where it is stuck.
+- In the last quarter of the time (at most 15 minutes), start nothing new.
+
+Lead: copy this clock, from "Time matters here" to this line, onto the board and into every helper's brief. The next two lines are for you only.
+- A helper is done early? Give it the next subtask of this feature. Old bugs you find go on the board and wait for my yes.
+- In the last quarter, merge what has passed the full check and list the rest.</pre>
+        </div>
+        <div class="code-zh-note"><strong>中文說明：</strong>這段是整套攻略的最終啟動指令！前半段要求領隊先一次問完今晚會用到的所有權限、最多平行開 3 個 Builder、小且可逆的決定自行拍板寫入 Notes、並依序回報「需我同意的事項／只有我能給的資訊／團隊自行做的決定／已合併清單」。後半段則是源自 Anthropic 官方手冊的時間控管提示詞，避免 AI 團隊過度追求完美而拖到天亮還沒合併。</div>
+
+        <figure class="slide-figure">
+          <div class="slide-figure-head">
+            <span>原始圖解卡片 08 / 08：The Overnight Run</span>
+            <span class="zoom-hint">點選圖片放大檢視完整原圖 🔍</span>
+          </div>
+          <button type="button" class="slide-thumb-btn" data-src="assets/slide-08.webp" data-title="08 / 08 · The Overnight Run" data-caption="第 08 頁原圖：過夜自動執行排程甘特圖、睡前檢查清單與完整啟動＋計時器提示詞。">
+            <img src="assets/slide-08.webp" alt="Opus 5.6 Agent Team 第 08 頁原圖：過夜自動執行" loading="lazy" />
+          </button>
+          <figcaption>第 08 頁高解析度原圖（1560×4096），點圖可開啟燈箱並切換 100% 檢視。</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- ==================== EXTENDED READING: FULL COURSE ==================== -->
+    <article class="chapter" id="ch-course">
+      <div class="chapter-head">
+        <div class="chapter-meta">
+          <span class="chapter-num">＋</span>
+          <span>延伸閱讀 · 原貼文引用之完整課程文章重點</span>
+        </div>
+        <h2>Claude Opus 5.6 代理工程：打造你的 AI 開發團隊（完整課程精華）</h2>
+        <p class="chapter-tagline">從 10 人打贏 100 人的基準實測，到機器人使用者、雙模型審查與睡前檢查清單</p>
+        <p class="chapter-lead">本節整理原貼文所引用之 Vox 完整課程長文（<a href="https://x.com/Voxyz_ai/status/2135389962178634098" target="_blank" rel="noopener noreferrer" style="color:#FFB385;">Claude Opus 5.6 Agent Engineering: Build Your Own AI Development Team</a>），收錄 9 大步驟精華、額外實戰提示詞與全部 4 張課程原圖。</p>
+      </div>
+
+      <div class="chapter-body">
+        <figure class="slide-figure" style="margin-top: 0; margin-bottom: 26px;">
+          <div class="slide-figure-head">
+            <span>課程封面原圖：Claude Opus 5.6 Agent Engineering</span>
+            <span class="zoom-hint">點選放大檢視 🔍</span>
+          </div>
+          <button type="button" class="slide-thumb-btn landscape" data-src="assets/article-cover.webp" data-title="課程封面 · Claude Opus 5.6 Agent Engineering" data-caption="原貼文引用之完整課程封面圖：以交響樂團指揮家比喻領隊協調多代理開發團隊。">
+            <img src="assets/article-cover.webp" alt="Claude Opus 5.6 Agent Engineering 完整課程封面圖" loading="lazy" />
+          </button>
+          <figcaption>原作者以樂團指揮比喻多代理工程：你負責指揮方向，各角色代理各司其職。</figcaption>
+        </figure>
+
+        <h3 class="sub-heading">背景與關鍵數據（2026 年 12 月 21 日發佈）</h3>
+        <div class="course-grid">
+          <div class="course-card">
+            <h4>10 個 Opus 5.6 代理擊敗 100 個 Fable 5.2</h4>
+            <p>Anthropic 讓兩支團隊在 18 小時內執行相同任務，結果 10 個 Opus 5.6 代理以 <strong>0.63 比 0.52</strong> 勝出。同時，30 個 Sonnet 5.6 代理在三項基準平均表現上也擊敗了 100 個 Opus 5.5 代理。</p>
+          </div>
+          <div class="course-card">
+            <h4>規格、定價與限時雙倍額度</h4>
+            <p>Opus 5.6 具備 100 萬 token 上下文視窗、最高 128K 輸出，每百萬 token 輸入 $4／輸出 $20；Sonnet 5.6 則為半價（$2／$10）。符合資格的 Pro、Max、Ultra 與 Team 方案在 1 月 3 日前自動享有最高 2 倍額度。</p>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">課程 4 大實戰延伸與全部補充原圖</h3>
+
+        <figure class="slide-figure" style="margin-bottom: 24px;">
+          <div class="slide-figure-head">
+            <span>課程插圖 1：BOARD.md 實戰看板範例</span>
+            <span class="zoom-hint">點選放大檢視 🔍</span>
+          </div>
+          <button type="button" class="slide-thumb-btn landscape" data-src="assets/article-media-01.webp" data-title="課程插圖 1 · BOARD.md 實戰看板" data-caption="以「匯出訂單為 CSV」任務為例，展示 Announce、Assign、Notes、Subtasks、Landed 與 Waiting for the human（例如：是否所有人都能匯出，或僅限管理員？）。">
+            <img src="assets/article-media-01.webp" alt="BOARD.md 實戰看板範例圖" loading="lazy" />
+          </button>
+          <figcaption>源自 Anthropic Barry Zhang 團隊 1,000 代理實驗的五張表設計：明確把需人類拍板的問題（例如「僅限管理員能匯出嗎？」）拉進底部醒目區塊。</figcaption>
+        </figure>
+
+        <figure class="slide-figure" style="margin-bottom: 24px;">
+          <div class="slide-figure-head">
+            <span>課程插圖 2：1 位領隊＋4 個角色模型分流</span>
+            <span class="zoom-hint">點選放大檢視 🔍</span>
+          </div>
+          <button type="button" class="slide-thumb-btn landscape" data-src="assets/article-media-02.webp" data-title="課程插圖 2 · 1 lead, 4 roles" data-caption="Lead（Opus 5.6 high）居中協調 Scout（Sonnet 5.6 low）、Builder（Opus 5.6 medium）、Tester（Sonnet 5.6 medium）與 Reviewer（Opus 5.6 high）。">
+            <img src="assets/article-media-02.webp" alt="1 位領隊與 4 個角色模型分流圖" loading="lazy" />
+          </button>
+          <figcaption>Anthropic 建議從 3～5 個代理起步；<code>xhigh</code> 留給過夜執行的領隊或離奇 bug，<code>max</code> 則專用於安全漏洞獵殺等單一難題（官方提醒 max 可能過度思考）。</figcaption>
+        </figure>
+
+        <figure class="slide-figure" style="margin-bottom: 24px;">
+          <div class="slide-figure-head">
+            <span>課程插圖 3：過夜執行計時器與最後 15 分鐘收尾</span>
+            <span class="zoom-hint">點選放大檢視 🔍</span>
+          </div>
+          <button type="button" class="slide-thumb-btn landscape" data-src="assets/article-media-03.webp" data-title="課程插圖 3 · 最後 15 分鐘收尾規則" data-caption="21:00 開始、23:00 停止，最後 15 分鐘不開任何新任務，專心合併已通過檢查的成果。">
+            <img src="assets/article-media-03.webp" alt="過夜執行計時器與最後 15 分鐘收尾規則圖" loading="lazy" />
+          </button>
+          <figcaption>Anthropic 官方手冊指出：「若放任不管，AI 團隊會傾向追求徹底而非速度。」因此必須幫過夜執行設上明確時鐘。</figcaption>
+        </figure>
+
+        <h3 class="sub-heading">課程額外附贈：可一鍵複製的 5 組進階指令與提示詞</h3>
+
+        <div class="code-wrap">
+          <div class="code-header">
+            <span class="code-label">Step 01 · 既有 API 專案遷移指令</span>
+            <button type="button" class="copy-btn" data-copy="code-course-migrate">複製</button>
+          </div>
+          <pre id="code-course-migrate">/claude-api migrate this project to claude-opus-5-6</pre>
+        </div>
+        <div class="code-zh-note"><strong>中文說明：</strong>如果你的程式碼有直接呼叫 Claude API，可在更新後的 Claude Code 內輸入這條官方指令協助遷移至 Opus 5.6。</div>
+
+        <div class="code-wrap">
+          <div class="code-header">
+            <span class="code-label">Step 06 · 幫團隊建立真實瀏覽器「機器人使用者」（ROBOT.md）</span>
+            <button type="button" class="copy-btn" data-copy="code-course-robot">複製</button>
+          </div>
+          <pre id="code-course-robot">Before anyone builds [FEATURE], give the team a robot user for [APP OR COMMAND]: the tester, in a real browser, using the product like someone who has never seen it.
+
+First write ROBOT.md, one page: the walk through [MAIN FLOW] with [FEATURE] in it, step by step, and what a person should see after each step. Commit it so the tester's copy has it, paste the whole page in your reply, and go on without waiting for me.
+
+Then the tester starts the app from its own copy on a free port and walks it in the browser, going by the screen and not by the code:
+- click every button on the way, type bad input, double click, go back, reload
+- open one page in two tabs, change it in the first, then use the second
+- walk it again at phone size, 390 px wide
+- look at every screen: a wrong count, text cut off, a button that says nothing back, a page you can't get out of all count
+- log every place it gets stuck: the step, a screenshot, what it expected to see
+Then it closes its tabs, stops the app and clears away its own downloads.
+
+A desktop app? Walk it with computer use. A command line tool? Run the real command with good and bad arguments.
+
+Write "the robot finishes ROBOT.md and gets stuck nowhere new" on the board under Done means. Show me what it found today, and the step that fails because [FEATURE] is missing.
+The tester walks ROBOT.md again on the combined work before every merge. What was already broken goes on the board as subtasks.</pre>
+        </div>
+        <div class="code-zh-note"><strong>中文說明：</strong>靈感來自 Anthropic 工程師 Anmol Tukrel 用百餘個 Opus 5.6 代理打造曼哈頓單車模擬時，讓 AI 自製「機器人單車手」到處騎找卡點。透過先寫 <code>ROBOT.md</code>，讓 Tester 每次合併前都以 390px 手機版與桌機版實際逛過一遍（也能順手存成 Playwright 腳本省額度）。</div>
+
+        <div class="code-wrap">
+          <div class="code-header">
+            <span class="code-label">Step 08 · 任務二：兩位 Builder 競速把頁面或指令變快</span>
+            <button type="button" class="copy-btn" data-copy="code-course-m2">複製</button>
+          </div>
+          <pre id="code-course-m2">[PAGE OR COMMAND] takes [N] seconds today. Get it under [TARGET]. You are the lead. Follow the rules in BOARD.md.
+
+1. Have the tester write one script that times it: five runs, report the middle one. Merge it first.
+2. Start two builders with the same brief and different task ids: "Make it faster. Time it with [SCRIPT] before and after. Commit what helps."
+   Say nothing about how. For this job they may touch the same files.
+3. The tester times both commits again, one after the other, with nothing else running. The reviewer checks that nothing users see has gone missing.
+4. Merge the faster one. Try the other idea on top and keep it only if it helps.
+
+No deploy, no push. Show me seconds before, seconds after, and the change that saved the most.</pre>
+        </div>
+        <div class="code-zh-note"><strong>中文說明：</strong>仿照曼哈頓專案把等待時間從 48 秒砍到 20 秒內的做法：讓兩位 Builder 各自想辦法加速，由 Tester 統一跑 5 次取中位數計時，再保留最快方案並嘗試疊加第二方案。</div>
+
+        <div class="code-wrap">
+          <div class="code-header">
+            <span class="code-label">Step 08 · 任務三：5 個代理科學辯論，抓出無人能解的怪 Bug</span>
+            <button type="button" class="copy-btn" data-copy="code-course-m3">複製</button>
+          </div>
+          <pre id="code-course-m3">CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1 claude
+
+--- 進入工作階段後貼上以下提示詞 ---
+
+Bug: [WHAT USERS SEE]
+Happens when: [WHAT YOU KNOW]. Nobody knows why.
+
+Spawn 5 agent teammates to investigate different hypotheses. Have them talk to each other to try to disprove each other's theories, like a scientific debate.
+
+Rules:
+- Use Sonnet for the teammates. You are the judge.
+- Each teammate says up front what would prove its theory wrong.
+- Nobody edits code. Read, run, check logs.
+- Stop when one theory is left and it predicts exactly when the bug shows up.
+
+Give me the cause, the run that proves it and the smallest fix. Then wait for me.</pre>
+        </div>
+        <div class="code-zh-note"><strong>中文說明：</strong>需搭配實驗性參數 <code>CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1</code> 啟動。讓 5 個 Sonnet 隊友各自提出假設並互相找證據反駁，直到只剩唯一能精準預測 bug 出現時機的解釋為止。</div>
+
+        <div class="code-wrap">
+          <div class="code-header">
+            <span class="code-label">Step 09 (Bonus) · 把 GPT-6.3 Astra 拉進團隊當第二審查員</span>
+            <button type="button" class="copy-btn" data-copy="code-course-astra">複製</button>
+          </div>
+          <pre id="code-course-astra">Codex is on this machine. Add GPT-6.3 Astra to our team as the second reviewer. Opus 5.6 keeps planning and building.
+
+After our own reviewer says PASS, send the same commit to Astra. Run it in the background, from a clean copy of that commit without BOARD.md. It reads and never edits:
+codex exec -m gpt-6.3-astra -c model_reasoning_effort="high" -s read-only "Review commit [HASH] against [BASE COMMIT]. The goal was: [GOAL]. Look for wrong results, missing cases, broken callers and leaked secrets. Skip style. Start with the one problem that should block the merge, or say none. For each problem: file, line, and an input that shows it." &lt; /dev/null
+
+- Do not tell Astra what our reviewer said, and do not show our reviewer what Astra said. Write both verdicts on the board only after both have answered.
+- Astra can't write files, so it skips the tests. The tester's run on the same commit covers them.
+- Check every problem yourself before you send it back to the builder. Drop the ones you can't reproduce and say why.
+- Merge only when the tester, our reviewer and Astra all passed the same commit. A new commit goes through all three again.
+- Astra has no answer after 15 minutes, or its limit ran out? Write it on the board and wait for me. Do not skip it.
+
+Add this to Rules for the lead in BOARD.md. Then try it once on [LAST COMMIT]: run both, even if our reviewer sends it back, and show me what each of the two found.</pre>
+        </div>
+        <div class="code-zh-note"><strong>中文說明：</strong>如果你同時有 ChatGPT Plus 以上方案並安裝了 Codex CLI，可以讓 Opus 5.6 繼續規劃與寫程式，並把每個 commit 同時交給 GPT-6.3 Astra 盲審（兩位審查員互不看彼此筆記，更容易抓出不同盲點；Plus 方案可將 <code>high</code> 改為 <code>medium</code>）。若同一 bug 連修兩次都失敗，也可改交由乾淨環境的 Astra 以全新視角診斷。</div>
+
+        <h3 class="sub-heading">首次過夜執行的 3 大地雷 ＆ 今晚啟動清單</h3>
+        <div class="pick-grid">
+          <div class="pick-card no">
+            <h4>⚠ 小心 3 大常見地雷</h4>
+            <ul>
+              <li><strong>沒等指令跑完就喊完成：</strong>強制要求最後一行出現 <code>DONE</code>、任務 ID 與 commit 才算數。</li>
+              <li><strong>拿過期的審查結果直接合併：</strong>審查只認單一 commit，哪怕改了一行都要重審。</li>
+              <li><strong>只看綠燈沒看測試數：</strong>要求 Tester 回報「跑了幾項、略過幾項」，避免關鍵測試被跳過。</li>
+            </ul>
+          </div>
+          <div class="pick-card yes">
+            <h4>✓ 今晚啟動 4 步清單</h4>
+            <ul>
+              <li>執行 <code>claude update</code>，開新 Opus 5.6 工作階段（<code>high</code>，過夜用 <code>xhigh</code>）。</li>
+              <li>貼上第 02 頁建置提示詞、回答 3 題，取得全部 5 個檔案。</li>
+              <li>若還沒測試指令，先用 Step 06 建好機器人；接著選一項任務填好計時器開跑。</li>
+              <li>隔早先看 <code>Waiting for the human</code> 再看 <code>Landed</code>；若半夜中斷，開新工作階段說：「讀 <code>BOARD.md</code> 並從中斷處接續，新停止時間：[TIME]」。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>譯者聲明：</strong>本文為 Vox（<code>@Voxyz_ai</code>）原貼文與 8 頁圖解攻略之完整台灣繁體中文翻譯（並整理原貼文引用之完整課程文章重點），內容為原作者觀點與實戰整理，未經獨立查證。</p>
+      <div class="footer-links">
+        <div>原 X 貼文：<a href="https://x.com/Voxyz_ai/status/2135465402276982882" target="_blank" rel="noopener noreferrer">https://x.com/Voxyz_ai/status/2135465402276982882</a></div>
+        <div>引用之完整課程文章（Claude Opus 5.6 Agent Engineering: Build Your Own AI Development Team）：<a href="https://x.com/Voxyz_ai/status/2135389962178634098" target="_blank" rel="noopener noreferrer">https://x.com/Voxyz_ai/status/2135389962178634098</a></div>
+      </div>
+      <p>所有 12 張原始插圖皆已保存於本頁專案資料夾，點選任一插圖即可開啟燈箱檢視完整高解析度原圖。</p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="圖片放大檢視">
+    <div class="lb-bar">
+      <span id="lb-counter">1 / 12</span>
+      <div class="lb-controls">
+        <button type="button" class="lb-btn" id="lb-prev">← 上一張</button>
+        <button type="button" class="lb-btn" id="lb-next">下一張 →</button>
+        <button type="button" class="lb-btn" id="lb-zoom">切換 100% 檢視</button>
+        <button type="button" class="lb-btn" id="lb-close">關閉 (Esc)</button>
+      </div>
+    </div>
+    <div class="lb-stage" id="lb-stage">
+      <img id="lb-img" src="" alt="" />
+    </div>
+    <div class="lb-caption" id="lb-caption"></div>
+  </div>
+
+  <script>
+    (function () {
+      // One-click copy buttons
+      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('data-copy');
+          var el = document.getElementById(targetId);
+          if (!el) return;
+          var text = el.textContent;
+          var markCopied = function () {
+            var old = btn.textContent;
+            btn.textContent = '已複製 ✓';
+            btn.classList.add('copied');
+            setTimeout(function () {
+              btn.textContent = old;
+              btn.classList.remove('copied');
+            }, 1800);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(markCopied).catch(function () {
+              fallbackCopy(text, markCopied);
+            });
+          } else {
+            fallbackCopy(text, markCopied);
+          }
+        });
+      });
+
+      function fallbackCopy(text, cb) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        cb();
+      }
+
+      // Lightbox across all 12 illustrations
+      var triggers = Array.prototype.slice.call(document.querySelectorAll('.slide-thumb-btn'));
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lb-img');
+      var lbCaption = document.getElementById('lb-caption');
+      var lbCounter = document.getElementById('lb-counter');
+      var lbStage = document.getElementById('lb-stage');
+      var lbZoom = document.getElementById('lb-zoom');
+      var currentIdx = 0;
+
+      function renderLb(idx) {
+        currentIdx = (idx + triggers.length) % triggers.length;
+        var btn = triggers[currentIdx];
+        lbImg.src = btn.getAttribute('data-src');
+        lbImg.alt = btn.getAttribute('data-title') || '';
+        lbCaption.textContent = btn.getAttribute('data-caption') || '';
+        lbCounter.textContent = (currentIdx + 1) + ' / ' + triggers.length + ' · ' + (btn.getAttribute('data-title') || '');
+        lbStage.classList.remove('actual-size');
+        lbZoom.textContent = '切換 100% 檢視';
+        lbStage.scrollTop = 0;
+        lbStage.scrollLeft = 0;
+      }
+
+      function openLb(idx) {
+        renderLb(idx);
+        lb.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeLb() {
+        lb.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      triggers.forEach(function (btn, idx) {
+        btn.addEventListener('click', function () { openLb(idx); });
+      });
+
+      document.getElementById('lb-prev').addEventListener('click', function () { renderLb(currentIdx - 1); });
+      document.getElementById('lb-next').addEventListener('click', function () { renderLb(currentIdx + 1); });
+      document.getElementById('lb-close').addEventListener('click', closeLb);
+      lbZoom.addEventListener('click', function () {
+        var actual = lbStage.classList.toggle('actual-size');
+        lbZoom.textContent = actual ? '符合視窗大小' : '切換 100% 檢視';
+      });
+      lbStage.addEventListener('click', function (e) {
+        if (e.target === lbStage) closeLb();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') closeLb();
+        else if (e.key === 'ArrowLeft') renderLb(currentIdx - 1);
+        else if (e.key === 'ArrowRight') renderLb(currentIdx + 1);
+      });
+    })();
+  </script>
+</body>
+</html>
