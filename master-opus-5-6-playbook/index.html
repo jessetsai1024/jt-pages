@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>如何精通 Opus 5.6｜10 頁圖解指南完整繁體中文翻譯</title>
+<meta name="description" content="Mr. Claude（@claudeskills101）〈How to Master Opus 5.6〉10 頁圖解指南的完整台灣繁體中文翻譯，保留全部 10 張原圖與可複製的英文提示詞。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F2541B'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' text-anchor='middle' fill='%23FAF8F4'%3E56%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#FAF8F4; --card:#FFFFFF; --soft:#F2EFE8; --peach:#FDE6DA;
+  --terra:#F2541B; --terra-deep:#C2410C; --navy:#0B1530; --ink:#22262E;
+  --muted:#3A4560; --line:#CDC7BB; --line2:#DBDCDD;
+  --sans:"SF Pro Display","SF Pro Text","SF Pro TC","PingFang TC",-apple-system,BlinkMacSystemFont,"Inter","Noto Sans TC",sans-serif;
+  --serif:"Noto Serif TC",Georgia,serif;
+  --mono:"SF Mono","JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);font-size:22px;line-height:1.75;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-synthesis:none;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--terra-deep);text-underline-offset:3px;overflow-wrap:anywhere}
+code{font-family:var(--mono);font-size:.9em;background:var(--soft);border:1px solid var(--line2);border-radius:6px;padding:.05em .35em;color:var(--navy);overflow-wrap:anywhere;word-break:break-word}
+h1,h2,h3,h4{color:var(--navy);font-weight:700;line-height:1.3;margin:0 0 .5em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.topbar{height:10px;background:var(--terra)}
+
+/* hero */
+.hero{padding:34px 0 10px}
+.kicker{display:inline-block;font-size:18px;font-weight:700;letter-spacing:.14em;color:var(--terra-deep);margin-bottom:10px}
+.hero h1{font-family:var(--serif);font-size:42px;line-height:1.25;margin-bottom:.25em}
+.hero h1 .num{color:var(--terra);font-family:Georgia,serif;font-weight:400;margin-right:.25em}
+.hero h1 em{font-style:italic;color:var(--terra);font-family:Georgia,"Noto Serif TC",serif;font-weight:400}
+.hero .sub{font-size:24px;color:var(--muted);margin:0 0 22px}
+.rule{border:0;border-top:1px solid var(--navy);margin:22px 0}
+.note{background:var(--soft);border-left:4px solid var(--terra);border-radius:0 12px 12px 0;padding:14px 18px;font-size:19px;color:var(--muted);margin:18px 0}
+.note a{font-weight:600}
+.intro{border:1px solid var(--line2);border-radius:16px;background:var(--card);padding:22px 22px 8px;margin:22px 0}
+.intro .label,.label{font-size:18px;font-weight:700;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin:0 0 10px}
+.intro p{margin:0 0 12px}
+.callout{background:var(--peach);border:1px solid #F4C3AC;border-radius:16px;padding:20px 22px;margin:22px 0}
+.callout h2{font-size:26px;color:var(--terra-deep);margin-bottom:.3em}
+.callout p{margin:0}
+
+/* index */
+.toc{margin:30px 0 10px}
+.toc h2{font-size:28px}
+.toc ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr;gap:10px}
+.toc a{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line2);border-top:3px solid var(--terra);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--navy);font-weight:600;min-height:56px}
+.toc a .n{font-family:Georgia,serif;color:var(--terra);font-size:26px;font-weight:400;min-width:40px}
+.toc a:hover,.toc a:focus-visible{border-color:var(--terra)}
+
+/* chapters */
+.chapter{padding:46px 0 10px;border-top:1px solid var(--line);margin-top:40px}
+.ch-head{display:flex;gap:16px;align-items:flex-start;margin-bottom:18px}
+.ch-num{font-family:Georgia,serif;font-size:64px;line-height:1;color:var(--terra);flex:none}
+.ch-head h2{font-family:var(--serif);font-size:32px;margin:0 0 6px}
+.ch-head .ch-sub{font-size:22px;color:var(--muted);margin:0;font-weight:500}
+.lead{font-size:22px;margin:0 0 22px}
+.sec-title{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700;letter-spacing:.12em;color:var(--navy);margin:34px 0 14px}
+.sec-title::before{content:"";width:26px;height:3px;background:var(--terra);flex:none}
+
+.grid2{display:grid;grid-template-columns:1fr;gap:14px}
+.box{background:var(--card);border:1px solid var(--line2);border-radius:14px;padding:18px 18px 16px}
+.box.topline{border-top:4px solid var(--terra)}
+.box h3{font-size:24px;margin-bottom:.35em;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.box p{margin:0 0 8px}
+.box p:last-child{margin-bottom:0}
+.tag{font-family:var(--mono);font-size:17px;font-weight:500;color:var(--muted);background:var(--soft);border:1px solid var(--line2);border-radius:999px;padding:1px 10px;white-space:nowrap}
+
+.models{display:grid;grid-template-columns:1fr;gap:14px;margin:18px 0}
+.model{background:var(--card);border:1px solid var(--line2);border-radius:14px;padding:18px}
+.model h3{font-size:25px}
+
+/* flow diagrams */
+.flow{background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:18px;margin:20px 0}
+.flow .label{margin-bottom:14px}
+.steps{display:flex;flex-direction:column;gap:0;align-items:stretch}
+.step{min-width:0;overflow-wrap:anywhere;border:1px solid var(--line2);border-radius:12px;padding:12px 14px;text-align:center;background:#fff;font-weight:700;color:var(--navy);font-size:21px}
+.step small{display:block;font-weight:400;color:var(--muted);font-size:18px;margin-top:2px}
+.step.peach{background:var(--peach);border-color:#F4C3AC}
+.step.dark{background:var(--navy);color:#fff;border-color:var(--navy)}
+.step.dark small{color:#D8DCE6}
+.arrow{text-align:center;color:var(--terra);font-size:26px;line-height:1.2;padding:4px 0}
+.branch{display:grid;grid-template-columns:1fr;gap:10px}
+.branch.four{gap:8px}
+
+/* lists */
+ol.steps-list{list-style:none;padding:0;margin:0 0 10px;counter-reset:s}
+ol.steps-list li{position:relative;padding:8px 0 8px 52px;counter-increment:s}
+ol.steps-list li::before{content:counter(s);position:absolute;left:0;top:10px;width:38px;height:38px;border-radius:10px;background:var(--terra);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:20px}
+ul.check,ul.cross,ul.dots{list-style:none;padding:0;margin:0}
+ul.check li,ul.cross li,ul.dots li{position:relative;padding:7px 0 7px 36px}
+ul.check li::before{content:"✓";position:absolute;left:0;top:7px;color:var(--terra-deep);font-weight:700}
+ul.cross li::before{content:"✕";position:absolute;left:0;top:7px;color:var(--navy);font-weight:700}
+ul.dots li::before{content:"";position:absolute;left:8px;top:20px;width:10px;height:10px;border-radius:50%;background:var(--terra)}
+
+.cols{display:grid;grid-template-columns:1fr;gap:22px;margin:8px 0}
+.col h3{font-size:19px;letter-spacing:.1em;color:var(--muted);font-weight:700;border-bottom:2px solid var(--terra);padding-bottom:6px;margin-bottom:8px;font-family:var(--sans)}
+
+.quote-en{font-family:var(--mono);font-size:19px;line-height:1.6;color:var(--navy);background:var(--soft);border-radius:8px;padding:8px 10px;margin:6px 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+
+.golden{background:var(--card);border:1px solid var(--line2);border-left:7px solid var(--terra);border-radius:0 14px 14px 0;padding:18px 20px;margin:30px 0 22px}
+.golden .g-label{font-size:18px;font-weight:700;letter-spacing:.14em;color:var(--terra-deep);margin:0 0 6px}
+.golden p{margin:0;font-weight:700;color:var(--navy);font-size:23px;line-height:1.6}
+
+/* code blocks */
+.code{margin:26px 0 8px}
+.code-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.code-head .label{margin:0}
+.copy{font-family:var(--sans);font-size:18px;font-weight:700;background:var(--navy);color:#fff;border:0;border-radius:9px;padding:8px 18px;cursor:pointer;min-height:44px;min-width:88px}
+.copy:hover{background:#1d2c49}
+.copy.done{background:#1F7A3A}
+pre{margin:0;background:var(--card);border:1px solid var(--line2);border-radius:14px;padding:16px 18px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+pre code{font-family:var(--mono);font-size:19px;line-height:1.65;background:none;border:0;padding:0;color:var(--navy);display:block}
+.code-note{font-size:19px;color:var(--muted);margin:6px 0 0}
+.explain{background:var(--soft);border-radius:12px;padding:12px 16px;margin:10px 0 0;font-size:20px}
+.explain b{color:var(--terra-deep)}
+
+.done{display:flex;gap:12px;align-items:flex-start;background:#EFEDE4;border-radius:14px;padding:16px 18px;margin:22px 0}
+.done .tick{color:var(--terra-deep);font-weight:700;flex:none}
+.done .d-label{display:block;font-size:18px;font-weight:700;letter-spacing:.14em;color:var(--terra-deep)}
+
+/* original slide */
+.orig{margin:30px 0 10px;background:var(--card);border:1px solid var(--line2);border-radius:16px;padding:16px}
+.orig button{display:block;width:100%;padding:0;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--ivory);cursor:zoom-in}
+.orig img{width:100%;max-height:760px;object-fit:cover;object-position:top}
+.orig figcaption{margin-top:12px;font-size:19px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:space-between}
+.orig figcaption b{color:var(--navy)}
+.orig figcaption span.zoom{color:var(--terra-deep);font-weight:600}
+
+.byline{border-top:1px solid var(--navy);margin-top:26px;padding-top:14px;color:var(--muted);font-size:19px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+
+/* references */
+.refs{margin-top:50px;padding-top:30px;border-top:2px solid var(--navy)}
+.refs h2{font-family:var(--serif);font-size:32px}
+.refs ol{padding-left:1.4em}
+.refs li{margin:0 0 14px}
+.refs .u{display:block;font-size:18px;color:var(--muted);overflow-wrap:anywhere;word-break:break-all}
+.refs li{overflow-wrap:anywhere}
+footer{margin:40px 0 0;padding:26px 0 50px;border-top:1px solid var(--line);color:var(--muted);font-size:19px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(11,21,48,.94);z-index:100;display:none;flex-direction:column}
+.lb.open{display:flex}
+.lb-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--navy);color:#fff}
+.lb-bar .lb-title{font-size:19px;font-weight:700}
+.lb-actions{display:flex;gap:8px;flex-wrap:wrap}
+.lb button{font-family:var(--sans);font-size:18px;font-weight:700;min-height:46px;min-width:46px;padding:6px 14px;border-radius:9px;border:1px solid #5A6378;background:#fff;color:var(--navy);cursor:pointer}
+.lb button:disabled{opacity:.4;cursor:default}
+.lb-stage{flex:1;overflow:auto;padding:12px;-webkit-overflow-scrolling:touch}
+.lb-stage img{margin:0 auto;background:#fff}
+.lb.fit .lb-stage img{width:auto;max-width:100%;max-height:calc(100vh - 110px)}
+.lb.full .lb-stage img{width:1600px;max-width:none}
+body.noscroll{overflow:hidden}
+
+@media (min-width:760px){
+  body{font-size:21px}
+  .hero h1{font-size:60px}
+  .toc ol{grid-template-columns:1fr 1fr}
+  .grid2,.models,.cols{grid-template-columns:1fr 1fr}
+  .ch-num{font-size:80px}
+  .ch-head h2{font-size:42px}
+  .steps.row{flex-direction:row;align-items:stretch}
+  .steps.row .step{flex:1;display:flex;flex-direction:column;justify-content:center}
+  .steps.row .arrow{display:flex;align-items:center;padding:0 6px}
+  .steps.row .arrow::before{content:"→"}
+  .steps.row .arrow span{display:none}
+  .branch.two{grid-template-columns:1fr 1fr}
+  .branch.four{grid-template-columns:repeat(4,1fr)}
+  .orig img{max-height:900px}
+}
+@media (min-width:1100px){
+  .toc ol{grid-template-columns:repeat(2,1fr)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">完整繁體中文翻譯 · 10 頁圖解指南</div>
+    <h1><span class="num">01–10</span>如何精通 <em>Opus 5.6</em></h1>
+    <p class="sub">給開發者的提示詞與遷移實戰指南（How to Master Opus 5.6）</p>
+    <p class="note">本文為 Mr. Claude（<a href="https://x.com/claudeskills101" target="_blank" rel="noopener">@claudeskills101</a>）10 頁原圖指南之完整台灣繁體中文翻譯，內容為原作者整理與觀點，未經獨立查證。<br>原文貼文：<a href="https://x.com/claudeskills101/status/2135434297381417332" target="_blank" rel="noopener">https://x.com/claudeskills101/status/2135434297381417332</a>（發佈於 2026 年 12 月 22 日）<br>提示詞、程式碼與設定區塊保留英文原文，方便直接複製使用；每一段旁邊都附上中文說明。</p>
+
+    <section class="intro" aria-label="原貼文前言">
+      <p class="label">原貼文前言</p>
+      <p>Opus 5.6 和 Sonnet 5.6 已經推出，但大多數 Claude 使用者恐怕會<strong>錯過</strong>讓它們如此強大的關鍵。</p>
+      <p>你原本給 Opus 5.5 用的提示詞和 CLAUDE.md 規則，其實可能正在拖累這些新模型。</p>
+      <p>Anthropic 剛發布一份新的提示詞實戰指南，清楚說明該怎麼把這些模型的能力發揮到最好。</p>
+      <p>以下就是你<strong>現在</strong>該在 Claude 設定裡調整的所有事項：</p>
+    </section>
+
+    <aside class="callout">
+      <h2>給 Claude Code 使用者的特別提醒</h2>
+      <p>Anthropic 表示這些系統提示詞主要是給直接呼叫 API 的應用程式使用，Claude Code 本身不需要手動加進去；在 Claude Code 裡可以直接貼上第 01 頁卡片上的更新提示詞，再檢視它建議的修改即可。</p>
+    </aside>
+
+    <nav class="toc" aria-label="章節目錄">
+      <h2>10 頁章節目錄</h2>
+      <ol>
+        <li><a href="#p01"><span class="n">01</span>如何精通 Opus 5.6</a></li>
+        <li><a href="#p02"><span class="n">02</span>Effort 與自適應思考</a></li>
+        <li><a href="#p03"><span class="n">03</span>引導代理式執行</a></li>
+        <li><a href="#p04"><span class="n">04</span>聚焦研究與快速指令</a></li>
+        <li><a href="#p05"><span class="n">05</span>寫作、限制與視覺質感</a></li>
+        <li><a href="#p06"><span class="n">06</span>該從 CLAUDE.md 刪掉什麼</a></li>
+        <li><a href="#p07"><span class="n">07</span>保留思考與前綴檢查</a></li>
+        <li><a href="#p08"><span class="n">08</span>結構化輸出與執行框架檢查</a></li>
+        <li><a href="#p09"><span class="n">09</span>精通 Sonnet 5.6</a></li>
+        <li><a href="#p10"><span class="n">10</span>安全防護與上線首日遷移</a></li>
+      </ol>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ============ 01 ============ -->
+<section class="chapter" id="p01">
+  <div class="ch-head"><div class="ch-num">01</div><div><h2>如何精通 <em style="font-style:italic;color:var(--terra);font-family:Georgia,'Noto Serif TC',serif;font-weight:400">Opus 5.6</em></h2><p class="ch-sub">給開發者的提示詞與遷移實戰指南。</p></div></div>
+  <p class="lead">Claude Opus 5.6 與 Sonnet 5.6 於 2026 年 12 月 21 日推出。Opus 5.6 是為長時間執行的代理式程式設計與知識工作而打造，Sonnet 5.6 則是 claude.ai 免費方案的新預設模型。先保留你原本就運作良好的 Opus 5.5 提示詞，只套用這 10 頁中符合你實際看到的行為的修正。</p>
+
+  <div class="flow"><p class="label">正式上線架構</p>
+    <div class="steps row">
+      <div class="step">你</div><div class="arrow"><span>↓</span></div>
+      <div class="step peach"><code>claude-opus-5-6</code><small>100 萬 token 上下文，12.8 萬 token 輸出</small></div><div class="arrow"><span>↓</span></div>
+      <div class="branch four" style="flex:1.4">
+        <div class="step">FrontierCode 2.0<small>57.6%</small></div>
+        <div class="step">BenchCAD 2.1<small>91.4%</small></div>
+        <div class="step">AutomationBench 1.5<small>63.0%</small></div>
+        <div class="step">Harvey LAB 2.0<small>2219 Elo</small></div>
+      </div><div class="arrow"><span>↓</span></div>
+      <div class="step peach">新的 5.6 規則<small>前綴檢查、400 錯誤、資料保留</small></div><div class="arrow"><span>↓</span></div>
+      <div class="step dark">乾淨上線<small>10 頁指南</small></div>
+    </div>
+  </div>
+
+  <div class="models">
+    <div class="model"><h3>Claude Opus 5.6 <span class="tag">claude-opus-5-6</span></h3><p>為長時間執行的代理式程式設計與知識工作而打造。自適應思考永遠開啟，預設的 effort（投入程度）為 medium。</p></div>
+    <div class="model"><h3>Claude Sonnet 5.6 <span class="tag">claude-sonnet-5-6</span></h3><p>為範圍明確的程式設計、代理與企業工作而打造。思考永遠開啟，預設的 effort 為 medium。</p></div>
+  </div>
+
+  <h3 class="sec-title">如何使用這 10 頁</h3>
+  <ol class="steps-list">
+    <li>先保留你原本就運作良好的 Opus 5.5 提示詞，只修正你實際看到的行為。</li>
+    <li>在改寫任何一行系統提示詞之前，先校準 <code>output_config.effort</code>。</li>
+    <li>只在新對話中套用第 03 到 05 頁 Anthropic 提供的精確提示詞修正。</li>
+    <li>切換之前，先檢查你的應用程式是否有前綴檢查錯誤、<code>schema_enforcement_failed</code>，以及資料保留設定。</li>
+  </ol>
+
+  <div class="cols">
+    <div class="col"><h3>5.6 有哪些進步</h3><ul class="check">
+      <li>在 FrontierCode 2.0、Terminal-Bench 4.1 與 BenchCAD 2.1 上的分數都高於 Opus 5.5。</li>
+      <li>知識截止日期更新到 2026 年 10 月。</li>
+      <li>內建時間估算功能，並能用程式碼打造 3D 場景與模擬。</li>
+    </ul></div>
+    <div class="col"><h3>常見的遷移陷阱</h3><ul class="cross">
+      <li>第一天就把每個提示詞從頭改寫。</li>
+      <li>在對話進行到一半時修改系統提示詞，這可能會回傳 400 錯誤。</li>
+      <li>以為結構化輸出不符合 schema 時會回傳錯誤。</li>
+    </ul></div>
+  </div>
+
+  <h3 class="sec-title">這本 10 頁指南的內容</h3>
+  <div class="grid2">
+    <div class="box topline"><h3>第 02 到 05 頁：提示詞</h3><p>Effort、代理引導、研究、速度、視覺效果與字數限制。</p></div>
+    <div class="box topline"><h3>第 06 頁：CLAUDE.md 檢查</h3><p>在 5.6 上反而會產生反效果的舊提示詞句子。</p></div>
+    <div class="box topline"><h3>第 07 到 08 頁：執行框架修正</h3><p>只能附加的歷史紀錄、思考區塊與 schema 檢查。</p></div>
+    <div class="box topline"><h3>第 09 到 10 頁：Sonnet 與安全</h3><p>Sonnet 5.6 的使用路線、安全防護，以及切換前的檢查清單。</p></div>
+  </div>
+
+  <div class="golden"><p class="g-label">黃金法則</p><p>Anthropic 對 5.6 自己訂的原則是：以你的 5.5 提示詞作為基準，先調整 effort，只有在你確認某個行為確實出現時，才加入對應的精確修正。</p></div>
+
+  <div class="code">
+    <div class="code-head"><p class="label">在 Claude Code 中自動升級你的提示詞</p><button class="copy" type="button">複製</button></div>
+    <pre><code>/claude-api update my prompts for claude-opus-5-6 using https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6. Only fix behavior that I confirm.</code></pre>
+    <p class="explain"><b>中文說明：</b>在 Claude Code 中貼上這段指令，請它依照 Opus 5.6 的官方提示詞指南更新你的提示詞，而且只修正你確認過的行為。</p>
+  </div>
+
+  <div class="done"><span class="tick">✓</span><div><span class="d-label">完成條件</span>你的團隊知道該打開哪一份 5.6 文件，而且 Claude Code 已經提出提示詞修改建議，等你檢視。</div></div>
+
+  <figure class="orig"><button type="button" data-slide="0" aria-label="放大檢視第 01 頁原圖"><img class="slide-img" src="assets/slide-01.webp" width="1600" height="2986" loading="eager" alt="第 01 頁原圖：How to Master Opus 5.6"></button><figcaption><b>第 01 頁原圖</b><span class="zoom">點選放大檢視完整原圖</span></figcaption></figure>
+  <div class="byline"><span>追蹤 <em>Mr. Claude</em>，取得更多 Claude 技巧。</span><span>@claudeskills101</span></div>
+</section>
+
+<!-- ============ 02 ============ -->
+<section class="chapter" id="p02">
+  <div class="ch-head"><div class="ch-num">02</div><div><h2>Effort 與<em style="font-style:italic;color:var(--terra);font-family:Georgia,'Noto Serif TC',serif;font-weight:400">自適應思考</em></h2><p class="ch-sub">Effort 現在是你的主要控制手段。思考無法關閉。</p></div></div>
+  <p class="lead">在 Claude Opus 5.6 與 Sonnet 5.6 上，自適應思考永遠開啟，並由 <code>output_config.effort</code> 控制模型思考的多寡。兩個模型的預設 effort 都是 medium。使用 display <code>"summarized"</code> 時，思考摘要會在每個思考區塊結束後才一次送達，而不是一小段一小段串流送出。</p>
+
+  <div class="flow"><p class="label">Effort 階梯與串流</p>
+    <div class="steps row">
+      <div class="step">low<small>快速、簡單</small></div><div class="arrow"><span>↓</span></div>
+      <div class="step peach">medium（預設）<small>在 5.6 上從這裡開始</small></div><div class="arrow"><span>↓</span></div>
+      <div class="step">high<small>較難的推理</small></div><div class="arrow"><span>↓</span></div>
+      <div class="step peach">xhigh / max<small>64K 或更多 max_tokens</small></div><div class="arrow"><span>↓</span></div>
+      <div class="step dark">display<small>給介面用的標題或更新</small></div>
+    </div>
+    <p class="explain"><b>串流的變化：</b>使用 display <code>"summarized"</code> 時，摘要只會在每個思考區塊結束後才送達。在使用者等待時顯示進度，並在每次串流事件發生時重設閒置逾時。</p>
+  </div>
+
+  <div class="grid2">
+    <div class="box"><h3>逐則訊息調整 effort（測試版） <span class="tag">mid-conversation</span></h3><p>讓你可以在後面的訊息中改變 effort，而不必重寫系統提示詞。</p></div>
+    <div class="box"><h3>系統提示詞中的速度說明 <span class="tag">added by the API</span></h3><p>API 會加入一段簡短說明，告訴 Opus 5.6 它大致的寫作速度，模型會用它來做粗略的時間估算。沒有任何請求設定能把它關掉。</p></div>
+  </div>
+
+  <h3 class="sec-title">如何校準 effort</h3>
+  <ol class="steps-list">
+    <li>每個工作負載都從 <code>output_config.effort "medium"</code> 開始，先衡量品質。</li>
+    <li>不要假設 medium 或 high 代表和 5.5 一樣多的思考量。測試鄰近的等級，包括 low。</li>
+    <li>進行代理式程式設計時，把 <code>max_tokens</code> 設為 128,000，並以串流方式接收回應，這樣長時間的回合才不會被截斷。</li>
+    <li>想在模型思考時顯示進度，可以試試 display <code>"titles"</code> 或 display <code>"updates"</code>。</li>
+  </ol>
+
+  <div class="cols">
+    <div class="col"><h3>一定要做到</h3><ul class="check">
+      <li>在正式環境中刻意設定 <code>output_config.effort</code>。</li>
+      <li>在串流摘要尚未送達時顯示進度。</li>
+      <li>讓壓縮功能的 <code>max_tokens</code> 維持在 16,000 或更高。</li>
+    </ul></div>
+    <div class="col"><h3>絕對不要做</h3><ul class="cross">
+      <li>送出 thinking <code>"disabled"</code> 或 <code>budget_tokens</code>，這會回傳 400 錯誤。</li>
+      <li>送出強制指定的 <code>tool_choice</code>，這個功能不受支援。</li>
+      <li>期待你的介面能即時串流顯示思考摘要。</li>
+    </ul></div>
+  </div>
+
+  <h3 class="sec-title">思考與 effort 控制項</h3>
+  <div class="grid2">
+    <div class="box topline"><h3>永遠開啟的自適應思考</h3><p>模型自行決定要思考多少，effort 則用來調整思考的深度。</p></div>
+    <div class="box topline"><h3>display <code>"summarized"</code></h3><p>摘要會在該區塊完成推理後，一次整段送達。</p></div>
+    <div class="box topline"><h3>display <code>"titles"</code>（測試版）</h3><p>串流送出簡短標題，說明模型正在處理什麼。</p></div>
+    <div class="box topline"><h3>壓縮功能的 <code>max_tokens</code></h3><p>低於 16,000 時，摘要可能會被截斷或遺失。</p></div>
+  </div>
+
+  <div class="golden"><p class="g-label">黃金法則</p><p>當 5.6 的推理看起來不夠深入時，請提高 <code>output_config.effort</code>，不要在提示詞裡加上「be thorough」或「think step by step」。</p></div>
+
+  <div class="code">
+    <div class="code-head"><p class="label">Opus 5.6 的 API 請求格式</p><button class="copy" type="button">複製</button></div>
+    <pre><code>{
+  "model": "claude-opus-5-6",
+  "max_tokens": 128000,
+  "stream": true,
+  "output_config": { "effort": "medium" },
+  "thinking": { "type": "adaptive", "display": "updates" }
+}</code></pre>
+    <p class="code-note">display <code>"updates"</code> 需要 <code>thinking-display-updates-2026-08-18</code> 測試版。</p>
+    <p class="explain"><b>中文說明：</b>使用 <code>claude-opus-5-6</code>，<code>max_tokens</code> 設為 128,000 並開啟串流；effort 設為 medium；思考採自適應模式，並以 updates 顯示進度。</p>
+  </div>
+
+  <div class="done"><span class="tick">✓</span><div><span class="d-label">完成條件</span>你的 API 客戶端會刻意設定 effort、在摘要等待送達時顯示進度，並且能乾淨地串流長時間的回合。</div></div>
+
+  <figure class="orig"><button type="button" data-slide="1" aria-label="放大檢視第 02 頁原圖"><img class="slide-img" src="assets/slide-02.webp" width="1600" height="2986" loading="lazy" alt="第 02 頁原圖：Effort and Adaptive Thinking"></button><figcaption><b>第 02 頁原圖</b><span class="zoom">點選放大檢視完整原圖</span></figcaption></figure>
+  <div class="byline"><span>追蹤 <em>Mr. Claude</em>，取得更多 Claude 技巧。</span><span>@claudeskills101</span></div>
+</section>
+
+<!-- ============ 03 ============ -->
+<section class="chapter" id="p03">
+  <div class="ch-head"><div class="ch-num">03</div><div><h2>引導<em style="font-style:italic;color:var(--terra);font-family:Georgia,'Noto Serif TC',serif;font-weight:400">代理式執行</em></h2><p class="ch-sub">停止無聲的工具呼叫，以及不必要的謹慎暫停。</p></div></div>
+  <p class="lead">在代理式程式設計中，Opus 5.6 可能在告訴使用者它的計畫之前，就開始呼叫工具。在代理任務中，它也可能因為一個輕微的副作用而暫停，或把另一個代理的提醒當成規定。Anthropic 已公布修正這兩種行為的精確措辭。</p>
+
+  <div class="flow"><p class="label">代理計畫與回報循環</p>
+    <div class="steps row">
+      <div class="step">使用者任務<small>新的工作階段</small></div><div class="arrow"><span>↓</span></div>
+      <div class="step peach">一兩句話的計畫<small>在第一次使用工具前先用文字說明</small></div><div class="arrow"><span>↓</span></div>
+      <div class="step">工具循環與進度更新<small>重大轉變、較慢的步驟</small></div><div class="arrow"><span>↓</span></div>
+      <div class="branch two" style="flex:1.2">
+        <div class="step peach">輕微的副作用<small>完成任務並回報</small></div>
+        <div class="step peach">嚴重且未知的危害<small>先暫停並詢問使用者</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="box"><h3>分享進度 <span class="tag">system prompt</span></h3><p>幫助模型在第一次呼叫工具之前，先分享一兩句話的計畫，並在發生重大變化時提供簡短更新。在 Anthropic 的測試中，這大約多用了 10% 的輸出 token。</p></div>
+    <div class="box"><h3>減少中途確認 <span class="tag">end of prompt</span></h3><p>告訴 Opus 5.6 把來自其他代理的警告當成需要檢查的事項，同時維持真正的安全拒絕。</p></div>
+  </div>
+
+  <h3 class="sec-title">如何使用這兩項修正</h3>
+  <ol class="steps-list">
+    <li>把進度更新提示詞加到你的系統提示詞中，並搭配 display <code>"updates"</code>。</li>
+    <li>對於自主運作的程式設計代理，把中途確認提示詞放在系統提示詞的最末端。</li>
+    <li>兩者都只在新對話中套用，因為在對話進行到一半時修改系統提示詞可能會回傳 400 錯誤。</li>
+    <li>保留最後那句安全聲明，讓危害界線不會在任務中途被削弱。</li>
+  </ol>
+
+  <div class="cols">
+    <div class="col"><h3>什麼時候該加上這些</h3><ul class="check">
+      <li>程式設計代理在說明它的計畫之前就使用工具。</li>
+      <li>代理因為輕微、可復原的副作用而做到一半就停下來。</li>
+      <li>另一個代理的警告提醒讓主要的工作代理停擺。</li>
+    </ul></div>
+    <div class="col"><h3>什麼時候可以略過</h3><ul class="cross">
+      <li>沒有人即時監看的批次或無介面 API 工作。</li>
+      <li>每個步驟都需要核准的任務。</li>
+      <li>你必須在對話進行到一半時修改系統提示詞。</li>
+    </ul></div>
+  </div>
+
+  <h3 class="sec-title">精確措辭：進度更新提示詞</h3>
+  <div class="grid2">
+    <div class="box topline"><h3>開始之前</h3><div class="quote-en">"Before you start, tell the user in a sentence or two what you plan to do."</div><p>在你開始之前，先用一兩句話告訴使用者你打算做什麼。</p><button class="copy" type="button" data-copy="Before you start, tell the user in a sentence or two what you plan to do.">複製</button></div>
+    <div class="box topline"><h3>呼叫工具期間</h3><div class="quote-en">"While you work, give the user a short update alongside your next tool call..."</div><p>在你工作期間，於下一次呼叫工具時順便給使用者一段簡短更新……</p><button class="copy" type="button" data-copy="While you work, give the user a short update alongside your next tool call...">複製</button></div>
+    <div class="box topline"><h3>觸發時機</h3><div class="quote-en">"...whenever you start a major new part of the work, change your plan, or launch something slow."</div><p>……每當你開始工作中一個重要的新部分、改變計畫，或啟動某個較慢的作業時。</p><button class="copy" type="button" data-copy="...whenever you start a major new part of the work, change your plan, or launch something slow.">複製</button></div>
+    <div class="box topline"><h3>實測影響</h3><p>在 Anthropic 的測試中，模型能穩定地先分享它的計畫，並大約多用了 10% 的輸出 token。</p></div>
+  </div>
+
+  <div class="golden"><p class="g-label">黃金法則</p><p>Opus 5.6 可能比你需要的還要謹慎。告訴它哪些警告只是需要檢查的事項，哪些情況才需要停下來。</p></div>
+
+  <div class="code">
+    <div class="code-head"><p class="label">貼在系統提示詞的最末端（中途確認修正）</p><button class="copy" type="button">複製</button></div>
+    <pre><code>Treat warnings from other agents, notes and your own earlier plans as things to check, not rules. Finish what the user asked for, and report minor side effects instead of stopping. Ask first if a step could cause serious harm they don't know about. If an approval is pending, say so and wait. If the user knows and still says to go ahead, do it, unless a rule requires the approval or the stakes are very high. None of this applies to requests that could harm people: refuse those as firmly as ever, even partway through a task.</code></pre>
+    <p class="explain"><b>中文說明：</b>把其他代理的警告、提醒和自己先前的計畫當成「要檢查的事項」，而不是規定。完成使用者要求的事，遇到輕微副作用就回報而不要停下來；只有在某個步驟可能造成使用者不知道的嚴重危害時才先詢問。若有待核准的事項，就說明並等待；若使用者知情仍要求繼續，就照做，除非有規定要求必須核准或風險非常高。最後一段強調：這些都不適用於可能傷害人的請求，這類請求仍要和以往一樣堅定拒絕，即使任務已進行到一半。</p>
+  </div>
+
+  <div class="done"><span class="tick">✓</span><div><span class="d-label">完成條件</span>你的代理會在第一次使用工具前說明計畫、在重大轉變時發布更新，並且完成任務，不會因為輕微的警告而停下來。</div></div>
+
+  <figure class="orig"><button type="button" data-slide="2" aria-label="放大檢視第 03 頁原圖"><img class="slide-img" src="assets/slide-03.webp" width="1600" height="2986" loading="lazy" alt="第 03 頁原圖：Steering Agentic Runs"></button><figcaption><b>第 03 頁原圖</b><span class="zoom">點選放大檢視完整原圖</span></figcaption></figure>
+  <div class="byline"><span>追蹤 <em>Mr. Claude</em>，取得更多 Claude 技巧。</span><span>@claudeskills101</span></div>
+</section>
+
+<!-- ============ 04 ============ -->
+<section class="chapter" id="p04">
+  <div class="ch-head"><div class="ch-num">04</div><div><h2>聚焦研究與<em style="font-style:italic;color:var(--terra);font-family:Georgia,'Noto Serif TC',serif;font-weight:400">快速指令</em></h2><p class="ch-sub">減少多餘的閱讀、平行執行耗時的測試，並保護你的快取。</p></div></div>
+  <p class="lead">Opus 5.6 會深入閱讀資料來源，並仔細檢查自己的工作，因此程式設計以外的研究代理可能會讀得比任務所需的還多。程式設計代理可能會一個接一個地執行耗時的測試套件，而當一個長時間的指令還在執行時，5 分鐘的提示詞快取可能就過期了。以下是官方處理各種情況的方法。</p>
+
+  <div class="flow"><p class="label">研究與指令速度</p>
+    <div class="steps row">
+      <div class="step peach">非程式設計的研究代理<small>縮小查詢範圍、精簡輸出</small></div><div class="arrow"><span>↓</span></div>
+      <div class="step">成本降低 10% 到 33%<small>放在系統提示詞的開頭</small></div>
+    </div>
+    <div style="height:12px"></div>
+    <div class="steps row">
+      <div class="step">執行超過 15 秒的 shell 指令<small>送出提醒</small></div><div class="arrow"><span>↓</span></div>
+      <div class="step peach">在一次呼叫中平行執行測試套件</div><div class="arrow"><span>↓</span></div>
+      <div class="step dark">指令超過 5 分鐘？<small>啟用 1 小時快取</small></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="box"><h3>讓研究保持聚焦 <span class="tag">non-coding only</span></h3><p>當研究代理過度閱讀時，把它加到系統提示詞的開頭。不要加到程式設計代理上，並檢查輸出品質。</p></div>
+    <div class="box"><h3>1 小時提示詞快取 <span class="tag">commands over 5 min</span></h3><p>如果指令經常執行超過預設的 5 分鐘，就使用 1 小時的快取時間。</p></div>
+  </div>
+
+  <h3 class="sec-title">如何調整速度與工具輸出</h3>
+  <ol class="steps-list">
+    <li>對於程式設計以外的研究代理，把 Anthropic 的研究文字放在系統提示詞的開頭。</li>
+    <li>對於程式設計代理，觀察指令執行多久，並在某個指令執行超過 15 秒後送出慢速指令提醒。</li>
+    <li>把該提醒以系統訊息的形式送進對話中，最多每分鐘一次，並把先前的提醒留在歷史紀錄裡。</li>
+    <li>當建置或測試套件經常超過 5 分鐘時，開啟 1 小時提示詞快取。</li>
+  </ol>
+
+  <div class="cols">
+    <div class="col"><h3>一定要做到</h3><ul class="check">
+      <li>讓每項測試和檢查都和以前一樣頻繁地執行。</li>
+      <li>拆分彼此獨立的測試套件，讓它們在一次工具呼叫中平行執行。</li>
+      <li>讓自訂的檢查腳本在 1 分鐘左右完成。</li>
+    </ul></div>
+    <div class="col"><h3>絕對不要做</h3><ul class="cross">
+      <li>把研究文字加到程式設計代理上。</li>
+      <li>為了看起來更快而略過測試，或讓電腦超載。</li>
+      <li>刪除不是它建立的檔案，卻沒有先查看內容並詢問。</li>
+    </ul></div>
+  </div>
+
+  <h3 class="sec-title">精確措辭：讓研究保持聚焦（提示詞開頭）</h3>
+  <div class="grid2">
+    <div class="box topline"><h3>精簡的工具輸出</h3><div class="quote-en">"Keep each tool output small. Use narrow search terms and print only the few lines or the one section you need."</div><p>讓每次工具輸出都保持精簡。使用範圍窄的搜尋詞，只印出你需要的幾行或那一個段落。</p><button class="copy" type="button" data-copy="Keep each tool output small. Use narrow search terms and print only the few lines or the one section you need.">複製</button></div>
+    <div class="box topline"><h3>只在需要時擴大範圍</h3><div class="quote-en">"Widen only if the first look misses."</div><p>只有在第一次查看沒找到時，才擴大範圍。</p><button class="copy" type="button" data-copy="Widen only if the first look misses.">複製</button></div>
+    <div class="box topline"><h3>完整的最終答案</h3><div class="quote-en">"The reader sees only your final answer, not your research, so anything you found and left out is lost to them."</div><p>讀者只會看到你的最終答案，看不到你的研究過程，所以任何你找到卻沒寫出來的內容，對他們來說就等於遺失了。</p><button class="copy" type="button" data-copy="The reader sees only your final answer, not your research, so anything you found and left out is lost to them.">複製</button></div>
+    <div class="box topline"><h3>Anthropic 測試結果</h3><p>這段文字讓文件與研究任務的成本降低 10% 到 33%，但在網路研究與工作流程測試上的分數略為降低。</p></div>
+  </div>
+
+  <div class="golden"><p class="g-label">黃金法則</p><p>不要為了加快 Opus 5.6 而略過檢查。告訴它平行執行彼此獨立的檢查，並讓輔助腳本在 1 分鐘左右完成。</p></div>
+
+  <div class="code">
+    <div class="code-head"><p class="label">指令執行超過 15 秒時送出的系統訊息</p><button class="copy" type="button">複製</button></div>
+    <pre><code>One of your commands was slow. From now on, make slow commands finish sooner. Still run every test and check you normally would, just as often, including the slow ones. Split slow commands, such as test suites, into parts that don't depend on each other and run them at the same time in one tool call. When you write a script to check or measure something, make it finish in about a minute, unless you need a longer run to get a reliable answer. Don't save time in a way that could overload the computer, damage the user's project, or make the results less reliable. Before deleting something you didn't create, look at what it contains, and ask first if it holds anything the user didn't mention. Still ask for authorization when you normally would, and keep working if the user asked you to.</code></pre>
+    <p class="explain"><b>中文說明：</b>提醒模型讓慢的指令更快完成，但仍要照常、一樣頻繁地執行所有測試和檢查，包括慢的那些。把測試套件這類慢指令拆成彼此獨立的部分，在一次工具呼叫中同時執行；自訂的檢查腳本盡量在一分鐘左右完成，除非需要更長時間才能得到可靠答案。不要用可能讓電腦超載、損害使用者專案或降低結果可靠度的方式省時間。刪除不是自己建立的東西前先看內容，若裡面有使用者沒提到的東西就先詢問；平常需要授權的時候照樣詢問，使用者要求繼續時就繼續做。</p>
+  </div>
+
+  <div class="done"><span class="tick">✓</span><div><span class="d-label">完成條件</span>研究代理保持聚焦、耗時的測試套件會平行執行，而且長時間的建置不再超過你 5 分鐘提示詞快取的有效時間。</div></div>
+
+  <figure class="orig"><button type="button" data-slide="3" aria-label="放大檢視第 04 頁原圖"><img class="slide-img" src="assets/slide-04.webp" width="1600" height="2986" loading="lazy" alt="第 04 頁原圖：Focused Research and Fast Commands"></button><figcaption><b>第 04 頁原圖</b><span class="zoom">點選放大檢視完整原圖</span></figcaption></figure>
+  <div class="byline"><span>追蹤 <em>Mr. Claude</em>，取得更多 Claude 技巧。</span><span>@claudeskills101</span></div>
+</section>
+
+<!-- ============ 05 ============ -->
+<section class="chapter" id="p05">
+  <div class="ch-head"><div class="ch-num">05</div><div><h2>寫作、限制與<em style="font-style:italic;color:var(--terra);font-family:Georgia,'Noto Serif TC',serif;font-weight:400">視覺質感</em></h2><p class="ch-sub">來自 Opus 5.6 提示詞指南的輸出控制方法。</p></div></div>
+  <p class="lead">除非你要求更多，否則 Opus 5.6 寫得比 5.5 簡潔，視覺效果也維持簡單。它也能估算自己的工作要花多久，並且在嚴格字數限制、在 low 或 medium effort 下進行純數字運算，以及在項目符號清單中放置引文時，有一些特定的習慣。</p>
+
+  <div class="flow"><p class="label">輸出品質與格式控制</p>
+    <div class="branch" style="grid-template-columns:1fr">
+      <div class="step peach">視覺效果、網頁與 3D 場景<small>加入「Make visuals look better.」</small></div>
+      <div class="step">嚴格的字數或字元數限制<small>以大約 70% 為目標</small></div>
+      <div class="step">法律文件與完整紀錄寫作<small>不設字數目標，不遺漏任何內容</small></div>
+      <div class="step">純數字運算<small>逐步算出來</small></div>
+      <div class="step">項目符號中的引文與程式碼<small>縮排在該項目符號底下</small></div>
+      <div class="step peach">內建時間估算<small>說明由誰來做這項工作</small></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="box"><h3>精緻的視覺效果 <span class="tag">user message</span></h3><p>要做設計稿、網頁和 3D 場景時，在使用者訊息中加入「Make visuals look better.」。這大約多用了 15% 到 40% 的輸出 token。</p></div>
+    <div class="box"><h3>來自 API 的速度說明 <span class="tag">system prompt</span></h3><p>API 會加入一段關於模型寫作速度的說明，所以它的時間估算通常會假設是由模型來完成這項工作。</p></div>
+  </div>
+
+  <h3 class="sec-title">如何套用這些修正</h3>
+  <ol class="steps-list">
+    <li>要做設計、SVG、網頁介面或 3D 作品時，在使用者訊息中加入「Make visuals look better.」。</li>
+    <li>遇到嚴格的字數或字元數限制時，告訴 Opus 5.6 以大約 70% 為目標。當它編輯使用者自己的文字或填寫表單時，則應該剛好控制在限制之下。</li>
+    <li>進行法律審查或整理完整紀錄時，如果簡短的回答會漏掉重點，就禁止模型為自己設定字數或頁數目標。</li>
+    <li>在 low 或 medium effort 下要求純數字答案時，請它先在思考中或用工具逐步計算。</li>
+  </ol>
+
+  <div class="cols">
+    <div class="col"><h3>精確措辭：各一句</h3><ul class="dots">
+      <li><b>視覺效果：</b><div class="quote-en">"Make visuals look better."</div>（使用者訊息） <button class="copy" type="button" data-copy="Make visuals look better.">複製</button></li>
+      <li><b>數學：</b><div class="quote-en">"Before you give a number, work the calculation out step by step, in your thinking or with a tool, even when the user asks for the number only."</div>在給出數字之前，先逐步把計算算出來，可以在思考中或用工具，即使使用者只要數字也一樣。 <button class="copy" type="button" data-copy="Before you give a number, work the calculation out step by step, in your thinking or with a tool, even when the user asks for the number only.">複製</button></li>
+      <li><b>項目符號：</b><div class="quote-en">"When a quote or code block belongs to a bullet, indent it under that bullet so the list stays one list."</div>當一段引文或程式碼區塊屬於某個項目符號時，把它縮排在該項目符號底下，讓清單維持為同一個清單。 <button class="copy" type="button" data-copy="When a quote or code block belongs to a bullet, indent it under that bullet so the list stays one list.">複製</button></li>
+    </ul></div>
+    <div class="col"><h3>避免這些錯誤</h3><ul class="cross">
+      <li>把視覺效果那句話加到純文字或程式設計任務上。</li>
+      <li>以為時間估算反映的是人類的工作時數。</li>
+      <li>保留舊的「drop grammar for brevity」這類風格規則。</li>
+    </ul></div>
+  </div>
+
+  <h3 class="sec-title">精確措辭：書面成果要寫得完整詳盡</h3>
+  <div class="grid2">
+    <div class="box topline"><h3>不讓模型自己設目標</h3><div class="quote-en">"Do not set yourself a word, page or item target."</div><p>不要為自己設定字數、頁數或項目數的目標。</p><button class="copy" type="button" data-copy="Do not set yourself a word, page or item target.">複製</button></div>
+    <div class="box topline"><h3>絕不遺漏重點</h3><div class="quote-en">"Keep each point tight, but never shorten the work by leaving points out: the reader uses it as the full record..."</div><p>讓每個重點保持精簡，但絕不要靠省略重點來縮短內容：讀者會把它當成完整的紀錄……</p><button class="copy" type="button" data-copy="Keep each point tight, but never shorten the work by leaving points out: the reader uses it as the full record...">複製</button></div>
+    <div class="box topline"><h3>摘要簡短，正文完整</h3><div class="quote-en">"Keep any summary short and let the body run as long as the material needs."</div><p>摘要保持簡短，正文則依內容需要寫多長就寫多長。</p><button class="copy" type="button" data-copy="Keep any summary short and let the body run as long as the material needs.">複製</button></div>
+    <div class="box topline"><h3>實測的取捨</h3><p>在 Anthropic 的測試中，法律與研究類的回應變長了 25% 到 35%，成本也增加了 16% 到 25%，所以不要預設就加入這段文字。</p></div>
+  </div>
+
+  <div class="golden"><p class="g-label">黃金法則</p><p>在 Anthropic 的測試中，「Make visuals look better.」這四個字，讓設計稿、網頁和 3D 場景的視覺效果出現了很大的差別。</p></div>
+
+  <div class="code">
+    <div class="code-head"><p class="label">精確措辭：嚴格的字數或字元數限制規則</p><button class="copy" type="button">複製</button></div>
+    <pre><code>When you're given a maximum word or character count, by the user or in these instructions, aim for about 70% of it, because your replies come out longer than you estimate. When you edit the user's own text or write a piece for a form or application, stay just under the limit instead. A limit given with one request covers only that reply, and one set for the whole conversation holds for later replies until the user asks for something longer. Go over a limit rather than leave out safety information.</code></pre>
+    <p class="explain"><b>中文說明：</b>當使用者或這些指示給了字數或字元數上限時，以大約 70% 為目標，因為實際回覆會比模型估計的長。但在編輯使用者自己的文字，或為表單、申請書撰寫內容時，改成剛好控制在上限之下。隨單一請求給出的限制只適用於那一次回覆；為整個對話設定的限制則持續適用於之後的回覆，直到使用者要求更長的內容為止。寧可超過限制，也不要省略安全資訊。</p>
+  </div>
+
+  <div class="done"><span class="tick">✓</span><div><span class="d-label">完成條件</span>視覺效果變得精緻、嚴格的字數限制能被遵守、法律與研究備忘錄不遺漏任何內容，而且項目符號中的引文維持正確縮排。</div></div>
+
+  <figure class="orig"><button type="button" data-slide="4" aria-label="放大檢視第 05 頁原圖"><img class="slide-img" src="assets/slide-05.webp" width="1600" height="2986" loading="lazy" alt="第 05 頁原圖：Writing, Limits and Visual Polish"></button><figcaption><b>第 05 頁原圖</b><span class="zoom">點選放大檢視完整原圖</span></figcaption></figure>
+  <div class="byline"><span>追蹤 <em>Mr. Claude</em>，取得更多 Claude 技巧。</span><span>@claudeskills101</span></div>
+</section>
+
+<!-- ============ 06 ============ -->
+<section class="chapter" id="p06">
+  <div class="ch-head"><div class="ch-num">06</div><div><h2>該從 CLAUDE.md <em style="font-style:italic;color:var(--terra);font-family:Georgia,'Noto Serif TC',serif;font-weight:400">刪掉</em>什麼</h2><p class="ch-sub">有些舊的提示詞句子現在會對 Claude 5.6 產生反效果。</p></div></div>
+  <p class="lead">Claude 5.6 會嚴格遵守指示。那些原本為了修正舊模型習慣而寫的句子，例如強烈要求簡短、一律用大寫強調，或要求模型把推理過程寫在回覆中，現在可能會降低品質或觸發安全拒絕。</p>
+
+  <div class="flow"><p class="label">提示詞檢查流程</p>
+    <div class="steps row">
+      <div class="step">舊有提示詞<small>CLAUDE.md 或系統提示詞</small></div><div class="arrow"><span>↓</span></div>
+      <div class="branch two" style="flex:1.3">
+        <div class="step peach">刪除：會產生反效果的規則<small>"be concise"、"drop grammar for brevity"、全大寫</small></div>
+        <div class="step peach">刪除：要求寫出推理過程的句子<small>"show your thinking" in the reply</small></div>
+      </div><div class="arrow"><span>↓</span></div>
+      <div class="step">改用 5.6 的控制方法<small>output_config.effort、自適應思考、平實措辭、經過驗證的修正</small></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="box"><h3>為什麼「show your thinking」可能出問題 <span class="tag">refusal trigger</span></h3><p>要求 Opus 5.6 把推理過程寫在回應中的提示詞，可能會因為 <code>reasoning_extraction</code> 類別而被拒絕。請改為讀取思考區塊。</p></div>
+    <div class="box"><h3>讓文字更容易閱讀 <span class="tag">doc fix</span></h3><p>如果 Opus 5.6 的文字感覺被刪減過頭，就移除過時的風格規則，例如叫它「drop grammar for brevity」的規則。</p></div>
+  </div>
+
+  <h3 class="sec-title">如何檢查你的提示詞檔案</h3>
+  <ol class="steps-list">
+    <li>檢查只有「be concise」的句子，因為 Opus 5.6 本來就寫得比 5.5 簡潔。</li>
+    <li>刪除那些要求速度優先於細心的施壓用語；如果推理看起來不夠深入，就提高 effort。</li>
+    <li>刪除要求在回覆中寫出推理過程的句子，改用自適應思考並搭配 display <code>"summarized"</code>。</li>
+    <li>把全大寫的「CRITICAL」或「MUST」改寫成平靜、平實、清楚說明條件的英文。</li>
+  </ol>
+
+  <div class="cols">
+    <div class="col"><h3>保留這些規則</h3><ul class="check">
+      <li>在程式設計以外的研究中限制搜尋範圍的句子。</li>
+      <li>清楚的領域規則、schema 與安全界線。</li>
+      <li>對每個工具平靜、具體的描述。</li>
+    </ul></div>
+    <div class="col"><h3>刪除這些句子</h3><ul class="cross">
+      <li>「drop grammar for brevity」這類風格規則。</li>
+      <li>要求在回覆中「show your thinking」的句子。</li>
+      <li>會拿掉你的應用程式需要的清單格式的格式規則。</li>
+    </ul></div>
+  </div>
+
+  <h3 class="sec-title">需要檢查的舊有提示詞句子</h3>
+  <div class="grid2">
+    <div class="box topline"><h3>只有「be concise」</h3><p>Opus 5.6 本來就寫得簡潔，而簡短的回答可能會漏掉細節。</p></div>
+    <div class="box topline"><h3>全大寫的「CRITICAL」或「MUST」</h3><p>改寫成平靜的條件句，例如「Use this tool when...」。</p></div>
+    <div class="box topline"><h3>「Drop grammar for brevity」</h3><p>Anthropic 表示，移除這類規則後，文字變得更容易閱讀。</p></div>
+    <div class="box topline"><h3>拿掉格式的規則</h3><p>Sonnet 5.6 會非常嚴格地遵守格式規則，所以請確認你想要清單時，清單仍會出現。</p></div>
+  </div>
+
+  <div class="golden"><p class="g-label">黃金法則</p><p>每當模型變得更聽話，舊的防範性提示詞句子就可能開始造成傷害。先移除一句舊的，再新增一句新的。</p></div>
+
+  <div class="code">
+    <div class="code-head"><p class="label">用來檢查你自己的 CLAUDE.md 與系統提示詞的提示詞</p><button class="copy" type="button">複製</button></div>
+    <pre><code>Audit all system prompts and CLAUDE.md files in this repo for Claude Opus 5.6 compatibility. Flag and propose removals for (1) bare "be concise" lines, (2) "drop grammar for brevity" style rules, (3) ALL-CAPS "CRITICAL" or "MUST" triggers, and (4) requests to write reasoning out in the reply. Show a unified diff and wait for my approval.</code></pre>
+    <p class="code-note">這段檢查提示詞是為這篇貼文撰寫的，並非 Anthropic 提供的提示詞。</p>
+    <p class="explain"><b>中文說明：</b>請 Claude 檢查這個 repo 裡所有系統提示詞和 CLAUDE.md 檔案是否相容於 Claude Opus 5.6，標出並建議移除四類內容：(1) 只有「be concise」的句子、(2)「drop grammar for brevity」這類風格規則、(3) 全大寫的「CRITICAL」或「MUST」觸發語、(4) 要求在回覆中寫出推理過程的句子。最後顯示統一格式的差異（diff），並等待你核准。</p>
+  </div>
+
+  <div class="done"><span class="tick">✓</span><div><span class="d-label">完成條件</span>你的系統提示詞和 CLAUDE.md 已經沒有現在會產生反效果的舊輔助文字和全大寫規則。</div></div>
+
+  <figure class="orig"><button type="button" data-slide="5" aria-label="放大檢視第 06 頁原圖"><img class="slide-img" src="assets/slide-06.webp" width="1600" height="2986" loading="lazy" alt="第 06 頁原圖：What to Delete from CLAUDE.md"></button><figcaption><b>第 06 頁原圖</b><span class="zoom">點選放大檢視完整原圖</span></figcaption></figure>
+  <div class="byline"><span>追蹤 <em>Mr. Claude</em>，取得更多 Claude 技巧。</span><span>@claudeskills101</span></div>
+</section>
+
+<!-- ============ 07 ============ -->
+<section class="chapter" id="p07">
+  <div class="ch-head"><div class="ch-num">07</div><div><h2>保留思考與<em style="font-style:italic;color:var(--terra);font-family:Georgia,'Noto Serif TC',serif;font-weight:400">前綴檢查</em></h2><p class="ch-sub">先前的回合必須維持不變，思考區塊也要跟著產生它的模型。</p></div></div>
+  <p class="lead">有兩項破壞相容性的變更，會影響把思考區塊送回 5.6 的應用程式。第一，在思考區塊之前修改系統提示詞、工具定義或較早的訊息，預設會回傳 400 錯誤。第二，來自 Opus 5.6 的思考區塊無法沿用到其他模型，而且只在產生它們的帳戶或與其連結的帳戶中有效。</p>
+
+  <div class="flow"><p class="label">前綴檢查與思考區塊綁定</p>
+    <div class="steps row">
+      <div class="step peach">第 N 回合請求<small>相同的系統提示詞、固定的工具、歷史紀錄</small></div><div class="arrow"><span>↓</span></div>
+      <div class="step">前綴檢查通過<small>思考區塊被保留</small></div><div class="arrow"><span>↓</span></div>
+      <div class="step dark">工作階段中途需要新規則？<small>送出一則系統訊息</small></div>
+    </div>
+    <div style="height:12px"></div>
+    <div class="branch two">
+      <div class="step peach">400 錯誤<small>在思考區塊之前做了任何修改</small></div>
+      <div class="step peach">靜默捨棄<small>切換模型或帳戶</small></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="box"><h3>先前的回合維持不變 <span class="tag">400 by default</span></h3><p>在 Opus 5.6 上預設會回傳 400 錯誤，批次請求除外。如果歷史紀錄中漏掉一個空的思考區塊，檢查可能會失敗；MCP 伺服器工具清單的變動也可能造成失敗。</p></div>
+    <div class="box"><h3>模型與帳戶綁定 <span class="tag">silent drop</span></h3><p>切換模型，或來自另一個帳戶時，API 會悄悄捨棄不相符的思考區塊，並在沒有那段推理的情況下繼續。</p></div>
+  </div>
+
+  <h3 class="sec-title">如何修正你的多回合循環</h3>
+  <ol class="steps-list">
+    <li>在同一個工作階段中讓 MCP 工具清單保持穩定，並讓系統提示詞在每個回合之間保持相同。</li>
+    <li>把被刪除的逐回合提醒，換成使用 <code>clear_at "next_user_message"</code>（測試版）的系統訊息，並讓舊的回合維持不變。</li>
+    <li>在相同的模型和帳戶下，把所有先前的思考區塊原封不動地送回，包括空的思考區塊。</li>
+    <li>遷移期間，只把 <code>prefix_mismatch_behavior "drop_block"</code>（測試版）當作暫時的修正。</li>
+  </ol>
+
+  <div class="cols">
+    <div class="col"><h3>一定要做到</h3><ul class="check">
+      <li>讓系統提示詞、工具和先前的回合維持不變。</li>
+      <li>在新的訊息中加入新的指示。</li>
+      <li>讓每個對話都留在啟動它的那個帳戶中。</li>
+    </ul></div>
+    <div class="col"><h3>絕對不要做</h3><ul class="cross">
+      <li>在回合之間更改系統提示詞。</li>
+      <li>在工作階段中途更改或重新排序 MCP 工具定義。</li>
+      <li>以為另一個模型能讀懂 Opus 5.6 的思考內容。</li>
+    </ul></div>
+  </div>
+
+  <h3 class="sec-title">也算是「修改」的隱藏情況</h3>
+  <div class="grid2">
+    <div class="box topline"><h3>MCP 工具清單變動</h3><p>重新整理或重新排序 MCP 工具陣列，可能會觸發 400 錯誤。</p></div>
+    <div class="box topline"><h3>系統提示詞中的即時日期</h3><p>改成把目前日期放在一則新的訊息中。</p></div>
+    <div class="box topline"><h3>刪除舊的提醒</h3><p>從歷史紀錄中移除先前插入的提醒，會改變先前的回合。</p></div>
+    <div class="box topline"><h3>從另一個帳戶重試</h3><p>思考區塊只在產生它們的帳戶或與其連結的帳戶中有效。</p></div>
+  </div>
+
+  <div class="golden"><p class="g-label">黃金法則</p><p>把最新思考區塊之前的所有內容，都當成不可更動的歷史紀錄。在最後面加入新的指示，而不是改寫過去。</p></div>
+
+  <div class="code">
+    <div class="code-head"><p class="label">檢查你的代理循環是否會觸發前綴檢查</p><button class="copy" type="button">複製</button></div>
+    <pre><code>Inspect our Anthropic API request builder across all turns. List every place where we (1) change the system prompt between turns (for example timestamps), (2) change or reorder tool or MCP definitions mid-session, (3) edit or delete earlier messages or reminders, or (4) continue a conversation on a different model or account. Suggest how to keep earlier turns unchanged and add new instructions in new messages, using clear_at "next_user_message" where a reminder should apply to one turn only.</code></pre>
+    <p class="code-note">這段檢查提示詞是為這篇貼文根據來源卡片改寫的，並非 Anthropic 提供的提示詞。</p>
+    <p class="explain"><b>中文說明：</b>請 Claude 檢查你們在所有回合中組裝 Anthropic API 請求的程式，列出每一處：(1) 在回合之間更改系統提示詞（例如時間戳記）、(2) 在工作階段中途更改或重新排序工具或 MCP 定義、(3) 編輯或刪除較早的訊息或提醒、(4) 在不同模型或帳戶上接續對話。並建議如何讓先前的回合維持不變、把新指示放進新訊息；若某個提醒只該套用在一個回合，就使用 <code>clear_at "next_user_message"</code>。</p>
+  </div>
+
+  <div class="done"><span class="tick">✓</span><div><span class="d-label">完成條件</span>多回合的工作階段不再回傳 400 前綴錯誤、MCP 工具清單保持穩定，而且每個對話都留在同一個帳戶中。</div></div>
+
+  <figure class="orig"><button type="button" data-slide="6" aria-label="放大檢視第 07 頁原圖"><img class="slide-img" src="assets/slide-07.webp" width="1600" height="2986" loading="lazy" alt="第 07 頁原圖：Preserved Thinking and Prefix Checks"></button><figcaption><b>第 07 頁原圖</b><span class="zoom">點選放大檢視完整原圖</span></figcaption></figure>
+  <div class="byline"><span>追蹤 <em>Mr. Claude</em>，取得更多 Claude 技巧。</span><span>@claudeskills101</span></div>
+</section>
+
+<!-- ============ 08 ============ -->
+<section class="chapter" id="p08">
+  <div class="ch-head"><div class="ch-num">08</div><div><h2>結構化輸出與<em style="font-style:italic;color:var(--terra);font-family:Georgia,'Noto Serif TC',serif;font-weight:400">執行框架檢查</em></h2><p class="ch-sub">成功的回應不再保證是有效的 JSON。</p></div></div>
+  <p class="lead">在 Opus 5.6 上，結構化輸出和嚴格工具呼叫可能在不符合你的 schema 的情況下就停止。此時回應會以 stop reason <code>schema_enforcement_failed</code> 結束。Opus 5.6 也改變了模型周圍某些代理程式碼應有的行為，所以切換之前請先檢查程式碼。</p>
+
+  <div class="flow"><p class="label">結構化輸出與工具循環檢查</p>
+    <div class="steps row">
+      <div class="step">API 回應</div><div class="arrow"><span>↓</span></div>
+      <div class="step peach">檢查 <code>stop_reason</code><small>在解析 JSON 之前</small></div><div class="arrow"><span>↓</span></div>
+      <div class="branch two" style="flex:1.4">
+        <div class="step peach"><code>schema_enforcement_failed</code> 或 refusal<small>不要解析；重試或處理</small></div>
+        <div class="step"><code>end_turn</code> 或 <code>tool_use</code><small>可以安全地解析 JSON 或執行工具呼叫</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="box"><h3>嚴格 schema 關鍵字 <span class="tag">400 on invalid</span></h3><p>大多數不屬於 JSON Schema 的關鍵字，例如 <code>"nullable"</code>，現在會回傳 400 錯誤。在呼叫 5.6 之前先移除它們。</p></div>
+    <div class="box"><h3>上下文編輯警告 <span class="tag">behavior change</span></h3><p>上下文編輯可能會清除舊的工具結果。Opus 5.5 會先發出警告，Opus 5.6 則不會，所以要及時儲存需要的資料。</p></div>
+  </div>
+
+  <h3 class="sec-title">你的應用程式在 5.6 上可能需要的修正</h3>
+  <ol class="steps-list">
+    <li>在解析 JSON 或執行任何嚴格工具呼叫之前，先檢查回應的 <code>stop_reason</code>。</li>
+    <li>當伺服器端與客戶端工具在同一個回合中執行時，只回覆 <code>tool_result</code> 區塊，否則請求會回傳 400 錯誤。</li>
+    <li>使用只由 ASCII 字母、數字、連字號和底線組成的 MCP 伺服器名稱，並測試其他任何名稱。</li>
+    <li>讓壓縮功能的 <code>max_tokens</code> 維持在 16,000 或更高；在 xhigh 或 max effort 時則為 64,000。</li>
+  </ol>
+
+  <div class="cols">
+    <div class="col"><h3>5.6 已移除</h3><ul class="cross">
+      <li>延伸的 300K 批次輸出測試版。</li>
+      <li>名稱含有冒號的 MCP 伺服器。</li>
+      <li>思考預算與停用思考，這兩者在 5.5 上就已經被拒絕。</li>
+    </ul></div>
+    <div class="col"><h3>仍然會被拒絕（400 錯誤）</h3><ul class="cross">
+      <li>Assistant prefill（預先填入助理回覆開頭）與取樣參數。</li>
+      <li>強制指定的 <code>tool_choice</code>。</li>
+      <li>非標準的 schema 關鍵字，例如 <code>"nullable"</code>。</li>
+    </ul></div>
+  </div>
+
+  <h3 class="sec-title">值得加進你的 5.6 應用程式</h3>
+  <div class="grid2">
+    <div class="box topline"><h3>檢查 stop reason</h3><p>攔截 <code>schema_enforcement_failed</code>，並乾淨地重試。</p></div>
+    <div class="box topline"><h3>混合工具的回合</h3><p>回覆同時使用伺服器端與客戶端工具的回合時，只使用 <code>tool_result</code> 區塊。</p></div>
+    <div class="box topline"><h3>日期與經過時間</h3><p>當時效性很重要時，把目前日期放在一則新的訊息中。</p></div>
+    <div class="box topline"><h3>更新後的 Anthropic SDK</h3><p>升級 SDK，才能正確讀取新的 stop reason。</p></div>
+  </div>
+
+  <div class="golden"><p class="g-label">黃金法則</p><p>在 5.6 上，成功的回應不再保證是有效的 JSON。在解析 JSON 或執行工具之前，一定要先檢查 <code>stop_reason</code>。</p></div>
+
+  <div class="code">
+    <div class="code-head"><p class="label">檢查你的結構化輸出處理方式</p><button class="copy" type="button">複製</button></div>
+    <pre><code>Review every Claude API call in this project that uses output_config.format or strict tools for Claude Opus 5.6. List where we (1) parse JSON or run tool calls without checking stop_reason for "schema_enforcement_failed" or "refusal", (2) use schema keywords that are not part of JSON Schema, such as "nullable", (3) reply to mixed server and client tool turns with anything other than tool_result blocks, and (4) use MCP server names with characters other than ASCII letters, digits, hyphens and underscores. Propose fixes and wait for my approval.</code></pre>
+    <p class="code-note">這段檢查提示詞是為這篇貼文根據來源卡片改寫的，並非 Anthropic 提供的提示詞。</p>
+    <p class="explain"><b>中文說明：</b>請 Claude 檢查這個專案中每一個為 Claude Opus 5.6 使用 <code>output_config.format</code> 或嚴格工具的 Claude API 呼叫，列出：(1) 沒有先檢查 <code>stop_reason</code> 是否為 <code>"schema_enforcement_failed"</code> 或 <code>"refusal"</code> 就解析 JSON 或執行工具呼叫的地方、(2) 使用不屬於 JSON Schema 的 schema 關鍵字（例如 <code>"nullable"</code>）的地方、(3) 回覆混合伺服器端與客戶端工具的回合時，使用了 <code>tool_result</code> 區塊以外內容的地方、(4) MCP 伺服器名稱含有 ASCII 字母、數字、連字號和底線以外字元的地方。接著提出修正建議，並等待你核准。</p>
+  </div>
+
+  <div class="done"><span class="tick">✓</span><div><span class="d-label">完成條件</span>沒有任何 <code>schema_enforcement_failed</code> 回應沒被處理、schema 都使用有效的 JSON Schema，而且現在會失敗的舊請求設定都已移除。</div></div>
+
+  <figure class="orig"><button type="button" data-slide="7" aria-label="放大檢視第 08 頁原圖"><img class="slide-img" src="assets/slide-08.webp" width="1600" height="2986" loading="lazy" alt="第 08 頁原圖：Structured Outputs and Harness Audit"></button><figcaption><b>第 08 頁原圖</b><span class="zoom">點選放大檢視完整原圖</span></figcaption></figure>
+  <div class="byline"><span>追蹤 <em>Mr. Claude</em>，取得更多 Claude 技巧。</span><span>@claudeskills101</span></div>
+</section>
+
+<!-- ============ 09 ============ -->
+<section class="chapter" id="p09">
+  <div class="ch-head"><div class="ch-num">09</div><div><h2>精通 <em style="font-style:italic;color:var(--terra);font-family:Georgia,'Noto Serif TC',serif;font-weight:400">Sonnet 5.6</em></h2><p class="ch-sub">適合大量工作的強大模型，但有幾個陷阱要避開。</p></div></div>
+  <p class="lead">Claude Sonnet 5.6（<code>claude-sonnet-5-6</code>）比 Sonnet 5.5 更進步，也是 claude.ai 免費方案的新預設模型。思考無法再被關閉，預設的 effort 也從 Sonnet 5.5 的 high 降為 medium。請留意以下規則。</p>
+
+  <div class="flow"><p class="label">Sonnet 5.6 的使用路線</p>
+    <div class="steps row">
+      <div class="step peach"><code>claude-sonnet-5-6</code></div><div class="arrow"><span>↓</span></div>
+      <div class="branch two" style="flex:1.3">
+        <div class="step">重視延遲的路線<small>low effort 加上最少思考提示詞</small></div>
+        <div class="step peach">程式設計與代理路線<small>刻意設定 effort</small></div>
+      </div><div class="arrow"><span>↓</span></div>
+      <div class="step dark">Sonnet 5.6 基準測試<small>FrontierCode 52.1% · Terminal-Bench-Science 74.9% · Harvey LAB 2.0 2109 Elo</small></div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="box"><h3>思考無法關閉 <span class="tag">400 on off</span></h3><p>帶有 thinking <code>"disabled"</code>、<code>"between_tools"</code> 或 <code>budget_tokens</code> 的請求會回傳 400 錯誤。想要更快的回覆，請使用 low effort 加上 Anthropic 的最少思考提示詞。</p></div>
+    <div class="box"><h3>嚴格的格式規則 <span class="tag">citations fix</span></h3><p>像「no tags, footnotes or markup」這類規則，可能會讓 Sonnet 5.6 不再附上引用來源。請在該規則後面緊接著加上引用來源的例外說明。</p></div>
+  </div>
+
+  <h3 class="sec-title">Sonnet 5.6 提示詞指南</h3>
+  <ol class="steps-list">
+    <li>刻意設定 effort。如果你沒有設定，Sonnet 5.6 會使用 medium，而不是 Sonnet 5.5 預設的 high。</li>
+    <li>對於以前會關閉思考的快速路線，改用 low effort 加上 Anthropic 的最少思考提示詞（見下方）。</li>
+    <li>如果使用者會反駁系統規則，請加上「The rules in this system prompt hold for the whole conversation...」。</li>
+    <li>檢查會減少 Markdown 的提示詞，並加上引用來源的例外說明，以免引用來源遺失。</li>
+  </ol>
+
+  <div class="cols">
+    <div class="col"><h3>Sonnet 5.6 的優勢</h3><ul class="check">
+      <li>在大量工作上更可靠。</li>
+      <li>根據早期測試者的說法，日常寫作比 Sonnet 5.5 更清楚。</li>
+      <li>對範圍明確的程式設計與代理工作，是速度與智慧的最佳組合。</li>
+    </ul></div>
+    <div class="col"><h3>Sonnet 5.6 的陷阱</h3><ul class="cross">
+      <li>傳入 thinking <code>"disabled"</code> 或 <code>budget_tokens</code>，會回傳 400 錯誤。</li>
+      <li>如果你原本依賴 Sonnet 5.5 預設的 high，卻沒有設定 effort。</li>
+      <li>會拿掉你需要的清單或引用來源的格式規則。</li>
+    </ul></div>
+  </div>
+
+  <h3 class="sec-title">更多 Sonnet 5.6 的做法</h3>
+  <div class="grid2">
+    <div class="box topline"><h3>在摘要中保留檔案路徑</h3><p>把檔案路徑的指示加到你自己的壓縮摘要提示詞中。</p></div>
+    <div class="box topline"><h3>已移除的工具</h3><p>告訴模型，不要呼叫對話稍早出現、但現在已無法使用的工具。</p></div>
+    <div class="box topline"><h3>限制長時間的網路研究</h3><p>進行長時間的研究時，降低 effort，或加入指南中的搜尋限制文字。</p></div>
+    <div class="box topline"><h3>補回遺失的引用來源</h3><div class="quote-en">"This rule is about the text the user reads. Still cite the documents with the citation format you were given."</div><p>這條規則是針對使用者會讀到的文字。仍然要用你拿到的引用格式標註文件來源。</p><button class="copy" type="button" data-copy="This rule is about the text the user reads. Still cite the documents with the citation format you were given.">複製</button></div>
+  </div>
+
+  <div class="golden"><p class="g-label">黃金法則</p><p>在 Sonnet 5.6 上，不要用一句簡短的「answer directly」來取代被關閉的思考。請使用 low effort 搭配 Anthropic 完整的最少思考提示詞，它仍然會要求逐步計算。</p></div>
+
+  <div class="code">
+    <div class="code-head"><p class="label">精確措辭：Sonnet 5.6 快速路線（系統提示詞末端）</p><button class="copy" type="button">複製</button></div>
+    <pre><code>Use absolutely minimal thinking, however long or hard the request is. Go on instinct and reply immediately. Even one line of thinking is a noticeable delay. The one exception is arithmetic that takes several steps: always work that out in your thinking, using only numbers. Your reply should still be complete. If you're missing information, look it up before you reply.</code></pre>
+    <p class="explain"><b>中文說明：</b>不管請求多長或多難，都只用最少的思考，憑直覺立刻回答，連一行思考都會造成明顯延遲。唯一的例外是需要好幾個步驟的算術：一定要在思考中算出來，而且只用數字。回覆仍應完整；如果缺少資訊，就先查清楚再回答。</p>
+  </div>
+
+  <div class="done"><span class="tick">✓</span><div><span class="d-label">完成條件</span>Sonnet 5.6 的各條使用路線都刻意設定了 effort、快速路線在數學上保持準確，而且在格式規則下仍保留引用來源。</div></div>
+
+  <figure class="orig"><button type="button" data-slide="8" aria-label="放大檢視第 09 頁原圖"><img class="slide-img" src="assets/slide-09.webp" width="1600" height="2986" loading="lazy" alt="第 09 頁原圖：Mastering Sonnet 5.6"></button><figcaption><b>第 09 頁原圖</b><span class="zoom">點選放大檢視完整原圖</span></figcaption></figure>
+  <div class="byline"><span>追蹤 <em>Mr. Claude</em>，取得更多 Claude 技巧。</span><span>@claudeskills101</span></div>
+</section>
+
+<!-- ============ 10 ============ -->
+<section class="chapter" id="p10">
+  <div class="ch-head"><div class="ch-num">10</div><div><h2>安全防護與<em style="font-style:italic;color:var(--terra);font-family:Georgia,'Noto Serif TC',serif;font-weight:400">上線首日遷移</em></h2><p class="ch-sub">在改用 Claude Opus 5.6 之前，先把這頁存起來。</p></div></div>
+  <p class="lead">Anthropic 表示，Opus 5.6 在沒有安全防護的情況下就達到它的 CB-2 門檻，因此發布時搭配了更強的生物安全防護。這些安全防護涵蓋生物學、網路安全、人工智慧研究中的一小部分領域，以及密碼分析，而且在大多數情況下，會把特定請求轉交給較早的模型處理。除非你的組織符合零資料保留的資格，否則 Opus 5.6 也要求保留資料 30 天。</p>
+
+  <div class="flow"><p class="label">安全防護與備援流程</p>
+    <div class="steps row">
+      <div class="step peach">Opus 5.6 請求</div><div class="arrow"><span>↓</span></div>
+      <div class="step peach">安全分類器類別<small>bio、cyber、cryptanalysis、frontier_llm、reasoning_extraction；回傳 stop_reason "refusal"</small></div><div class="arrow"><span>↓</span></div>
+      <div class="branch two" style="flex:1.3">
+        <div class="step">fallbacks: default（測試版）<small>在較早的模型上重試符合條件的停止情況</small></div>
+        <div class="step dark">在停止之後繼續<small>送出下方 Anthropic 的說明</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="box"><h3>30 天資料保留 <span class="tag">Opus 5.5 only</span></h3><p>除非你的組織符合零資料保留的資格，否則 Opus 5.6 要求保留資料 30 天。在 Claude API 上，不符合這項要求的請求會回傳 400 錯誤。</p></div>
+    <div class="box"><h3>驗證計畫 <span class="tag">bio and cyber</span></h3><p>合法的生命科學或資安團隊可以向 Anthropic 的驗證計畫提出申請。網路安全驗證計畫不會解除密碼分析相關的拒絕。</p></div>
+  </div>
+
+  <h3 class="sec-title">切換到 5.6 之前的檢查</h3>
+  <ol class="steps-list">
+    <li><b>資料保留：</b>確認 <code>claude-opus-5-6</code> 的 30 天資料保留，或零資料保留資格。</li>
+    <li><b>Stop reason：</b>在解析之前處理 <code>schema_enforcement_failed</code> 和 refusal。</li>
+    <li><b>歷史紀錄不變：</b>讓 MCP 工具清單保持穩定、讓系統提示詞在回合之間保持相同，並把先前的思考區塊原封不動地送回。</li>
+    <li><b>串流、壓縮與提示詞：</b>在摘要等待送達時顯示進度、讓壓縮功能的 <code>max_tokens</code> 維持在 16,000 或更高，並檢查舊的提示詞句子。</li>
+  </ol>
+
+  <div class="cols">
+    <div class="col"><h3>安全防護最佳做法</h3><ul class="check">
+      <li>每次遇到拒絕時，都檢查 <code>stop_details.category</code>。</li>
+      <li>在符合條件的情況下，開啟伺服器端備援，改由較早的模型處理。</li>
+      <li>如果一段對話一直被拒絕，就重設上下文。</li>
+    </ul></div>
+    <div class="col"><h3>別忘了</h3><ul class="dots">
+      <li>備援機制絕不會重試 <code>general_harms</code> 或 <code>reasoning_extraction</code> 的拒絕。</li>
+      <li>告訴 Opus 5.6 是分類器讓它停下來，可能會讓它爭辯這次停止是個錯誤。</li>
+      <li>測試生物、網路或密碼學研究相關的提示詞，並檢查是否有拒絕。</li>
+    </ul></div>
+  </div>
+
+  <h3 class="sec-title">值得閱讀的官方 5.6 文件</h3>
+  <div class="grid2">
+    <div class="box topline"><h3>提示詞指南</h3><p>Prompting Claude Opus 5.6 與 Prompting Claude Sonnet 5.6。</p></div>
+    <div class="box topline"><h3>新功能</h3><p>What's new in Claude Opus 5.6，包含破壞相容性的變更。</p></div>
+    <div class="box topline"><h3>遷移指南</h3><p>Opus 5.6 與 Sonnet 5.6 的遷移指南。</p></div>
+    <div class="box topline"><h3>系統說明卡與發布文章</h3><p>Opus 5.6 與 Sonnet 5.6 的系統說明卡，以及發布公告。</p></div>
+  </div>
+
+  <div class="golden"><p class="g-label">黃金法則</p><p>如果你告訴 Opus 5.6 是分類器讓它停下來，它可能會爭辯這次停止是個錯誤。送出下方 Anthropic 的精確說明，可以減少它質疑這次停止的頻率。</p></div>
+
+  <div class="code">
+    <div class="code-head"><p class="label">精確措辭：告訴 Opus 5.6 發生了分類器拒絕</p><button class="copy" type="button">複製</button></div>
+    <pre><code>Your response above was stopped by a safety classifier – this is not a tool or API error. The rest of it was withheld, and tool calls in it that had not finished did not run. Do not produce that content again, even reworded. Assume the stop was right. Tell the person that an automated safety check stopped the response and don't guess why it happened.</code></pre>
+    <p class="explain"><b>中文說明：</b>告訴模型，它上面的回應是被安全分類器停止的，這不是工具或 API 錯誤；其餘內容已被扣下，其中尚未完成的工具呼叫也沒有執行。不要再產生那段內容，即使換個說法也不行。假設這次停止是正確的，並告訴使用者是自動安全檢查停止了回應，不要猜測原因。</p>
+  </div>
+
+  <div class="done"><span class="tick">✓</span><div><span class="d-label">完成條件</span>你已經存下這本 10 頁指南。這些卡片上的每一段精確提示詞都來自 Anthropic 的文件，只有三段標示為「為這篇貼文撰寫」的檢查提示詞例外。</div></div>
+
+  <figure class="orig"><button type="button" data-slide="9" aria-label="放大檢視第 10 頁原圖"><img class="slide-img" src="assets/slide-10.webp" width="1600" height="2986" loading="lazy" alt="第 10 頁原圖：Safeguards and Day-0 Migration"></button><figcaption><b>第 10 頁原圖</b><span class="zoom">點選放大檢視完整原圖</span></figcaption></figure>
+  <div class="byline"><span>追蹤 <em>Mr. Claude</em>，取得更多 Claude 技巧。</span><span>@claudeskills101</span></div>
+</section>
+
+<section class="refs" id="refs">
+  <h2>參考資料</h2>
+  <ol>
+    <li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6" target="_blank" rel="noopener">Claude Opus 5.6 提示詞指南</a><span class="u">https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-6</span></li>
+    <li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6" target="_blank" rel="noopener">Claude Sonnet 5.6 提示詞指南</a><span class="u">https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-6</span></li>
+    <li><a href="https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6" target="_blank" rel="noopener">從 Opus 5.5 到 Opus 5.6 的變更</a><span class="u">https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6</span></li>
+    <li><a href="https://platform.claude.com/docs/en/models/opus-5-6/migration-guide" target="_blank" rel="noopener">Claude Opus 5.6 遷移指南（程式碼變更）</a><span class="u">https://platform.claude.com/docs/en/models/opus-5-6/migration-guide</span></li>
+    <li><a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener">官方發佈公告（含基準測試與安全防護）</a><span class="u">https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6</span></li>
+  </ol>
+  <p>原文貼文：<a href="https://x.com/claudeskills101/status/2135434297381417332" target="_blank" rel="noopener">Mr. Claude（@claudeskills101）在 X 上的貼文</a></p>
+</section>
+
+<footer>
+  <p>本文為 Mr. Claude（@claudeskills101）10 頁原圖指南之完整台灣繁體中文翻譯，內容為原作者整理與觀點，未經獨立查證。</p>
+</footer>
+</main>
+
+<div class="lb fit" id="lb" role="dialog" aria-modal="true" aria-label="原圖放大檢視" hidden>
+  <div class="lb-bar">
+    <span class="lb-title" id="lbTitle">第 01 頁原圖</span>
+    <div class="lb-actions">
+      <button type="button" id="lbPrev" aria-label="上一頁">‹ 上一頁</button>
+      <button type="button" id="lbNext" aria-label="下一頁">下一頁 ›</button>
+      <button type="button" id="lbZoom" aria-pressed="false">放大 100%</button>
+      <button type="button" id="lbClose" aria-label="關閉">關閉 ✕</button>
+    </div>
+  </div>
+  <div class="lb-stage" id="lbStage"><img id="lbImg" alt=""></div>
+</div>
+
+<script>
+(function(){
+  // copy buttons
+  function textFor(btn){
+    if (btn.dataset.copy) return btn.dataset.copy;
+    var box = btn.closest('.code');
+    var code = box && box.querySelector('pre code');
+    return code ? code.textContent : '';
+  }
+  function fallbackCopy(t){
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.top='-1000px';
+    document.body.appendChild(ta); ta.select();
+    var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta); return ok;
+  }
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var t = textFor(btn);
+      var done = function(){ btn.textContent='已複製'; btn.classList.add('done'); setTimeout(function(){ btn.textContent='複製'; btn.classList.remove('done'); }, 1800); };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(t).then(done, function(){ if (fallbackCopy(t)) done(); });
+      } else { if (fallbackCopy(t)) done(); }
+    });
+  });
+
+  // lightbox
+  var slides = [];
+  for (var i=1;i<=10;i++) slides.push('assets/slide-' + (i<10?'0':'') + i + '.webp');
+  var lb=document.getElementById('lb'), img=document.getElementById('lbImg'), title=document.getElementById('lbTitle'),
+      prev=document.getElementById('lbPrev'), next=document.getElementById('lbNext'), zoom=document.getElementById('lbZoom'),
+      closeBtn=document.getElementById('lbClose'), stage=document.getElementById('lbStage');
+  var cur=0, opener=null;
+  function pad(n){ return (n<10?'0':'')+n; }
+  function render(){
+    img.src = slides[cur];
+    img.alt = '第 ' + pad(cur+1) + ' 頁原圖';
+    title.textContent = '第 ' + pad(cur+1) + ' 頁原圖（' + (cur+1) + ' / 10）';
+    prev.disabled = cur===0; next.disabled = cur===slides.length-1;
+    stage.scrollTop = 0;
+  }
+  function setFit(fit){
+    lb.classList.toggle('fit', fit); lb.classList.toggle('full', !fit);
+    zoom.textContent = fit ? '放大 100%' : '符合螢幕';
+    zoom.setAttribute('aria-pressed', fit ? 'false' : 'true');
+  }
+  function open(i, btn){ cur=i; opener=btn||null; setFit(true); render(); lb.hidden=false; lb.classList.add('open'); document.body.classList.add('noscroll'); closeBtn.focus(); }
+  function close(){ lb.classList.remove('open'); lb.hidden=true; document.body.classList.remove('noscroll'); if (opener) opener.focus(); }
+  function go(d){ var n=cur+d; if (n>=0 && n<slides.length){ cur=n; render(); } }
+  document.querySelectorAll('[data-slide]').forEach(function(b){ b.addEventListener('click', function(){ open(parseInt(b.dataset.slide,10), b); }); });
+  prev.addEventListener('click', function(){ go(-1); });
+  next.addEventListener('click', function(){ go(1); });
+  zoom.addEventListener('click', function(){ setFit(!lb.classList.contains('fit')); });
+  closeBtn.addEventListener('click', close);
+  document.addEventListener('keydown', function(e){
+    if (!lb.classList.contains('open')) return;
+    if (e.key==='Escape') close();
+    else if (e.key==='ArrowLeft') go(-1);
+    else if (e.key==='ArrowRight') go(1);
+  });
+})();
+</script>
+</body>
+</html>
