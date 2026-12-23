@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>用 Claude 與 OpenRouter 拍電影（完整繁體中文譯文）</title>
+<meta name="description" content="OpenRouter 文章〈How to make movies with Claude and OpenRouter〉完整台灣繁體中文翻譯，保留全部插圖與影片。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230E1216'/%3E%3Crect x='8' y='16' width='48' height='32' rx='3' fill='%23171E27' stroke='%23E8A85A' stroke-width='3'/%3E%3Cpath d='M27 24v16l14-8z' fill='%238FB8DE'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0E1216; --bg2:#121820; --panel:#171E27; --panel2:#1C2530;
+  --line:#2A3644; --line-soft:#222C38;
+  --silver:#8FB8DE; --silver2:#A7C7E7; --amber:#E8A85A; --amber2:#F2C38A;
+  --text:#F2F4F8; --muted:#C3CCD8;
+  --sans:"SF Pro Display","SF Pro Text","SF Pro TC","PingFang TC",-apple-system,BlinkMacSystemFont,"Inter","Noto Sans TC",sans-serif;
+  --serif:"Noto Serif TC",Georgia,serif;
+  --mono:"SF Mono","JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:21.5px;line-height:1.75;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-synthesis:none;overflow-x:hidden}
+img,video{max-width:100%;display:block}
+a{color:var(--silver2);text-decoration:underline;text-decoration-color:rgba(167,199,231,.45);text-underline-offset:4px;text-decoration-thickness:1.5px;overflow-wrap:anywhere}
+a:hover{color:var(--amber2);text-decoration-color:var(--amber2)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+
+/* hero */
+.hero{position:relative;background:linear-gradient(180deg,#0B0E12 0%,var(--bg) 100%);border-bottom:1px solid var(--line-soft);padding:28px 0 44px}
+.filmstrip{height:18px;background:repeating-linear-gradient(90deg,#07090B 0 22px,#1A222C 22px 34px,#07090B 34px 40px);border-top:1px solid #222C38;border-bottom:1px solid #222C38;opacity:.9}
+.cover-frame{margin:26px 0 30px;padding:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.cover-frame img{width:100%;height:auto;border-radius:8px;cursor:zoom-in}
+.kicker{display:inline-block;font-size:18px;letter-spacing:.12em;color:var(--amber);font-weight:600;border:1px solid rgba(232,168,90,.45);border-radius:999px;padding:4px 16px;margin-bottom:18px}
+h1{font-family:var(--serif);font-weight:700;font-size:36px;line-height:1.35;margin:0 0 10px;letter-spacing:.01em}
+.orig-title{font-family:Georgia,serif;font-style:italic;color:var(--silver2);font-size:22px;margin:0 0 18px;line-height:1.5}
+.byline{color:var(--muted);font-size:20px;margin:0 0 22px}
+.note{background:rgba(23,30,39,.85);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:10px;padding:16px 18px;font-size:19px;line-height:1.7;color:#E3E8EF}
+.note strong{color:var(--amber2)}
+
+/* article */
+main{padding:40px 0 20px}
+p{margin:0 0 1.25em}
+.lead{font-family:var(--serif);font-size:27px;line-height:1.6;color:#FFFFFF;margin:0 0 1em}
+h2{font-family:var(--serif);font-weight:700;font-size:30px;line-height:1.4;margin:2.2em 0 .9em;padding-top:.6em;color:#FFFFFF;position:relative}
+h2::before{content:"";display:block;width:64px;height:3px;background:linear-gradient(90deg,var(--amber),rgba(232,168,90,0));margin-bottom:18px;border-radius:2px}
+strong.num{color:var(--amber2);font-weight:700}
+
+/* prompt cards */
+.prompt{margin:1.6em 0 1.8em;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.prompt-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 18px;background:var(--panel2);border-bottom:1px solid var(--line)}
+.prompt-label{font-size:19px;font-weight:600;color:var(--silver2);letter-spacing:.04em}
+.copy-btn{font-family:var(--sans);font-size:18px;font-weight:600;color:#0E1216;background:var(--amber);border:0;border-radius:8px;padding:8px 20px;min-height:44px;cursor:pointer;transition:background .15s}
+.copy-btn:hover{background:var(--amber2)}
+.copy-btn.done{background:#9ED0A8}
+.prompt pre{margin:0;padding:18px 20px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;font-family:var(--mono);font-size:19px;line-height:1.7;color:#F4F1EA;border-left:4px solid var(--silver)}
+.prompt-zh{padding:16px 20px 18px;border-top:1px dashed var(--line);background:rgba(143,184,222,.05)}
+.prompt-zh .zh-label{display:block;font-size:18px;font-weight:600;color:var(--amber);margin-bottom:6px;letter-spacing:.06em}
+.prompt-zh p{margin:0;font-family:var(--serif);font-size:21px;line-height:1.75;color:#EEF2F7}
+
+/* media */
+figure{margin:1.8em 0 2em}
+.media-frame{position:relative;padding:10px;background:#0A0D10;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.media-frame::before,.media-frame::after{content:"";position:absolute;left:14px;right:14px;height:6px;background:repeating-linear-gradient(90deg,#2A3644 0 14px,transparent 14px 26px);opacity:.55}
+.media-frame::before{top:2px}.media-frame::after{bottom:2px}
+.media-frame video{width:100%;height:auto;aspect-ratio:16/9;background:#000;border-radius:8px}
+.media-frame.wide video{aspect-ratio:32/9}
+.media-frame img{width:100%;height:auto;border-radius:8px;cursor:zoom-in}
+figcaption{margin-top:12px;font-size:18.5px;line-height:1.7;color:var(--muted)}
+figcaption .tag{display:inline-block;font-size:17.5px;font-weight:600;color:#0E1216;background:var(--silver);border-radius:6px;padding:1px 10px;margin-right:8px;vertical-align:1px}
+figcaption .tag.amber{background:var(--amber)}
+.zoom-hint{display:block;margin-top:4px;font-size:18px;color:var(--silver)}
+.sbs{display:grid;grid-template-columns:1fr;gap:18px}
+.track-note{margin-top:6px;font-size:18px;color:var(--muted)}
+
+.callout{margin:1.8em 0;padding:20px 22px;background:linear-gradient(135deg,rgba(232,168,90,.10),rgba(143,184,222,.06));border:1px solid rgba(232,168,90,.35);border-radius:14px;font-family:var(--serif);font-size:25px;line-height:1.55}
+.credits{margin-top:2.4em;padding:18px 20px;background:var(--panel);border:1px solid var(--line);border-radius:12px;font-size:18.5px;line-height:1.75;color:var(--muted)}
+.credits h2{font-size:24px;margin:0 0 .5em;padding:0}
+.credits h2::before{display:none}
+.credits p{margin:0 0 .8em}
+.credits .en{font-family:var(--mono);font-size:17.5px;color:#AEB9C7;overflow-wrap:anywhere}
+
+footer{margin-top:40px;padding:30px 0 50px;border-top:1px solid var(--line-soft);color:var(--muted);font-size:18.5px}
+footer .note{margin-bottom:18px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(4,6,9,.94);display:none;align-items:center;justify-content:center;z-index:100;padding:64px 12px 16px}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;box-shadow:0 0 0 1px var(--line)}
+.lb-close{position:absolute;top:12px;right:12px;font-family:var(--sans);font-size:19px;font-weight:600;color:#0E1216;background:var(--amber);border:0;border-radius:10px;padding:8px 20px;min-height:46px;cursor:pointer}
+
+@media (min-width:700px){
+  body{font-size:21px}
+  h1{font-size:50px}
+  .lead{font-size:31px}
+  h2{font-size:36px}
+  .wrap{padding:0 32px}
+  .prompt pre{font-size:19.5px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.dt-br{display:none}
+@media (min-width:700px){.dt-br{display:inline;content:""}}
+@media (min-width:700px){br.dt-br{display:block}}
+.mobile-stack{display:none}
+@media (max-width:699px){.mobile-stack{display:block;margin-top:18px}.mobile-stack .stack-title{font-size:20px;font-weight:600;color:var(--amber2);margin:0 0 10px}.mobile-stack .stack-label{font-size:19px;font-weight:600;color:var(--silver2);margin:14px 0 6px}.mobile-stack video{width:100%;height:auto;aspect-ratio:16/9;background:#000;border-radius:8px;display:block}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="filmstrip" aria-hidden="true"></div>
+  <div class="wrap">
+    <figure class="cover-frame" style="margin-top:26px">
+      <img class="zoomable" src="assets/cover.webp" width="2400" height="960" alt="文章封面：左半邊是淺色柴犬的臉，標示「Without OpenRouter MCP」；右半邊是深色剛毛臘腸犬的臉，標示「With OpenRouter MCP」。">
+    </figure>
+    <span class="kicker">完整繁體中文譯文</span>
+    <h1>用 Claude 與<br class="dt-br"> OpenRouter 拍電影</h1>
+    <p class="orig-title" lang="en">How to make movies with Claude and OpenRouter</p>
+    <p class="byline">作者：<a href="https://x.com/KenTheRogers" target="_blank" rel="noopener">Kenny Rogers（<span lang="en">@KenTheRogers</span>）</a>，OpenRouter 開發者關係負責人（DevRel Lead）　·　發佈於 <a href="https://x.com/OpenRouter" target="_blank" rel="noopener">OpenRouter</a> X 帳號，2026 年 12 月 23 日（台北時間 23:02）</p>
+    <div class="note"><strong>譯者說明：</strong>本文為 OpenRouter（作者 Kenny Rogers <span lang="en">@KenTheRogers</span>）原文之完整台灣繁體中文翻譯，內容為原作者實測紀錄與觀點，未經獨立查證。原文連結：<a href="https://x.com/OpenRouter/status/2135752791746547870" target="_blank" rel="noopener">https://x.com/OpenRouter/status/2135752791746547870</a>。原文中的英文提示詞保留原樣並附「複製」按鈕，下方附中文翻譯；所有插圖與影片皆已存入本站。</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- 02 -->
+  <p class="lead">如果你今晚就想拍一部電影，你會打開 Claude Code 嗎？</p>
+  <!-- 03 -->
+  <p>你可能會請 Claude 幫忙寫劇本，或幫忙挑一個影片模型；但真的到了要拍出電影的時候，你大概會改開另一個 App。</p>
+  <!-- 04 -->
+  <p>我們一直很好奇：如果讓 Opus 5.6 這種前沿模型，也能使用專門處理圖片、影片、語音和音樂的其他模型，到底有多少創作工作可以交給它？</p>
+
+  <!-- 05 -->
+  <h2>Claude Opus 5.6：有接與沒接 OpenRouter MCP</h2>
+  <!-- 06 -->
+  <p>我們看過有人用 Opus 5.6 和 Astra 6.3 在 Blender 裡做出相當厲害的作品，但我們想知道：Claude 會不會自己想到要用 Blender？如果它可以改呼叫影片模型，還會不會選擇 Blender？</p>
+  <!-- 07 -->
+  <p>於是，我們把同一份作業交給 Claude 做了兩次：一次接上 <a href="https://openrouter.ai/mcp" target="_blank" rel="noopener">OpenRouter MCP</a>，一次不接。每次都從一個全新的 Claude Code 工作階段開始，使用同一段提示詞，沒有安裝任何拍片技能，也沒有告訴 Claude 該用哪些工具。</p>
+
+  <!-- 08 -->
+  <div class="prompt">
+    <div class="prompt-head"><span class="prompt-label">原文提示詞（兩次實測完全相同）</span><button type="button" class="copy-btn" aria-label="複製提示詞">複製</button></div>
+    <pre><code>write, direct, and produce an extremely high quality 1 minute short film about a dog guarding his house called the sentinel, should be dead serious from the dog's perspective, like he is doing something extremely important by barking at random strangers and animals</code></pre>
+    <div class="prompt-zh"><span class="zh-label">中文翻譯</span><p>撰寫、執導並製作一部品質極高、片長 1 分鐘的短片，內容是一隻看守自己房子的狗，片名叫做 the sentinel（哨兵）。從這隻狗的角度來看，這件事必須嚴肅到不行，彷彿牠對著路過的陌生人和動物吠叫，是在做一件極其重要的事。</p></div>
+  </div>
+
+  <!-- 09 -->
+  <p>沒有接 MCP 時，Claude 選擇了 Blender，花了大約 2 小時 45 分鐘，做出一部由柴犬主演的動畫短片。</p>
+  <!-- 10 -->
+  <figure>
+    <div class="media-frame">
+      <video controls playsinline preload="metadata" poster="assets/video1-blender-poster.webp" width="1280" height="720" aria-label="沒有接 OpenRouter MCP 時，Claude 用 Blender 製作的《The Sentinel》動畫短片">
+        <source src="assets/video1-blender.mp4" type="video/mp4">
+        你的瀏覽器不支援影片播放，請直接<a href="assets/video1-blender.mp4">下載影片</a>。
+      </video>
+    </div>
+    <figcaption><span class="tag">影片 1</span>沒有接 OpenRouter MCP 的版本：Claude 用 Blender 做出的動畫短片，主角是一隻站在窗前守望的柴犬，片長 60 秒。</figcaption>
+  </figure>
+  <!-- 11 -->
+  <p>老實說，這部片相當糟。動畫很僵硬，狗的聲音聽起來怪怪的，音效也顯得格格不入。</p>
+  <!-- 12 -->
+  <p>考量到我們給的指示這麼少，這差不多就是我們預期的結果。跑兩次的重點，就是要看看同一段簡單的提示詞，只要讓 Claude 能使用專為影片、語音和音樂打造的模型，就能做出好多少的片子。</p>
+  <!-- 13 -->
+  <p>大約 30 分鐘，我們就拿到了初剪。郵差的臉有點太暗，購物袋的動作也怪怪的，所以我們請 Claude 重拍那幾個鏡頭。以下是最終剪輯版。</p>
+  <!-- 14 -->
+  <figure>
+    <div class="media-frame">
+      <video controls playsinline preload="metadata" poster="assets/video2-openrouter-poster.webp" width="1280" height="720" aria-label="接上 OpenRouter MCP 後，Claude 製作的《The Sentinel》最終剪輯版">
+        <source src="assets/video2-openrouter.mp4" type="video/mp4">
+        你的瀏覽器不支援影片播放，請直接<a href="assets/video2-openrouter.mp4">下載影片</a>。
+      </video>
+    </div>
+    <figcaption><span class="tag amber">影片 2</span>接上 OpenRouter MCP 的版本：最終剪輯版，畫面是一棟陰雨天的獨棟房子，片長 60 秒。</figcaption>
+  </figure>
+  <!-- 15 -->
+  <p>生成費用方面，初剪大約 <strong class="num" style="white-space:nowrap">20 美元</strong>；經過幾輪重拍之後，總共大約 <strong class="num" style="white-space:nowrap">33 美元</strong>。</p>
+  <!-- 16 -->
+  <p><a href="https://x.com/KenTheRogers/status/2135500711047963094" target="_blank" rel="noopener">左右並排觀看<em lang="en"> The Sentinel </em>的兩個版本。</a></p>
+  <figure>
+    <div class="media-frame wide">
+      <video controls playsinline preload="metadata" poster="assets/video3-sidebyside-poster.webp" width="2560" height="720" aria-label="《The Sentinel》兩個版本左右並排對照：左邊是沒有接 OpenRouter MCP 的版本，右邊是接上 OpenRouter MCP 的版本">
+        <source src="assets/video3-sidebyside.mp4" type="video/mp4">
+        你的瀏覽器不支援影片播放，請直接<a href="assets/video3-sidebyside.mp4">下載影片</a>。
+      </video>
+    </div>
+    <figcaption><span class="tag">影片 3</span>左右並排對照：左邊是沒有接 OpenRouter MCP 的 Blender 版，右邊是接上 OpenRouter MCP 的版本。
+      <span class="track-note">譯註：原文這句連結到作者 Kenny Rogers 的貼文，該貼文附有兩支影片（左：原生 Opus 5.6；右：Opus 5.6 搭配 OpenRouter MCP）。這裡把那兩支影片左右並排合成一支，方便直接對照；播放器預設播放右側 OpenRouter 版的聲音，部分瀏覽器可在播放器選單切換到左側版本的聲音。</span></figcaption>
+    <div class="mobile-stack">
+      <p class="stack-title">手機放大對照（上下排列，內容與上方並排影片相同）</p>
+      <p class="stack-label">上：沒有接 OpenRouter MCP（Blender 版）</p>
+      <video controls playsinline preload="none" poster="assets/video1-blender-poster.webp" width="1280" height="720" aria-label="沒有接 OpenRouter MCP 的 Blender 版">
+        <source src="assets/video1-blender.mp4" type="video/mp4">
+      </video>
+      <p class="stack-label">下：接上 OpenRouter MCP 的版本</p>
+      <video controls playsinline preload="none" poster="assets/video2-openrouter-poster.webp" width="1280" height="720" aria-label="接上 OpenRouter MCP 的版本">
+        <source src="assets/video2-openrouter.mp4" type="video/mp4">
+      </video>
+    </div>
+  </figure>
+
+  <!-- 17 -->
+  <h2>Claude 怎麼挑選模型</h2>
+  <!-- 18 -->
+  <p>要讓這個笑點成立，這隻狗必須把自己的工作看得無比認真，認真到郵差走上車道，看起來都像是真正的威脅。至於要怎麼在畫面上表現出來，我們完全交給 Claude 去想。</p>
+  <!-- 19 -->
+  <p>Claude 請 Nano Banana 3 畫出同一隻剛毛臘腸犬的四個視角，這樣它就能拿這些圖當參考，不管是牠眼睛的特寫，還是牠站在窗邊的遠景，都能保持一致。</p>
+  <!-- 20 -->
+  <figure>
+    <div class="media-frame">
+      <img class="zoomable" src="assets/dachshund-4views.webp" width="2000" height="1490" loading="lazy" alt="上排：Claude 交給圖片模型的參考圖，同一隻剛毛臘腸犬的四個視角。下排：同一隻狗的三個鏡頭，分別是窗邊側臉、窗前正面，以及眼睛特寫。">
+    </div>
+    <figcaption>上排原文：「The reference Claude gave the image model」（Claude 交給圖片模型的參考圖）。下排原文：「Three shots of the same dog」（同一隻狗的三個鏡頭）。
+      <span class="zoom-hint">點一下圖片可以放大檢視。</span></figcaption>
+  </figure>
+  <!-- 21 -->
+  <p>Claude 先拿比較便宜的 Seedance 2.6 Flash 試拍郵差的鏡頭，看看它能不能勝任。最後，大部分的片子都是用 Flash 完成的；狗臉的特寫，以及牠吠叫的兩個鏡頭，則改用標準版的 Seedance 2.6。</p>
+  <!-- 22 -->
+  <p>圖片還在生成的時候，Claude 就已經在試狗的聲音、著手處理配樂了。旁白用的是 Gemini 3.8 Flash TTS，配樂和音效用的是 Seed Audio 1.5，接著它自己剪輯影片，也自己把聲音混好。</p>
+
+  <!-- 23 -->
+  <h2>當你的 AI 代理能使用其他模型，你會得到什麼</h2>
+  <!-- 24 -->
+  <p>我們看過有人為了讓寫程式的 AI 代理交出更好的結果，寫了好幾頁的指示。有時候，解法其實簡單得多。</p>
+  <!-- 25 -->
+  <p>我們大可以花一個下午重寫提示詞，詳細說明狗該怎麼動、牠的聲音該聽起來如何、音樂該在哪裡進來。但我們沒有這麼做，而是讓 Claude 能使用做得到這些事的模型，並且沿用同一段簡短的提示詞。</p>
+  <!-- 26 -->
+  <p>當你讓 Opus 這類前沿模型能使用各種專才模型時，你可以自己決定，專案的每個部分要投入多少心力。你可以把影片模型的選擇交給 Claude，同時對狗該有什麼樣的聲音抱持很明確的意見。如果不喜歡那個聲音，你可以請它把同一句台詞用三種不同的方式唸出來，挑好其中一個之後，再錄其餘的部分。</p>
+  <!-- 27 -->
+  <p>這樣做非常有幫助：你不必自己寫又長又鉅細靡遺的提示詞，也能把專才模型的本事盡量發揮出來。</p>
+  <!-- 28 -->
+  <p>如果兩個模型做的是同一件事、但做法不同，這樣也很有幫助。你可能比較喜歡 Claude 寫的對白，卻發現 Gemini 比較會抓出哪一句會把笑點講破。你可以給它們同一場戲，請它們各自剪掉十秒，再把兩個剪輯版本接著看一遍。</p>
+  <!-- 29 -->
+  <p>或者，假設你正在和 Claude 一起開發一個 App，卻不喜歡那個到達頁。你已經花了一個小時說明這個 App 是給誰用的、怎麼運作。你可以請 Claude 運用這些背景資訊，向 <a href="https://openrouter.ai/juice/juice-1" target="_blank" rel="noopener">Juice 1</a> 說明需求、做出第二個設計，然後在瀏覽器裡把兩個版本都給你看。</p>
+  <!-- 30 -->
+  <p>這就是我們所說的，讓你的 AI 代理擁有一支專才團隊。一旦你已經說明自己想做什麼，就可以再找另一個模型加入，不必把整段對話從頭再來一次。</p>
+
+  <!-- 31 -->
+  <p class="callout">想自己試試看嗎？讓你的 AI 代理接上 OpenRouter MCP。</p>
+  <!-- 32 -->
+  <div class="prompt">
+    <div class="prompt-head"><span class="prompt-label">原文指令</span><button type="button" class="copy-btn" aria-label="複製安裝指令">複製</button></div>
+    <pre><code>Install the OpenRouter MCP from https://openrouter.ai/mcp</code></pre>
+    <div class="prompt-zh"><span class="zh-label">中文翻譯</span><p>從 <a href="https://openrouter.ai/mcp" target="_blank" rel="noopener">https://openrouter.ai/mcp</a> 安裝 OpenRouter MCP。</p></div>
+  </div>
+
+  <!-- 33 -->
+  <section class="credits">
+    <h2>Blender 版本素材致謝</h2>
+    <p>Blender 製作名單 · 修改過的 3D 模型來自 Objaverse，採用 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> 授權。「Animated Dog, Shiba Inu」（動畫狗、柴犬）由 quander 製作（毛髮、臉部與表演）；「Business Man - Low Polygon game character」與「Casual Male - Architectural and Mobile Games」由 manoeldarochadeoliveira 製作；「Stone Squirrel (2)」（石頭松鼠）由 edemaistre 製作（毛髮與眼睛）。</p>
+    <p class="en" lang="en">Blender credits · Modified 3D models via Objaverse, licensed under CC BY 4.0. Animated Dog, Shiba Inu by quander (fur, face and performance), Business Man - Low Polygon game character and Casual Male - Architectural and Mobile Games by manoeldarochadeoliveira, and Stone Squirrel (2) by edemaistre (fur and eyes).</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="note"><strong>譯者說明：</strong>本文為 OpenRouter（作者 Kenny Rogers <span lang="en">@KenTheRogers</span>）原文之完整台灣繁體中文翻譯，內容為原作者實測紀錄與觀點，未經獨立查證。原文連結：<a href="https://x.com/OpenRouter/status/2135752791746547870" target="_blank" rel="noopener">How to make movies with Claude and OpenRouter</a>。</div>
+    <p>原文作者：Kenny Rogers（<a href="https://x.com/KenTheRogers" target="_blank" rel="noopener"><span lang="en">@KenTheRogers</span></a>）　·　原文發佈：<a href="https://x.com/OpenRouter" target="_blank" rel="noopener">OpenRouter</a>　·　封面與插圖來源：原文 X Article</p>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="圖片放大檢視">
+  <button type="button" class="lb-close" id="lbClose">關閉 ✕</button>
+  <img id="lbImg" alt="">
+</div>
+
+<script>
+(function(){
+  function fallbackCopy(text){
+    var ta=document.createElement('textarea');
+    ta.value=text; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta); return ok;
+  }
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var code=btn.closest('.prompt').querySelector('code');
+      var text=code.textContent;
+      var done=function(){ var old='複製'; btn.textContent='已複製'; btn.classList.add('done');
+        setTimeout(function(){ btn.textContent=old; btn.classList.remove('done'); },1800); };
+      if(navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(text).then(done, function(){ if(fallbackCopy(text)) done(); });
+      } else { if(fallbackCopy(text)) done(); }
+    });
+  });
+
+  var lb=document.getElementById('lb'), lbImg=document.getElementById('lbImg'), lbClose=document.getElementById('lbClose'), lastFocus=null;
+  function openLb(img){ lastFocus=img; lbImg.src=img.src; lbImg.alt=img.alt; lb.classList.add('open'); document.body.style.overflow='hidden'; lbClose.focus(); }
+  function closeLb(){ lb.classList.remove('open'); lbImg.src=''; document.body.style.overflow=''; if(lastFocus) lastFocus.focus(); }
+  document.querySelectorAll('img.zoomable').forEach(function(img){
+    img.setAttribute('tabindex','0'); img.setAttribute('role','button');
+    img.addEventListener('click', function(){ openLb(img); });
+    img.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openLb(img);} });
+  });
+  lbClose.addEventListener('click', closeLb);
+  lb.addEventListener('click', function(e){ if(e.target===lb) closeLb(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && lb.classList.contains('open')) closeLb(); });
+})();
+</script>
+</body>
+</html>
