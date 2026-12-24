@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGI 虛無主義：它無法替我活出我的人生</title>
+<meta name="description" content="Nicolas Bustamante（@nicbstme）〈AGI nihilism〉深夜反思長文繁體中文翻譯。">
+<meta name="theme-color" content="#0B0E14">
+<meta property="og:title" content="AGI 虛無主義：它無法替我活出我的人生">
+<meta property="og:description" content="Nicolas Bustamante 深夜反思長文的繁體中文翻譯：更高的智慧或許終將複製我所能做的一切，但它無法替我活出我的人生。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://jessetsai1024.github.io/jt-pages/agi-nihilism/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0E14'/%3E%3Ccircle cx='40' cy='24' r='14' fill='%23D8B982'/%3E%3Ccircle cx='46' cy='20' r='12' fill='%230B0E14'/%3E%3Cpath d='M14 48h36' stroke='%23D8B982' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0E14;
+  --bg2:#121620;
+  --ink:#EAE6DC;
+  --ink-soft:#CFC9BC;
+  --muted:#B3AEA2;
+  --gold:#D8B982;
+  --gold-deep:#C9A96E;
+  --line:rgba(216,185,130,.32);
+  --serif:"Noto Serif TC", Georgia, "Times New Roman", serif;
+  --sans:"SF Pro Display","SF Pro Text","SF Pro TC","PingFang TC",-apple-system,BlinkMacSystemFont,"Inter","Noto Sans TC",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg)}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:21px;
+  line-height:1.85;
+  letter-spacing:.01em;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  font-synthesis:none;
+  overflow-wrap:break-word;
+  word-break:normal;
+}
+.wrap{max-width:712px;margin:0 auto;padding:56px 22px 72px}
+a{color:var(--gold);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{color:#EBD3A6}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+
+/* header */
+.kicker{
+  font-size:18px;letter-spacing:.28em;color:var(--gold);
+  font-family:var(--serif);margin:0 0 22px;font-weight:500;
+}
+h1{
+  font-family:var(--serif);font-weight:600;
+  font-size:34px;line-height:1.4;margin:0 0 10px;letter-spacing:.02em;
+}
+.subtitle{
+  font-family:var(--serif);font-size:21px;color:var(--ink-soft);
+  margin:0 0 30px;letter-spacing:.04em;
+}
+.meta{
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:18px 0;margin:0 0 22px;font-size:18px;line-height:1.8;color:var(--ink-soft);
+}
+.meta dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
+.meta dt{color:var(--gold-deep);white-space:nowrap}
+.meta dd{margin:0;min-width:0}
+.note{font-size:17.5px;color:var(--muted);line-height:1.75;margin:0 0 34px}
+
+/* toggle */
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin:0 0 44px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px;background:var(--bg2)}
+.seg button{
+  font:inherit;font-size:18px;line-height:1.4;color:var(--ink-soft);
+  background:transparent;border:0;border-radius:999px;
+  padding:10px 20px;min-height:48px;cursor:pointer;
+}
+.seg button[aria-pressed="true"]{background:var(--gold);color:#14110B;font-weight:600}
+.hint{font-size:17.5px;color:var(--muted)}
+
+/* article */
+.article{font-size:21px}
+.para{margin:0 0 1.6em}
+.para p{margin:0}
+.zh{text-align:justify}
+.first .zh::first-letter{
+  font-family:var(--serif);color:var(--gold);
+}
+.en{
+  display:none;
+  margin-top:.7em !important;
+  padding-left:16px;
+  border-left:1px solid rgba(216,185,130,.22);
+  color:#B9B4A8;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:19px;line-height:1.75;
+  font-style:italic;
+}
+body.bilingual .en{display:block}
+
+/* pull quotes */
+.pull{
+  margin:2.6em 0 2.6em;
+  padding:6px 0 6px 26px;
+  border-left:2px solid var(--gold);
+}
+.pull p{margin:0}
+.pull .zh{
+  font-family:var(--serif);font-weight:500;
+  font-size:26px;line-height:1.75;color:#F1E8D6;text-align:left;
+}
+.pull .en{font-size:19px}
+
+.endmark{
+  text-align:center;color:var(--gold);font-size:22px;
+  margin:3em 0 0;letter-spacing:.6em;
+}
+
+/* footer */
+footer{
+  margin-top:56px;padding-top:24px;border-top:1px solid var(--line);
+  font-size:18px;color:var(--muted);line-height:1.8;
+}
+footer p{margin:0 0 .6em}
+
+@media (min-width:760px){
+  body{font-size:22px}
+  .wrap{padding:84px 24px 96px}
+  h1{font-size:46px}
+  .subtitle{font-size:23px}
+  .article{font-size:22px}
+  .pull .zh{font-size:30px}
+  .pull{padding-left:32px}
+}
+@media (max-width:420px){
+  .meta dl{grid-template-columns:1fr;gap:0}
+  .meta dd{margin-bottom:8px}
+}
+@media print{
+  body{background:#fff;color:#111}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="kicker">深夜沉思 · 文學特刊</p>
+    <h1>AGI 虛無主義</h1>
+    <p class="subtitle">更高的智慧或許終將複製我所能做的一切，但它無法替我活出我的人生</p>
+    <div class="meta">
+      <dl>
+        <dt>作者</dt><dd>Nicolas Bustamante（<a href="https://x.com/nicbstme" target="_blank" rel="noopener">@nicbstme</a>）</dd>
+        <dt>發佈</dt><dd>2026 年 12 月 24 日 上午 10:38（台北時間）</dd>
+        <dt>原文</dt><dd><a href="https://x.com/nicbstme/status/2135928039590805633" target="_blank" rel="noopener">在 X 上閱讀原貼文</a></dd>
+      </dl>
+    </div>
+    <p class="note">本文為原作者個人觀點與反思之繁體中文翻譯，未經獨立查證。</p>
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="閱讀模式">
+        <button type="button" id="btn-zh" aria-pressed="true">純中文閱讀</button>
+        <button type="button" id="btn-bi" aria-pressed="false">中英對照</button>
+      </div>
+      <span class="hint" id="mode-hint">目前：純中文閱讀</span>
+    </div>
+  </header>
+
+  <main class="article" id="article">
+    <div class="para first">
+      <p class="zh" lang="zh-TW">我想，我正承受著一種我稱之為「AGI 虛無主義」的心情。</p>
+      <p class="en" lang="en">I think I suffer from what I’d call AGI nihilism.</p>
+    </div>
+    <div class="para">
+      <p class="zh" lang="zh-TW">那是一種越來越普遍的感受：你投入時間與心力去做的大多數事情，終有一天會被更高的智慧一次就完成。</p>
+      <p class="en" lang="en">It’s this increasingly pervasive feeling that most of what you spend your time and energy on will eventually be one-shotted by a superior intelligence.</p>
+    </div>
+    <div class="para">
+      <p class="zh" lang="zh-TW">最近，我花了三天處理一個頗為複雜的工程問題，結果一個新模型問世，幾乎毫不費力就把它解掉了。我也和幾位數學界的朋友聊過：他們耗費人生好幾年鑽研的問題，新模型只花幾分鐘就解開。</p>
+      <p class="en" lang="en">Recently, I spent three days working on a fairly complex engineering problem, only for a new model to come out and solve it almost effortlessly. I’ve had conversations with friends in mathematics who have spent years of their lives working on problems that a new model solved in minutes.</p>
+    </div>
+    <div class="para">
+      <p class="zh" lang="zh-TW">當你把自我認同這麼大一部分建立在自己的智力上，這種經歷會讓人深深感到被剝奪了作為人的尊嚴。</p>
+      <p class="en" lang="en">When you’ve built so much of your identity around your intellectual abilities, there’s something profoundly dehumanizing about this experience.</p>
+    </div>
+    <div class="para">
+      <p class="zh" lang="zh-TW">昨晚我醒著躺了三個小時，想著那些熬夜加班、犧牲週末的日子。週末每多工作一個小時，就是少陪妻子和女兒一個小時。過去，這種取捨我還說得過去，因為我能從中感到成就。可是，如果我為此犧牲的那件事，三個月後推出的模型只要六十秒就能做完呢？</p>
+      <p class="en" lang="en">I was wide awake for three hours last night thinking about all the late nights and weekends I’ve spent working. Every hour I spend working on a weekend is an hour I’m not spending with my wife and my daughter. It used to be a trade-off I could rationalize because I felt a sense of achievement. But what if the very thing I’m sacrificing that time for can be done in 60 seconds by a model released three months from now?</p>
+    </div>
+    <blockquote class="pull">
+      <p class="zh" lang="zh-TW">週末每多工作一個小時，就是少陪妻子和女兒一個小時。</p>
+      <p class="en" lang="en">Every hour I spend working on a weekend is an hour I’m not spending with my wife and my daughter.</p>
+    </blockquote>
+    <div class="para">
+      <p class="zh" lang="zh-TW">對我來說，2026 年是疲憊至極的一年。我覺得自己被迫以機器的速度工作，因為我成了自己那些代理人的瓶頸。我得隨時保持連線，核准事情、引導方向、提供回饋。我的工作時間，越來越被那些不需要睡眠的機器所支配。</p>
+      <p class="en" lang="en">2026 was an exhausting year for me. I felt forced to work at machine speed because I was the bottleneck for my agents. I constantly needed to be connected, to approve things, to steer, to provide feedback. My working hours were increasingly dictated by machines that didn’t need to sleep.</p>
+    </div>
+    <div class="para">
+      <p class="zh" lang="zh-TW">而現在，到了 2026 年尾聲，我看得出自己正一步步被移出這個循環——無論結果是好是壞。</p>
+      <p class="en" lang="en">And now, at the end of 2026, I can see myself being progressively removed from the loop, for better or worse.</p>
+    </div>
+    <div class="para">
+      <p class="zh" lang="zh-TW">在許多工作流程裡，讓人類留在迴圈中，正從優勢變成累贅。事情越來越變成：訂出目標、建立驗證迴圈，然後讓成群的代理人自主朝目標前進。有些日子，我覺得自己像個人類子代理人，主要功能就是按下「核准」。</p>
+      <p class="en" lang="en">In many workflows, having a human in the loop is becoming a liability rather than an asset. It’s increasingly about defining objectives, establishing verification loops and letting swarms of agents work towards them autonomously. Some days I feel like a human subagent whose primary function is to click approve.</p>
+    </div>
+    <div class="para">
+      <p class="zh" lang="zh-TW">還有一件真正令人恐懼的事：與一種越來越能幹、也越來越快的智慧互動，快到你再也無法理解它在做的一切，更別說與它競爭。</p>
+      <p class="en" lang="en">There is also something genuinely terrifying about interacting with an intelligence that is becoming so capable and so fast that you can no longer comprehend everything it’s doing, let alone compete with it.</p>
+    </div>
+    <div class="para">
+      <p class="zh" lang="zh-TW">我有時會想，其他動物看人類，是不是也是這種感受。與一種你無法完全理解其能力、而你最終只能任其決定擺布的智慧並存，究竟意味著什麼？</p>
+      <p class="en" lang="en">I sometimes wonder if this is how other animals experience humans. What does it mean to exist alongside a form of intelligence whose capabilities you cannot fully comprehend and whose decisions you are ultimately at the mercy of?</p>
+    </div>
+    <blockquote class="pull">
+      <p class="zh" lang="zh-TW">與一種你無法完全理解其能力、而你最終只能任其決定擺布的智慧並存，究竟意味著什麼？</p>
+      <p class="en" lang="en">What does it mean to exist alongside a form of intelligence whose capabilities you cannot fully comprehend and whose decisions you are ultimately at the mercy of?</p>
+    </blockquote>
+    <div class="para">
+      <p class="zh" lang="zh-TW">人類文明走過了數千年，如今我們卻在自己有生之年，親眼見證一種可能遠比我們聰明得多的存在正在出現。這有多麼奇異啊？</p>
+      <p class="en" lang="en">After millennia of human civilization, we are witnessing, within our own lifetime, the emergence of something potentially vastly more intelligent than ourselves. How bizarre is that?</p>
+    </div>
+    <div class="para">
+      <p class="zh" lang="zh-TW">而矛盾的是，我絕對熱愛這樣的進展。我深深相信 AGI 正在到來，也擁抱這股加速，並且總是被這些模型能做到的事震撼不已。</p>
+      <p class="en" lang="en">And the paradox is that I absolutely love the progress. I’m deeply AGI-pilled. I embrace the acceleration and I’m constantly blown away by what these models can do.</p>
+    </div>
+    <div class="para">
+      <p class="zh" lang="zh-TW">可當我把我們在軟體工程、數學與物理上看到的景象，推及生物學、機器人學，乃至最終幾乎每一種智力與體力的投入，我發現自己正凝視著某種存在意義上的黑洞。</p>
+      <p class="en" lang="en">But when I extrapolate what we’re seeing in software engineering, mathematics and physics to biology, robotics and eventually almost every intellectual and physical endeavor, I find myself staring into a sort of existential black hole.</p>
+    </div>
+    <div class="para">
+      <p class="zh" lang="zh-TW">如果連像我這樣預見它會來、而且主動擁抱它的人，有時都覺得情感上如此殘酷，我無法想像：當這一切像海嘯般襲向數百萬沒有餘裕慢慢消化它的人時，那會是什麼感受。</p>
+      <p class="en" lang="en">If even someone like me, who sees it coming and actively embraces it, finds it emotionally brutal at times, I cannot imagine what it will feel like when this hits like a tsunami for millions of people who haven’t had the luxury of gradually processing it.</p>
+    </div>
+    <div class="para">
+      <p class="zh" lang="zh-TW">我沒有答案。但我猜想，要走過這段過渡，需要極大的同理心、誠實與真誠。</p>
+      <p class="en" lang="en">I don’t have the answers. But I suspect that navigating this transition will require an extraordinary amount of empathy, honesty and authenticity.</p>
+    </div>
+    <div class="para">
+      <p class="zh" lang="zh-TW">或許答案的一部分，是不再從我們能完成什麼來取得自我價值，而是開始從我們是誰之中去尋找它。</p>
+      <p class="en" lang="en">Perhaps part of the answer is to stop deriving our sense of self-worth from what we can accomplish and start finding it in who we are.</p>
+    </div>
+    <div class="para">
+      <p class="zh" lang="zh-TW">更高的智慧或許終將複製我所能做的一切。但它無法替我活出我的人生！</p>
+      <p class="en" lang="en">A superior intelligence may eventually replicate everything I can do. But it cannot live my life for me!</p>
+    </div>
+    <p class="endmark" aria-hidden="true">✦</p>
+  </main>
+
+  <footer>
+    <p>原文：<a href="https://x.com/nicbstme/status/2135928039590805633" target="_blank" rel="noopener">Nicolas Bustamante 於 X 發佈的長文</a></p>
+    <p>本文為原作者個人觀點與反思之繁體中文翻譯，未經獨立查證。英文原文逐字保留，方便對照。</p>
+  </footer>
+</div>
+<script>
+(function(){
+  var b=document.body, zh=document.getElementById('btn-zh'), bi=document.getElementById('btn-bi'), hint=document.getElementById('mode-hint');
+  function set(on){
+    b.classList.toggle('bilingual', on);
+    zh.setAttribute('aria-pressed', String(!on));
+    bi.setAttribute('aria-pressed', String(on));
+    hint.textContent = on ? '目前：中英對照' : '目前：純中文閱讀';
+    try{ localStorage.setItem('agi-nihilism-mode', on ? 'bi' : 'zh'); }catch(e){}
+  }
+  zh.addEventListener('click', function(){ set(false); });
+  bi.addEventListener('click', function(){ set(true); });
+  var saved=null; try{ saved=localStorage.getItem('agi-nihilism-mode'); }catch(e){}
+  set(saved==='bi');
+})();
+<\/script>
+</body>
+</html>
