@@ -321,7 +321,7 @@
     <div class="lb-title" id="lbTitle">圖片檢視</div>
     <button type="button" class="lb-btn" id="lbClose">關閉 ✕</button>
   </div>
-  <div class="lb-stage" id="lbStage"><img id="lbImg" src="" alt=""></div>
+  <div class="lb-stage" id="lbStage"><img id="lbImg" src="assets/cover.webp" alt=""></div>
 </div>
 <script>
 (function(){
@@ -336,7 +336,7 @@
   }
   function close(){
     if(!lb.classList.contains('open')) return;
-    lb.classList.remove('open'); document.body.style.overflow=''; img.removeAttribute('src');
+    lb.classList.remove('open'); document.body.style.overflow=''; img.src='assets/cover.webp';
     if(last) last.focus();
   }
   document.querySelectorAll('[data-zoom-src]').forEach(function(el){ el.addEventListener('click',function(){open(el);}); });
