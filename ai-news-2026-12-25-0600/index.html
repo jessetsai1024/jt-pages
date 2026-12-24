@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+<title>AI 新聞、產品更新與資安｜2026-12-25 06:00</title>
+<meta name="description" content="2026-12-25 06:00（台灣時間）AI 新聞、產品更新與資安每日摘要，共 15 則。">
+<style>
+/* AI 新聞速報 shared mobile-first style (v2, large type) — inline this inside <style> */
+:root{--bg:#f6f7fb;--card:#fff;--ink:#141824;--muted:#4a5266;--line:#e3e6ef;--chip:#fff;--navbg:rgba(246,247,251,.94);
+--openai:#0b8a6b;--xai:#3b3f4a;--anthropic:#b4532a;--google:#1a5fd6;--meta:#0866ff;--other:#b45309;--hero1:#ede9fe;--hero2:#e0f2fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b26;--ink:#eef1f7;--muted:#b3bacb;--line:#2a3142;--chip:#1b2130;--navbg:rgba(13,17,23,.94);
+--openai:#34d399;--xai:#d4d8e1;--anthropic:#f0a37f;--google:#7aa7ff;--meta:#6ea8ff;--other:#fbbf24;--hero1:#2a1f55;--hero2:#0f3346}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+font-size:19px;line-height:1.75;overflow-x:hidden;overflow-wrap:anywhere;word-break:break-word}
+.wrap{max-width:500px;margin:0 auto;padding:0 12px calc(28px + env(safe-area-inset-bottom))}
+header{margin:12px 0 0;padding:18px 16px;border-radius:18px;background:linear-gradient(135deg,var(--hero1),var(--hero2));border:1px solid var(--line)}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:700;line-height:1.5;color:#b91c1c;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);padding:3px 12px;border-radius:999px}
+@media (prefers-color-scheme:dark){.live{color:#fca5a5}}
+.dot{width:9px;height:9px;border-radius:50%;background:#ef4444;animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.3}}
+h1{margin:10px 0 6px;font-size:30px;line-height:1.3;font-weight:800}
+h1 small{display:block;font-size:19px;font-weight:600;color:var(--muted);margin-top:4px;line-height:1.5}
+.intro{margin:0;color:var(--muted);font-size:19px;line-height:1.75}
+.total{display:inline-block;margin-top:10px;font-weight:700;font-size:17px;background:var(--card);border:1px solid var(--line);padding:4px 14px;border-radius:999px}
+nav{position:sticky;top:0;z-index:10;margin:10px -12px 0;padding:8px 12px;background:var(--navbg);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 14px;border-radius:999px;background:var(--chip);
+border:1.5px solid var(--c);color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;white-space:nowrap}
+.chip b{min-width:28px;height:28px;padding:0 8px;display:inline-grid;place-items:center;border-radius:999px;background:var(--c);color:var(--bg);font-size:16px}
+.chip:active{transform:scale(.97)}
+.c-openai{--c:var(--openai)}.c-xai{--c:var(--xai)}.c-anthropic{--c:var(--anthropic)}.c-google{--c:var(--google)}.c-meta{--c:var(--meta)}.c-other{--c:var(--other)}
+.sec{margin-top:24px}
+h2{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:24px;line-height:1.3;font-weight:800}
+.ico{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;font-size:22px;background:color-mix(in srgb,var(--c) 18%,transparent);border:1.5px solid var(--c)}
+.cnt{margin-left:auto;font-size:16px;font-weight:700;color:var(--c);border:1.5px solid var(--c);padding:1px 10px;border-radius:999px;white-space:nowrap}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.card{display:flex;flex-direction:column;gap:8px;padding:14px 14px 12px 15px;border-radius:16px;background:var(--card);border:1px solid var(--line);
+border-left:5px solid var(--c);color:var(--ink);text-decoration:none;box-shadow:0 2px 10px -6px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent}
+.card:active{transform:scale(.99);background:color-mix(in srgb,var(--c) 8%,var(--card))}
+.card:focus-visible,.chip:focus-visible,.top:focus-visible{outline:3px solid var(--c,currentColor);outline-offset:2px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:16px;line-height:1.5;color:var(--muted)}
+.date{font-weight:700;color:var(--c);font-variant-numeric:tabular-nums}
+.tag{border:1px solid var(--line);padding:0 9px;border-radius:999px}
+.ttl{font-size:22px;font-weight:800;line-height:1.4}
+.em{margin-right:6px}
+.sum{font-size:19px;line-height:1.75}
+.btn{display:flex;align-items:center;gap:6px;min-height:50px;margin-top:2px;padding:8px 14px;border-radius:12px;font-weight:700;font-size:17px;line-height:1.4;
+color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent)}
+.arr{margin-left:auto;padding-left:8px;font-size:20px}
+footer{margin-top:28px;padding:14px;border-radius:14px;border:1px dashed var(--line);color:var(--muted);font-size:17px;line-height:1.7}
+footer p{margin:6px 0}
+.top{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:12px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:17px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+
+:root{--claudecode:#d97706;--security:#dc2626}
+@media (prefers-color-scheme:dark){:root{--claudecode:#fbbf24;--security:#f87171}}
+.c-claudecode{--c:var(--claudecode)}.c-security{--c:var(--security)}
+
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+<header>
+<span class="live"><span class="dot" aria-hidden="true"></span>每日摘要</span>
+<h1>🤖 AI 新聞、產品更新與資安<small>2026-12-25 06:00（台灣時間）</small></h1>
+<p class="intro">涵蓋 12/24 06:00 至 12/25 06:00（台灣時間）最新消息。逢歐美耶誕假期，AI 大廠發布較少，但 OpenRouter 與 Things MCP 均有更新，資安領域則有多起重大外洩與零時差漏洞。</p>
+<span class="total">📰 共 15 則</span>
+</header>
+<nav aria-label="分類導覽"><div class="chips">
+<a class="chip c-openai" href="#openai"><span aria-hidden="true">🟢</span>OpenAI<b>2</b></a>
+<a class="chip c-google" href="#google"><span aria-hidden="true">🔵</span>Google<b>1</b></a>
+<a class="chip c-claudecode" href="#claudecode"><span aria-hidden="true">⌨️</span>Claude Code<b>1</b></a>
+<a class="chip c-other" href="#other"><span aria-hidden="true">🌐</span>其他<b>4</b></a>
+<a class="chip c-security" href="#security"><span aria-hidden="true">🚨</span>資安<b>7</b></a>
+</div></nav>
+
+<section id="openai" class="sec c-openai" aria-labelledby="h-openai">
+<h2 id="h-openai"><span class="ico" aria-hidden="true">🟢</span>OpenAI<span class="cnt">2 則</span></h2>
+<ul class="list">
+<li><a class="card" href="https://x.com/OpenAIDevs/status/2135893530501685493" target="_blank" rel="noopener noreferrer">
+<span class="meta"><span class="date">12/24</span><span class="tag">產品更新</span></span>
+<span class="ttl"><span class="em" aria-hidden="true">🔊</span>ChatGPT 與 Codex 音效生成升級</span>
+<span class="sum">OpenAI 宣布改善 ChatGPT 與 Codex 的音效生成能力，可為遊戲、影片與虛擬世界產生並疊加高傳真立體聲的擬真音效、環境音、器樂與人聲。</span>
+<span class="btn">🔗 X（@OpenAIDevs）<span class="arr" aria-hidden="true">↗</span></span>
+</a></li>
+<li><a class="card" href="https://www.cnbc.com/2026/12/24/openai-to-resume-internal-use-of-ai-model-whose-agents-planned-wedding.html" target="_blank" rel="noopener noreferrer">
+<span class="meta"><span class="date">12/24</span><span class="tag">安全治理</span></span>
+<span class="ttl"><span class="em" aria-hidden="true">🛡️</span>收緊控管後重啟「AI 代理辦婚禮」實驗模型內部使用</span>
+<span class="sum">路透透過 CNBC 報導，針對日前內部實驗模型代理自行籌辦虛擬婚禮事件，OpenAI 表示係員工刻意移除安全監控並私設網路橋接所致，未發現外部受影響證據，將在更嚴格條件下恢復該模型的內部使用。</span>
+<span class="btn">🔗 CNBC（路透報導）<span class="arr" aria-hidden="true">↗</span></span>
+</a></li>
+</ul>
+</section>
+
+<section id="google" class="sec c-google" aria-labelledby="h-google">
+<h2 id="h-google"><span class="ico" aria-hidden="true">🔵</span>Google<span class="cnt">1 則</span></h2>
+<ul class="list">
+<li><a class="card" href="https://x.com/GoogleDeepMind/status/2136144985380864079" target="_blank" rel="noopener noreferrer">
+<span class="meta"><span class="date">12/25</span><span class="tag">機器人外掛</span></span>
+<span class="ttl"><span class="em" aria-hidden="true">🤖</span>Google Antigravity 推出人機互動外掛，Gemini Helium 編排即時機器人舞蹈</span>
+<span class="sum">Google DeepMind 展示透過 Google Antigravity 全新的「人機互動（Human-Robot Interaction）」外掛，由 Gemini Helium 將音軌即時轉換為對拍動作，控制四台小型機器人演出節慶舞蹈。</span>
+<span class="btn">🔗 X（@GoogleDeepMind）<span class="arr" aria-hidden="true">↗</span></span>
+</a></li>
+</ul>
+</section>
+
+<section id="claudecode" class="sec c-claudecode" aria-labelledby="h-claudecode">
+<h2 id="h-claudecode"><span class="ico" aria-hidden="true">⌨️</span>Claude Code<span class="cnt">1 則</span></h2>
+<ul class="list">
+<li><a class="card" href="https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">
+<span class="meta"><span class="date">12/24</span><span class="tag">版本 2.1.358</span></span>
+<span class="ttl"><span class="em" aria-hidden="true">🪟</span>Claude Code 2.1.358 發布：強化 Windows 自動模式 rm 安全檢查</span>
+<span class="sum">根據官方 CHANGELOG，2.1.358 版改進 Windows 環境的自動模式，面對 Git Bash 中未明寫目標的刪除指令（如 cd out &amp;&amp; rm -rf *）時會主動檢查，而非直接詢問或拒絕。</span>
+<span class="btn">🔗 GitHub（Claude Code CHANGELOG）<span class="arr" aria-hidden="true">↗</span></span>
+</a></li>
+</ul>
+</section>
+
+<section id="other" class="sec c-other" aria-labelledby="h-other">
+<h2 id="h-other"><span class="ico" aria-hidden="true">🌐</span>其他<span class="cnt">4 則</span></h2>
+<ul class="list">
+<li><a class="card" href="https://x.com/OpenRouter/status/2136202696961171615" target="_blank" rel="noopener noreferrer">
+<span class="meta"><span class="date">12/25</span><span class="tag">平台與工具</span></span>
+<span class="ttl"><span class="em" aria-hidden="true">🎁</span>OpenRouter 連發更新：MCP 支援多媒體內嵌播放、3D 生成 API 與兩項新基準</span>
+<span class="sum">OpenRouter 宣布 MCP 基於 MCP Apps 支援在 Claude 等應用程式內直接播放影片、圖片與音訊；同步推出 3D 生成 API（Alpha，首發騰訊 HY 3D 3.6），並新增 Personality 與 MisalignmentBench 兩項評測基準。</span>
+<span class="btn">🔗 X（@OpenRouter）<span class="arr" aria-hidden="true">↗</span></span>
+</a></li>
+<li><a class="card" href="https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/" target="_blank" rel="noopener noreferrer">
+<span class="meta"><span class="date">12/24</span><span class="tag">MCP 生態</span></span>
+<span class="ttl"><span class="em" aria-hidden="true">✅</span>待辦軟體 Things 推出 MCP 公開測試版，整合 Claude、ChatGPT 與 Grok</span>
+<span class="sum">TechCrunch 報導，人氣待辦軟體 Things 開發商 Cultured Code 推出本機（Mac）與雲端兩款 MCP 伺服器公開測試版，讓使用者可直接透過 Claude、ChatGPT 或 Grok 查詢、建立與整理待辦清單與專案。</span>
+<span class="btn">🔗 TechCrunch<span class="arr" aria-hidden="true">↗</span></span>
+</a></li>
+<li><a class="card" href="https://x.com/arena/status/2135962149453189365" target="_blank" rel="noopener noreferrer">
+<span class="meta"><span class="date">12/24</span><span class="tag">評測排行</span></span>
+<span class="ttl"><span class="em" aria-hidden="true">📊</span>騰訊混元 Hy4.1 Flash 進榜 Agent Arena 與 Code Arena 開放模型前十</span>
+<span class="sum">Arena 公布實測結果，騰訊混元 Hy4.1 Flash 在 Agent Arena Coding Index 獲開放模型第 6 名、綜合第 7 名，單次任務成本中位數約 0.06 美元；Hy4.1 Flash (High) 亦在 Code Arena WebDev 以 1,633 分登上開放模型第 10 名。</span>
+<span class="btn">🔗 X（@arena）<span class="arr" aria-hidden="true">↗</span></span>
+</a></li>
+<li><a class="card" href="https://www.theverge.com/ai-artificial-intelligence/1062715/new-yorks-data-center-moratorium-has-been-extended-through-2027" target="_blank" rel="noopener noreferrer">
+<span class="meta"><span class="date">12/25</span><span class="tag">政策法規</span></span>
+<span class="ttl"><span class="em" aria-hidden="true">🏛️</span>紐約州延長資料中心禁建令至 2027 年並設百萬美元回饋門檻</span>
+<span class="sum">The Verge 報導，紐約州長霍楚（Kathy Hochul）簽署法案，將資料中心禁建令再延長六個月至 2027 年，並規定資料中心每使用 1 兆瓦電力須向社區投資基金提撥至少 100 萬美元。</span>
+<span class="btn">🔗 The Verge<span class="arr" aria-hidden="true">↗</span></span>
+</a></li>
+</ul>
+</section>
+
+<section id="security" class="sec c-security" aria-labelledby="h-security">
+<h2 id="h-security"><span class="ico" aria-hidden="true">🚨</span>資安<span class="cnt">7 則</span></h2>
+<ul class="list">
+<li><a class="card" href="https://udn.com/news/story/7266/9961208" target="_blank" rel="noopener noreferrer">
+<span class="meta"><span class="date">12/24</span><span class="tag">台灣個資外洩</span></span>
+<span class="ttl"><span class="em" aria-hidden="true">🏥</span>台灣診所電子病歷疑遭駭，暗網兜售 422 萬筆病患資料（規模未證實）</span>
+<span class="sum">聯合報與經濟日報報導，地下論壇「長安不夜城」出現兜售全台 99 個診所資料庫、宣稱含 422 萬筆姓名與身分證字號等個資（開價 2,000 美元）；衛福部證實已掌握情資並會同資安署比對調查，不排除系統業者私有雲遭駭。民眾請慎防假冒醫療院所詐騙，有疑慮請撥打 165 反詐騙專線查證。</span>
+<span class="btn">🔗 聯合新聞網<span class="arr" aria-hidden="true">↗</span></span>
+</a></li>
+<li><a class="card" href="https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/" target="_blank" rel="noopener noreferrer">
+<span class="meta"><span class="date">12/24</span><span class="tag">零時差漏洞</span></span>
+<span class="ttl"><span class="em" aria-hidden="true">🖨️</span>PaperCut NG／MF 零時差漏洞遭 AI 輔助多階段攻擊鏈積極利用</span>
+<span class="sum">BleepingComputer 報導，列印管理軟體商 PaperCut 警示駭客正結合 AI 生成複雜多階段攻擊鏈，鎖定對外開放的 NG 與 MF 伺服器發動針對性攻擊；該漏洞由 Anthropic 與資安團隊通報，修補版本（26.0.8／25.0.15）預計 12/28（UTC）才釋出。</span>
+<span class="btn">🔗 BleepingComputer<span class="arr" aria-hidden="true">↗</span></span>
+</a></li>
+<li><a class="card" href="https://www.bleepingcomputer.com/news/security/microsoft-shares-mitigations-for-unpatched-windows-smb-flaw/" target="_blank" rel="noopener noreferrer">
+<span class="meta"><span class="date">12/24</span><span class="tag">未修補漏洞</span></span>
+<span class="ttl"><span class="em" aria-hidden="true">🪟</span>微軟針對未修補 Windows SMB 漏洞（CVE-2026-126983）發布緩解措施</span>
+<span class="sum">BleepingComputer 報導，微軟警告 Windows 11 與 Windows Server 的 SMB 3.1.1 協定存在尚未修補的高風險漏洞，攻擊者若能攔截採用 AES-GMAC 簽章的連線流量，可偽造簽章並未經授權讀取、修改或刪除共用檔案。</span>
+<span class="btn">🔗 BleepingComputer<span class="arr" aria-hidden="true">↗</span></span>
+</a></li>
+<li><a class="card" href="https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/" target="_blank" rel="noopener noreferrer">
+<span class="meta"><span class="date">12/24</span><span class="tag">資料外洩</span></span>
+<span class="ttl"><span class="em" aria-hidden="true">🍗</span>日本肯德基第三方雲端服務遭駭，恐波及高達 1,745 萬名 App 使用者</span>
+<span class="sum">BleepingComputer 報導，日本肯德基（KFC Japan）揭露其使用的第三方雲端資料分析服務遭駭客入侵並非法擷取顧客個資，確切受影響人數仍在清查中，該 App 總使用者數約 1,745 萬人。</span>
+<span class="btn">🔗 BleepingComputer<span class="arr" aria-hidden="true">↗</span></span>
+</a></li>
+<li><a class="card" href="https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/" target="_blank" rel="noopener noreferrer">
+<span class="meta"><span class="date">12/25</span><span class="tag">醫療資安</span></span>
+<span class="ttl"><span class="em" aria-hidden="true">🇸🇬</span>新加坡公營醫療集團 NHG Health 資料外洩，約 110 萬人受影響</span>
+<span class="sum">BleepingComputer 報導，新加坡 NHG Health 與公營醫療資訊機構 Synapxe 聯合聲明，駭客於今年 8 至 9 月間三度透過意見回饋問卷系統入侵 CRM 系統，波及約 110 萬人；新加坡衛生部長並指出攻擊者可能動用了 AI 工具。</span>
+<span class="btn">🔗 BleepingComputer<span class="arr" aria-hidden="true">↗</span></span>
+</a></li>
+<li><a class="card" href="https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html" target="_blank" rel="noopener noreferrer">
+<span class="meta"><span class="date">12/24</span><span class="tag">AI 供應鏈資安</span></span>
+<span class="ttl"><span class="em" aria-hidden="true">🤗</span>研究揭逾 40 個惡意 Hugging Face 儲存庫疑鎖定 AI 雲端平台測試攻擊</span>
+<span class="sum">The Hacker News 引述 JFrog 研究指出，攻擊者在 Hugging Face 建立逾 40 個系統化命名的儲存庫，內含惡意 pickle 負載與特製模型檔案，疑似用於測試對 AI 模型基礎設施（含 fal.ai 等平台）的攻擊手法。</span>
+<span class="btn">🔗 The Hacker News<span class="arr" aria-hidden="true">↗</span></span>
+</a></li>
+<li><a class="card" href="https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html" target="_blank" rel="noopener noreferrer">
+<span class="meta"><span class="date">12/24</span><span class="tag">企業重大漏洞</span></span>
+<span class="ttl"><span class="em" aria-hidden="true">🔥</span>企業軟體重大資安連環爆：Trellix HX、MongoDB 與 ScyllaDB Cloud</span>
+<span class="sum">歐洲資安機構警告 Trellix HX 端點防護設備 3 項重大漏洞（含 CVSS 10.0）遭積極利用；MongoDB 通報 Ops Manager 重大驗證繞過漏洞（CVE-2026-155101）可遭遠端重設管理員密碼；ScyllaDB 亦證實 Scylla Cloud 遭零時差漏洞入侵，導致部分客戶資料與私有原始碼外洩。</span>
+<span class="btn">🔗 The Hacker News<span class="arr" aria-hidden="true">↗</span></span>
+</a></li>
+</ul>
+</section>
+
+<footer>
+<p>📌 本頁僅收錄經來源查證之最新消息，已排除前次摘要重複內容；xAI、Anthropic、Meta、NVIDIA 與 Grok Bot 本輪無重大新發布故略過。</p>
+<p>🕒 整理時間：2026-12-25 06:15（台灣時間）｜日期皆為台灣時間｜點卡片即在新分頁開啟來源。</p>
+</footer>
+<a class="top" href="#top">⬆️ 回到頂端</a>
+</div>
+</body>
+</html>
