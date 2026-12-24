@@ -68,6 +68,9 @@ h1{
 .meta dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px}
 .meta dt{color:var(--gold-deep);white-space:nowrap}
 .meta dd{margin:0;min-width:0}
+.nw{white-space:nowrap}
+.sub-br{display:none}
+@media (max-width:520px){.sub-br{display:inline}}
 .note{font-size:17.5px;color:var(--muted);line-height:1.75;margin:0 0 34px}
 
 /* toggle */
@@ -149,11 +152,11 @@ footer p{margin:0 0 .6em}
   <header>
     <p class="kicker">深夜沉思 · 文學特刊</p>
     <h1>AGI 虛無主義</h1>
-    <p class="subtitle">更高的智慧或許終將複製我所能做的一切，但它無法替我活出我的人生</p>
+    <p class="subtitle">更高的智慧或許終將複製我所能做的一切，<br class="sub-br">但它無法替我活出我的人生</p>
     <div class="meta">
       <dl>
         <dt>作者</dt><dd>Nicolas Bustamante（<a href="https://x.com/nicbstme" target="_blank" rel="noopener">@nicbstme</a>）</dd>
-        <dt>發佈</dt><dd>2026 年 12 月 24 日 上午 10:38（台北時間）</dd>
+        <dt>發佈</dt><dd>2026 年 12 月 24 日 <span class="nw">上午 10:38（台北時間）</span></dd>
         <dt>原文</dt><dd><a href="https://x.com/nicbstme/status/2135928039590805633" target="_blank" rel="noopener">在 X 上閱讀原貼文</a></dd>
       </dl>
     </div>
@@ -267,6 +270,6 @@ footer p{margin:0 0 .6em}
   var saved=null; try{ saved=localStorage.getItem('agi-nihilism-mode'); }catch(e){}
   set(saved==='bi');
 })();
-<\/script>
+</script>
 </body>
 </html>
