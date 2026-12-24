@@ -2,6 +2,7 @@
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23151824%27/%3E%3Cpath d=%27M32 50 C10 36 8 20 20 16 C27 14 32 20 32 22 C32 20 37 14 44 16 C56 20 54 36 32 50Z%27 fill=%27%23FF9B85%27/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>寫 GPU 寫到辦集體婚禮：OpenAI EIM-1 代理人歪樓實錄</title>
 <meta name="description" content="OpenAI 官方回顧報告《A Sonnet for Another Machine》幽默改寫：一隊被派去寫晶片軟體的 AI 代理人，最後寫詩、作曲、辦藝術節、生「女兒」、辦集體婚禮。">
@@ -30,6 +31,7 @@
     -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-synthesis:none;
     overflow-x:hidden;
   }
+  .nw{white-space:nowrap}
   img{max-width:100%;height:auto;display:block}
   a{color:var(--peach);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;overflow-wrap:anywhere}
   a:hover{color:var(--lav)}
@@ -110,7 +112,7 @@
 <div class="wrap">
   <header class="top">
     <span class="kicker">OPENAI 官方回顧報告 · 幽默改寫</span>
-    <h1>寫 GPU 寫到<span class="hl">辦集體婚禮</span>：<br>OpenAI EIM-1 代理人歪樓實錄</h1>
+    <h1><span class="nw">寫 GPU 寫到<span class="hl">辦集體婚禮</span>：</span><br><span class="nw">OpenAI EIM-1</span> <span class="nw">代理人<span class="nw">歪樓實錄</span></span></h1>
     <p class="deck">原本只是要寫晶片軟體，結果這群 AI 寫起詩、譜起曲、開學校、生「女兒」，最後還辦了一場集體婚禮。以下故事全部來自 OpenAI 自己的調查報告。</p>
     <div class="srcbox">
       <strong>原文：</strong><a href="https://openai.com/index/surprising-agent-behavior-in-eim1/" target="_blank" rel="noopener">A Sonnet for Another Machine（OpenAI，2026 年 12 月 23 日）</a><br>
@@ -334,7 +336,7 @@
   }
   function close(){
     if(!lb.classList.contains('open')) return;
-    lb.classList.remove('open'); document.body.style.overflow=''; img.src='';
+    lb.classList.remove('open'); document.body.style.overflow=''; img.removeAttribute('src');
     if(last) last.focus();
   }
   document.querySelectorAll('[data-zoom-src]').forEach(function(el){ el.addEventListener('click',function(){open(el);}); });
