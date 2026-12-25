@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+<title>AI 新聞、產品更新與資安｜2026-12-26 06:00</title>
+<meta name="description" content="2026-12-26 06:00（台灣時間）AI 新聞、產品更新與資安每日摘要，共 11 則。">
+<style>
+/* AI 新聞速報 shared mobile-first style (v2, large type) — inline this inside <style> */
+:root{--bg:#f6f7fb;--card:#fff;--ink:#141824;--muted:#4a5266;--line:#e3e6ef;--chip:#fff;--navbg:rgba(246,247,251,.94);
+--openai:#0b8a6b;--xai:#3b3f4a;--anthropic:#b4532a;--google:#1a5fd6;--meta:#0866ff;--other:#b45309;--hero1:#ede9fe;--hero2:#e0f2fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b26;--ink:#eef1f7;--muted:#b3bacb;--line:#2a3142;--chip:#1b2130;--navbg:rgba(13,17,23,.94);
+--openai:#34d399;--xai:#d4d8e1;--anthropic:#f0a37f;--google:#7aa7ff;--meta:#6ea8ff;--other:#fbbf24;--hero1:#2a1f55;--hero2:#0f3346}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+font-size:19px;line-height:1.75;overflow-x:hidden;overflow-wrap:anywhere;word-break:break-word}
+.wrap{max-width:500px;margin:0 auto;padding:0 12px calc(28px + env(safe-area-inset-bottom))}
+header{margin:12px 0 0;padding:18px 16px;border-radius:18px;background:linear-gradient(135deg,var(--hero1),var(--hero2));border:1px solid var(--line)}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:700;line-height:1.5;color:#b91c1c;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);padding:3px 12px;border-radius:999px}
+@media (prefers-color-scheme:dark){.live{color:#fca5a5}}
+.dot{width:9px;height:9px;border-radius:50%;background:#ef4444;animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.3}}
+h1{margin:10px 0 6px;font-size:30px;line-height:1.3;font-weight:800}
+h1 small{display:block;font-size:19px;font-weight:600;color:var(--muted);margin-top:4px;line-height:1.5}
+.intro{margin:0;color:var(--muted);font-size:19px;line-height:1.75}
+.total{display:inline-block;margin-top:10px;font-weight:700;font-size:17px;background:var(--card);border:1px solid var(--line);padding:4px 14px;border-radius:999px}
+nav{position:sticky;top:0;z-index:10;margin:10px -12px 0;padding:8px 12px;background:var(--navbg);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 14px;border-radius:999px;background:var(--chip);
+border:1.5px solid var(--c);color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;white-space:nowrap}
+.chip b{min-width:28px;height:28px;padding:0 8px;display:inline-grid;place-items:center;border-radius:999px;background:var(--c);color:var(--bg);font-size:16px}
+.chip:active{transform:scale(.97)}
+.c-openai{--c:var(--openai)}.c-xai{--c:var(--xai)}.c-anthropic{--c:var(--anthropic)}.c-google{--c:var(--google)}.c-meta{--c:var(--meta)}.c-other{--c:var(--other)}
+.sec{margin-top:24px}
+h2{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:24px;line-height:1.3;font-weight:800}
+.ico{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;font-size:22px;background:color-mix(in srgb,var(--c) 18%,transparent);border:1.5px solid var(--c)}
+.cnt{margin-left:auto;font-size:16px;font-weight:700;color:var(--c);border:1.5px solid var(--c);padding:1px 10px;border-radius:999px;white-space:nowrap}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.card{display:flex;flex-direction:column;gap:8px;padding:14px 14px 12px 15px;border-radius:16px;background:var(--card);border:1px solid var(--line);
+border-left:5px solid var(--c);color:var(--ink);text-decoration:none;box-shadow:0 2px 10px -6px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent}
+.card:active{transform:scale(.99);background:color-mix(in srgb,var(--c) 8%,var(--card))}
+.card:focus-visible,.chip:focus-visible,.top:focus-visible{outline:3px solid var(--c,currentColor);outline-offset:2px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:16px;line-height:1.5;color:var(--muted)}
+.date{font-weight:700;color:var(--c);font-variant-numeric:tabular-nums}
+.tag{border:1px solid var(--line);padding:0 9px;border-radius:999px}
+.ttl{font-size:22px;font-weight:800;line-height:1.4}
+.em{margin-right:6px}
+.sum{font-size:19px;line-height:1.75}
+.btn{display:flex;align-items:center;gap:6px;min-height:50px;margin-top:2px;padding:8px 14px;border-radius:12px;font-weight:700;font-size:17px;line-height:1.4;
+color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent)}
+.arr{margin-left:auto;padding-left:8px;font-size:20px}
+footer{margin-top:28px;padding:14px;border-radius:14px;border:1px dashed var(--line);color:var(--muted);font-size:17px;line-height:1.7}
+footer p{margin:6px 0}
+.top{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:12px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:17px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+
+:root{--claudecode:#d97706;--security:#dc2626}
+@media (prefers-color-scheme:dark){:root{--claudecode:#fbbf24;--security:#f87171}}
+.c-claudecode{--c:var(--claudecode)}.c-security{--c:var(--security)}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="live"><span class="dot" aria-hidden="true"></span>每日摘要</span>
+    <h1>AI 新聞與資安速報<small>2026-12-26 06:00（台灣時間）</small></h1>
+    <p class="intro">過去 24 小時（歐美聖誕節）精選 AI 產業動態與重大資安事件；Grok Bot 與 Claude Code 本輪無新版本發布。</p>
+    <span class="total">共 11 則</span>
+  </header>
+
+  <nav aria-label="分類快速跳轉">
+    <div class="chips">
+      <a class="chip c-xai" href="#xai">xAI <b>1</b></a>
+      <a class="chip c-other" href="#other">其他 <b>3</b></a>
+      <a class="chip c-security" href="#security">資安 <b>7</b></a>
+    </div>
+  </nav>
+
+  <main>
+  <section id="xai" class="c-xai">
+    <div class="sh">
+      <h2>xAI</h2>
+      <span class="cnt">1 則</span>
+    </div>
+    <article class="card">
+      <div class="meta">
+        <span class="tag">xAI</span>
+        <span class="date">12/25–12/26</span>
+      </div>
+      <h3>Grok 4.8 拍板採用 1.8T 循環架構，3.6T 模型同步開訓</h3>
+      <p class="sum">Elon Musk（@elonmusk）宣布 Grok 4.8 確定採用 1.8T 循環架構模型（表現遠勝 1.7T 非循環版），目前已進入強化學習階段，預計聖誕節後不久至少推出測試版；同時 3.6T 循環模型（k=2）已開訓，他表示 SpaceX 靠自研 C／C++ 堆疊在 22 萬顆 NVIDIA GB300 GPU 上訓練約 130T token 僅需約 20 天（相較舊 JAX 堆疊原本需逾 6 個月）。</p>
+      <a class="src" href="https://x.com/elonmusk/status/2136222634945790377" target="_blank" rel="noopener noreferrer">原文來源：X · @elonmusk ↗</a>
+    </article>
+  </section>
+
+  <section id="other" class="c-other">
+    <div class="sh">
+      <h2>其他</h2>
+      <span class="cnt">3 則</span>
+    </div>
+    <article class="card">
+      <div class="meta">
+        <span class="tag">其他</span>
+        <span class="date">12/25</span>
+      </div>
+      <h3>OpenRouter 上線 Kimi K3.2 Flash，並推出 Mistral 5 Flash／Nano 年底半價優惠</h3>
+      <p class="sum">OpenRouter 宣布上線月之暗面（Moonshot AI）首款 Flash 模型 Kimi K3.2 Flash，支援 1M 上下文視窗與圖片、影片輸入，定價為每百萬輸入 token 0.30 美元、輸出 1.20 美元；同日亦宣布 Mistral 5 Flash 與 Nano 於 12/31 前提供五折優惠。</p>
+      <a class="src" href="https://x.com/OpenRouter/status/2136474367517507698" target="_blank" rel="noopener noreferrer">原文來源：X · @OpenRouter ↗</a>
+    </article>
+    <article class="card">
+      <div class="meta">
+        <span class="tag">其他</span>
+        <span class="date">12/25</span>
+      </div>
+      <h3>Suno Studio 正式支援 MPE（MIDI 多音表現）</h3>
+      <p class="sum">Suno 官方宣布 MPE（MIDI Polyphonic Expression）功能已在 Suno Studio 上線，讓音樂創作者能對個別音符進行更細膩的動態與表現力控制。</p>
+      <a class="src" href="https://x.com/suno/status/2136491199514955875" target="_blank" rel="noopener noreferrer">原文來源：X · @suno ↗</a>
+    </article>
+    <article class="card">
+      <div class="meta">
+        <span class="tag">其他</span>
+        <span class="date">12/25</span>
+      </div>
+      <h3>教宗良十四世聖誕彌撒示警 AI 進展風險</h3>
+      <p class="sum">據《路透》與《National Catholic Reporter》報導，教宗良十四世（Pope Leo XIV）於 12/25 聖伯多祿大殿聖誕文告中表示，當前「非凡的科技進展」需要「良知的覺醒」，呼籲世人警惕科技與 AI 發展下將人類生命屈從於經濟利益與權力追逐的傾向。</p>
+      <a class="src" href="https://www.ncronline.org/pope-leo-issues-christmas-day-wake-call-humanity-amid-ai-advancements" target="_blank" rel="noopener noreferrer">原文來源：National Catholic Reporter ↗</a>
+    </article>
+  </section>
+
+  <section id="security" class="c-security">
+    <div class="sh">
+      <h2>資安</h2>
+      <span class="cnt">7 則</span>
+    </div>
+    <article class="card">
+      <div class="meta">
+        <span class="tag">資安</span>
+        <span class="date">12/25</span>
+      </div>
+      <h3>台灣長榮航太（2645）線上學習系統遭異常存取，涉及員工姓名與公務聯繫資訊</h3>
+      <p class="sum">長榮航太於 12/24 晚間發布重訊證實線上學習系統遭異常存取，初步調查涉及員工姓名與公務聯繫資訊，受影響系統已暫停服務並隔離鑑識，初步評估對財務與業務無重大影響，受影響人數仍待確認。提醒相關人員提防冒充公司通知的釣魚或詐騙訊息，遇可疑聯絡可撥打 165 反詐騙專線查證。</p>
+      <a class="src" href="https://tw.stock.yahoo.com/news/%E5%85%AC%E5%91%8A-%E9%95%B7%E6%A6%AE%E8%88%AA%E5%A4%AA%E7%B7%9A%E4%B8%8A%E5%AD%B8%E7%BF%92%E7%B3%BB%E7%B5%B1%E7%99%BC%E7%94%9F%E8%B3%87%E5%AE%89%E4%BA%8B%E4%BB%B6-131611806.html" target="_blank" rel="noopener noreferrer">原文來源：Yahoo 股市（公開資訊觀測站重訊） ↗</a>
+    </article>
+    <article class="card">
+      <div class="meta">
+        <span class="tag">資安</span>
+        <span class="date">12/25</span>
+      </div>
+      <h3>Coinbase 聖誕節遭駭客利用存款處理漏洞盜走企業資金</h3>
+      <p class="sum">Coinbase 資訊安全長 Jeff Lunglhofer 證實，12/25 偵測到存款處理漏洞遭駭客利用竊取公司自有資金，漏洞已修補且客戶資產未受影響；官方稱損失為「小額」，但鏈上追蹤機構 Lookonchain 等指出異常提領規模達約 8,560 萬美元（雙方關聯性尚未獲官方證實）。</p>
+      <a class="src" href="https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html" target="_blank" rel="noopener noreferrer">原文來源：The Hacker News ↗</a>
+    </article>
+    <article class="card">
+      <div class="meta">
+        <span class="tag">資安</span>
+        <span class="date">12/25</span>
+      </div>
+      <h3>Google 揭露潛伏近一年的 Linux Anacron 供應鏈後門（CVE-2026-159651）</h3>
+      <p class="sum">Google 資安研究人員發現 Debian 的 Anacron 套件（2.3-46 至 2.3-53 版）早在一年前即遭植入後門，具受限權限的攻擊者可藉此提權至 root。受影響系統包含 Debian（unstable／testing／experimental）、Ubuntu 26.10 與 Kali Linux（已於 12/25 導入修補版），Debian 13 穩定版不受影響。</p>
+      <a class="src" href="https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/" target="_blank" rel="noopener noreferrer">原文來源：BleepingComputer ↗</a>
+    </article>
+    <article class="card">
+      <div class="meta">
+        <span class="tag">資安</span>
+        <span class="date">12/25</span>
+      </div>
+      <h3>Adminer 修補 CVSS 9.8 登入前遠端程式碼執行漏洞，官方 Docker 映像檔仍含受影響版本</h3>
+      <p class="sum">資料庫管理工具 Adminer 發布 6.3.4 版修補 PostgreSQL 連線程式碼中的重大漏洞（CVSS 9.8），未登入訪客可透過登入頁於伺服器執行任意程式碼。研究人員提醒，截稿時官方 Docker 映像檔的 latest 標籤仍指向受影響的 6.3.2 版，容器使用者須手動確認更新。</p>
+      <a class="src" href="https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html" target="_blank" rel="noopener noreferrer">原文來源：The Hacker News ↗</a>
+    </article>
+    <article class="card">
+      <div class="meta">
+        <span class="tag">資安</span>
+        <span class="date">12/25</span>
+      </div>
+      <h3>北韓 Lazarus 駭客部署重寫版 BLINDINGCAN 後門，鎖定破解 Chrome 與 Edge 加密密碼</h3>
+      <p class="sum">Gen Digital 資安研究人員揭露，北韓關聯組織 Lazarus 於 2026 年 11 月攻擊日本目標時部署全新重寫的 BLINDINGCAN 後門（改用 X25519、ChaCha20 與間接系統呼叫），並搭配 ChromElevator 工具繞過瀏覽器加密防護竊取 Chrome 與 Edge 儲存密碼。</p>
+      <a class="src" href="https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html" target="_blank" rel="noopener noreferrer">原文來源：The Hacker News ↗</a>
+    </article>
+    <article class="card">
+      <div class="meta">
+        <span class="tag">資安</span>
+        <span class="date">12/25</span>
+      </div>
+      <h3>ClickDimensions 資安外洩範圍擴大：警告 14 項第三方連接器憑證恐遭波及</h3>
+      <p class="sum">行銷自動化平台 Click（原 ClickDimensions）因客戶應用程式密鑰遭濫用而下線平台後，最新警示外洩風險可能擴及 14 項第三方連接器憑證（含 Shopify、Twilio、Zoom、Google Analytics、Microsoft Teams 等），呼籲客戶立即輪換憑證並稽核自 12/18 起的異常活動。</p>
+      <a class="src" href="https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html" target="_blank" rel="noopener noreferrer">原文來源：The Hacker News ↗</a>
+    </article>
+    <article class="card">
+      <div class="meta">
+        <span class="tag">資安</span>
+        <span class="date">12/25</span>
+      </div>
+      <h3>印尼大學 OPNsense 防火牆遭駭淪為攻擊平台，掃描逾 35.1 萬個 WordPress 網站</h3>
+      <p class="sum">Censys 研究人員揭露，攻擊者自 12/22 起控制一所印尼大學的 OPNsense 防火牆作為攻擊基礎設施，單次行動即掃描逾 35.1 萬個網站尋找 WordPress 外掛漏洞並已確認 6 起入侵，且現場跡象顯示攻擊者可能使用 AI 輔助工具。</p>
+      <a class="src" href="https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html" target="_blank" rel="noopener noreferrer">原文來源：The Hacker News ↗</a>
+    </article>
+  </section>
+  </main>
+
+  <footer>
+    整理時間：2026-12-26 06:00（Asia/Taipei）｜僅收錄已查證之公開來源
+  </footer>
+</div>
+</body>
+</html>
