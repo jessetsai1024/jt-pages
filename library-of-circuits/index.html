@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大模型是一座「電路圖書館」？shonu 從 Qwen4-35B 抽出單一能力的實驗解說</title>
+<meta name="description" content="shonu（@shonuudle）用少數示範、不重新訓練，從 Qwen4-35B 刪掉大部分專家神經元，抽出數學、SQL、Rust 等小型專才模型。用白話和圖解帶你看懂這座「電路圖書館」。">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jessetsai1024.github.io/jt-pages/library-of-circuits/">
+<meta property="og:title" content="大模型是一座「電路圖書館」？shonu 從 Qwen4-35B 抽出單一能力的實驗解說">
+<meta name="twitter:title" content="大模型是一座「電路圖書館」？shonu 從 Qwen4-35B 抽出單一能力的實驗解說">
+<meta property="og:description" content="只給一段數學示範，刪掉 87.5% 專家神經元的小模型就會解沒看過的微積分？用白話和圖解看懂 shonu 的「電路圖書館」實驗。">
+<meta name="twitter:description" content="只給一段數學示範，刪掉 87.5% 專家神經元的小模型就會解沒看過的微積分？用白話和圖解看懂 shonu 的「電路圖書館」實驗。">
+<meta property="og:image" content="https://jessetsai1024.github.io/jt-pages/library-of-circuits/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://jessetsai1024.github.io/jt-pages/library-of-circuits/og-cover.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121419'/%3E%3Crect x='13' y='16' width='9' height='32' rx='2' fill='%23d8b26e'/%3E%3Crect x='25' y='12' width='9' height='36' rx='2' fill='%237fb3a8'/%3E%3Crect x='38' y='18' width='9' height='30' rx='2' fill='%23c98b6b' transform='rotate(10 42 33)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#121419; --bg2:#181b22; --panel:#1d212a; --panel2:#232834;
+  --ink:#f2ebdf; --muted:#cbc2b3; --dim:#b6ad9f;
+  --gold:#d8b26e; --line:rgba(216,178,110,.30); --hair:rgba(242,235,223,.12);
+  --teal:#7fb3a8; --clay:#d39274; --rose:#d98b8b;
+  --sans:"SF Pro Display","SF Pro Text","SF Pro TC","PingFang TC",-apple-system,BlinkMacSystemFont,"Inter","Noto Sans TC",sans-serif;
+  --serif:"Noto Serif TC",Georgia,serif;
+  --mono:"SF Mono","JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:21px;line-height:1.8;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-synthesis:none;overflow-x:hidden}
+img,svg{max-width:100%;height:auto}
+a{color:var(--gold);text-decoration-thickness:1px;text-underline-offset:4px;overflow-wrap:anywhere}
+a:hover{color:#f0d49a}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.35;letter-spacing:.01em}
+h1{font-size:33px;margin:.3em 0 .45em}
+h2{font-size:29px;margin:0 0 .5em}
+h3{font-size:24px;margin:1.3em 0 .4em}
+p{margin:0 0 1em}
+.hero{padding:52px 0 34px;border-bottom:1px solid var(--hair);background:radial-gradient(120% 80% at 85% 0%,rgba(216,178,110,.11),transparent 60%)}
+.nw{white-space:nowrap}
+.kicker{font-size:18px;letter-spacing:.2em;color:var(--gold);font-weight:600}
+.lead{font-size:22px;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--dim);font-size:18px;margin-top:16px}
+.note{border-left:3px solid var(--gold);background:var(--panel);padding:14px 18px;margin:22px 0;color:var(--muted);font-size:19px;border-radius:0 10px 10px 0}
+.note.warn{border-left-color:var(--clay)}
+section{padding:50px 0;border-bottom:1px solid var(--hair)}
+.sec-no{font-family:var(--serif);color:var(--gold);font-size:18px;letter-spacing:.2em;display:block;margin-bottom:6px}
+.toc{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.toc a{display:flex;gap:14px;align-items:baseline;padding:12px 16px;border:1px solid var(--hair);border-radius:12px;background:var(--bg2);color:var(--ink);text-decoration:none;font-size:20px}
+.toc a:hover{border-color:var(--line)}
+.toc b{font-family:var(--serif);color:var(--gold);font-size:22px;min-width:1.6em}
+figure{margin:28px 0}
+figcaption{color:var(--dim);font-size:18px;margin-top:10px;text-align:center}
+.diagram{background:var(--bg2);border:1px solid var(--hair);border-radius:16px;padding:12px}
+.diagram svg{display:block;margin:0 auto;max-width:560px}
+.card{background:var(--panel);border:1px solid var(--hair);border-radius:16px;padding:20px 18px;margin:20px 0}
+.card h3{margin-top:0}
+.grid{display:grid;grid-template-columns:1fr;gap:14px;margin:18px 0}
+.box{border:1px solid var(--hair);border-radius:14px;padding:16px 18px;background:var(--bg2)}
+.box h3{margin:0 0 .3em;font-size:23px}
+.box p:last-child{margin-bottom:0}
+.tag{display:inline-block;font-size:18px;letter-spacing:.08em;color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:1px 12px;margin-bottom:8px}
+.analogy{border:1px dashed var(--line);border-radius:14px;padding:16px 18px;margin:20px 0;background:rgba(216,178,110,.05)}
+.analogy b{color:var(--gold)}
+.quote{font-family:var(--serif);font-size:23px;line-height:1.6;color:var(--ink);border-left:3px solid var(--teal);padding:6px 0 6px 18px;margin:22px 0}
+.quote small{display:block;font-family:var(--sans);font-size:18px;color:var(--dim);margin-top:6px}
+.bars{display:grid;gap:14px;margin:20px 0}
+.bar .lab{display:flex;justify-content:space-between;gap:10px;font-size:19px;color:var(--muted)}
+.bar .lab b{color:var(--ink);font-weight:600;white-space:nowrap}
+.track{height:22px;background:var(--panel2);border-radius:999px;overflow:hidden;margin-top:4px}
+.fill{height:100%;border-radius:999px;background:var(--teal)}
+.fill.gold{background:var(--gold)}
+.fill.clay{background:var(--clay)}
+.fill.dim{background:#5d6472}
+.scores{display:grid;grid-template-columns:1fr;gap:12px;margin:18px 0}
+.score{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--bg2);border:1px solid var(--hair);border-radius:14px;padding:14px 16px}
+.score .n{font-family:var(--serif);font-size:28px;color:var(--gold);white-space:nowrap}
+.score .t{font-size:20px}
+.score .t small{display:block;color:var(--dim);font-size:18px}
+.shot{display:block;width:100%;border-radius:12px;border:1px solid var(--hair);cursor:zoom-in;background:#fff}
+.shots{display:grid;grid-template-columns:1fr;gap:18px}
+code{font-family:var(--mono);font-size:.92em;background:var(--panel2);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+ul.clean{padding-left:1.2em}
+ul.clean li{margin:.35em 0}
+.links{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.links li{background:var(--bg2);border:1px solid var(--hair);border-radius:12px;padding:12px 16px;font-size:19px}
+footer{padding:40px 0 60px;color:var(--dim);font-size:18px}
+dialog{border:none;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog::backdrop{background:rgba(0,0,0,.85)}
+dialog img{max-width:96vw;max-height:90vh;border-radius:8px;background:#fff}
+dialog .x{display:block;margin:10px auto 0;font:inherit;font-size:19px;color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:6px 22px}
+@media (min-width:720px){
+  body{font-size:21px}
+  h1{font-size:42px}
+  h2{font-size:33px}
+  .grid.two{grid-template-columns:1fr 1fr}
+  .scores{grid-template-columns:1fr 1fr}
+  .shots.two{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">X 串文解說・AI 模型研究</div>
+    <h1>大模型是一座<span class="nw">「電路圖書館」</span></h1>
+    <p class="lead">shonu 上週猜大模型是「小小的推理核心，外面裹著一大堆冷知識」。這週他說自己猜錯了：大模型比較像一座圖書館，每一本書是一種能力，而且好像可以一本一本抽出來。</p>
+    <div class="meta">
+      <span>作者：shonu（<a href="https://x.com/shonuudle" target="_blank" rel="noopener">@shonuudle</a>）</span>
+      <span>發布：2026 年 12 月 26 日上午 7:47（台北時間）</span>
+      <span><a href="https://x.com/shonuudle/status/2136609707129196853" target="_blank" rel="noopener">原始串文（共 7 則）</a></span>
+    </div>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <span class="sec-no">先看結論</span>
+    <h2>一句話看懂這篇在說什麼</h2>
+    <p>想像一座很大的圖書館。以前大家要把圖書館變小，做法是把整座圖書館「濃縮」成一本小書，結果常常什麼都變得普通。shonu 換了一個想法：<strong>不要濃縮，直接從書架上把需要的那本書抽出來</strong>，放進一個比較小的書架。</p>
+    <p>他拿阿里巴巴 Qwen 團隊的開源模型 <strong>Qwen4-35B</strong> 來試。這個模型是「專家混合」（MoE）架構，裡面有很多分工不同的小零件，叫做「專家神經元」。shonu 只給模型看幾段示範解答，看哪些專家神經元在這些示範裡最派得上用場，其他的就刪掉。<strong>全程不重新訓練</strong>，他說在一台 Mac Studio 上大約 20 秒就能完成。</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 360 600" role="img" aria-label="電路圖書館示意圖：一座大模型圖書館裡有數學、程式、寫作等書，抽出其中一本放進小書架，就成為小型專才模型">
+        <rect x="8" y="8" width="344" height="262" rx="16" fill="#1d212a" stroke="#d8b26e" stroke-opacity=".35"/>
+        <text x="180" y="46" text-anchor="middle" font-size="26" font-weight="700" fill="#f2ebdf" font-family="Noto Serif TC, serif">大模型＝一座圖書館</text>
+        <text x="180" y="76" text-anchor="middle" font-size="20" fill="#b6ad9f">Qwen4-35B，很多能力放在一起</text>
+        <g font-size="21" font-family="Noto Sans TC, sans-serif" text-anchor="middle">
+          <rect x="26" y="96" width="96" height="70" rx="8" fill="#2a3140" stroke="#d8b26e"/><text x="74" y="139" fill="#f2ebdf">數學</text>
+          <rect x="132" y="96" width="96" height="70" rx="8" fill="#2a3140" stroke="#7fb3a8"/><text x="180" y="139" fill="#f2ebdf">SQL</text>
+          <rect x="238" y="96" width="96" height="70" rx="8" fill="#2a3140" stroke="#d39274"/><text x="286" y="139" fill="#f2ebdf">Rust</text>
+          <rect x="26" y="178" width="96" height="70" rx="8" fill="#2a3140" stroke="#7fb3a8"/><text x="74" y="221" fill="#f2ebdf">寫作</text>
+          <rect x="132" y="178" width="96" height="70" rx="8" fill="#2a3140" stroke="#d39274"/><text x="180" y="221" fill="#f2ebdf">哲學</text>
+          <rect x="238" y="178" width="96" height="70" rx="8" fill="#2a3140" stroke="#d8b26e"/><text x="286" y="212" fill="#f2ebdf">安全</text><text x="286" y="237" fill="#f2ebdf">判斷</text>
+        </g>
+        <path d="M180 274v40" stroke="#d8b26e" stroke-width="3"/>
+        <path d="M170 308l10 12 10-12" fill="none" stroke="#d8b26e" stroke-width="3"/>
+        <text x="180" y="352" text-anchor="middle" font-size="20" fill="#d8b26e">只給幾段示範，挑出要用的神經元</text>
+        <rect x="8" y="370" width="344" height="222" rx="16" fill="#1d212a" stroke="#7fb3a8" stroke-opacity=".45"/>
+        <text x="180" y="408" text-anchor="middle" font-size="26" font-weight="700" fill="#f2ebdf" font-family="Noto Serif TC, serif">抽出一本，放進小書架</text>
+        <rect x="120" y="424" width="120" height="68" rx="8" fill="#2a3140" stroke="#d8b26e" stroke-width="2"/>
+        <text x="180" y="467" text-anchor="middle" font-size="23" fill="#f2ebdf">數學</text>
+        <text x="180" y="524" text-anchor="middle" font-size="21" fill="#cbc2b3">小型專才模型（約 6B）</text>
+        <text x="180" y="554" text-anchor="middle" font-size="21" fill="#cbc2b3">或超小型「一眼判斷」模型</text>
+        <text x="180" y="582" text-anchor="middle" font-size="20" fill="#b6ad9f">不重新訓練，只做刪減</text>
+      </svg>
+      <figcaption>本頁自製示意圖：把大模型想成圖書館，從中抽出一種能力。</figcaption>
+    </figure>
+
+    <div class="note">內容改寫整理自原作者貼文觀點，未經第三方獨立查證。文中的實驗數字來自 shonu 的串文、附圖，以及他自己公開的 <a href="https://github.com/ParkingSoman/Cale_Experimentation" target="_blank" rel="noopener">GitHub 實驗紀錄</a>；模型本身的規格則對照官方資料。</div>
+    <div class="note warn">關於來源：實驗用的 <strong>Qwen4-35B-A3B</strong> 是中國企業<strong>阿里巴巴</strong>旗下 Qwen 團隊在 2026 年 12 月 4 日發布的開源模型（Apache 2.0 授權）。</div>
+
+    <h3>本頁目錄</h3>
+    <ol class="toc">
+      <li><a href="#s1"><b>一</b><span>先補三個背景：專家混合、示範、兩種思考</span></a></li>
+      <li><a href="#s2"><b>二</b><span>「抽書」是怎麼做到的</span></a></li>
+      <li><a href="#s3"><b>三</b><span>一段數學示範，解開會沒看過的微積分</span></a></li>
+      <li><a href="#s4"><b>四</b><span>同一個小模型，換示範就換專長</span></a></li>
+      <li><a href="#s5"><b>五</b><span>書有厚有薄：慢慢想和一眼判斷</span></a></li>
+      <li><a href="#s6"><b>六</b><span>最奇怪的線索：不會就一直鬼打牆</span></a></li>
+      <li><a href="#s7"><b>七</b><span>他對「推理」和「模型蒸餾」的新想法</span></a></li>
+      <li><a href="#s8"><b>八</b><span>公開的模型、工具與社群挑戰</span></a></li>
+      <li><a href="#s9"><b>九</b><span>閱讀時要留意的地方</span></a></li>
+    </ol>
+  </div>
+</section>
+
+<section id="s1">
+  <div class="wrap">
+    <span class="sec-no">一</span>
+    <h2>先補三個背景</h2>
+
+    <h3>1. 什麼是「專家混合」模型？</h3>
+    <p>一般的模型每回答一個字，幾乎整個大腦都要動起來。專家混合（Mixture of Experts，簡稱 MoE）不一樣：它把一部分腦力拆成很多位「專家」，每處理一個字，只挑其中幾位出來工作。</p>
+    <div class="analogy"><b>生活比喻：</b>像一間大醫院。掛號台（路由器）看你的症狀，決定把你送到哪幾科的醫師那裡；其他科的醫師這次就不用出動。所以醫院雖然很大，每次看病真正忙的只有一小部分人。</div>
+    <p>根據 <a href="https://huggingface.co/blog/qwen4" target="_blank" rel="noopener">Hugging Face 的 Qwen4 介紹</a>，Qwen4-35B-A3B 有 256 位可被挑選的專家，主要參數量約 350 億，但每處理一個字大約只動用 38 億；另外還有約 205 億的「每層 n-gram 嵌入」參數。shonu 刪掉的，就是這些「被挑選出來工作」的專家神經元。</p>
+
+    <h3>2. 什麼是「示範」（trace）？</h3>
+    <p>串文裡的 trace，指的是一段完整的示範解答：題目加上一步一步的思考過程。shonu 不是拿這些示範去「教」模型，而是讓模型讀這些示範，記錄哪些專家神經元特別活躍、特別有用，再依照這個紀錄決定誰留下。</p>
+
+    <h3>3. 「慢慢想」和「一眼判斷」</h3>
+    <p>心理學家常用「系統一」和「系統二」形容人的兩種思考。串文借用這個說法：</p>
+    <div class="grid two">
+      <div class="box"><span class="tag">系統二・慢慢想</span><h3>多步驟推理</h3><p>像解微積分、寫程式，要一步一步寫下思考過程，最後才給答案。</p></div>
+      <div class="box"><span class="tag">系統一・一眼判斷</span><h3>快速分類</h3><p>像看到一行指令，馬上判斷「安全」或「危險」，只回答一個詞。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="s2">
+  <div class="wrap">
+    <span class="sec-no">二</span>
+    <h2>「抽書」是怎麼做到的</h2>
+    <p>根據 shonu 公開的 <a href="https://github.com/ParkingSoman/Cale_Experimentation/blob/main/prototypes/CARVE_YOUR_OWN.md" target="_blank" rel="noopener">自製模型說明</a>，流程大致是這樣：</p>
+    <figure class="diagram">
+      <svg viewBox="0 0 360 640" role="img" aria-label="抽書流程：準備示範、讓模型讀示範並記錄專家神經元、依分數挑出要保留的神經元、刪掉其他神經元、得到小型專才模型">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d8b26e"/></marker></defs>
+        <g font-family="Noto Sans TC, sans-serif">
+          <rect x="14" y="10" width="332" height="96" rx="14" fill="#1d212a" stroke="#d8b26e" stroke-opacity=".4"/>
+          <text x="34" y="46" font-size="24" font-weight="700" fill="#d8b26e">步驟 1</text>
+          <text x="34" y="80" font-size="23" fill="#f2ebdf">準備 1～16 段想要的能力示範</text>
+
+          <line x1="180" y1="108" x2="180" y2="132" stroke="#d8b26e" stroke-width="3" marker-end="url(#ar)"/>
+
+          <rect x="14" y="138" width="332" height="104" rx="14" fill="#1d212a" stroke="#d8b26e" stroke-opacity=".4"/>
+          <text x="34" y="174" font-size="24" font-weight="700" fill="#d8b26e">步驟 2</text>
+          <text x="34" y="204" font-size="22" fill="#f2ebdf">讓大模型讀示範，記錄哪些專家</text>
+          <text x="34" y="228" font-size="22" fill="#f2ebdf">神經元派得上用場</text>
+
+          <line x1="180" y1="236" x2="180" y2="260" stroke="#d8b26e" stroke-width="3" marker-end="url(#ar)"/>
+
+          <rect x="14" y="266" width="332" height="96" rx="14" fill="#1d212a" stroke="#d8b26e" stroke-opacity=".4"/>
+          <text x="34" y="302" font-size="24" font-weight="700" fill="#d8b26e">步驟 3</text>
+          <text x="34" y="336" font-size="23" fill="#f2ebdf">依分數挑出最有用的專家神經元</text>
+
+          <line x1="180" y1="364" x2="180" y2="388" stroke="#d8b26e" stroke-width="3" marker-end="url(#ar)"/>
+
+          <rect x="14" y="394" width="332" height="96" rx="14" fill="#1d212a" stroke="#d8b26e" stroke-opacity=".4"/>
+          <text x="34" y="430" font-size="24" font-weight="700" fill="#d8b26e">步驟 4</text>
+          <text x="34" y="464" font-size="23" fill="#f2ebdf">刪掉其他專家神經元，不訓練</text>
+
+          <line x1="180" y1="492" x2="180" y2="516" stroke="#d8b26e" stroke-width="3" marker-end="url(#ar)"/>
+
+          <rect x="14" y="522" width="332" height="106" rx="14" fill="#23302e" stroke="#7fb3a8" stroke-opacity=".6"/>
+          <text x="34" y="558" font-size="24" font-weight="700" fill="#7fb3a8">完成</text>
+          <text x="34" y="592" font-size="23" fill="#f2ebdf">得到只擅長這件事的小模型</text>
+        </g>
+      </svg>
+      <figcaption>本頁自製流程圖。</figcaption>
+    </figure>
+    <p>刪多少，要看任務：</p>
+    <div class="grid two">
+      <div class="box"><span class="tag">小型專才</span><h3>刪掉 87.5%</h3><p>留下約 12.5% 的專家神經元，整個模型約 59.7 億參數（串文寫 5.97B 或 6B）。適合要一步一步思考的工作。</p></div>
+      <div class="box"><span class="tag">超小型判斷</span><h3>刪掉 99.5%～99.9%</h3><p>只留下極少數專家神經元，加上約 19.4 億參數的共用骨架。適合一眼判斷的分類工作。</p></div>
+    </div>
+    <div class="analogy"><b>生活比喻：</b>就像整理衣櫃。你不是把所有衣服剪小，而是先想好「我要去爬山」，再把登山用得到的衣服挑出來，其他的先收起來。</div>
+    <p>這裡的「共用骨架」是指注意力、路由器和共享層這些每個字都會經過的部分。shonu 這次<strong>完全沒有動它</strong>，後面會看到，這正是出問題的地方。</p>
+  </div>
+</section>
+
+<section id="s3">
+  <div class="wrap">
+    <span class="sec-no">三</span>
+    <h2>一段數學示範，解開會沒看過的微積分</h2>
+    <p>串文第 2 則說：拿一個刪掉 87.5% 專家神經元、約 59.7 億參數的小模型，只給它<strong>一段</strong> 512 個 token（大約是一小段文字的長度）的數學示範，內容是算「3 的 19 次方除以 7 的餘數」。結果它突然會解沒看過的微積分、幾何和組合題。</p>
+
+    <div class="bars">
+      <div class="bar"><div class="lab"><span>沒給任何數學示範的小模型</span><b>5 / 24 題</b></div><div class="track"><div class="fill dim" style="width:20.8%"></div></div></div>
+      <div class="bar"><div class="lab"><span>只給一段「3¹⁹ mod 7」示範</span><b>16 / 24 題</b></div><div class="track"><div class="fill gold" style="width:66.7%"></div></div></div>
+      <div class="bar"><div class="lab"><span>原本的 35B 大模型</span><b>23 / 24 題</b></div><div class="track"><div class="fill" style="width:95.8%"></div></div></div>
+    </div>
+    <p style="color:var(--dim);font-size:18px">依作者 GitHub 紀錄：24 題沒看過的數學題，必須正常結束思考並完整作答才算對。</p>
+
+    <p>作者也換了另外三段單一示範來試，分別是組合、微積分和線性代數，成績是 7、8、10 題，也都比沒給示範的 5 題好。示範增加到 16、64、128 段時，成績大約落在 17～19 題。</p>
+
+    <div class="grid shots two">
+      <figure style="margin:0">
+        <img class="shot" src="assets/one-trace-integral.webp" alt="原圖：左邊沒給數學示範的小模型在思考中鬼打牆，右邊只給一段示範的小模型正確算出積分等於 6">
+        <figcaption>原圖：同一道積分題，左邊卡住，右邊算出 6。</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <img class="shot" src="assets/trace-scaling-chart.webp" alt="原圖：示範數量和數學正確率的折線圖，以及數學加 Python 的長條圖">
+        <figcaption>原圖：示範數量與正確率，以及「數學＋Python」。</figcaption>
+      </figure>
+    </div>
+    <p style="color:var(--dim);font-size:18px">作者自己在串文最後補了一句：這些圖是從 Google 文件裡貼上的圖片截下來的，畫質不好。點圖可以放大。</p>
+
+    <h3>數學＋Python，出現原本都不會的本事</h3>
+    <p>更有趣的是「合起來」。作者把數學和 Python 兩組神經元合在一起，放進同樣大小的小模型，結果它開始寫得出能執行的科學計算 Python 程式，而單靠數學或單靠 Python 都幾乎做不到。</p>
+    <div class="scores">
+      <div class="score"><div class="t">只有數學<small>科學計算 Python 題</small></div><div class="n">0 / 12</div></div>
+      <div class="score"><div class="t">只有 Python<small>科學計算 Python 題</small></div><div class="n">1 / 12</div></div>
+      <div class="score"><div class="t">數學＋Python<small>同樣大小的小模型</small></div><div class="n">5 / 12</div></div>
+      <div class="score"><div class="t">原本的 35B 大模型<small>參考上限</small></div><div class="n">9 / 12</div></div>
+    </div>
+    <div class="analogy"><b>生活比喻：</b>會看食譜的人和會用烤箱的人，各自做不出蛋糕；把兩人本事放在一起，蛋糕就出爐了。作者把這種「一加一大於二」叫做神經元的加法。</div>
+  </div>
+</section>
+
+<section id="s4">
+  <div class="wrap">
+    <span class="sec-no">四</span>
+    <h2>同一個小模型，換示範就換專長</h2>
+    <p>作者說，這些小模型的大小完全一樣、共用骨架一樣，唯一不同的是<strong>用哪 16 段示範來挑神經元</strong>。換了示範，就像幫遊戲機換了一片卡匣，模型就變成另一種專才。作者因此把這些小模型叫做「卡匣」（cartridge）。</p>
+    <div class="scores">
+      <div class="score"><div class="t">SQL／正規表示式<small>實際執行檢查</small></div><div class="n">17 / 24</div></div>
+      <div class="score"><div class="t">蘇格拉底式引導教學<small>用提問帶學生想</small></div><div class="n">15 / 16</div></div>
+      <div class="score"><div class="t">Rust 借用規則<small>判斷程式能否編譯</small></div><div class="n">10 / 16</div></div>
+      <div class="score"><div class="t">哲學<small>哲學問答</small></div><div class="n">12 / 16</div></div>
+    </div>
+    <figure>
+      <img class="shot" src="assets/specialist-matrix.webp" alt="原圖：同一個 5.97B 小模型換不同示範後，在各種題目上的成績表，以及領域內與領域外的鬼打牆比例">
+      <figcaption>原圖：同一個小模型換不同示範後的成績表。每一列是一種專才，每一欄是一種題目。</figcaption>
+    </figure>
+    <p>從作者公開的成績表可以看出一個規律：每個專才在<strong>自己的題目</strong>上表現最好，換到別的題目常常是 0 分。也就是說，抽出來的是「一本書」，不是整座圖書館。</p>
+  </div>
+</section>
+
+<section id="s5">
+  <div class="wrap">
+    <span class="sec-no">五</span>
+    <h2>書有厚有薄：慢慢想和一眼判斷</h2>
+    <p>串文第 3 則說，圖書館裡的書厚薄不一樣。<strong>要一步一步想的數學</strong>，模型縮到 40 億參數以下就突然大幅退步；<strong>一眼就能判斷的分類</strong>，就算刪得非常兇也還撐得住。</p>
+
+    <div class="grid two">
+      <div class="card" style="margin:0">
+        <span class="tag">慢慢想・數學</span>
+        <div class="bars">
+          <div class="bar"><div class="lab"><span>35B 原模型</span><b>96%</b></div><div class="track"><div class="fill" style="width:96%"></div></div></div>
+          <div class="bar"><div class="lab"><span>10B</span><b>88%</b></div><div class="track"><div class="fill" style="width:88%"></div></div></div>
+          <div class="bar"><div class="lab"><span>6B（64 段示範）</span><b>79%</b></div><div class="track"><div class="fill" style="width:79%"></div></div></div>
+          <div class="bar"><div class="lab"><span>6B（16 段示範）</span><b>58%</b></div><div class="track"><div class="fill" style="width:58%"></div></div></div>
+          <div class="bar"><div class="lab"><span>4B</span><b>33%</b></div><div class="track"><div class="fill clay" style="width:33%"></div></div></div>
+          <div class="bar"><div class="lab"><span>3B 以下</span><b>0%</b></div><div class="track"><div class="fill dim" style="width:2%"></div></div></div>
+        </div>
+      </div>
+      <div class="card" style="margin:0">
+        <span class="tag">一眼判斷・分類</span>
+        <div class="bars">
+          <div class="bar"><div class="lab"><span>危險指令判斷（刪 99.5%）</span><b>93.3%</b></div><div class="track"><div class="fill gold" style="width:93.3%"></div></div></div>
+          <div class="bar"><div class="lab"><span>危險指令判斷（刪 99.9%）</span><b>83.3%</b></div><div class="track"><div class="fill gold" style="width:83.3%"></div></div></div>
+          <div class="bar"><div class="lab"><span>意圖分類，五選一（刪 99.5%）</span><b>90.0%</b></div><div class="track"><div class="fill gold" style="width:90%"></div></div></div>
+          <div class="bar"><div class="lab"><span>合約條款判斷（刪 99.5%）</span><b>78.3%</b></div><div class="track"><div class="fill gold" style="width:78.3%"></div></div></div>
+          <div class="bar"><div class="lab"><span>只剩共用骨架</span><b>約等於亂猜</b></div><div class="track"><div class="fill dim" style="width:50%"></div></div></div>
+        </div>
+      </div>
+    </div>
+    <p style="color:var(--dim);font-size:18px">數字依原圖與作者 GitHub 紀錄重新整理成本頁圖表。</p>
+
+    <p>刪掉 99.5% 專家神經元的判斷模型，作者說一次判斷大約只要 37 毫秒，比眨一下眼睛還快。它能抓出 93% 的危險指令；刪到 99.9% 時仍有 83%。如果把專家神經元全部拿掉、只剩共用骨架，成績就跟丟銅板差不多。</p>
+
+    <div class="grid shots two">
+      <figure style="margin:0">
+        <img class="shot" src="assets/compression-regimes-chart.webp" alt="原圖：左邊是多步驟數學隨模型變小的成績，右邊是一眼判斷模型在大量刪減後的成績">
+        <figcaption>原圖：兩種不同的「縮小方式」。</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <img class="shot" src="assets/shellguard-examples.webp" alt="原圖：只剩骨架的模型把安全指令誤判為危險，保留 0.5% 專家神經元的模型能正確判斷多數安全指令">
+        <figcaption>原圖：只剩骨架時，連安全指令也被當成危險。</figcaption>
+      </figure>
+    </div>
+    <div class="analogy"><b>生活比喻：</b>寫一篇作文需要很多字彙和思路，刪太多就寫不出來；但門口保全只要判斷「這個人能不能進來」，需要的本事少很多，所以可以非常精簡。</div>
+  </div>
+</section>
+
+<section id="s6">
+  <div class="wrap">
+    <span class="sec-no">六</span>
+    <h2>最奇怪的線索：不會就一直鬼打牆</h2>
+    <p>串文第 4 則說，最奇怪的線索來自觀察它們怎麼失敗。請「數學專才」寫一首剛好 6 行、關於深夜麵包店的詩，它不會亂掰，而是卡在自己的思考區裡，一直重複「『深夜麵包店』可能是指某個關於深夜麵包店的東西……」。</p>
+    <figure>
+      <img class="shot" src="assets/midnight-bakery-loop.webp" alt="原圖：寫作專才寫出六行深夜麵包店的詩，數學專才則在思考區裡重複同一句話">
+      <figcaption>原圖：左邊寫作專才順利寫完詩，右邊數學專才一直重複同一句。</figcaption>
+    </figure>
+    <div class="bars">
+      <div class="bar"><div class="lab"><span>問自己擅長的題目：鬼打牆比例</span><b>18.0%</b></div><div class="track"><div class="fill" style="width:18%"></div></div></div>
+      <div class="bar"><div class="lab"><span>問不擅長的題目：鬼打牆比例</span><b>83.3%</b></div><div class="track"><div class="fill clay" style="width:83.3%"></div></div></div>
+    </div>
+    <p style="color:var(--dim);font-size:18px">依作者 GitHub 紀錄：6B 專才交叉測試共 744 次。</p>
+    <p>作者的解釋是：他沒有動那個 35B 的共用骨架。骨架還記得原本書架上有哪些書，所以遇到不會的問題時，它仍然伸手去拿已經被清空的那一格，而不是承認「我不知道」。作者說，下一步就是修改骨架。</p>
+    <div class="analogy"><b>生活比喻：</b>像圖書館只留下數學區，但管理員的目錄還是舊的。有人來借食譜，管理員一直走到已經空掉的書架前找，找了又找，就是不會說「這本書已經不在了」。</div>
+  </div>
+</section>
+
+<section id="s7">
+  <div class="wrap">
+    <span class="sec-no">七</span>
+    <h2>他對「推理」和「模型蒸餾」的新想法</h2>
+    <p>上週，shonu 猜大模型是「一個小小的推理核心，外面裹著一大堆背起來的知識」，並試著砍掉約 97% 的專家神經元，切出不到 30 億參數的推理核心。這件事我們之前也做過一篇解說：<a href="https://jessetsai1024.github.io/jt-pages/ai-reasoning-core-explained/">砍掉約 97% 參數、零訓練切出不到 3B 的 AI 推理核心</a>。</p>
+    <p>這週他說自己可能猜錯了。他現在認為，「推理」也許不是藏在數學和程式底下、一直在運轉的核心，而是書架上<strong>另一本獨立的書</strong>：一本教你「不知道的時候該怎麼辦」的書，例如去讀說明文件、再檢查一次、卡住時想辦法脫身。</p>
+    <blockquote class="quote">如果能把這本書乾淨地抽出來，再加上足夠的時間和工具，它也許能代替圖書館裡其他每一本書。
+      <small>改寫自串文第 5 則，屬作者個人觀點。</small>
+    </blockquote>
+
+    <h3>對「模型蒸餾」的重新思考</h3>
+    <p>「蒸餾」是常見的縮小模型方法：讓小模型模仿大模型，學會大模型的本事。作者說，這次讓他想通的關鍵，是<strong>不要再想辦法模仿整個大模型</strong>。</p>
+    <div class="grid two">
+      <div class="box"><span class="tag">舊做法</span><h3>把整座圖書館塞進小房間</h3><p>想把同一座圖書館塞進只剩一成的空間，作者認為很可能只會得到一座「什麼都有、什麼都不精」的爛圖書館。</p></div>
+      <div class="box"><span class="tag">新做法</span><h3>挑出需要的書，放進小書架</h3><p>把原本就訓練得很好的神經元挑出來，放進比較小的模型裡，保留真正在乎的那幾種能力。</p></div>
+    </div>
+    <p style="color:var(--dim);font-size:18px">以上是作者的看法，還不是經過廣泛驗證的結論。</p>
+  </div>
+</section>
+
+<section id="s8">
+  <div class="wrap">
+    <span class="sec-no">八</span>
+    <h2>公開的模型、工具與社群挑戰</h2>
+    <p>作者說，接下來幾天會發布完整文章、誠實列出限制，並說明為什麼他認為要重新思考「推理電路」是什麼。目前他已經公開：</p>
+    <ul class="links">
+      <li><a href="https://github.com/ParkingSoman/Cale_Experimentation/tree/main/prototypes" target="_blank" rel="noopener">GitHub：原型模型與「自己動手抽模型」說明</a></li>
+      <li><a href="https://huggingface.co/parkingsoman/Qwen4-35B-A3B-Programmable-Cartridges-MLX" target="_blank" rel="noopener">Hugging Face：11 個專才卡匣（MLX 格式）</a></li>
+      <li><a href="https://huggingface.co/parkingsoman/Qwen4-35B-A3B-5.9B-Reasoning-Core-MLX" target="_blank" rel="noopener">Hugging Face：5.9B 推理核心（MLX 格式）</a></li>
+      <li><a href="https://huggingface.co/parkingsoman/Qwen4-35B-A3B-3B-Reasoning-Core-BF16" target="_blank" rel="noopener">Hugging Face：3B 推理核心（BF16 格式）</a></li>
+    </ul>
+    <p>他也放出讓大家自己做這類模型的早期工具，並說如果你的筆電載得動 Qwen4-35B，每個模型有機會在 10 分鐘內做好，但很看硬體。GitHub 說明則寫，在 24 GB 以上記憶體的 Apple Silicon Mac 上，做一個 6B 專才大約 21 秒。</p>
+    <p>作者也謝謝 @willdepue 提供的研究資助，說對實驗很有幫助。</p>
+
+    <h3>給大家的兩個挑戰</h3>
+    <ul class="clean">
+      <li>能不能做出一個<strong>超小型、什麼都會的通用推理核心</strong>：會解題，也會去查自己不知道的資料？</li>
+      <li>能不能解決模型遇到不擅長的問題時<strong>鬼打牆</strong>的毛病？作者猜可能要從修改骨架下手。</li>
+    </ul>
+    <p>做到的人，作者說會給一個「虛擬擊掌」。最後他說要去陪狗玩了，因為狗狗已經在生他的氣。</p>
+  </div>
+</section>
+
+<section id="s9">
+  <div class="wrap">
+    <span class="sec-no">九</span>
+    <h2>閱讀時要留意的地方</h2>
+    <ul class="clean">
+      <li><strong>還很早期：</strong>作者自己說這項研究還非常早期，完整文章和限制說明尚未發布。</li>
+      <li><strong>數字是作者自己測的：</strong>成績來自作者公開的測試題和評分方式，目前沒有看到第三方獨立重現。</li>
+      <li><strong>專才不等於全能：</strong>抽出來的小模型在自己的領域表現好，遇到其他領域常常鬼打牆。</li>
+      <li><strong>「圖書館」是比喻：</strong>神經元和能力不一定真的一對一分成一本一本的書，這是作者目前的詮釋。</li>
+      <li><strong>硬體門檻：</strong>自己動手做需要能載入 Qwen4-35B 的電腦，作者的工具目前以 Apple Silicon Mac 為主。</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="sec-no">資料來源</span>
+    <h2>延伸閱讀</h2>
+    <ul class="links">
+      <li><a href="https://x.com/shonuudle/status/2136609707129196853" target="_blank" rel="noopener">shonu 原始串文（第 1 則）</a></li>
+      <li><a href="https://x.com/shonuudle/status/2135200646123209096" target="_blank" rel="noopener">shonu 上週的「推理核心」串文</a></li>
+      <li><a href="https://github.com/ParkingSoman/Cale_Experimentation" target="_blank" rel="noopener">GitHub：Cale Experimentation 實驗紀錄</a></li>
+      <li><a href="https://github.com/ParkingSoman/Cale_Experimentation/tree/main/prototypes/smorgasbord-6b-specialists" target="_blank" rel="noopener">GitHub：6B 專才卡匣成績表</a></li>
+      <li><a href="https://github.com/ParkingSoman/Cale_Experimentation/tree/main/prototypes/micro-jev-99.5pct" target="_blank" rel="noopener">GitHub：超小型判斷模型成績表</a></li>
+      <li><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener">Hugging Face：Qwen4-35B-A3B 模型頁</a></li>
+      <li><a href="https://huggingface.co/blog/qwen4" target="_blank" rel="noopener">Hugging Face：Welcome Qwen 4 介紹</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>本頁整理自 shonu（@shonuudle）於 2026 年 12 月 26 日發布的 X 串文。內容改寫整理自原作者貼文觀點，未經第三方獨立查證。</p>
+  </div>
+</footer>
+
+<dialog id="lb"><img alt=""><button class="x" type="button">關閉</button></dialog>
+<script>
+(function(){
+  var d=document.getElementById('lb'), im=d.querySelector('img');
+  document.querySelectorAll('img.shot').forEach(function(s){
+    s.addEventListener('click',function(){ im.src=s.src; im.alt=s.alt; d.showModal(); });
+  });
+  d.addEventListener('click',function(e){ if(e.target!==im) d.close(); });
+})();
+<\/script>
+</body>
+</html>
