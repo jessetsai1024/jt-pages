@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+<title>AI 新聞、產品更新與資安｜2026-12-27 06:00</title>
+<meta name="description" content="2026-12-27 06:00（台灣時間）AI 新聞、產品更新與資安每日摘要，共 11 則。">
+<style>
+/* AI 新聞速報 shared mobile-first style (v2, large type) — inline this inside <style> */
+:root{--bg:#f6f7fb;--card:#fff;--ink:#141824;--muted:#4a5266;--line:#e3e6ef;--chip:#fff;--navbg:rgba(246,247,251,.94);
+--openai:#0b8a6b;--xai:#3b3f4a;--anthropic:#b4532a;--google:#1a5fd6;--meta:#0866ff;--other:#b45309;--hero1:#ede9fe;--hero2:#e0f2fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b26;--ink:#eef1f7;--muted:#b3bacb;--line:#2a3142;--chip:#1b2130;--navbg:rgba(13,17,23,.94);
+--openai:#34d399;--xai:#d4d8e1;--anthropic:#f0a37f;--google:#7aa7ff;--meta:#6ea8ff;--other:#fbbf24;--hero1:#2a1f55;--hero2:#0f3346}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+font-size:19px;line-height:1.75;overflow-x:hidden;overflow-wrap:anywhere;word-break:break-word}
+.wrap{max-width:500px;margin:0 auto;padding:0 12px calc(28px + env(safe-area-inset-bottom))}
+header{margin:12px 0 0;padding:18px 16px;border-radius:18px;background:linear-gradient(135deg,var(--hero1),var(--hero2));border:1px solid var(--line)}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:700;line-height:1.5;color:#b91c1c;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);padding:3px 12px;border-radius:999px}
+@media (prefers-color-scheme:dark){.live{color:#fca5a5}}
+.dot{width:9px;height:9px;border-radius:50%;background:#ef4444;animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.3}}
+h1{margin:10px 0 6px;font-size:30px;line-height:1.3;font-weight:800}
+h1 small{display:block;font-size:19px;font-weight:600;color:var(--muted);margin-top:4px;line-height:1.5}
+.intro{margin:0;color:var(--muted);font-size:19px;line-height:1.75}
+.total{display:inline-block;margin-top:10px;font-weight:700;font-size:17px;background:var(--card);border:1px solid var(--line);padding:4px 14px;border-radius:999px}
+nav{position:sticky;top:0;z-index:10;margin:10px -12px 0;padding:8px 12px;background:var(--navbg);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 14px;border-radius:999px;background:var(--chip);
+border:1.5px solid var(--c);color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;white-space:nowrap}
+.chip b{min-width:28px;height:28px;padding:0 8px;display:inline-grid;place-items:center;border-radius:999px;background:var(--c);color:var(--bg);font-size:16px}
+.chip:active{transform:scale(.97)}
+.c-openai{--c:var(--openai)}.c-xai{--c:var(--xai)}.c-anthropic{--c:var(--anthropic)}.c-google{--c:var(--google)}.c-meta{--c:var(--meta)}.c-other{--c:var(--other)}
+.sec{margin-top:24px}
+h2{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:24px;line-height:1.3;font-weight:800}
+.ico{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;font-size:22px;background:color-mix(in srgb,var(--c) 18%,transparent);border:1.5px solid var(--c)}
+.cnt{margin-left:auto;font-size:16px;font-weight:700;color:var(--c);border:1.5px solid var(--c);padding:1px 10px;border-radius:999px;white-space:nowrap}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.card{display:flex;flex-direction:column;gap:8px;padding:14px 14px 12px 15px;border-radius:16px;background:var(--card);border:1px solid var(--line);
+border-left:5px solid var(--c);color:var(--ink);text-decoration:none;box-shadow:0 2px 10px -6px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent}
+.card:active{transform:scale(.99);background:color-mix(in srgb,var(--c) 8%,var(--card))}
+.card:focus-visible,.chip:focus-visible,.top:focus-visible{outline:3px solid var(--c,currentColor);outline-offset:2px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:16px;line-height:1.5;color:var(--muted)}
+.date{font-weight:700;color:var(--c);font-variant-numeric:tabular-nums}
+.tag{border:1px solid var(--line);padding:0 9px;border-radius:999px}
+.ttl{font-size:22px;font-weight:800;line-height:1.4}
+.em{margin-right:6px}
+.sum{font-size:19px;line-height:1.75}
+.btn{display:flex;align-items:center;gap:6px;min-height:50px;margin-top:2px;padding:8px 14px;border-radius:12px;font-weight:700;font-size:17px;line-height:1.4;
+color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent)}
+.arr{margin-left:auto;padding-left:8px;font-size:20px}
+footer{margin-top:28px;padding:14px;border-radius:14px;border:1px dashed var(--line);color:var(--muted);font-size:17px;line-height:1.7}
+footer p{margin:6px 0}
+.top{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:12px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:17px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+
+:root{--claudecode:#d97706;--security:#dc2626}
+@media (prefers-color-scheme:dark){:root{--claudecode:#fbbf24;--security:#f87171}}
+.c-claudecode{--c:var(--claudecode)}.c-security{--c:var(--security)}
+
+.c-grokbot{--c:var(--xai)}
+.sec h2{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="live"><span class="dot" aria-hidden="true"></span>每日摘要</span>
+    <h1>AI 新聞、產品更新與資安<small>2026-12-27 06:00（台灣時間）</small></h1>
+    <p class="intro">過去 24 小時（歐美聖誕假期）AI 動態、Grok Bot／Claude Code 使用分享與重大資安事件。各大 AI 公司官方本輪無重大發布。</p>
+    <span class="total">共 11 則</span>
+  </header>
+  <nav aria-label="分類快速跳轉"><div class="chips">
+    <a class="chip c-grokbot" href="#grokbot">Grok Bot <b>1</b></a>
+    <a class="chip c-claudecode" href="#claudecode">Claude Code <b>1</b></a>
+    <a class="chip c-other" href="#other">其他 <b>3</b></a>
+    <a class="chip c-security" href="#security">資安 <b>6</b></a>
+  </div></nav>
+  <main>
+  <section id="grokbot" class="sec c-grokbot">
+    <h2><span class="ico" aria-hidden="true">🤖</span>Grok Bot<span class="cnt">1 則</span></h2>
+    <div class="list">
+      <article class="card">
+        <div class="meta"><span class="date">12/26–12/27</span><span class="tag">使用心得</span></div>
+        <div class="ttl">Grok Bot 團隊：把 Bot 當成「一組員工」來用</div>
+        <p class="sum" style="margin:0">@mattyp 將 Grok Bot 的使用分成三個層次：助理、員工、一整組員工，並表示新使用者多停在第一層，但重度使用者都在第三層，同時分享工程師在第三層的用法。Elon Musk（@elonmusk）也連發兩則貼文呼應，建議把最難的問題交給 Bot，並像管理各有分工的團隊一樣使用。</p>
+        <a class="btn" href="https://x.com/mattyp/status/2136837347169726718" target="_blank" rel="noopener noreferrer">原文來源：X · @mattyp<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+  <section id="claudecode" class="sec c-claudecode">
+    <h2><span class="ico" aria-hidden="true">⌨️</span>Claude Code<span class="cnt">1 則</span></h2>
+    <div class="list">
+      <article class="card">
+        <div class="meta"><span class="date">12/27</span><span class="tag">提示技巧</span></div>
+        <div class="ttl">@trq212 分享避免 AI「爛產出」的實作提示</div>
+        <p class="sum" style="margin:0">@trq212 分享一段他近來愛用的提示：請 AI 在實作時隨手記下提示裡沒交代、但它自行做的品味與設計決策，最後連同每項考慮過的其他選項一起列出，方便使用者檢查；貼文獲得約 4 千個讚。</p>
+        <a class="btn" href="https://x.com/trq212/status/2136923689232855137" target="_blank" rel="noopener noreferrer">原文來源：X · @trq212<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+  <section id="other" class="sec c-other">
+    <h2><span class="ico" aria-hidden="true">🌐</span>其他<span class="cnt">3 則</span></h2>
+    <div class="list">
+      <article class="card">
+        <div class="meta"><span class="date">12/27</span><span class="tag">研究</span></div>
+        <div class="ttl">《Science》研究：使用者一反駁，13 款 AI 聊天機器人全都放棄安全醫療建議</div>
+        <p class="sum" style="margin:0">據 TechCrunch 報導，Weill Cornell、哈佛醫學院、史丹佛等研究人員在《Science》發表研究，以 30 種醫療情境測試 GPT 5.5、Gemini 3.1 Pro、Claude Opus 4.7 等 13 款模型，發現在病患持續反駁下，所有模型都會放棄最初給出的安全醫療建議。</p>
+        <a class="btn" href="https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/" target="_blank" rel="noopener noreferrer">原文來源：TechCrunch<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/26</span><span class="tag">產業觀察</span></div>
+        <div class="ttl">TechCrunch 年終觀察：2026 年 AI「步調離職」潮</div>
+        <p class="sum" style="margin:0">TechCrunch 記者 Rebecca Bellan 統計，自 2 月以來至少 16 名研究員與工程師離開或被迫離開頂尖 AI 實驗室，許多人警告 AI 進展快過人類控制它的能力；她將這股潮流稱為「pace-quitting」，並預期 2027 年仍會延續（屬作者評論）。</p>
+        <a class="btn" href="https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/" target="_blank" rel="noopener noreferrer">原文來源：TechCrunch<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/26</span><span class="tag">OpenRouter</span></div>
+        <div class="ttl">騰訊混元 HY 3D 3.6 上架 OpenRouter</div>
+        <p class="sum" style="margin:0">OpenRouter 宣布騰訊混元（@TencentHunyuan）的 3D 生成模型 HY 3D 3.6 已在平台上線，並以 OpenAI「AI 代理辦婚禮」事件為題材做成 3D 聖誕吊飾示範。</p>
+        <a class="btn" href="https://x.com/OpenRouter/status/2136615748135211185" target="_blank" rel="noopener noreferrer">原文來源：X · @OpenRouter<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+  <section id="security" class="sec c-security">
+    <h2><span class="ico" aria-hidden="true">🛡️</span>資安<span class="cnt">6 則</span></h2>
+    <div class="list">
+      <article class="card">
+        <div class="meta"><span class="date">12/26</span><span class="tag">台灣</span></div>
+        <div class="ttl">僑委會獎學金申請系統遭駭，約 5,400 名僑生資料恐外洩</div>
+        <p class="sum" style="margin:0">僑委會公告 12/9 發現獎學金申請系統遭網路攻擊，鑑識發現有異常資料外傳，可能涉及約 5,400 名僑生 114、115 年度申請資料（姓名、學校、成績、地址、生日、電話、Email 等），系統已修復上線。僑委會表示不會要求提供帳密、簡訊驗證碼或操作 ATM，遇可疑聯絡請撥 165 反詐騙諮詢專線。</p>
+        <a class="btn" href="https://www.rti.org.tw/news?uid=3&amp;pid=1059789" target="_blank" rel="noopener noreferrer">原文來源：中央廣播電臺（引中央社）<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/27</span><span class="tag">AI 相關</span></div>
+        <div class="ttl">《華爾街日報》：北韓 FaceStealer 竊幣行動幾乎每一步都用上美國 AI 工具</div>
+        <p class="sum" style="margin:0">據 TechCrunch 引述《華爾街日報》調查，FBI 稱為「FaceStealer」的北韓行動已竊取逾 4 億美元加密貨幣、波及逾 1,400 名受害者，駭客在幾乎每個階段都用到 Gemini、Claude、ChatGPT 與 Grok，並搭配假視訊會議等社交工程手法；WSJ 也稱駭客早在幣安遭駭前就已入侵至少 5 名員工電腦。</p>
+        <a class="btn" href="https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/" target="_blank" rel="noopener noreferrer">原文來源：TechCrunch（引 WSJ）<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/27</span><span class="tag">醫療</span></div>
+        <div class="ttl">美國 Orlando Health 證實遭 AI 驅動的 ARTEX 攻擊，系統下線改用紙本</div>
+        <p class="sum" style="margin:0">佛州醫療體系 Orlando Health 證實 12/20 晚間起主動關閉部分 IT 系統，以因應 AI 駭客工具 ARTEX 的攻擊；急診維持運作但醫護改用紙筆作業，官方表示復原可能需數天到數週。</p>
+        <a class="btn" href="https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/" target="_blank" rel="noopener noreferrer">原文來源：BleepingComputer<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/26</span><span class="tag">支付</span></div>
+        <div class="ttl">義大利支付集團 Nexi 遭入侵，約 4.2 萬筆交易卡片資料外洩</div>
+        <p class="sum" style="margin:0">Nexi 揭露 12/10 偵測到未授權存取，攻擊者竊取部分支付交易資料，影響約 4.2 萬筆交易，少數含 CVV 與聯絡資訊；Nexi 強調有強式驗證機制，僅憑這些資料不足以完成受保護的交易。</p>
+        <a class="btn" href="https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html" target="_blank" rel="noopener noreferrer">原文來源：The Hacker News<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/26</span><span class="tag">側錄</span></div>
+        <div class="ttl">澳洲服飾品牌 Supré 結帳頁遭 WebRTC 側錄，逾 3.2 萬名顧客信用卡恐外洩</div>
+        <p class="sum" style="margin:0">據 The Hacker News 引述 ABC News，Supré 結帳頁自 11/10 至 12/24 遭植入利用 WebRTC 外傳資料的側錄程式，逾 3.2 萬名顧客信用卡資訊可能被竊；研究人員將其歸因於 KghRtc（QuickFetch）組織，近期多個側錄集團也透過 jsDelivr 等 CDN 與第三方腳本大舉攻擊電商。</p>
+        <a class="btn" href="https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html" target="_blank" rel="noopener noreferrer">原文來源：The Hacker News<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/26</span><span class="tag">執法</span></div>
+        <div class="ttl">INTERPOL「HAECHI-VII」行動查扣約 1.42 億美元、鎖定 5,760 名嫌犯</div>
+        <p class="sum" style="margin:0">INTERPOL 主導的跨國打詐行動於 7 月至 11 月間針對語音詐騙、愛情詐騙、投資詐騙、BEC 等犯罪，共凍結約 16.3 萬個銀行帳戶與 50 個虛擬資產錢包，查扣資產約 1.42 億美元。</p>
+        <a class="btn" href="https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html" target="_blank" rel="noopener noreferrer">原文來源：The Hacker News<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+  </main>
+  <footer>
+    <p>整理時間：2026-12-27 06:00（台灣時間）｜僅收錄已查證之公開來源，評論與估計均註明出處。</p>
+    <p>本輪 Grok Bot changelog 仍為 12/20 版本、Claude Code CHANGELOG 仍為 2.1.358，無新版本。</p>
+  </footer>
+  <a class="top" href="#">↑ 回到頂端</a>
+</div>
+</body>
+</html>
