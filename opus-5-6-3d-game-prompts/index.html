@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用 Opus 5.6 做 3D 遊戲：8 個提示詞，初階工程師也能照著做</title>
+<meta name="description" content="整理 wluha（@cryptowluha）分享的 8 個 Opus 5.6 3D 遊戲提示詞，用初階工程師聽得懂的方式，一步一步講清楚每個提示詞在做什麼、什麼時候用。">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jessetsai1024.github.io/jt-pages/opus-5-6-3d-game-prompts/">
+<meta property="og:title" content="用 Opus 5.6 做 3D 遊戲：8 個提示詞，初階工程師也能照著做">
+<meta name="twitter:title" content="用 Opus 5.6 做 3D 遊戲：8 個提示詞，初階工程師也能照著做">
+<meta property="og:description" content="先做能玩的、附照片、讓 AI 自己玩、換一雙新眼睛挑錯……整理 wluha 分享的 8 個提示詞，一步一步講給初階工程師聽。">
+<meta name="twitter:description" content="先做能玩的、附照片、讓 AI 自己玩、換一雙新眼睛挑錯……整理 wluha 分享的 8 個提示詞，一步一步講給初階工程師聽。">
+<meta property="og:image" content="https://jessetsai1024.github.io/jt-pages/opus-5-6-3d-game-prompts/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://jessetsai1024.github.io/jt-pages/opus-5-6-3d-game-prompts/og-cover.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314161c'/%3E%3Cpath d='M32 10 54 22v20L32 54 10 42V22z' fill='none' stroke='%23d8b26e' stroke-width='4'/%3E%3Cpath d='M32 10v22m0 0 22-10M32 32 10 22m22 10v22' fill='none' stroke='%23d8b26e' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#111318; --bg2:#171a21; --panel:#1b1f28; --panel2:#202530;
+  --ink:#f1eadf; --muted:#c8bfb1; --dim:#b3aa9c;
+  --gold:#d8b26e; --gold2:#b8924f; --line:rgba(216,178,110,.28); --hair:rgba(241,234,223,.12);
+  --clay:#d98a62; --sage:#9fbfa8;
+  --sans:"SF Pro Display","SF Pro Text","SF Pro TC","PingFang TC",-apple-system,BlinkMacSystemFont,"Inter","Noto Sans TC",sans-serif;
+  --serif:"Noto Serif TC",Georgia,serif;
+  --mono:"SF Mono","JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:21px;line-height:1.8;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-synthesis:none;overflow-x:hidden}
+img,svg{max-width:100%;height:auto}
+a{color:var(--gold);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:#f0d49a}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.35;letter-spacing:.01em}
+h1{font-size:34px;margin:.3em 0 .4em}
+h2{font-size:30px;margin:0 0 .5em}
+h3{font-size:25px;margin:1.4em 0 .4em}
+p{margin:0 0 1em}
+.hero{padding:56px 0 36px;border-bottom:1px solid var(--hair);background:radial-gradient(120% 80% at 80% 0%,rgba(216,178,110,.10),transparent 60%)}
+.kicker{font-size:18px;letter-spacing:.22em;color:var(--gold);font-weight:600}
+.lead{font-size:22px;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--dim);font-size:18px;margin-top:18px}
+.note{border-left:3px solid var(--gold);background:var(--panel);padding:14px 18px;margin:22px 0;color:var(--muted);font-size:19px;border-radius:0 10px 10px 0}
+section{padding:52px 0;border-bottom:1px solid var(--hair)}
+.sec-no{font-family:var(--serif);color:var(--gold);font-size:18px;letter-spacing:.2em;display:block;margin-bottom:6px}
+.toc{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.toc a{display:flex;gap:14px;align-items:baseline;padding:12px 16px;border:1px solid var(--hair);border-radius:12px;background:var(--bg2);color:var(--ink);text-decoration:none;font-size:20px}
+.toc a:hover{border-color:var(--line)}
+.toc b{font-family:var(--serif);color:var(--gold);font-size:22px;min-width:2em}
+figure{margin:28px 0}
+figcaption{color:var(--dim);font-size:18px;margin-top:10px;text-align:center}
+.diagram{background:var(--bg2);border:1px solid var(--hair);border-radius:16px;padding:14px}
+.card{background:var(--panel);border:1px solid var(--hair);border-radius:16px;padding:22px 20px;margin:22px 0}
+.card h3{margin-top:0}
+.step{margin:0 0 64px}
+.step:last-child{margin-bottom:0}
+.step-head{display:flex;gap:16px;align-items:flex-start}
+.num{font-family:var(--serif);font-size:44px;line-height:1;color:var(--clay);font-weight:700;flex:none}
+.step-head h2{margin:0}
+.sub{color:var(--gold);font-size:21px;margin:4px 0 0}
+.flow{display:grid;grid-template-columns:1fr;gap:8px;margin:20px 0}
+.flow .f{background:var(--bg2);border:1px solid var(--hair);border-radius:12px;padding:10px 16px}
+.flow .f small{display:block;color:var(--dim);font-size:17px;letter-spacing:.08em}
+.flow .f span{font-size:21px;font-weight:600}
+.flow .f.out{border-color:var(--line);background:rgba(216,178,110,.10)}
+.flow .arr{text-align:center;color:var(--gold);font-size:22px;line-height:1}
+.prompt{position:relative;background:#0c0e12;border:1px solid var(--line);border-radius:14px;margin:18px 0;overflow:hidden}
+.prompt .lbl{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--hair);color:var(--gold);font-size:17px;letter-spacing:.12em;font-weight:600}
+.prompt pre{margin:0;padding:16px;white-space:pre-wrap;word-break:break-word;font-family:var(--mono);font-size:18px;line-height:1.7;color:#f4ecdf}
+.prompt.zh pre{font-family:var(--sans);font-size:20px}
+.copy{font:inherit;font-size:17px;color:var(--ink);background:var(--panel2);border:1px solid var(--hair);border-radius:999px;padding:4px 14px;cursor:pointer;letter-spacing:0;min-height:36px}
+.copy:hover{border-color:var(--gold)}
+.two{display:grid;grid-template-columns:1fr;gap:14px;margin:18px 0}
+.box{border:1px solid var(--hair);border-radius:14px;padding:16px 18px;background:var(--bg2)}
+.box h4{margin:0 0 8px;font-size:19px;letter-spacing:.1em;color:var(--gold);font-weight:700}
+.box ul{margin:0;padding-left:1.2em}
+.box li{margin:.25em 0}
+.box.bad h4{color:var(--clay)}
+.box.good h4{color:var(--sage)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.chips li{border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:18px;color:var(--muted)}
+.tip{border-left:3px solid var(--clay);padding:6px 0 6px 16px;margin:18px 0;color:var(--ink)}
+.tip b{color:var(--clay)}
+.why{background:rgba(159,191,168,.07);border:1px solid rgba(159,191,168,.25);border-radius:14px;padding:16px 18px;margin:18px 0}
+.why b{color:var(--sage)}
+ol.plain,ul.plain{padding-left:1.3em}
+ol.plain li,ul.plain li{margin:.4em 0}
+.orig{display:grid;grid-template-columns:1fr;gap:18px}
+.orig a{display:block;border:1px solid var(--hair);border-radius:12px;overflow:hidden;background:#fff}
+.orig img{display:block;width:100%}
+.orig span{display:block;background:var(--bg2);color:var(--muted);padding:8px 12px;font-size:18px;text-align:center}
+details{border:1px solid var(--hair);border-radius:14px;padding:14px 18px;background:var(--bg2)}
+summary{cursor:pointer;font-size:21px;font-weight:600;color:var(--gold);min-height:44px;display:flex;align-items:center}
+.gloss dt{font-weight:700;color:var(--gold);margin-top:14px;font-size:21px}
+.gloss dd{margin:2px 0 0;color:var(--muted)}
+footer{padding:40px 0 60px;color:var(--dim);font-size:18px}
+.src li{margin:.4em 0;word-break:break-word}
+@media (min-width:700px){
+  body{font-size:21px}
+  h1{font-size:48px}
+  h2{font-size:34px}
+  .flow{grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch}
+  .flow .arr{align-self:center}
+  .two{grid-template-columns:1fr 1fr}
+  .orig{grid-template-columns:1fr 1fr}
+  .toc{grid-template-columns:1fr 1fr}
+}
+
+.nw{display:inline-block}
+.sub-h{display:block;margin-top:.15em}
+.hd{display:flex;flex-direction:column;gap:0}
+.hb{background:var(--panel);border:1.5px solid rgba(216,178,110,.42);border-radius:14px;padding:12px 16px}
+.hb.start{border-color:var(--clay)}
+.hb.ext{margin-top:18px;border-style:dashed;border-color:rgba(241,234,223,.28);background:var(--panel2)}
+.hb.warn{border-color:rgba(217,138,98,.55)}
+.hb.ok{border-color:rgba(159,191,168,.55)}
+.hb.out{background:rgba(216,178,110,.10);border-color:rgba(216,178,110,.55)}
+.ht{font-size:23px;font-weight:700;line-height:1.4}
+.ht b,.hl b{color:var(--clay);font-family:var(--serif);margin-right:10px;font-size:22px}
+.hs{color:var(--muted);font-size:19px;margin-top:2px;padding-left:2.4em}
+.hb .hs:not(.clay){padding-left:0}
+.ht + .hs{padding-left:2.6em}
+.hg{color:var(--gold);font-weight:700;font-size:21px;margin-bottom:6px}
+.hg.clay{color:var(--clay);font-size:22px}
+.hg.sage{color:var(--sage);font-size:22px}
+.hl{display:flex;gap:0;align-items:baseline;font-size:21px;margin:4px 0}
+.hl span{min-width:0;overflow-wrap:anywhere}
+.ha{text-align:center;color:var(--gold);font-size:26px;line-height:1.3}
+.hrow{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:stretch}
+.hrow .hb{display:flex;flex-direction:column;justify-content:center}
+.hr{align-self:center;color:var(--gold);font-size:26px}
+.hc{font-size:21px;text-align:center;line-height:1.45}
+.hs.clay{color:var(--clay);text-align:center;padding-left:0}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">初階工程師讀本 · AI 協作寫程式</div>
+    <h1><span class="nw">用 Opus 5.6</span><br><span class="nw">做 3D 遊戲</span><span class="sub-h"><span class="nw">8 個提示詞，</span><span class="nw">照著做就好</span></span></h1>
+    <p class="lead">wluha（@cryptowluha）把 Anthropic 的建議整理成 8 張圖卡，每張一個可以直接貼上的提示詞。這篇把它們重新講一遍，並補上初階工程師需要知道的觀念。</p>
+    <div class="meta">
+      <span>原作者：wluha（@cryptowluha）</span>
+      <span>發布：2026 年 12 月 25 日晚上 8:58（台北時間）</span>
+    </div>
+    <p class="note">內容改寫整理自原作者貼文觀點，未經第三方獨立查證。<a href="https://x.com/cryptowluha/status/2136446577828856049" target="_blank" rel="noopener">查看原始貼文 ↗</a></p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <span class="sec-no">開始之前</span>
+    <h2>這篇在講什麼？</h2>
+    <p>原作者在貼文裡說，Anthropic 分享了怎麼用 Opus 5.6 做出很厲害的 3D 遊戲，他覺得很值得收藏，於是整理成「8 個現成的提示詞」，一頁一個。貼文附了 8 張長圖，每張圖的最下面都寫著一句話：<em>our own prompts, based on Anthropic's tips</em>，意思是「這是我們自己寫的提示詞，根據 Anthropic 的建議」。所以這 8 段提示詞是原作者自己寫的，不是 Anthropic 官方發布的原文。</p>
+    <p>這篇貼文引用了同一位作者 12 月 22 日發布的長文〈Opus 5.6 Playbook: Turn Claude Into Your Motion Design, 3D and Game Studio〉。那篇長文講的是用 Opus 5.6 做動態設計、短片、3D 場景和遊戲的整體經驗；這 8 張圖卡則專門聚焦在 3D 遊戲，最後一張延伸到用程式做短影片。</p>
+
+    <h3>先認識幾個名詞</h3>
+    <dl class="gloss">
+      <dt>提示詞（prompt）</dt>
+      <dd>你打給 AI 的那段指示。就像交代同事工作的便條紙：寫得越清楚，做出來的東西越接近你要的。</dd>
+      <dt>Opus 5.6</dt>
+      <dd>Anthropic 的 Claude 模型之一。在這個情境裡，它的角色是「會寫程式的助手」：你說想要什麼，它寫程式碼，程式碼再把畫面畫出來。</dd>
+      <dt>灰色方塊（grey boxes）</dt>
+      <dd>還沒上色、沒有貼圖的簡單幾何形狀。做遊戲時先用灰色方塊代替角色、牆壁和道具，就像蓋房子先搭骨架，確認格局對了再裝潢。</dd>
+      <dt>子代理（subagent）</dt>
+      <dd>主 AI 另外開出來的一個助手，有自己獨立的對話。它沒看過前面的過程，所以比較不會被「自己做的東西」影響判斷。</dd>
+      <dt>輸出 token</dt>
+      <dd>AI 回覆時產生的文字量單位。用得越多，通常代表花費或用量額度消耗越多。</dd>
+    </dl>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="sec-no">全貌</span>
+    <h2>8 個提示詞，其實是一條流程</h2>
+    <p>不要把它們當成 8 個互不相干的咒語。照順序看，它們是一個「做出來 → 看好不好看 → 確認能不能玩 → 請別人挑錯 → 交給它慢慢磨」的循環。</p>
+    <figure class="diagram">
+      <div class="hd" role="img" aria-label="8 個提示詞的流程圖：先做能玩的版本，再改善外觀、檢查能不能玩、請新的 Claude 挑錯，最後交給它長時間修改；第 8 個是延伸到短影片。">
+        <div class="hb start"><div class="ht"><b>01</b>先做能玩的版本</div><div class="hs">灰色方塊也沒關係</div></div>
+        <div class="ha" aria-hidden="true">↓</div>
+        <div class="hb"><div class="hg">讓畫面變好看</div>
+          <div class="hl"><b>02</b><span>附一張參考照片</span></div>
+          <div class="hl"><b>03</b><span>截圖，先修最醜的地方</span></div>
+          <div class="hl"><b>05</b><span>加上「Make visuals look better」</span></div>
+        </div>
+        <div class="ha" aria-hidden="true">↓</div>
+        <div class="hb"><div class="ht"><b>04</b>讓 Claude 先玩一次</div><div class="hs">找出畫面以外的 bug</div></div>
+        <div class="ha" aria-hidden="true">↓</div>
+        <div class="hb"><div class="ht"><b>06</b>換個新的 Claude 挑錯</div><div class="hs">新鮮的眼睛看得比較清楚</div></div>
+        <div class="ha" aria-hidden="true">↓</div>
+        <div class="hb"><div class="ht"><b>07</b>睡前交代，早上驗收</div><div class="hs">講好做到哪裡要停</div></div>
+        <div class="hb ext"><div class="ht"><b>08</b>延伸：用程式做短影片</div></div>
+      </div>
+      <figcaption>圖：8 個提示詞的使用順序。03、04、06 之間可以來回好幾輪。</figcaption>
+    </figure>
+
+    <nav aria-label="目錄">
+      <ol class="toc">
+        <li><a href="#s1"><b>01</b>先做能玩的版本</a></li>
+        <li><a href="#s2"><b>02</b>附一張照片</a></li>
+        <li><a href="#s3"><b>03</b>看一看，修一修</a></li>
+        <li><a href="#s4"><b>04</b>讓它先玩</a></li>
+        <li><a href="#s5"><b>05</b>四個字</a></li>
+        <li><a href="#s6"><b>06</b>換一個新的 Claude</a></li>
+        <li><a href="#s7"><b>07</b>夜間作業</a></li>
+        <li><a href="#s8"><b>08</b>短影片</a></li>
+      </ol>
+    </nav>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+
+    <!-- 01 -->
+    <article class="step" id="s1">
+      <div class="step-head"><div class="num">01</div><div><h2>先做能玩的版本</h2><p class="sub">小一點、簡單一點，但已經能玩。</p></div></div>
+      <p>很多人第一次請 AI 做遊戲，會一口氣列出二十個願望：要有漂亮的角色、要有天氣、要有配樂。結果常常是每一樣都做了一點，卻沒有一樣能玩。</p>
+      <p>這一張圖卡的建議剛好相反：<strong>不要一開始就要求完美的遊戲，先要一個從頭到尾都能玩的小遊戲。</strong>灰色方塊沒關係。只要你能開始玩、一路玩到結束，Claude 就有一個真實的東西可以繼續改好。</p>
+      <div class="flow">
+        <div class="f"><small>你給的</small><span>你的點子</span></div><div class="arr">↓</div>
+        <div class="f"><small>Claude 做的</small><span>先用灰色方塊搭起來</span></div><div class="arr">↓</div>
+        <div class="f out"><small>你得到的</small><span>一個能玩的簡單遊戲</span></div>
+      </div>
+      <div class="prompt"><div class="lbl"><span>可以直接貼上的提示詞</span><button class="copy" type="button">複製</button></div><pre>Make a simple 3D game about [your idea]. Use grey boxes for now. I want to start it, play it and reach the end. Make the decisions yourself and tell me how to open it.</pre></div>
+      <div class="prompt zh"><div class="lbl"><span>中文意思</span></div><pre>做一個關於［你的點子］的簡單 3D 遊戲。 目前先用灰色方塊。我要能開始玩、一路玩到結束。 細節你自己決定，並告訴我要怎麼打開它。</pre></div>
+      <div class="two">
+        <div class="box"><h4>你要提供</h4><ul><li>一個點子</li><li>你扮演誰</li><li>怎樣算贏</li></ul></div>
+        <div class="box good"><h4>你會得到</h4><ul><li>打得開的遊戲</li><li>有開始，也有結束</li><li>之後可以加上漂亮畫面的底子</li></ul></div>
+      </div>
+      <div class="card"><h3>圖卡裡的範例回覆</h3><p style="margin:0">遊戲：可以玩了<br>外觀：灰色方塊<br>獲勝條件：走到紅色的門<br>下一步：<span style="color:var(--clay)">加上真正的形狀</span></p></div>
+      <p><strong>什麼時候用：</strong>你有新點子、你從來沒做過遊戲，或上一個遊戲壞掉了。</p>
+      <p class="tip"><b>Anthropic 的建議：</b>先做出一個能執行的粗略版本。大部分的工作都在這之後，也就是 Claude 持續把它改得更好的過程。</p>
+      <div class="prompt"><div class="lbl"><span>接著可以再送這句</span><button class="copy" type="button">複製</button></div><pre>Now play it from start to end and fix everything that stops me from winning.</pre></div>
+      <div class="why"><b>給初階工程師的意義：</b>這就是軟體開發常說的「先求有，再求好」。能執行的最小版本，比一份完美但跑不起來的設計更有價值，因為你終於有東西可以測試、可以討論。</div>
+    </article>
+
+    <!-- 02 -->
+    <article class="step" id="s2">
+      <div class="step-head"><div class="num">02</div><div><h2>附一張照片</h2><p class="sub">直接讓 Claude 看到你想要的樣子。</p></div></div>
+      <p>「酷一點」「真實一點」這種形容詞，每個人腦中想的都不一樣。你說「溫暖的光線」，AI 可能想成夕陽，你想的卻是壁爐。照片就清楚多了：Claude 看得到顏色、光線和形狀，不必猜你腦袋裡的畫面。</p>
+      <div class="flow">
+        <div class="f"><small>你給的</small><span>一張照片</span></div><div class="arr">↓</div>
+        <div class="f"><small>Claude 做的</small><span>模仿照片的風格</span></div><div class="arr">↓</div>
+        <div class="f out"><small>你得到的</small><span>更接近理想的外觀</span></div>
+      </div>
+      <div class="prompt"><div class="lbl"><span>可以直接貼上的提示詞（附上照片）</span><button class="copy" type="button">複製</button></div><pre>Here is a photo of the look I want. Tell me what you see: colors, light, shapes and size. Then change my 3D game to look like this photo. Show both pictures next to each other.</pre></div>
+      <div class="prompt zh"><div class="lbl"><span>中文意思</span></div><pre>這是我想要的風格照片。告訴我你看到什麼： 顏色、光線、形狀和大小。 然後把我的 3D 遊戲改成這張照片的樣子。 把兩張圖並排給我看。</pre></div>
+      <p>提示詞裡有兩個小巧思。第一，先請它<strong>說出它看到什麼</strong>，你可以檢查它有沒有看懂。第二，請它<strong>把兩張圖並排</strong>，你一眼就能比較。</p>
+      <div class="two">
+        <div class="box"><h4>可以附上</h4><ul><li>手機拍的照片</li><li>紙上的草圖</li><li>螢幕截圖</li></ul></div>
+        <div class="box good"><h4>你會得到</h4><ul><li>對的顏色</li><li>比較好的光線</li><li>比較少的錯誤猜測</li></ul></div>
+      </div>
+      <div class="card"><h3>圖卡裡的範例回覆</h3><p style="margin:0">照片：雪、藍色的光、深色的樹<br>遊戲：雪太灰了<br>已修正：<span style="color:var(--clay)">雪的顏色和光線</span><br>還不一樣的地方：<span style="color:var(--clay)">樹</span></p></div>
+      <p><strong>什麼時候用：</strong>文字講不清楚、顏色看起來不對，或你很喜歡某一張照片。</p>
+      <p class="tip"><b>Anthropic 的建議：</b>手上已經有圖，就不要再用文字描述它。直接把草圖、照片或截圖給 Claude。</p>
+      <div class="prompt"><div class="lbl"><span>接著可以再送這句</span><button class="copy" type="button">複製</button></div><pre>Compare them again. Name three things that still look different and fix them.</pre></div>
+      <div class="why"><b>給初階工程師的意義：</b>這跟職場上的需求溝通一樣。與其說「做得有質感一點」，不如直接丟一張參考圖，誤會會少很多。</div>
+    </article>
+
+    <!-- 03 -->
+    <article class="step" id="s3">
+      <div class="step-head"><div class="num">03</div><div><h2>看一看，修一修</h2><p class="sub">讓 Claude 先找出最醜的地方。</p></div></div>
+      <p>第一次做出來的東西常常看起來很廉價，而 Claude 不一定會自己發現。所以要<strong>叫它去看</strong>：它替遊戲截圖，找出最醜的部分，修好，再看一次。每做一輪，遊戲就好一點。</p>
+      <div class="flow">
+        <div class="f"><small>你給的</small><span>你的遊戲</span></div><div class="arr">↓</div>
+        <div class="f"><small>Claude 做的</small><span>看畫面並修正</span></div><div class="arr">↓</div>
+        <div class="f out"><small>你得到的</small><span>比較好的畫面</span></div>
+      </div>
+      <div class="prompt"><div class="lbl"><span>可以直接貼上的提示詞</span><button class="copy" type="button">複製</button></div><pre>Take screenshots of my 3D game and look at them up close. Find the ugliest thing and fix it. Then take new screenshots and look again. Do this five times. Show me before and after.</pre></div>
+      <div class="prompt zh"><div class="lbl"><span>中文意思</span></div><pre>替我的 3D 遊戲截圖，仔細看這些截圖。 找出最醜的地方並修好它。然後重新截圖，再看一次。 這樣做五次。把修改前和修改後給我看。</pre></div>
+      <div class="two">
+        <div class="box bad"><h4>不好的徵兆</h4><ul><li>水看起來像塑膠</li><li>每棵樹都長一樣</li><li>東西會抖動或閃爍</li></ul></div>
+        <div class="box good"><h4>修正方式</h4><ul><li>放大仔細看</li><li>一次只修一件事</li><li>壞掉的部分重新做</li></ul></div>
+      </div>
+      <div class="card"><h3>圖卡裡的範例回覆</h3><p style="margin:0">第 1 輪：水面看起來太平<br>已修正：<span style="color:var(--clay)">加上波浪和光線</span><br>第 2 輪：每棵樹都長一樣<br>已修正：<span style="color:var(--clay)">讓它們各不相同</span></p></div>
+      <p><strong>什麼時候用：</strong>畫面看起來廉價、一看就有 AI 感，或某些東西看起來很假。</p>
+      <p class="tip"><b>Anthropic 的建議：</b>讓 Claude 看它自己做出來的畫面，放大檢查，修好最糟的部分。如果小修沒有用，就把那個部分重新做。</p>
+      <div class="prompt"><div class="lbl"><span>接著可以再送這句</span><button class="copy" type="button">複製</button></div><pre>What still looks fake? Remove the worst part and build it again from zero.</pre></div>
+      <div class="why"><b>給初階工程師的意義：</b>這很像「重構」和「除錯」的節奏：看結果、找最嚴重的問題、修一個、再驗證。一次只改一件事，出問題時才知道是哪裡造成的。</div>
+    </article>
+
+    <!-- 04 -->
+    <article class="step" id="s4">
+      <div class="step-head"><div class="num">04</div><div><h2>讓它先玩</h2><p class="sub">Claude 比你先玩。</p></div></div>
+      <p>遊戲截圖看起來很漂亮，不代表它能玩。也許角色會穿過地板掉下去，也許門永遠打不開。所以要請 Claude <strong>像真正的玩家一樣先玩一次</strong>，再把出問題的地方修好。</p>
+      <div class="flow">
+        <div class="f"><small>你給的</small><span>你的遊戲</span></div><div class="arr">↓</div>
+        <div class="f"><small>Claude 做的</small><span>自己玩，並修正</span></div><div class="arr">↓</div>
+        <div class="f out"><small>你得到的</small><span>比較少的 bug</span></div>
+      </div>
+      <div class="prompt"><div class="lbl"><span>可以直接貼上的提示詞</span><button class="copy" type="button">複製</button></div><pre>Play my game like a real player. Start it, move, jump, open every door and try to win. Then try to break it. Write down every problem, fix it and play again from the start.</pre></div>
+      <div class="prompt zh"><div class="lbl"><span>中文意思</span></div><pre>像真正的玩家一樣玩我的遊戲。開始遊戲、 移動、跳躍、打開每一扇門，試著過關。 然後試著把它玩壞。記下每一個問題， 修好之後，再從頭玩一次。</pre></div>
+      <p>「試著把它玩壞」這句很重要。一般玩家會照正常路線走，但真正的測試會故意亂按、往奇怪的地方跳，這樣才找得到平常不會遇到的 bug。</p>
+      <div class="two">
+        <div class="box bad"><h4>不好的徵兆</h4><ul><li>角色穿過地板掉下去</li><li>按了按鈕沒反應</li><li>怎麼玩都贏不了</li></ul></div>
+        <div class="box good"><h4>修正方式</h4><ul><li>從頭開始玩</li><li>每個按鈕都試</li><li>修好後再玩一次</li></ul></div>
+      </div>
+      <div class="card"><h3>圖卡裡的範例回覆</h3><p style="margin:0">開始：正常<br>跳躍：正常<br>紅色的門：打不開<br>已修正：<span style="color:var(--clay)">門現在打得開了</span></p></div>
+      <p><strong>什麼時候用：</strong>遊戲有 bug、你剛加了新東西，或準備拿給朋友玩之前。</p>
+      <p class="tip"><b>Anthropic 的建議：</b>如果人可以玩，Claude 也應該玩，而且要像你一樣去玩，不能只看截圖。</p>
+      <div class="prompt"><div class="lbl"><span>接著可以再送這句</span><button class="copy" type="button">複製</button></div><pre>Play it once more as a new player. Tell me where it gets boring or too hard.</pre></div>
+      <div class="why"><b>給初階工程師的意義：</b>這就是「測試」。寫完程式不代表完成，要實際執行、操作，甚至故意輸入奇怪的東西，才能確認它真的能用。AI 寫的程式也一樣。</div>
+    </article>
+
+    <!-- 05 -->
+    <article class="step" id="s5">
+      <div class="step-head"><div class="num">05</div><div><h2>四個字</h2><p class="sub">一句很短的話，讓畫面更好看。</p></div></div>
+      <p>圖卡說，Anthropic 測試過一句很短的話，用在圖片、網站和 3D 場景上，大多數都變得比較好看。從提示詞可以看出，這句話就是 <strong>「Make visuals look better.」</strong>（讓畫面更好看）。</p>
+      <p>代價是它會花比較久的時間，也會多用大約 <strong>15–40%</strong> 的輸出 token。所以留給真正重要的東西再用。</p>
+      <div class="flow">
+        <div class="f"><small>你給的</small><span>四個英文字</span></div><div class="arr">↓</div>
+        <div class="f"><small>Claude 做的</small><span>花更多時間處理</span></div><div class="arr">↓</div>
+        <div class="f out"><small>你得到的</small><span>比較好的畫面</span></div>
+      </div>
+      <div class="prompt"><div class="lbl"><span>可以直接貼上的提示詞</span><button class="copy" type="button">複製</button></div><pre>Make a 3D scene of a small house in the snow at night, with warm light in the windows and smoke from the roof. I want to look around with my mouse. Make visuals look better.</pre></div>
+      <div class="prompt zh"><div class="lbl"><span>中文意思</span></div><pre>做一個 3D 場景：夜裡雪中的小房子， 窗戶透出溫暖的光，屋頂冒著煙。 我想用滑鼠四處看看。讓畫面更好看。</pre></div>
+      <div class="card"><h3>圖卡裡的範例回覆</h3><p style="margin:0">房子：木頭有更多細節<br>窗戶：溫暖的黃光<br>雪：柔和的陰影<br>煙：<span style="color:var(--clay)">慢慢飄動</span></p></div>
+      <p><strong>什麼時候用：</strong>畫面看起來太簡單、你在做網站，或你想要更漂亮的畫面。</p>
+      <p class="tip"><b>Anthropic 的建議：</b>在你的訊息後面加上「Make visuals look better.」。預期要等比較久，輸出 token 也會多大約 15–40%。</p>
+      <div class="prompt"><div class="lbl"><span>接著可以再送這句</span><button class="copy" type="button">複製</button></div><pre>Good. Now do the same for the sky, the ground and the light.</pre></div>
+      <div class="why"><b>給初階工程師的意義：</b>任何改善都有成本。這裡的成本是時間和用量。學會判斷「這個畫面值得多花嗎」，是很實用的工程判斷。</div>
+    </article>
+
+    <!-- 06 -->
+    <article class="step" id="s6">
+      <div class="step-head"><div class="num">06</div><div><h2>換一個新的 Claude</h2><p class="sub">新鮮的眼睛，看得到更多錯誤。</p></div></div>
+      <p>連續工作好幾個小時後，同一個 Claude 可能會漏看自己的錯誤。就像寫完作文自己檢查，常常看不出錯字。換一個沒看過這個遊戲的新 Claude，請它像「靠做遊戲維生的人」一樣挑剔，再把找出來的問題修好。</p>
+      <figure class="diagram">
+      <div class="hd" role="img" aria-label="同一個 Claude 檢查自己的作品容易漏看；換一個沒參與製作的新子代理來挑錯，再修掉最糟的三個問題。">
+        <div class="hg clay">原本的做法</div>
+        <div class="hrow">
+          <div class="hb"><div class="hc">做遊戲的 Claude</div></div>
+          <div class="hr" aria-hidden="true">→</div>
+          <div class="hb warn"><div class="hc">自己檢查</div><div class="hs clay">容易漏看</div></div>
+        </div>
+        <div class="hg sage" style="margin-top:22px">圖卡建議的做法</div>
+        <div class="hb"><div class="hc">把遊戲截圖交給新的子代理</div></div>
+        <div class="ha" aria-hidden="true">↓</div>
+        <div class="hb ok"><div class="hc">新的 Claude 像挑剔的美術一樣評分</div></div>
+        <div class="ha" aria-hidden="true">↓</div>
+        <div class="hb out"><div class="hc">修掉它找出的最糟三個問題</div></div>
+      </div>
+      <figcaption>圖：讓沒參與製作的一方來檢查，比較容易看到問題。</figcaption>
+    </figure>
+      <div class="prompt"><div class="lbl"><span>可以直接貼上的提示詞</span><button class="copy" type="button">複製</button></div><pre>Start a new subagent that did not work on this game. Show it the screenshots and ask it to judge them like a very picky game artist. Then fix the three worst things it finds.</pre></div>
+      <div class="prompt zh"><div class="lbl"><span>中文意思</span></div><pre>開一個沒有參與這個遊戲的新子代理。 把截圖給它看，請它像非常挑剔的遊戲美術一樣評斷。 然後修掉它找出的最糟三個問題。</pre></div>
+      <div class="two">
+        <div class="box bad"><h4>不好的徵兆</h4><ul><li>Claude 說已經完美了</li><li>你還是看得到錯誤</li><li>同樣的修正一直重複出現</li></ul></div>
+        <div class="box good"><h4>修正方式</h4><ul><li>問一個新的 Claude</li><li>叫它挑剔一點</li><li>再多做一輪</li></ul></div>
+      </div>
+      <div class="card"><h3>圖卡裡的範例回覆</h3><p style="margin:0">1. 車子沒有影子<br>2. 路面看起來太乾淨<br>3. 天空只有一種顏色<br><span style="color:var(--clay)">現在開始修這三個</span></p></div>
+      <p><strong>什麼時候用：</strong>Claude 說做完了、你自己看不出哪裡有錯，或準備做最終版本之前。</p>
+      <p class="tip"><b>Anthropic 的建議：</b>當 Claude 說做完了，把它當成初稿。讓一個新的子代理來評斷，然後再修改一次。</p>
+      <div class="prompt"><div class="lbl"><span>接著可以再送這句</span><button class="copy" type="button">複製</button></div><pre>Ask another new subagent the same thing. Did the three worst things get better?</pre></div>
+      <div class="why"><b>給初階工程師的意義：</b>這就是「程式碼審查」（code review）的精神：寫的人和檢查的人分開，比較容易發現問題。就算是 AI 寫的程式，也值得請另一個角色來審。</div>
+    </article>
+
+    <!-- 07 -->
+    <article class="step" id="s7">
+      <div class="step-head"><div class="num">07</div><div><h2>夜間作業</h2><p class="sub">睡前開始，早上驗收。</p></div></div>
+      <p>好的 3D 需要時間。圖卡提到，Anthropic 的 Alex Albert 用 Claude 做 3D 場景，花了 <strong>5 到 13 小時</strong>。所以大型任務可以在晚上開始，告訴 Claude 什麼時候該停，早上再來看成果。</p>
+      <div class="flow">
+        <div class="f"><small>你給的</small><span>一個大任務</span></div><div class="arr">↓</div>
+        <div class="f"><small>Claude 做的</small><span>連續工作好幾個小時</span></div><div class="arr">↓</div>
+        <div class="f out"><small>你得到的</small><span>更好的遊戲</span></div>
+      </div>
+      <div class="prompt"><div class="lbl"><span>可以直接貼上的提示詞</span><button class="copy" type="button">複製</button></div><pre>Work on this 3D game while I sleep. Make the decisions yourself. Look at it, fix the worst thing and look again. Stop after two big rounds. Then tell me what is still weak.</pre></div>
+      <div class="prompt zh"><div class="lbl"><span>中文意思</span></div><pre>在我睡覺時繼續做這個 3D 遊戲。 細節你自己決定。看一看，修掉最糟的地方，再看一次。 做完兩大輪就停下來。然後告訴我還有哪裡不夠好。</pre></div>
+      <p>注意「做完兩大輪就停下來」這句。讓 AI 長時間自己做事時，一定要講清楚<strong>停止條件</strong>，不然它可能一直做下去，把用量額度用光。</p>
+      <div class="two">
+        <div class="box"><h4>你要提供</h4><ul><li>一個能玩的遊戲</li><li>一張風格參考照片</li><li>清楚的停止條件</li></ul></div>
+        <div class="box good"><h4>你會得到</h4><ul><li>更好的遊戲</li><li>一份修改清單</li><li>一份還不夠好的地方清單</li></ul></div>
+      </div>
+      <div class="card"><h3>圖卡裡的範例回覆</h3><p style="margin:0">第 1 輪：新的樹和水<br>第 2 輪：更好的光線<br>兩輪後停止<br>還不夠好：<span style="color:var(--clay)">手</span></p></div>
+      <p><strong>什麼時候用：</strong>簡單版本已經能玩、用量額度還夠，而且電腦會一直開著。</p>
+      <p class="tip"><b>Anthropic 的建議：</b>長時間的任務會用掉很多額度。如果你用的是 Pro 方案，先試簡單的任務，長任務留到之後再做。</p>
+      <div class="prompt"><div class="lbl"><span>接著可以再送這句</span><button class="copy" type="button">複製</button></div><pre>Show me the weak spots in pictures. Fix the first one and then stop.</pre></div>
+      <div class="why"><b>給初階工程師的意義：</b>交代長時間自動執行的工作，就像設定排程工作：要講清楚做什麼、做到什麼程度停、結束後要回報什麼。</div>
+    </article>
+
+    <!-- 08 -->
+    <article class="step" id="s8">
+      <div class="step-head"><div class="num">08</div><div><h2>短影片</h2><p class="sub">講兩三個重點就好，不要講十個。</p></div></div>
+      <p>Claude 也能用程式碼做影片。但它常常在一支影片裡塞太多東西。觀眾通常只看一次，而且看得很快。所以只給他們兩三個重點，並用跟朋友聊天的方式解釋。</p>
+      <div class="flow">
+        <div class="f"><small>你給的</small><span>一個問題</span></div><div class="arr">↓</div>
+        <div class="f"><small>Claude 做的</small><span>寫程式、畫出畫面</span></div><div class="arr">↓</div>
+        <div class="f out"><small>你得到的</small><span>一支短影片</span></div>
+      </div>
+      <div class="prompt"><div class="lbl"><span>可以直接貼上的提示詞</span><button class="copy" type="button">複製</button></div><pre>Make a 20-second video that explains why the sky is blue. The viewer knows nothing about it and watches only once. Use two ideas and easy words. Show me test pictures before the final video.</pre></div>
+      <div class="prompt zh"><div class="lbl"><span>中文意思</span></div><pre>做一支 20 秒的影片，解釋天空為什麼是藍的。 觀眾對這個主題一無所知，而且只會看一次。 只用兩個重點和簡單的詞。 正式輸出影片前，先給我看測試畫面。</pre></div>
+      <div class="two">
+        <div class="box bad"><h4>不好的徵兆</h4><ul><li>文字太多</li><li>一支影片塞十個重點</li><li>用了沒人懂的詞</li></ul></div>
+        <div class="box good"><h4>修正方式</h4><ul><li>只留兩三個重點</li><li>用簡單的詞</li><li>先看測試畫面</li></ul></div>
+      </div>
+      <div class="card"><h3>圖卡裡的範例回覆</h3><p style="margin:0">重點 1：陽光裡有很多顏色<br>重點 2：空氣把藍色散射得最多<br>測試畫面：準備好了<br>正式影片：<span style="color:var(--clay)">等你同意之後再做</span></p></div>
+      <p><strong>什麼時候用：</strong>你要解釋一件事、影片太長，或觀眾看不懂。</p>
+      <p class="tip"><b>Anthropic 的建議：</b>想像一位什麼都不懂、而且只看一次的觀眾。只留兩三個重點，用跟朋友聊天的方式說。</p>
+      <div class="prompt"><div class="lbl"><span>接著可以再送這句</span><button class="copy" type="button">複製</button></div><pre>Watch it like a new viewer. Cut everything that is hard to understand.</pre></div>
+      <div class="why"><b>給初階工程師的意義：</b>「先給我看測試畫面，同意後再輸出正式影片」，就像先在測試環境確認，再部署到正式環境。先看草稿，比做完才發現方向錯了省事得多。</div>
+    </article>
+
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="sec-no">整理</span>
+    <h2>一張表看懂 8 個提示詞</h2>
+    <div class="two" style="grid-template-columns:1fr">
+      <div class="box"><h4>01 · 先做能玩的版本</h4>先求能從頭玩到尾，灰色方塊也可以。</div>
+      <div class="box"><h4>02 · 附一張照片</h4>用圖片取代形容詞，減少猜測。</div>
+      <div class="box"><h4>03 · 看一看，修一修</h4>截圖、找最醜的地方、修好、再看，重複五次。</div>
+      <div class="box"><h4>04 · 讓它先玩</h4>像玩家一樣操作，甚至試著玩壞，找出 bug。</div>
+      <div class="box"><h4>05 · 四個字</h4>加上「Make visuals look better.」，畫面較好，但較慢、較耗用量。</div>
+      <div class="box"><h4>06 · 換一個新的 Claude</h4>請沒參與製作的子代理挑錯，修掉最糟的三個。</div>
+      <div class="box"><h4>07 · 夜間作業</h4>睡前交代，講好停止條件，早上驗收。</div>
+      <div class="box"><h4>08 · 短影片</h4>只講兩三個重點，先看測試畫面。</div>
+    </div>
+
+    <h3>這 8 個提示詞背後的共同觀念</h3>
+    <ol class="plain">
+      <li><strong>先做出能執行的東西。</strong>有了可以測試的版本，才有辦法一步步改好。</li>
+      <li><strong>給它看，不要只描述。</strong>照片、截圖比形容詞準確。</li>
+      <li><strong>讓它自己檢查結果。</strong>看畫面、實際操作，而不是寫完就說完成。</li>
+      <li><strong>換人檢查。</strong>做的人和檢查的人分開，比較客觀。</li>
+      <li><strong>講清楚停止條件和成本。</strong>長任務要說好何時停，也要注意用量。</li>
+    </ol>
+    <p class="note">以上五點是本頁根據 8 張圖卡整理出的共通觀念，方便初階工程師理解，不是原作者逐字寫下的結論。</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="sec-no">原始圖卡</span>
+    <h2>原作者附的 8 張圖</h2>
+    <p>以下是貼文附的原始圖卡（英文），點圖可以看原尺寸。</p>
+    <details>
+      <summary>展開 8 張原始圖卡</summary>
+      <div class="orig" style="margin-top:16px">
+        <a href="assets/prompt-01.webp" target="_blank" rel="noopener"><img src="assets/prompt-01.webp" alt="原始圖卡 01：First version" width="1904" height="3864"><span>01 · First version</span></a>
+        <a href="assets/prompt-02.webp" target="_blank" rel="noopener"><img src="assets/prompt-02.webp" alt="原始圖卡 02：Send a photo" width="1904" height="3864"><span>02 · Send a photo</span></a>
+        <a href="assets/prompt-03.webp" target="_blank" rel="noopener"><img src="assets/prompt-03.webp" alt="原始圖卡 03：Look and fix" width="1904" height="3864"><span>03 · Look and fix</span></a>
+        <a href="assets/prompt-04.webp" target="_blank" rel="noopener"><img src="assets/prompt-04.webp" alt="原始圖卡 04：Play it" width="1904" height="3864"><span>04 · Play it</span></a>
+        <a href="assets/prompt-05.webp" target="_blank" rel="noopener"><img src="assets/prompt-05.webp" alt="原始圖卡 05：Four words" width="1904" height="3864"><span>05 · Four words</span></a>
+        <a href="assets/prompt-06.webp" target="_blank" rel="noopener"><img src="assets/prompt-06.webp" alt="原始圖卡 06：A new Claude" width="1904" height="3864"><span>06 · A new Claude</span></a>
+        <a href="assets/prompt-07.webp" target="_blank" rel="noopener"><img src="assets/prompt-07.webp" alt="原始圖卡 07：Night work" width="1904" height="3864"><span>07 · Night work</span></a>
+        <a href="assets/prompt-08.webp" target="_blank" rel="noopener"><img src="assets/prompt-08.webp" alt="原始圖卡 08：Short videos" width="1904" height="3864"><span>08 · Short videos</span></a>
+      </div>
+    </details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <h2 style="font-size:26px">來源</h2>
+    <ul class="src">
+      <li>原始貼文：wluha（@cryptowluha），2026 年 12 月 25 日晚上 8:58（台北時間）<br><a href="https://x.com/cryptowluha/status/2136446577828856049" target="_blank" rel="noopener">https://x.com/cryptowluha/status/2136446577828856049</a></li>
+      <li>貼文引用的長文：wluha（@cryptowluha）〈Opus 5.6 Playbook: Turn Claude Into Your Motion Design, 3D and Game Studio〉，2026 年 12 月 22 日晚上 8:14（台北時間）<br><a href="https://x.com/cryptowluha/status/2135348319060631932" target="_blank" rel="noopener">https://x.com/cryptowluha/status/2135348319060631932</a></li>
+    </ul>
+    <p>內容改寫整理自原作者貼文觀點，未經第三方獨立查證。提示詞英文原文照錄自貼文圖卡。</p>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.copy').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var pre = btn.closest('.prompt').querySelector('pre');
+    var text = pre.textContent;
+    function done(){ btn.textContent = '已複製'; setTimeout(function(){ btn.textContent = '複製'; }, 1600); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(text); done(); });
+    } else { fallback(text); done(); }
+    function fallback(t){ var ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta); }
+  });
+});
+<\/script>
+</body>
+</html>
