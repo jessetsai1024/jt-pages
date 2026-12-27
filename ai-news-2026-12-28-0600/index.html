@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+<title>AI 新聞、產品更新與資安｜2026-12-28 06:00</title>
+<meta name="description" content="2026-12-28 06:00（台灣時間）AI 新聞、產品更新與資安每日摘要，共 10 則。">
+<style>
+/* AI 新聞速報 shared mobile-first style (v2, large type) — inline this inside <style> */
+:root{--bg:#f6f7fb;--card:#fff;--ink:#141824;--muted:#4a5266;--line:#e3e6ef;--chip:#fff;--navbg:rgba(246,247,251,.94);
+--openai:#0b8a6b;--xai:#3b3f4a;--anthropic:#b4532a;--google:#1a5fd6;--meta:#0866ff;--other:#b45309;--hero1:#ede9fe;--hero2:#e0f2fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b26;--ink:#eef1f7;--muted:#b3bacb;--line:#2a3142;--chip:#1b2130;--navbg:rgba(13,17,23,.94);
+--openai:#34d399;--xai:#d4d8e1;--anthropic:#f0a37f;--google:#7aa7ff;--meta:#6ea8ff;--other:#fbbf24;--hero1:#2a1f55;--hero2:#0f3346}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+font-size:19px;line-height:1.75;overflow-x:hidden;overflow-wrap:anywhere;word-break:break-word}
+.wrap{max-width:500px;margin:0 auto;padding:0 12px calc(28px + env(safe-area-inset-bottom))}
+header{margin:12px 0 0;padding:18px 16px;border-radius:18px;background:linear-gradient(135deg,var(--hero1),var(--hero2));border:1px solid var(--line)}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:700;line-height:1.5;color:#b91c1c;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);padding:3px 12px;border-radius:999px}
+@media (prefers-color-scheme:dark){.live{color:#fca5a5}}
+.dot{width:9px;height:9px;border-radius:50%;background:#ef4444;animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.3}}
+h1{margin:10px 0 6px;font-size:30px;line-height:1.3;font-weight:800}
+h1 small{display:block;font-size:19px;font-weight:600;color:var(--muted);margin-top:4px;line-height:1.5}
+.intro{margin:0;color:var(--muted);font-size:19px;line-height:1.75}
+.total{display:inline-block;margin-top:10px;font-weight:700;font-size:17px;background:var(--card);border:1px solid var(--line);padding:4px 14px;border-radius:999px}
+nav{position:sticky;top:0;z-index:10;margin:10px -12px 0;padding:8px 12px;background:var(--navbg);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 14px;border-radius:999px;background:var(--chip);
+border:1.5px solid var(--c);color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;white-space:nowrap}
+.chip b{min-width:28px;height:28px;padding:0 8px;display:inline-grid;place-items:center;border-radius:999px;background:var(--c);color:var(--bg);font-size:16px}
+.chip:active{transform:scale(.97)}
+.c-openai{--c:var(--openai)}.c-xai{--c:var(--xai)}.c-anthropic{--c:var(--anthropic)}.c-google{--c:var(--google)}.c-meta{--c:var(--meta)}.c-other{--c:var(--other)}
+.sec{margin-top:24px}
+h2{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:24px;line-height:1.3;font-weight:800}
+.ico{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;font-size:22px;background:color-mix(in srgb,var(--c) 18%,transparent);border:1.5px solid var(--c)}
+.cnt{margin-left:auto;font-size:16px;font-weight:700;color:var(--c);border:1.5px solid var(--c);padding:1px 10px;border-radius:999px;white-space:nowrap}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.card{display:flex;flex-direction:column;gap:8px;padding:14px 14px 12px 15px;border-radius:16px;background:var(--card);border:1px solid var(--line);
+border-left:5px solid var(--c);color:var(--ink);text-decoration:none;box-shadow:0 2px 10px -6px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent}
+.card:active{transform:scale(.99);background:color-mix(in srgb,var(--c) 8%,var(--card))}
+.card:focus-visible,.chip:focus-visible,.top:focus-visible{outline:3px solid var(--c,currentColor);outline-offset:2px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:16px;line-height:1.5;color:var(--muted)}
+.date{font-weight:700;color:var(--c);font-variant-numeric:tabular-nums}
+.tag{border:1px solid var(--line);padding:0 9px;border-radius:999px}
+.ttl{font-size:22px;font-weight:800;line-height:1.4}
+.em{margin-right:6px}
+.sum{font-size:19px;line-height:1.75}
+.btn{display:flex;align-items:center;gap:6px;min-height:50px;margin-top:2px;padding:8px 14px;border-radius:12px;font-weight:700;font-size:17px;line-height:1.4;
+color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent)}
+.arr{margin-left:auto;padding-left:8px;font-size:20px}
+footer{margin-top:28px;padding:14px;border-radius:14px;border:1px dashed var(--line);color:var(--muted);font-size:17px;line-height:1.7}
+footer p{margin:6px 0}
+.top{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:12px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:17px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+
+:root{--claudecode:#d97706;--security:#dc2626}
+@media (prefers-color-scheme:dark){:root{--claudecode:#fbbf24;--security:#f87171}}
+.c-claudecode{--c:var(--claudecode)}.c-security{--c:var(--security)}
+
+.c-grokbot{--c:var(--xai)}
+.sec h2{color:var(--ink)}
+</style>
+</head>
+
+<body>
+<div class="wrap" id="top">
+  <header>
+    <span class="live"><span class="dot" aria-hidden="true"></span>每日摘要</span>
+    <h1>AI 新聞、產品更新與資安<small>2026-12-28 06:00（台灣時間）</small></h1>
+    <p class="intro">過去 24 小時（歐美週末）的 AI 動態、Grok Bot／Grok Build 更新與重大資安事件。OpenAI、Anthropic、Meta 本輪沒有重大官方發布。</p>
+    <span class="total">共 10 則</span>
+  </header>
+  <nav aria-label="分類快速跳轉"><div class="chips">
+    <a class="chip c-xai" href="#xai">xAI（SpaceXAI）<b>1</b></a>
+    <a class="chip c-google" href="#google">Google <b>1</b></a>
+    <a class="chip c-grokbot" href="#grokbot">Grok Bot <b>1</b></a>
+    <a class="chip c-other" href="#other">其他 <b>1</b></a>
+    <a class="chip c-security" href="#security">資安 <b>6</b></a>
+  </div></nav>
+  <main>
+  <section id="xai" class="sec c-xai">
+    <h2><span class="ico" aria-hidden="true">✖️</span>xAI（SpaceXAI）<span class="cnt">1 則</span></h2>
+    <div class="list">
+      <article class="card">
+        <div class="meta"><span class="date">12/27</span><span class="tag">Grok Build</span></div>
+        <div class="ttl">Grok Build 新增 /remote：可用其他裝置遙控電腦上的 Grok Build</div>
+        <p class="sum" style="margin:0">Grok Bot／Grok Build 團隊成員 @mattyp（個人簡介為 @build 與 @bot）分享終端機介面小技巧：現在可以用 /remote 從其他裝置操控自己電腦上的 Grok Build。官方更新日誌目前仍停在 12/20，尚未列出這項功能。</p>
+        <a class="btn" href="https://x.com/mattyp/status/2137187285884129570" target="_blank" rel="noopener noreferrer">原文來源：X · @mattyp<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+  <section id="google" class="sec c-google">
+    <h2><span class="ico" aria-hidden="true">🔵</span>Google（Gemini／DeepMind）<span class="cnt">1 則</span></h2>
+    <div class="list">
+      <article class="card">
+        <div class="meta"><span class="date">12/27</span><span class="tag">安全防護</span></div>
+        <div class="ttl">Google 為 Gemini 加上「密碼分析」專用防護，禁止用來削弱通用加密</div>
+        <p class="sum" style="margin:0">Google DeepMind 宣布將更新生成式 AI 禁止使用政策，明確禁止用其模型降低通用加密的安全性，並已開始在最新 Gemini 模型（目前為 Carbon 與 Neon）推出防護，防止用來破解通用加密、削弱密碼學的困難性假設。Google 表示防護只會影響少數非常特定的請求，防禦性資安、後量子密碼遷移與教學研究仍可照常使用，但也承認可能出現不必要的拒絕回答。</p>
+        <a class="btn" href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/" target="_blank" rel="noopener noreferrer">原文來源：Google DeepMind 部落格<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/" target="_blank" rel="noopener noreferrer">相關報導：TechCrunch<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+  <section id="grokbot" class="sec c-grokbot">
+    <h2><span class="ico" aria-hidden="true">🤖</span>Grok Bot<span class="cnt">1 則</span></h2>
+    <div class="list">
+      <article class="card">
+        <div class="meta"><span class="date">12/28</span><span class="tag">整合</span></div>
+        <div class="ttl">Elon Musk：Grok Bot 可以使用 Grok Build</div>
+        <p class="sum" style="margin:0">Elon Musk（@elonmusk）引用使用者推薦「試試 Grok Bot 搭配 Grok Build」的貼文，表示 Grok Bot 可以使用 Grok Build；該使用者形容 Grok Bot 能從頭到尾管理整個流程，包括同時啟動多個程式代理。這則貼文引發不少討論，但官方更新日誌尚未列出相關說明。</p>
+        <a class="btn" href="https://x.com/elonmusk/status/2137246492700094800" target="_blank" rel="noopener noreferrer">原文來源：X · @elonmusk<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+  <section id="other" class="sec c-other">
+    <h2><span class="ico" aria-hidden="true">🌐</span>其他<span class="cnt">1 則</span></h2>
+    <div class="list">
+      <article class="card">
+        <div class="meta"><span class="date">12/27</span><span class="tag">AI 記憶體</span></div>
+        <div class="ttl">SK 海力士完成 HBM4E 開發並提前量產，先推 8 層 32GB 版本</div>
+        <p class="sum" style="margin:0">SK 海力士宣布完成新一代 AI 用高頻寬記憶體 HBM4E 的開發並開始量產，首批量產的是 8 層堆疊的 32GB 產品。公司宣稱每接腳速度超過 16Gbps、功耗效率比前一代 HBM4 改善 20% 以上（屬公司說法）；Bloomberg 報導此舉提前了量產時程，與三星的競爭加劇。</p>
+        <a class="btn" href="https://news.skhynix.com/en/mass-production-hbm4e/" target="_blank" rel="noopener noreferrer">原文來源：SK hynix Newsroom<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+  <section id="security" class="sec c-security">
+    <h2><span class="ico" aria-hidden="true">🛡️</span>資安<span class="cnt">6 則</span></h2>
+    <div class="list">
+      <article class="card">
+        <div class="meta"><span class="date">12/27</span><span class="tag">台灣</span></div>
+        <div class="ttl">資安署長：10、11 月政府資安通報比去年同期多 2 倍，多數是駭客用 AI 攻擊</div>
+        <p class="sum" style="margin:0">數發部資安署長蔡福隆接受中央社專訪表示，10 月、11 月政府資安通報事件較去年同期增加 2 倍，大部分是駭客用 AI 進行攻擊；數發部已取得 Anthropic、OpenAI、Google、Microsoft 等公司的 AI 模型資源協助找漏洞，並委由資安院建置本土 AI 原始碼檢測模型，希望明年 6 月底前完成 300 個政府系統檢測。若遇到可疑詐騙或資安相關詐騙來電，可撥 165 反詐騙諮詢專線查證。</p>
+        <a class="btn" href="https://www.cna.com.tw/news/aopl/202612270027.aspx" target="_blank" rel="noopener noreferrer">原文來源：中央社<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/27</span><span class="tag">台灣・詐騙</span></div>
+        <div class="ttl">假檢警設 7 個鬧鐘監控，台中退休公務員遭詐逾 2,500 萬元</div>
+        <p class="sum" style="margin:0">刑事局指出，台中一名約 60 歲的退休女性公務員 6 月間接獲假冒中華電信客服來電，對方轉接假冒的「165 專線」人員，再交給假冒檢察官，謊稱她涉及跨國洗錢案；詐團還要求她每天設 7 個鬧鐘回報行蹤，5 個月內被盜轉與盜刷共逾 2,500 萬元。警方提醒，真正的檢警不會用 LINE 辦案，遇到可疑來電請撥 165 反詐騙諮詢專線查證。</p>
+        <a class="btn" href="https://news.ltn.com.tw/news/society/breakingnews/5685061" target="_blank" rel="noopener noreferrer">原文來源：自由時報<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/28</span><span class="tag">資料外洩</span></div>
+        <div class="ttl">英國 Vodafone 資料外洩，不到 2.5 萬名客戶的銀行帳戶等資料恐曝光</div>
+        <p class="sum" style="margin:0">Vodafone 向 BleepingComputer 證實，12/22 發現系統遭未授權存取，受影響的英國客戶不到 2.5 萬人，可能外洩的資料包括聯絡資訊、部分支付卡資料、銀行帳號與分行代碼等，但不含 PIN 碼、網路銀行帳密或密碼。公司表示已通報英國 ICO，但未說明入侵方式，也未說明資料是否被竊取。</p>
+        <a class="btn" href="https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/" target="_blank" rel="noopener noreferrer">原文來源：BleepingComputer<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/27</span><span class="tag">資料外洩</span></div>
+        <div class="ttl">加拿大 Rogers 內部系統遭入侵，網路與電視客戶個資恐外洩</div>
+        <p class="sum" style="margin:0">Rogers 表示 12/20 發現資安事件，遭入侵的是員工用來支援安大略、新伯倫瑞克與紐芬蘭住宅及企業網路、電視客戶的內部系統；可能曝光的資料包括姓名、地址、Email、電話與 Rogers 帳號，金融資料、生日與密碼未外洩。受影響人數尚未公布，公司提醒客戶留意假冒 Rogers 的釣魚詐騙。</p>
+        <a class="btn" href="https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/" target="_blank" rel="noopener noreferrer">原文來源：BleepingComputer<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/27</span><span class="tag">AI 平台</span></div>
+        <div class="ttl">Mistral AI 證實部分 Vibe 沙箱環境 11 月初遭未授權存取</div>
+        <p class="sum" style="margin:0">據 ActuIA 與 Bloomberg（引法新社）報導，Mistral AI 在 12/24 寄給部分 Vibe 使用者的 email 中表示，內部調查確認不明第三方曾未授權存取少數在 11/3、11/4 建立的 Vibe 沙箱環境，原始碼、上傳檔案、工作階段內容與其中的密碼或金鑰都可能被複製，但無法確認實際被複製的內容。Mistral 建議使用者更換可能留在其中的密碼與金鑰；受影響人數與入侵手法不明。</p>
+        <a class="btn" href="https://www.actuia.com/en/news/mistral-ai-warns-some-vibe-users-of-an-intrusion-in-early-november/" target="_blank" rel="noopener noreferrer">原文來源：ActuIA<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://www.bloomberg.com/news/articles/2026-12-27/france-s-mistral-ai-suffered-cyberattack-in-november-afp-says" target="_blank" rel="noopener noreferrer">相關報導：Bloomberg（引法新社）<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/28</span><span class="tag">亞太・AI 相關</span></div>
+        <div class="ttl">TechCrunch 盤點：亞太年底資安警報升高，中國逾 50 家第三方支付業者據報遭 AI 輔助攻擊</div>
+        <p class="sum" style="margin:0">TechCrunch 引述財新報導，中國聖誕週據報有超過 50 家第三方支付業者遭 AI 輔助網路攻擊，攻擊者被認為入侵企業內部系統後，透過企業與銀行的連線發動未授權交易；用了哪些 AI 工具、軟體本身是否有漏洞仍不清楚。同篇也整理日本 Mynaportal（約 30 萬人資料恐外洩）、南韓關務署（約 86 萬名旅客資料恐外洩，疑與 AI 有關）等 12/25 前後揭露的事件。</p>
+        <a class="btn" href="https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/" target="_blank" rel="noopener noreferrer">原文來源：TechCrunch<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+  </main>
+  <footer>
+    <p>整理時間：2026-12-28 06:00（台灣時間）｜日期皆為台灣時間｜僅收錄已查證之公開來源，主張、估計與評論均註明出處｜點按鈕即在新分頁開啟來源。</p>
+    <p>本輪 Grok Bot 更新日誌仍停在 12/20，Claude Code CHANGELOG 仍為 2.1.358，沒有新版本。</p>
+    <p>遇到詐騙或可疑來電，請撥 165 反詐騙諮詢專線。</p>
+  </footer>
+  <a class="top" href="#top">↑ 回到頂端</a>
+</div>
+</body>
+</html>
