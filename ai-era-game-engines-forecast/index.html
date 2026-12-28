@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 時代的遊戲引擎未來發展預測：從 Godot 崛起、AI 原生引擎到形式驗證的雙迴圈時代</title>
+<meta name="description" content="寫給程式設計新手的白話導讀：當寫遊戲的主力從人類變成 AI，遊戲引擎會怎麼改變？從 Godot 的純文字場景、Talos 這類 AI 原生引擎，到 Rattle、Lean 4 形式驗證與「雙迴圈架構」。">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jessetsai1024.github.io/jt-pages/ai-era-game-engines-forecast/">
+<meta property="og:title" content="AI 時代的遊戲引擎未來發展預測：從 Godot 崛起、AI 原生引擎到形式驗證的雙迴圈時代">
+<meta name="twitter:title" content="AI 時代的遊戲引擎未來發展預測：從 Godot 崛起、AI 原生引擎到形式驗證的雙迴圈時代">
+<meta property="og:description" content="當寫遊戲的主力從人類變成 AI，遊戲引擎會怎麼改變？用白話和圖解，帶程式設計新手看懂 Godot、AI 原生引擎與形式驗證的雙迴圈時代。">
+<meta name="twitter:description" content="當寫遊戲的主力從人類變成 AI，遊戲引擎會怎麼改變？用白話和圖解，帶程式設計新手看懂 Godot、AI 原生引擎與形式驗證的雙迴圈時代。">
+<meta property="og:image" content="https://jessetsai1024.github.io/jt-pages/ai-era-game-engines-forecast/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://jessetsai1024.github.io/jt-pages/ai-era-game-engines-forecast/og-cover.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e1116'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23d6b676' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%236ec4b8' stroke-width='3'/%3E%3Ccircle cx='32' cy='12' r='4' fill='%23d6b676'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0e1116; --bg2:#141820; --panel:#1a1f29; --panel2:#222836;
+  --ink:#f3efe6; --muted:#cdc5b6; --dim:#b8b0a2;
+  --gold:#d6b676; --line:rgba(214,182,118,.32); --hair:rgba(243,239,230,.12);
+  --teal:#6ec4b8; --teal-line:rgba(110,196,184,.38);
+  --sans:"SF Pro Display","SF Pro Text","SF Pro TC","PingFang TC",-apple-system,BlinkMacSystemFont,"Inter","Noto Sans TC",sans-serif;
+  --serif:"Noto Serif TC",Georgia,serif;
+  --mono:"SF Mono","JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:21px;line-height:1.85;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-synthesis:none;overflow-x:hidden}
+img,svg{max-width:100%;height:auto}
+a{color:var(--gold);text-decoration-thickness:1px;text-underline-offset:4px;overflow-wrap:anywhere}
+a:hover{color:#f0d49a}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.4;letter-spacing:.01em}
+h1{font-size:32px;margin:.3em 0 .45em}
+h2{font-size:28px;margin:0 0 .5em}
+h3{font-size:24px;margin:1.3em 0 .4em}
+p{margin:0 0 1em}
+.nw{white-space:nowrap}
+.hero{padding:52px 0 36px;border-bottom:1px solid var(--hair);background:radial-gradient(120% 80% at 85% 0%,rgba(214,182,118,.10),transparent 60%)}
+.kicker{font-size:18px;letter-spacing:.18em;color:var(--gold);font-weight:600}
+h1 .sub{display:block;font-size:24px;color:var(--muted);font-weight:600;margin-top:.35em;line-height:1.5}
+.lead{font-size:22px;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--dim);font-size:18px;margin-top:16px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:18px;font-size:18px;color:var(--muted)}
+.badge{display:inline-block;font-size:17px;font-weight:600;letter-spacing:.04em;border-radius:999px;padding:0 11px;line-height:1.7;vertical-align:.08em;white-space:nowrap}
+.badge.fact{color:#0e1116;background:var(--teal)}
+.badge.guess{color:var(--gold);border:1px solid var(--line);background:transparent}
+section{padding:50px 0;border-bottom:1px solid var(--hair)}
+.sec-no{font-family:var(--serif);color:var(--gold);font-size:18px;letter-spacing:.2em;display:block;margin-bottom:6px}
+.toc{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.toc a{display:flex;gap:14px;align-items:baseline;padding:12px 16px;border:1px solid var(--hair);border-radius:12px;background:var(--bg2);color:var(--ink);text-decoration:none;font-size:20px}
+.toc a:hover{border-color:var(--line)}
+.toc b{font-family:var(--serif);color:var(--gold);font-size:22px;min-width:1.6em}
+figure{margin:30px 0}
+figcaption{color:var(--dim);font-size:18px;margin-top:10px;text-align:center}
+.diagram{background:var(--bg2);border:1px solid var(--hair);border-radius:16px;padding:14px 10px}
+.diagram svg{display:block;margin:0 auto;width:100%;max-width:400px}
+.card{background:var(--panel);border:1px solid var(--hair);border-radius:16px;padding:20px 18px;margin:20px 0}
+.card h3{margin-top:0}
+.grid{display:grid;grid-template-columns:1fr;gap:14px;margin:18px 0}
+.box{border:1px solid var(--hair);border-radius:14px;padding:16px 18px;background:var(--bg2)}
+.box h3{margin:0 0 .3em;font-size:23px}
+.box p:last-child{margin-bottom:0}
+.box.teal{border-color:var(--teal-line)}
+.box.gold{border-color:var(--line)}
+.term{border-left:3px solid var(--teal);background:var(--bg2);padding:12px 16px;margin:18px 0;border-radius:0 10px 10px 0;font-size:20px;color:var(--muted)}
+.term b{color:var(--teal)}
+.analogy{border:1px dashed var(--line);border-radius:14px;padding:16px 18px;margin:20px 0;background:rgba(214,182,118,.05)}
+.analogy b{color:var(--gold)}
+.note{border-left:3px solid var(--gold);background:var(--panel);padding:14px 18px;margin:22px 0;color:var(--muted);font-size:19px;border-radius:0 10px 10px 0}
+code{font-family:var(--mono);font-size:1em;background:var(--panel2);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+pre{font-family:var(--mono);font-size:18px;line-height:1.6;background:#0a0c10;border:1px solid var(--hair);border-radius:12px;padding:14px 16px;margin:18px 0;overflow-x:auto;color:#e8e2d6;white-space:pre-wrap;word-break:break-all}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.4em 0}
+.steps{list-style:none;padding:0;counter-reset:s;display:grid;gap:12px;margin:20px 0}
+.steps li{counter-increment:s;position:relative;background:var(--bg2);border:1px solid var(--hair);border-radius:14px;padding:14px 16px 14px 62px}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);color:var(--gold);font-family:var(--serif);font-size:20px;display:flex;align-items:center;justify-content:center}
+.steps b{color:var(--ink)}
+.links{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.links li{background:var(--bg2);border:1px solid var(--hair);border-radius:12px;padding:12px 16px;font-size:19px}
+.links small{display:block;color:var(--dim);font-size:17px;margin-top:2px}
+footer{padding:40px 0 60px;color:var(--dim);font-size:18px}
+@media (min-width:720px){
+  h1{font-size:42px}
+  h1 .sub{font-size:28px}
+  h2{font-size:34px}
+  .grid.two{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">給程式設計新手的白話導讀</div>
+    <h1>AI 時代的遊戲引擎<br>未來發展預測<span class="sub">從 Godot 崛起、AI 原生引擎，到形式驗證的雙迴圈時代</span></h1>
+    <p class="lead">以前的遊戲引擎，是為了讓「人」坐在螢幕前、用滑鼠點來點去而設計的。現在，越來越多遊戲是由 AI 寫程式助手動手做出來的。當操作引擎的主角換人，引擎本身的設計也會跟著改變。這篇文章用生活化的比喻，帶你看懂接下來可能出現的三波變化。</p>
+    <div class="meta"><span>整理日期：2026 年 12 月 28 日</span><span>閱讀時間：約 10 分鐘</span></div>
+    <div class="legend"><span><span class="badge fact">已發表</span> 已經公開的工具與事實，附來源</span><span><span class="badge guess">預測</span> 本文對未來趨勢的推論</span></div>
+  </div>
+</header>
+
+<main>
+<section id="toc">
+  <div class="wrap">
+    <h2>本文導覽</h2>
+    <ol class="toc">
+      <li><a href="#s1"><b>一</b><span>開場破題：當「操作引擎的人」從人類變成 AI</span></a></li>
+      <li><a href="#s2"><b>二</b><span>第一波：Godot 成為過渡期王者，舊大廠走向「新舊分流」</span></a></li>
+      <li><a href="#s3"><b>三</b><span>第二波：為 AI 量身打造的「AI 原生遊戲引擎」新秀</span></a></li>
+      <li><a href="#s4"><b>四</b><span>第三波：形式驗證登場與「雙迴圈架構」</span></a></li>
+      <li><a href="#s5"><b>五</b><span>給程式設計新手的結語與行動建議</span></a></li>
+    </ol>
+  </div>
+</section>
+
+<section id="s1">
+  <div class="wrap">
+    <span class="sec-no">第一節</span>
+    <h2>開場破題：當「操作引擎的人」從人類變成 AI</h2>
+    <p>先講一個名詞。<b>遊戲引擎</b>就像蓋房子用的整套工具和材料：畫面怎麼畫出來、角色怎麼動、聲音怎麼播、最後怎麼打包成可以玩的遊戲，引擎都幫你準備好了。大家常聽到的 Unity 和 Unreal Engine（虛幻引擎）就是兩套很有名的遊戲引擎。</p>
+    <p>過去二、三十年，這些引擎主要是為「人」設計的。人習慣用<b>圖形介面（GUI）</b>工作，也就是畫面上那些按鈕、選單和可以拖曳的視窗，用滑鼠點一點就能做事。對人來說，這樣很直覺：看到什麼就點什麼。</p>
+    <p>但 AI 寫程式助手（例如 Claude Code）的工作方式不一樣。它們不會「看」畫面再移動滑鼠，而是擅長<b>讀文字、寫文字、下指令</b>。所以，對 AI 來說，最順手的環境有三個特點：</p>
+    <div class="grid">
+      <div class="box"><h3>純文字檔案</h3><p>用記事本打開就看得懂的檔案。AI 可以直接讀、直接改，也能清楚看出改了哪一行。</p></div>
+      <div class="box"><h3>指令列（CLI）</h3><p>不用開視窗、不用點按鈕，只要打一行文字指令，電腦就會照做，例如「打包遊戲」。</p></div>
+      <div class="box"><h3>快速自動測試</h3><p>改完之後，電腦自己把遊戲跑一遍，檢查有沒有壞掉，幾秒內就回報結果。</p></div>
+    </div>
+    <p>傳統引擎在這三件事上常常比較吃力。很多遊戲資產（模型、材質、關卡設定）存成<b>二進位檔</b>，也就是內容用電腦內部的編碼保存、用記事本打開只會看到亂碼的檔案。人在編輯器裡看得到，AI 卻沒辦法直接讀懂。再加上大型專案<b>編譯</b>（把寫好的程式碼轉成電腦能執行的程式）往往要等上一段時間，AI 每改一次就要等一次，來回試錯就變得很慢。</p>
+    <div class="analogy"><b>生活比喻：</b>傳統引擎像一間為人類廚師設計的漂亮廚房，刀具掛在牆上、每個抽屜都貼了圖示。AI 廚師則比較像一位只靠「食譜文字」和「口頭指令」工作的幫手：如果食譜是鎖在保險箱裡的密碼檔，它就很難下手。</div>
+    <p>所以，遊戲引擎的「遊戲規則」正在改變：<span class="badge guess">預測</span> 接下來誰比較容易讓 AI 讀懂、下指令、快速測試，誰就更容易受到 AI 開發者青睞。</p>
+  </div>
+</section>
+
+<section id="s2">
+  <div class="wrap">
+    <span class="sec-no">第二節</span>
+    <h2>第一波（現在～短期）：Godot 成為過渡期王者，舊大廠走向「新舊分流」</h2>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 340 1060" role="img" aria-labelledby="tl-title tl-desc" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans TC, PingFang TC, sans-serif">
+        <title id="tl-title">三階段演進時間軸</title>
+        <desc id="tl-desc">第一波 Godot 成為過渡期王者，第二波 AI 原生決定性引擎萌芽，第三波形式驗證與雙迴圈時代。</desc>
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d6b676"/></marker>
+        </defs>
+        <text x="170" y="46" text-anchor="middle" font-size="32" font-weight="700" fill="#f3efe6" font-family="Noto Serif TC, serif">三階段演進時間軸</text>
+        <text x="170" y="84" text-anchor="middle" font-size="20" fill="#b8b0a2">由上往下，是本文推測的發展順序</text>
+        <line x1="26" y1="124" x2="26" y2="1010" stroke="rgba(214,182,118,.45)" stroke-width="3"/>
+
+        <circle cx="26" cy="156" r="18" fill="#0e1116" stroke="#d6b676" stroke-width="3"/>
+        <text x="26" y="164" text-anchor="middle" font-size="22" font-weight="700" fill="#d6b676">1</text>
+        <rect x="54" y="112" width="278" height="262" rx="16" fill="#1a1f29" stroke="rgba(214,182,118,.40)" stroke-width="2"/>
+        <text x="72" y="154" font-size="20" fill="#d6b676" letter-spacing="1">第一波・現在～短期</text>
+        <text x="72" y="198" font-size="27" font-weight="700" fill="#f3efe6" font-family="Noto Serif TC, serif">Godot 過渡期王者</text>
+        <text x="72" y="244" font-size="20" fill="#cdc5b6">・場景檔是純文字，AI 讀得懂</text>
+        <text x="72" y="284" font-size="20" fill="#cdc5b6">・無頭模式：不開視窗也能測</text>
+        <text x="72" y="324" font-size="20" fill="#cdc5b6">・大廠不消失，走向新舊分流</text>
+        <line x1="193" y1="380" x2="193" y2="416" stroke="#d6b676" stroke-width="3" marker-end="url(#arr)"/>
+
+        <circle cx="26" cy="468" r="18" fill="#0e1116" stroke="#6ec4b8" stroke-width="3"/>
+        <text x="26" y="476" text-anchor="middle" font-size="22" font-weight="700" fill="#6ec4b8">2</text>
+        <rect x="54" y="424" width="278" height="262" rx="16" fill="#1a1f29" stroke="rgba(110,196,184,.45)" stroke-width="2"/>
+        <text x="72" y="466" font-size="20" fill="#6ec4b8" letter-spacing="1">第二波・正在萌芽</text>
+        <text x="72" y="510" font-size="27" font-weight="700" fill="#f3efe6" font-family="Noto Serif TC, serif">AI 原生決定性引擎</text>
+        <text x="72" y="556" font-size="20" fill="#cdc5b6">・從一開始就為 AI 助手設計</text>
+        <text x="72" y="596" font-size="20" fill="#cdc5b6">・同樣輸入，結果永遠相同</text>
+        <text x="72" y="636" font-size="20" fill="#cdc5b6">・一群 AI 同時試玩、抓錯</text>
+        <line x1="193" y1="692" x2="193" y2="728" stroke="#d6b676" stroke-width="3" marker-end="url(#arr)"/>
+
+        <circle cx="26" cy="780" r="18" fill="#0e1116" stroke="#d6b676" stroke-width="3"/>
+        <text x="26" y="788" text-anchor="middle" font-size="22" font-weight="700" fill="#d6b676">3</text>
+        <rect x="54" y="736" width="278" height="262" rx="16" fill="#1a1f29" stroke="rgba(214,182,118,.40)" stroke-width="2"/>
+        <text x="72" y="778" font-size="20" fill="#d6b676" letter-spacing="1">第三波・終局願景</text>
+        <text x="72" y="822" font-size="27" font-weight="700" fill="#f3efe6" font-family="Noto Serif TC, serif">形式驗證與雙迴圈</text>
+        <text x="72" y="868" font-size="20" fill="#cdc5b6">・底層用數學證明沒有漏洞</text>
+        <text x="72" y="908" font-size="20" fill="#cdc5b6">・上層手感交給 AI 高速試玩</text>
+        <text x="72" y="948" font-size="20" fill="#cdc5b6">・兩個迴圈分工合作</text>
+      </svg>
+      <figcaption>圖一：本文推測的三波演進。第二、三波的時間點並沒有官方定案，屬於趨勢推論。</figcaption>
+    </figure>
+
+    <h3>為什麼 Godot 在短期特別吃香？</h3>
+    <p><span class="badge fact">已發表</span> Godot 是一套免費、開放原始碼的遊戲引擎。它有幾個特點，剛好符合 AI 喜歡的工作方式：</p>
+    <div class="grid">
+      <div class="box teal"><h3>場景檔是純文字</h3><p>Godot 的場景檔副檔名是 <code>.tscn</code>。官方文件說明，和二進位的 SCN 檔不同，TSCN 檔「大多能直接閱讀，也方便版本控制系統管理」。AI 打開就能看懂裡面有哪些角色、放在哪裡。</p></div>
+      <div class="box teal"><h3>體積輕巧</h3><p>Godot 不必安裝，解壓縮就能執行。以 2026 年 12 月發布的 4.8 版為例，Windows 版下載壓縮檔約 70 MB，解壓後的編輯器執行檔約 160 MB，對新手和 AI 來說都很輕便。</p></div>
+      <div class="box teal"><h3>內建無頭模式</h3><p><b>無頭模式（headless）</b>就是「不開視窗」的執行方式。加上 <code>--headless</code>，Godot 不會跳出視窗，適合在伺服器或自動流程裡執行腳本、打包遊戲。</p></div>
+      <div class="box teal"><h3>方便多個 AI 分工</h3><p><span class="badge guess">預測</span> 因為檔案是純文字，幾個 AI 可以各自修改不同的場景檔，再用版本控制合併；也能同時開好幾個無頭模式的 Godot 分別測試。</p></div>
+    </div>
+    <p>例如，在指令列打包遊戲可以寫成這樣（取自 Godot 官方文件）：</p>
+    <pre>godot --headless --export-release "Linux/X11" /var/builds/project</pre>
+    <div class="analogy"><b>生活比喻：</b>純文字場景檔像一本攤開的筆記本，誰都能直接讀、直接改；二進位檔則像一卷只有專用機器才讀得懂的底片。AI 當然比較喜歡筆記本。</div>
+
+    <h3>客觀提醒：Unity 和 Unreal 不會一夜消失</h3>
+    <p><span class="badge guess">預測</span> 比較可能的情況是<b>新舊分流</b>：</p>
+    <div class="grid two">
+      <div class="box"><h3>個人、小團隊、AI 原生開發者</h3><p>沒有太多舊資產的包袱，比較容易轉向 Godot，或嘗試新出現的 AI 原生引擎。</p></div>
+      <div class="box"><h3>大型商業與 3A 團隊</h3><p>手上已經累積大量 3D 資產、主機平台的審核流程，以及美術團隊熟悉的工具，這些慣性會讓他們繼續使用 Unity 或 Unreal 一段時間。</p></div>
+    </div>
+    <p>另外，Unity 的場景檔其實也可以設定成文字格式儲存，所以「傳統引擎完全不能讀文字」並不正確；差別在於整體工作流程對 AI 有多友善。</p>
+    <p><span class="badge fact">已發表</span> 順帶一提，Unreal Engine 的開發商是 Epic Games。根據公開資料整理，中國的騰訊（Tencent）是 Epic Games 最大的外部股東，目前持股約 28%，但沒有經營控制權；Epic 創辦人 Tim Sweeney 持有多數投票權。</p>
+  </div>
+</section>
+
+<section id="s3">
+  <div class="wrap">
+    <span class="sec-no">第三節</span>
+    <h2>第二波（正在萌芽）：為 AI 量身打造的「AI 原生遊戲引擎」新秀</h2>
+    <p>Godot 雖然對 AI 友善，但它原本仍然是為人類設計的引擎。下一步，有人開始問：如果從第一天起，就假設「主要使用者是 AI」，引擎會長什麼樣子？</p>
+
+    <div class="card">
+      <span class="badge fact">已發表</span>
+      <h3>例子：Talos Engine</h3>
+      <p><span class="badge fact">已發表</span> 2026 年 12 月 15 日，Sean Pinnock 在 X 上宣布推出 <b>Talos Engine</b>，一套用 Rust 寫成、「專門為了用 AI 協作做遊戲」的引擎。背後的公司是 Cadarn Inc.，目前是邀請制的早期測試版本。</p>
+      <p>他在公告中提出的問題是：大多數遊戲引擎是圍繞「人類怎麼做遊戲」設計的；如果從零開始，圍繞「AI 代理怎麼做遊戲」來設計，會發生什麼事？</p>
+    </div>
+
+    <h3>AI 原生引擎的三個核心特色</h3>
+    <div class="grid">
+      <div class="box gold">
+        <h3>決定性模擬</h3>
+        <p class="term" style="margin-top:8px"><b>決定性模擬（Deterministic Simulation）</b>：只要起始狀態和輸入完全相同，遊戲每一次都會一格一格跑出一模一樣的結果，不會這次這樣、下次那樣。</p>
+        <p><span class="badge fact">已發表</span> Talos 的介紹提到，如果某個錯誤在遊戲開始 20 分鐘後才出現，AI 可以重播當時一模一樣的操作，修改之後再測一次，確認問題是否解決。</p>
+      </div>
+      <div class="box gold">
+        <h3>極速啟動與熱編譯</h3>
+        <p class="term" style="margin-top:8px"><b>熱編譯</b>：改完程式後，只重新處理改動的部分，很快就能看到結果，不必整個專案從頭編譯。</p>
+        <p><span class="badge fact">已發表</span> 開發者表示，在快取（把先前處理過的結果先存起來，下次直接拿來用）已經準備好的情況下，編譯並啟動編輯器不到 1 秒；官網則列出「從啟動編輯器到開始遊玩 0.8 秒」。</p>
+      </div>
+      <div class="box gold">
+        <h3>無頭群體測試</h3>
+        <p class="term" style="margin-top:8px"><b>無頭群體測試（Headless Swarm Testing）</b>：同時開很多份不顯示畫面的遊戲，讓一群 AI 分工試玩、找錯。</p>
+        <p><span class="badge fact">已發表</span> Talos 可以在不繪製畫面的情況下，同時平行執行多份遊戲，讓多個 AI 同時製作和測試不同功能。它還有一個檢查層，能讓 AI 查看動畫、物理、遊戲系統，並在重播途中截圖。</p>
+      </div>
+    </div>
+    <div class="analogy"><b>生活比喻：</b>決定性模擬就像錄影帶。遊戲出錯時，AI 可以把錄影帶倒回同一個時間點，一字不差地重播，慢慢找出是哪一步開始不對勁。如果每次重播都不一樣，就像每次倒帶都會跳到不同片段，很難抓到兇手。</div>
+    <p class="note">提醒：Talos 開發者表示，AI 使用 Talos 完成相同任務的速度快了 2～3 倍。這是開發者自己公布的測試結果，還不是第三方的獨立驗證。他也說過，如果是由人類團隊直接在編輯器裡做大部分工作，他仍然認為 Unreal 和 Unity 明顯勝出。</p>
+
+    <h3>連傳統巨頭也開始轉向</h3>
+    <p><span class="badge fact">已發表</span> Epic Games 在 2026 年 6 月公布的〈The road to Unreal Engine 6〉中表示，UE6 會把遊戲玩法的程式模型移到 <b>Verse</b>。Verse 是一種用文字撰寫的程式語言。同年 11 月，Epic 進一步宣布：UE6（包含早期體驗版）將不再包含<b>藍圖（Blueprints）</b>，也就是那種用方塊和連線來寫遊戲邏輯的視覺化工具；藍圖存在二進位檔裡，AI 沒辦法直接閱讀。</p>
+    <p><span class="badge fact">已發表</span> 根據 IEEE Spectrum 在 2026 年 11 月的報導，Epic 開發主管表示，UE6 會把更多遊戲資產存成文字，讓 AI 能直接修改；至於仍然是二進位的資產，Epic 正在製作指令列工具，讓 AI 不必開啟完整的 UE6 介面就能處理。UE6 早期體驗版的目標時間是 2027 年底。</p>
+    <p><span class="badge guess">預測</span> 換句話說，不只新引擎，連老牌大廠也在把引擎改得更適合 AI 閱讀和操作。</p>
+  </div>
+</section>
+
+<section id="s4">
+  <div class="wrap">
+    <span class="sec-no">第四節</span>
+    <h2>第三波（終局願景）：形式驗證登場與「雙迴圈架構」</h2>
+
+    <h3>什麼是形式驗證？</h3>
+    <p>平常寫程式，我們會<b>測試</b>：準備幾個例子跑跑看，沒壞就算通過。但測試只能證明「這幾個例子沒問題」，沒辦法保證其他沒測到的情況也沒事。</p>
+    <p class="term"><b>形式驗證（Formal Verification）</b>：把程式和規則寫成數學式，再用數學證明「不管遇到哪一種情況，程式都一定遵守這些規則」。</p>
+    <div class="analogy"><b>生活比喻：</b>測試像抽查考卷，抽到的幾張都對，不代表整疊都對。形式驗證像數學證明「三角形內角和是 180 度」，不必把世界上每個三角形都量一遍，也能確定全部都成立。</div>
+    <p><span class="badge fact">已發表</span> 形式驗證以前很貴。Anthropic 在 2026 年 10 月的研究文章提到，seL4 作業系統核心花了 2 人年開發，卻花了 20 人年做形式驗證，所以過去只有飛機航電這類極關鍵的系統才負擔得起。同一篇文章也說明，AI 已經能大規模產生形式化證明。</p>
+
+    <h3>兩個代表工具：Rattle 與 <span class="nw">Lean 4</span></h3>
+    <div class="grid two">
+      <div class="box teal">
+        <span class="badge fact">已發表</span>
+        <h3>Rattle（Anthropic）</h3>
+        <p>2026 年 12 月 17 日，Anthropic 在 GitHub 公開 <b>Rattle</b>，授權為 Apache 2.0。它是一種寫法類似 Rust 的系統程式語言，搭配自家的證明系統 <b>AnTT</b> 來撰寫規則與證明。</p>
+        <ul class="clean">
+          <li>目標是增量編譯時，從修改到產生執行檔不到 100 毫秒。</li>
+          <li>可以一路驗證到在處理器上執行的執行檔位元組；不過原始碼轉成中間表示的那一步目前仍屬於「信任、未證明」的部分。</li>
+          <li>目前是研究預覽版，官方註明不建議用於正式部署。</li>
+        </ul>
+      </div>
+      <div class="box teal">
+        <span class="badge fact">已發表</span>
+        <h3>Lean 4</h3>
+        <p><b>Lean</b> 是一套開放原始碼的程式語言兼證明輔助工具，官方介紹它能用來撰寫正確、可維護、經過形式驗證的程式。它已經發展多年，也有成熟的社群與學習教材。</p>
+      </div>
+    </div>
+    <p class="term"><b>機器碼</b>：電腦處理器真正執行的最底層指令。程式寫好後會被編譯成機器碼，處理器才看得懂。</p>
+    <p><span class="badge guess">預測</span> 以前要人類專家花大量時間寫證明，成本太高；如果 AI 能一邊寫程式、一邊寫證明，這道門檻就會大幅降低，形式驗證有機會從少數關鍵系統，走進更多一般軟體，包括遊戲。</p>
+
+    <h3>關鍵洞見：不會整個遊戲都做形式驗證</h3>
+    <p><span class="badge guess">預測</span> 遊戲裡有些東西可以寫成明確規則，例如「玩家的金幣不能憑空變多」；但也有些東西很難寫成數學，例如「這一刀砍下去夠不夠爽快」。所以本文認為，比較合理的做法是<b>雙迴圈架構（Dual-Loop Architecture）</b>：把遊戲分成兩層，各用最適合的方法來打磨。</p>
+
+    <figure class="diagram">
+      <svg viewBox="0 0 340 1250" role="img" aria-labelledby="dl-title dl-desc" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans TC, PingFang TC, sans-serif">
+        <title id="dl-title">雙迴圈架構圖</title>
+        <desc id="dl-desc">上層是手感與好玩層，由決定性引擎加上 AI 試玩與視覺回饋高速迭代；底層是數學鎖死層，由 Rattle 或 Lean 4 形式驗證證明規則成立。上層建立在底層之上，底層的證明結果會回饋給上層。</desc>
+        <defs>
+          <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d6b676"/></marker>
+          <marker id="at" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6ec4b8"/></marker>
+        </defs>
+        <text x="170" y="46" text-anchor="middle" font-size="32" font-weight="700" fill="#f3efe6" font-family="Noto Serif TC, serif">雙迴圈架構</text>
+        <text x="170" y="84" text-anchor="middle" font-size="20" fill="#b8b0a2">好玩的交給試玩，規則的交給證明</text>
+
+        <rect x="8" y="108" width="324" height="500" rx="18" fill="#1a1f29" stroke="rgba(214,182,118,.45)" stroke-width="2"/>
+        <text x="28" y="150" font-size="20" fill="#d6b676" letter-spacing="1">上層・高速試玩迭代迴圈</text>
+        <text x="28" y="194" font-size="28" font-weight="700" fill="#f3efe6" font-family="Noto Serif TC, serif">手感與好玩層</text>
+        <text x="28" y="230" font-size="20" fill="#cdc5b6">難以寫成數學規格的部分</text>
+        <rect x="28" y="250" width="284" height="54" rx="12" fill="#222836" stroke="rgba(214,182,118,.35)"/>
+        <text x="170" y="286" text-anchor="middle" font-size="22" fill="#f3efe6">打擊感與停頓</text>
+        <rect x="28" y="316" width="284" height="54" rx="12" fill="#222836" stroke="rgba(214,182,118,.35)"/>
+        <text x="170" y="352" text-anchor="middle" font-size="22" fill="#f3efe6">鏡頭節奏</text>
+        <rect x="28" y="382" width="284" height="54" rx="12" fill="#222836" stroke="rgba(214,182,118,.35)"/>
+        <text x="170" y="418" text-anchor="middle" font-size="22" fill="#f3efe6">美術風格</text>
+        <rect x="28" y="448" width="284" height="54" rx="12" fill="#222836" stroke="rgba(214,182,118,.35)"/>
+        <text x="170" y="484" text-anchor="middle" font-size="22" fill="#f3efe6">關卡好不好玩</text>
+        <path d="M44 556 C 100 590, 240 590, 296 556" fill="none" stroke="#d6b676" stroke-width="3" marker-end="url(#ag)"/>
+        <text x="170" y="598" text-anchor="middle" font-size="20" fill="#d6b676">AI 試玩 → 截圖 → 修改 → 再試玩</text>
+
+        <line x1="105" y1="612" x2="105" y2="676" stroke="#d6b676" stroke-width="3" marker-end="url(#ag)"/>
+        <text x="118" y="650" font-size="20" fill="#cdc5b6">上層建立在底層之上</text>
+        <line x1="300" y1="678" x2="300" y2="614" stroke="#6ec4b8" stroke-width="3" marker-end="url(#at)"/>
+
+        <rect x="8" y="684" width="324" height="552" rx="18" fill="#1a1f29" stroke="rgba(110,196,184,.5)" stroke-width="2"/>
+        <text x="28" y="726" font-size="20" fill="#6ec4b8" letter-spacing="1">底層・形式驗證證明迴圈</text>
+        <text x="28" y="770" font-size="28" font-weight="700" fill="#f3efe6" font-family="Noto Serif TC, serif">數學鎖死層</text>
+        <text x="28" y="806" font-size="20" fill="#cdc5b6">能寫成明確規則的部分</text>
+        <rect x="28" y="826" width="284" height="54" rx="12" fill="#222836" stroke="rgba(110,196,184,.4)"/>
+        <text x="170" y="862" text-anchor="middle" font-size="22" fill="#f3efe6">多人連線狀態同步</text>
+        <rect x="28" y="892" width="284" height="54" rx="12" fill="#222836" stroke="rgba(110,196,184,.4)"/>
+        <text x="170" y="928" text-anchor="middle" font-size="22" fill="#f3efe6">遊戲經濟防刷錢</text>
+        <rect x="28" y="958" width="284" height="54" rx="12" fill="#222836" stroke="rgba(110,196,184,.4)"/>
+        <text x="170" y="994" text-anchor="middle" font-size="22" fill="#f3efe6">防作弊</text>
+        <rect x="28" y="1024" width="284" height="54" rx="12" fill="#222836" stroke="rgba(110,196,184,.4)"/>
+        <text x="170" y="1060" text-anchor="middle" font-size="22" fill="#f3efe6">存檔不損毀</text>
+        <rect x="28" y="1090" width="284" height="54" rx="12" fill="#222836" stroke="rgba(110,196,184,.4)"/>
+        <text x="170" y="1126" text-anchor="middle" font-size="22" fill="#f3efe6">核心狀態機不會卡死</text>
+        <text x="170" y="1196" text-anchor="middle" font-size="20" fill="#6ec4b8">寫規則 → AI 寫程式與證明</text>
+        <text x="170" y="1226" text-anchor="middle" font-size="20" fill="#6ec4b8">→ 證明通過才算完成</text>
+      </svg>
+      <figcaption>圖二：雙迴圈架構示意。上層追求「好玩」，靠 AI 反覆試玩調整；底層守護「規則」，靠數學證明確保不出錯。右側青色箭頭表示：底層證明的結果，會回饋給上層的開發流程。</figcaption>
+    </figure>
+
+    <div class="grid two">
+      <div class="box teal">
+        <h3>底層：數學鎖死層</h3>
+        <p>多人連線時大家看到的狀態要一致、遊戲經濟不能被刷出無限金幣、防止作弊、存檔不能壞掉、核心流程不能卡住。</p>
+        <p class="term"><b>狀態機</b>：把程式想成一台有幾個固定狀態的機器，例如「主選單 → 遊戲中 → 暫停 → 結束」，並且規定什麼情況可以切換到哪個狀態。「卡死」就是卡在某個狀態，怎麼操作都出不去。</p>
+        <p><span class="badge guess">預測</span> 這些規則寫得清楚，適合交給 Rattle 或 Lean 4 這類工具，證明在所有情況下都不會違反規則。</p>
+      </div>
+      <div class="box gold">
+        <h3>上層：手感與好玩層</h3>
+        <p>打擊感、鏡頭節奏、美術風格、關卡樂趣。這些是玩家的感受，很難寫成一條數學規格。</p>
+        <p><span class="badge guess">預測</span> 這一層適合交給決定性引擎，加上 AI 自動試玩、截圖和觀察結果，快速修改、快速再試，一輪一輪把遊戲調得更好玩。</p>
+      </div>
+    </div>
+    <div class="analogy"><b>生活比喻：</b>就像蓋遊樂園。雲霄飛車的安全結構要經過精密計算和檢驗，確保任何情況下都不會出軌，這是底層；至於坐起來刺不刺激、排隊動線順不順、燈光好不好看，就要請人實際去坐、去感受，一再調整，這是上層。</div>
+    <p class="note">也要記得：證明只能保證「程式符合寫下來的規則」。如果規則本身寫錯了，例如把「不能刷錢」寫漏了，證明通過也不代表遊戲一定沒問題。規則仍然需要人來把關。</p>
+  </div>
+</section>
+
+<section id="s5">
+  <div class="wrap">
+    <span class="sec-no">第五節</span>
+    <h2>給程式設計新手的結語與行動建議</h2>
+    <p>看到這麼多新名詞，不必緊張。對新手來說，最重要的不是馬上去學每一套新工具，而是看懂方向：<b>未來的開發工具，會越來越重視「讓 AI 讀得懂、改得動、測得快」</b>。而懂得把想法講清楚、懂得檢查 AI 做出來的成果，仍然是人最重要的能力。</p>
+    <p>今天就可以試試看的幾件事：</p>
+    <ol class="steps">
+      <li><b>下載 Godot，做一個小遊戲。</b>例如讓一個方塊左右移動、吃到金幣加分。完成後，用記事本打開 <code>.tscn</code> 場景檔，看看裡面的文字長什麼樣子。</li>
+      <li><b>請 AI 寫程式助手當隊友。</b>請它幫你加一個功能，再請它說明改了哪些檔案、為什麼這樣改。你負責看懂和決定。</li>
+      <li><b>試一次指令列打包。</b>照官方文件，用 <code>--headless</code> 在不開視窗的情況下匯出遊戲，體驗「一行指令完成一件事」。</li>
+      <li><b>也可以從網頁遊戲開始。</b>用 HTML、CSS 和 JavaScript 做一個簡單的接球或猜數字遊戲，這些也都是純文字檔案，很適合和 AI 一起練習。</li>
+      <li><b>養成「寫清楚規則」的習慣。</b>例如先寫下「分數不能小於 0」，再請 AI 檢查程式是否永遠符合。這就是形式驗證思維的入門版。</li>
+    </ol>
+    <div class="analogy"><b>一句話總結：</b>引擎會一直換，但「把事情說清楚、把結果檢查好」的能力不會過時。先動手做出一個小遊戲，你就已經站在這波變化的起點上了。</div>
+  </div>
+</section>
+
+<section id="refs">
+  <div class="wrap">
+    <h2>參考資料與延伸閱讀</h2>
+    <ul class="links">
+      <li><a href="https://docs.godotengine.org/en/stable/engine_details/file_formats/tscn.html">Godot 官方文件：TSCN file format</a><small>說明 TSCN 場景檔大多能直接閱讀，並方便版本控制。</small></li>
+      <li><a href="https://docs.godotengine.org/en/stable/tutorials/editor/command_line_tutorial.html">Godot 官方文件：Command line tutorial</a><small>說明 <code>--headless</code> 無頭模式與指令列匯出。</small></li>
+      <li><a href="https://godotengine.org/download/windows/">Godot 官方下載頁（Windows）</a><small>Godot 4.8，2026 年 12 月 10 日發布；不必安裝，解壓縮即可執行。</small></li>
+      <li><a href="https://docs.unity3d.com/7000.0/Documentation/Manual/FormatDescription.html">Unity 官方文件：Text-based scene files</a><small>Unity 場景也可以用文字格式儲存。</small></li>
+      <li><a href="https://x.com/SeanPinnock/status/2132888284900606079">Sean Pinnock 在 X 上的 Talos Engine 發布公告（2026-12-15）</a><small>Rust 打造、為 AI 協作做遊戲而設計。</small></li>
+      <li><a href="https://talosengine.ai/">Talos Engine 官網</a><small>列出 0.8 秒從啟動編輯器到開始遊玩等資訊。</small></li>
+      <li><a href="https://www.getrekt.com/news/talos-engine-ai-agents-future-creative-tools/">GetRekt：Talos Engine Is Built for AI Agents, Not You（2026-12-16）</a><small>整理決定性模擬、暖快取下不到 1 秒啟動、無頭群體測試等特色，以及開發者的說法。</small></li>
+      <li><a href="https://www.unrealengine.com/news/the-road-to-ue-6">Epic Games：The road to Unreal Engine 6（2026-06-22）</a><small>UE6 將玩法程式模型移到 Verse，早期體驗版目標為 2027 年底。</small></li>
+      <li><a href="https://www.unrealengine.com/news/an-update-on-blueprints-and-the-path-to-ue6">Epic Games：An update on Blueprints and the path to UE6（2026-11-20）</a><small>UE6 將不包含藍圖，改用 Verse 與 Scene Graph。</small></li>
+      <li><a href="https://spectrum.ieee.org/epic-games-unreal-engine-ai">IEEE Spectrum：Will AI Coding Eat Video Game Engines?（2026-11-18）</a><small>提到 UE6 會把更多資產存成文字，並為二進位資產製作指令列工具。</small></li>
+      <li><a href="https://www.revenuememo.com/p/who-owns-epic-games">RevenueMemo：Who owns Epic Games?（2026-07-21）</a><small>整理騰訊持有 Epic Games 約 28% 股份，但不具控制權。</small></li>
+      <li><a href="https://github.com/anthropics/rattle">GitHub：anthropics/rattle</a><small>Rattle 與 AnTT 的官方儲存庫，首次發布於 2026 年 12 月 17 日。</small></li>
+      <li><a href="https://www.anthropic.com/research/formal-verification">Anthropic：LLMs are making formal software verification feasible at a much larger scale（2026-10-22）</a><small>說明形式驗證的概念與過去的成本。</small></li>
+      <li><a href="https://lean-lang.org/">Lean 程式語言官方網站</a><small>開放原始碼的程式語言與證明輔助工具。</small></li>
+    </ul>
+    <p class="note">閱讀說明：標示「已發表」的內容來自上述公開資料；標示「預測」的內容，包括三波演進的順序、新舊分流與雙迴圈架構，是本文根據這些發展所做的推論，並非任何廠商的官方承諾。</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">本文為趨勢導讀，整理日期 2026 年 12 月 28 日。產品功能與時程以各官方最新公告為準。</div>
+</footer>
+</body>
+</html>
