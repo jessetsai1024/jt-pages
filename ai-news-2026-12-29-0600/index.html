@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+<title>AI 新聞、產品更新與資安｜2026-12-29 06:00</title>
+<meta name="description" content="2026-12-29 06:00（台灣時間）AI 新聞、產品更新與資安每日摘要，共 18 則。">
+<style>
+/* AI 新聞速報 shared mobile-first style (v2, large type) — inline this inside <style> */
+:root{--bg:#f6f7fb;--card:#fff;--ink:#141824;--muted:#4a5266;--line:#e3e6ef;--chip:#fff;--navbg:rgba(246,247,251,.94);
+--openai:#0b8a6b;--xai:#3b3f4a;--anthropic:#b4532a;--google:#1a5fd6;--meta:#0866ff;--other:#b45309;--hero1:#ede9fe;--hero2:#e0f2fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b26;--ink:#eef1f7;--muted:#b3bacb;--line:#2a3142;--chip:#1b2130;--navbg:rgba(13,17,23,.94);
+--openai:#34d399;--xai:#d4d8e1;--anthropic:#f0a37f;--google:#7aa7ff;--meta:#6ea8ff;--other:#fbbf24;--hero1:#2a1f55;--hero2:#0f3346}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+font-size:19px;line-height:1.75;overflow-x:hidden;overflow-wrap:anywhere;word-break:break-word}
+.wrap{max-width:500px;margin:0 auto;padding:0 12px calc(28px + env(safe-area-inset-bottom))}
+header{margin:12px 0 0;padding:18px 16px;border-radius:18px;background:linear-gradient(135deg,var(--hero1),var(--hero2));border:1px solid var(--line)}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:700;line-height:1.5;color:#b91c1c;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);padding:3px 12px;border-radius:999px}
+@media (prefers-color-scheme:dark){.live{color:#fca5a5}}
+.dot{width:9px;height:9px;border-radius:50%;background:#ef4444;animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.3}}
+h1{margin:10px 0 6px;font-size:30px;line-height:1.3;font-weight:800}
+h1 small{display:block;font-size:19px;font-weight:600;color:var(--muted);margin-top:4px;line-height:1.5}
+.intro{margin:0;color:var(--muted);font-size:19px;line-height:1.75}
+.total{display:inline-block;margin-top:10px;font-weight:700;font-size:17px;background:var(--card);border:1px solid var(--line);padding:4px 14px;border-radius:999px}
+nav{position:sticky;top:0;z-index:10;margin:10px -12px 0;padding:8px 12px;background:var(--navbg);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 14px;border-radius:999px;background:var(--chip);
+border:1.5px solid var(--c);color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;white-space:nowrap}
+.chip b{min-width:28px;height:28px;padding:0 8px;display:inline-grid;place-items:center;border-radius:999px;background:var(--c);color:var(--bg);font-size:16px}
+.chip:active{transform:scale(.97)}
+.c-openai{--c:var(--openai)}.c-xai{--c:var(--xai)}.c-anthropic{--c:var(--anthropic)}.c-google{--c:var(--google)}.c-meta{--c:var(--meta)}.c-other{--c:var(--other)}
+.sec{margin-top:24px}
+h2{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:24px;line-height:1.3;font-weight:800}
+.ico{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;font-size:22px;background:color-mix(in srgb,var(--c) 18%,transparent);border:1.5px solid var(--c)}
+.cnt{margin-left:auto;font-size:16px;font-weight:700;color:var(--c);border:1.5px solid var(--c);padding:1px 10px;border-radius:999px;white-space:nowrap}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.card{display:flex;flex-direction:column;gap:8px;padding:14px 14px 12px 15px;border-radius:16px;background:var(--card);border:1px solid var(--line);
+border-left:5px solid var(--c);color:var(--ink);text-decoration:none;box-shadow:0 2px 10px -6px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent}
+.card:active{transform:scale(.99);background:color-mix(in srgb,var(--c) 8%,var(--card))}
+.card:focus-visible,.chip:focus-visible,.top:focus-visible{outline:3px solid var(--c,currentColor);outline-offset:2px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:16px;line-height:1.5;color:var(--muted)}
+.date{font-weight:700;color:var(--c);font-variant-numeric:tabular-nums}
+.tag{border:1px solid var(--line);padding:0 9px;border-radius:999px}
+.ttl{font-size:22px;font-weight:800;line-height:1.4}
+.em{margin-right:6px}
+.sum{font-size:19px;line-height:1.75}
+.btn{display:flex;align-items:center;gap:6px;min-height:50px;margin-top:2px;padding:8px 14px;border-radius:12px;font-weight:700;font-size:17px;line-height:1.4;
+color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent)}
+.arr{margin-left:auto;padding-left:8px;font-size:20px}
+footer{margin-top:28px;padding:14px;border-radius:14px;border:1px dashed var(--line);color:var(--muted);font-size:17px;line-height:1.7}
+footer p{margin:6px 0}
+.top{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:12px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:17px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+
+:root{--claudecode:#d97706;--security:#dc2626}
+@media (prefers-color-scheme:dark){:root{--claudecode:#fbbf24;--security:#f87171}}
+.c-claudecode{--c:var(--claudecode)}.c-security{--c:var(--security)}
+
+.c-grokbot{--c:var(--xai)}
+.sec h2{color:var(--ink)}
+:root{--nvidia:#4d7c0f}@media (prefers-color-scheme:dark){:root{--nvidia:#a3e635}}.c-nvidia{--c:var(--nvidia)}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+  <header>
+    <span class="live"><span class="dot" aria-hidden="true"></span>每日摘要</span>
+    <h1>AI 新聞、產品更新與資安<small>2026-12-29 06:00（台灣時間）</small></h1>
+    <p class="intro">過去 24 小時的 AI 動態、Grok Bot 更新與重大資安事件。重點：Codex Cloud 能在 iPhone 上做 iPhone App、Claude 桌面版裝置指紋模組風波、美國 AI 晶片出口管制法案即將生效，以及台灣科技廠連環資安事件。</p>
+    <span class="total">共 18 則</span>
+  </header>
+  <nav aria-label="分類快速跳轉"><div class="chips">
+    <a class="chip c-openai" href="#openai">OpenAI <b>2</b></a>
+    <a class="chip c-anthropic" href="#anthropic">Anthropic <b>1</b></a>
+    <a class="chip c-meta" href="#meta">Meta <b>1</b></a>
+    <a class="chip c-nvidia" href="#nvidia">NVIDIA <b>2</b></a>
+    <a class="chip c-grokbot" href="#grokbot">Grok Bot <b>1</b></a>
+    <a class="chip c-other" href="#other">其他 <b>1</b></a>
+    <a class="chip c-security" href="#security">資安 <b>10</b></a>
+  </div></nav>
+  <main>
+  <section id="openai" class="sec c-openai">
+    <h2><span class="ico" aria-hidden="true">🟢</span>OpenAI<span class="cnt">2 則</span></h2>
+    <div class="list">
+      <article class="card">
+        <div class="meta"><span class="date">12/29</span><span class="tag">Codex</span></div>
+        <div class="ttl">Codex Cloud 可直接在 iPhone 上打造並預覽 iPhone App</div>
+        <p class="sum" style="margin:0">OpenAI 開發者帳號 @OpenAIDevs 宣布，現在可以在桌機或手機上用文字描述想做的 iOS App，由 Codex Cloud 產生，並在對話旁邊即時操作預覽、邊看邊改，不需要先設定 Xcode。</p>
+        <a class="btn" href="https://x.com/OpenAIDevs/status/2137619257206976604" target="_blank" rel="noopener noreferrer">原文來源：X · @OpenAIDevs<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/25</span><span class="tag">數學・補報</span></div>
+        <div class="ttl">OpenAI 再發 8 篇預印本，宣稱證明阿貝爾簇版本的完整 BSD 猜想（未證實）</div>
+        <p class="sum" style="margin:0">繼 12/19 宣稱解決 Birch and Swinnerton-Dyer 猜想中附百萬美元獎金的部分後，OpenAI 於聖誕節在 GitHub 的 openai/math 發布新一批預印本，宣稱把結果推廣到數體上的所有阿貝爾簇。論文本身註明整體的亞純延拓與函數方程仍未解決；目前都沒有經過同儕審查，也還沒有外部查核結果，屬於 OpenAI 單方面的主張。</p>
+        <a class="btn" href="https://github.com/openai/math/tree/main/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026" target="_blank" rel="noopener noreferrer">原文來源：GitHub · openai/math<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+  <section id="anthropic" class="sec c-anthropic">
+    <h2><span class="ico" aria-hidden="true">🟠</span>Anthropic<span class="cnt">1 則</span></h2>
+    <div class="list">
+      <article class="card">
+        <div class="meta"><span class="date">12/28</span><span class="tag">隱私</span></div>
+        <div class="ttl">Claude 桌面版暗藏裝置指紋模組「Umber Finch」遭揭露，Anthropic 已關閉</div>
+        <p class="sum" style="margin:0">BleepingComputer 報導，一位中國開發者逆向分析 Windows 版 Claude Desktop，發現未公開的 umber-finch.bin 模組會執行 153 項系統查詢、產出 136 個欄位的報告，包含持久性機器識別碼、安全軟體與工作階段活動等。Anthropic Claude Code 團隊的 Addy Osmani 證實模組存在，說只對部分帳號啟用、用來抓轉售 Claude 存取權的人，不會讀取對話內容，目前已停用。</p>
+        <a class="btn" href="https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/" target="_blank" rel="noopener noreferrer">原文來源：BleepingComputer<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+  <section id="meta" class="sec c-meta">
+    <h2><span class="ico" aria-hidden="true">🔷</span>Meta<span class="cnt">1 則</span></h2>
+    <div class="list">
+      <article class="card">
+        <div class="meta"><span class="date">12/28</span><span class="tag">法規・隱私</span></div>
+        <div class="ttl">荷蘭法院禁止在荷蘭販售 Meta 智慧眼鏡</div>
+        <p class="sum" style="margin:0">SecurityWeek（引述美聯社）報導，阿姆斯特丹法院在荷蘭隱私與消費者團體提起的訴訟中下令立即禁售 Meta 眼鏡，認為內建鏡頭可能被用來在他人不知情下錄影，造成「大規模、結構性」的隱私侵害；判決也要求 Meta 不得用荷蘭居民的錄影訓練 AI 模型，若不遵守，1/18 起每天罰 10 萬歐元、上限 1,000 萬歐元。Meta 表示強烈不同意並將上訴。</p>
+        <a class="btn" href="https://www.securityweek.com/dutch-court-bans-sales-of-meta-glasses-in-the-netherlands-over-privacy-concerns/" target="_blank" rel="noopener noreferrer">原文來源：SecurityWeek<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+  <section id="nvidia" class="sec c-nvidia">
+    <h2><span class="ico" aria-hidden="true">🟩</span>NVIDIA・晶片政策<span class="cnt">2 則</span></h2>
+    <div class="list">
+      <article class="card">
+        <div class="meta"><span class="date">12/28</span><span class="tag">出口管制</span></div>
+        <div class="ttl">川普拒簽 AI 晶片出口管制法案，但讓它不經簽署成為法律</div>
+        <p class="sum" style="margin:0">The Verge 與 CNBC 報導，國會上週一致通過的《2026 出口管制現代化法案》禁止向中國出售 NVIDIA 最先進的 Blackwell 晶片、要求出口前驗證晶片所在位置，並在政府放行對中銷售時須通知國會。川普在 Truth Social 稱法案「誤入歧途」、會嚴重傷害美中關係，但表示會讓它自動生效；TechCrunch 另報導川普曾警告共和黨議員，這項法案會讓中國攻打台灣變得「不可避免」。</p>
+        <a class="btn" href="https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act" target="_blank" rel="noopener noreferrer">原文來源：The Verge<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html" target="_blank" rel="noopener noreferrer">相關報導：CNBC<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/" target="_blank" rel="noopener noreferrer">相關報導：TechCrunch<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/29</span><span class="tag">晶片走私</span></div>
+        <div class="ttl">新加坡起訴前 NVIDIA 客戶 Megaspeed，涉轉移 1.62 億美元 H800 伺服器</div>
+        <p class="sum" style="margin:0">CNBC 報導，新加坡檢方以兩項罪名起訴 Megaspeed，指控它在 2024 年與 Aperia International 共謀轉移 576 台搭載 NVIDIA 晶片的 Dell、Asus H800 伺服器（價值約 1.6184 億美元），檢方認定這些伺服器屬於犯罪所得，之後被轉賣給 Superphi。若定罪，每項罪名最高可罰 100 萬新幣或犯罪所得的兩倍。</p>
+        <a class="btn" href="https://www.cnbc.com/2026/12/28/singapore-megaspeed-charges-nvidia-servers.html" target="_blank" rel="noopener noreferrer">原文來源：CNBC<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+  <section id="grokbot" class="sec c-grokbot">
+    <h2><span class="ico" aria-hidden="true">🤖</span>Grok Bot<span class="cnt">1 則</span></h2>
+    <div class="list">
+      <article class="card">
+        <div class="meta"><span class="date">12/29</span><span class="tag">功能總覽</span></div>
+        <div class="ttl">@mattyp 發布「Grok Bot 新功能・節日版」影片</div>
+        <p class="sum" style="margin:0">Grok Bot 團隊的 @mattyp 發布節日版新功能總覽影片，章節包括 iMessage、Slack 主要 Bot、監看網頁、每週額度加倍、好友推薦、朗讀回覆、編輯技能檔案與「Grok Bot Wrapped」。其中多數功能先前已報導過；Elon Musk 同日也發文呼籲「把最難的工作交給 Grok @Bot，把它當超聰明的員工，而不只是聊天機器人」。官方更新日誌仍停在 12/20。</p>
+        <a class="btn" href="https://x.com/mattyp/status/2137600478431064481" target="_blank" rel="noopener noreferrer">原文來源：X · @mattyp<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://x.com/elonmusk/status/2137416651914317937" target="_blank" rel="noopener noreferrer">相關貼文：X · @elonmusk<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+  <section id="other" class="sec c-other">
+    <h2><span class="ico" aria-hidden="true">🌐</span>其他<span class="cnt">1 則</span></h2>
+    <div class="list">
+      <article class="card">
+        <div class="meta"><span class="date">12/28</span><span class="tag">南韓・主權 AI</span></div>
+        <div class="ttl">南韓政府「全民 AI」服務頻出錯，總統府稱全力修正</div>
+        <p class="sum" style="margin:0">路透報導，南韓政府支持的免費 AI 服務「AI for All」被使用者回報答錯簡單問題（例如 9.11 和 9.9 哪個大），科技部也指出它會在透過語音撥號前試圖驗證使用者分享的電話號碼。總統府 AI 與未來規劃首席秘書李海敏表示正「全力」修正，並說明年上半年起將開發前沿 AI 技術。</p>
+        <a class="btn" href="https://www.reuters.com/business/media-telecom/south-korea-mounts-all-out-efforts-fix-errors-homegrown-ai-service-2026-12-28/" target="_blank" rel="noopener noreferrer">原文來源：Reuters<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+  <section id="security" class="sec c-security">
+    <h2><span class="ico" aria-hidden="true">🛡️</span>資安<span class="cnt">10 則</span></h2>
+    <div class="list">
+      <article class="card">
+        <div class="meta"><span class="date">12/28</span><span class="tag">台灣</span></div>
+        <div class="ttl">華邦電證實系統遭未授權存取，台灣 7 天內已有 5 家上市櫃科技廠公告資安事件</div>
+        <p class="sum" style="margin:0">公視報導，華邦電 12/28 凌晨發布重訊，證實部分資訊系統遭不明人士存取，是否涉及資料外洩仍在調查；加上國巨、研華、宜鼎、晶豪科，7 天內已有 5 家上市櫃科技廠公告資安事件。數發部資安署表示各事件是否相關仍待調查，並提到今年 7 月以來駭客利用 AI 工具掃描漏洞，攻擊速度與規模都提高。若接到自稱相關公司的可疑來電或簡訊，請撥 165 反詐騙專線查證。</p>
+        <a class="btn" href="https://news.pts.org.tw/article/842026" target="_blank" rel="noopener noreferrer">原文來源：公視新聞網<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/29</span><span class="tag">教育・資料外洩</span></div>
+        <div class="ttl">Blackboard 證實遭入侵，全球學習平台被迫停機</div>
+        <p class="sum" style="margin:0">BleepingComputer 與 SecurityWeek 報導，學習管理系統 Blackboard 於美東時間 12/26 主動讓 LMS 服務下線，以阻止入侵者繼續存取；公司表示「少數機構」的資料遭竊並已個別通知，也已更換遭外洩的憑證、強化登入流程與監控。Blackboard 在 70 多個國家的大學與學校使用。</p>
+        <a class="btn" href="https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/" target="_blank" rel="noopener noreferrer">原文來源：BleepingComputer<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://www.securityweek.com/blackboard-breach-triggers-global-learning-platform-outage/" target="_blank" rel="noopener noreferrer">相關報導：SecurityWeek<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/29</span><span class="tag">零時差漏洞</span></div>
+        <div class="ttl">HaloPSA「Halo2Shell」零時差漏洞遭攻擊，官方要求自架用戶先離線</div>
+        <p class="sum" style="margin:0">MSP 常用的 HaloPSA 被公開免驗證的攻擊鏈（Huntress 命名為 Halo2Shell），可繞過驗證、建立管理員 API 金鑰並取得 SYSTEM 權限遠端執行程式碼，已有駭客利用。Halo 週日先關閉整個代管平台修補、週一恢復，並呼籲自架用戶先離線再套用修補；目前尚未分配 CVE。</p>
+        <a class="btn" href="https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/" target="_blank" rel="noopener noreferrer">原文來源：BleepingComputer<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html" target="_blank" rel="noopener noreferrer">相關報導：The Hacker News<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/28</span><span class="tag">學術出版</span></div>
+        <div class="ttl">《Nature》出版商 Springer Nature 遭網攻，多個平台停機</div>
+        <p class="sum" style="margin:0">Springer Nature 表示 12/24 發現資安事件，已主動關閉多個系統與平台，聲稱攻擊者沒有存取客戶資料、研究紀錄也未受影響；The Record 報導數百份科學期刊因此暫時無法存取，使用者目前看到 503 錯誤。</p>
+        <a class="btn" href="https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/" target="_blank" rel="noopener noreferrer">原文來源：BleepingComputer<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://therecord.media/cyberattack-disrupts-access-to-science-journals" target="_blank" rel="noopener noreferrer">相關報導：The Record<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/29</span><span class="tag">教育</span></div>
+        <div class="ttl">美國亞利桑那大學聖誕夜遭網攻，延後冬季班開課</div>
+        <p class="sum" style="margin:0">The Record 報導，亞利桑那大學 12/24 遭網攻後關閉所有需校方帳密登入的系統（含 Microsoft 365），校園 Wi-Fi 仍中斷，冬季班課程延後，恢復時間未定。</p>
+        <a class="btn" href="https://therecord.media/arizona-cyberattack-university-ai" target="_blank" rel="noopener noreferrer">原文來源：The Record<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/29</span><span class="tag">駭客大會</span></div>
+        <div class="ttl">歐洲最大駭客大會 40C3 通訊系統遭劫持，寄出數千封假安全警告</div>
+        <p class="sum" style="margin:0">The Record 報導，不明攻擊者劫持混沌電腦俱樂部（CCC）的通訊系統，向漢堡第 40 屆混沌通訊大會（40C3）參加者寄出數千封德、英文假警告，要人別前往或立即離開會場。CCC 表示訊息是偽造的，目前沒有發現資料遭竊。</p>
+        <a class="btn" href="https://therecord.media/cyberattack-targets-hamburg-hacker-conference" target="_blank" rel="noopener noreferrer">原文來源：The Record<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/29</span><span class="tag">供應鏈・AI 相關</span></div>
+        <div class="ttl">PyPI 上的 LLM 提示最佳化套件 AdalFlow 被植入 9 個後門版本</div>
+        <p class="sum" style="margin:0">StepSecurity 發現，駭客在 12/24 兩小時內推送 adalflow 1.1.5 到 1.1.13 共 9 個惡意版本，匯入後會竊取 AI API 金鑰、雲端憑證、SSH 金鑰等開發者機密，且卸載後仍可能殘留；最後一個乾淨版本是 1.1.4，整個套件已被 PyPI 隔離。有用過的人應更換相關金鑰。</p>
+        <a class="btn" href="https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html" target="_blank" rel="noopener noreferrer">原文來源：The Hacker News<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/28</span><span class="tag">重大漏洞</span></div>
+        <div class="ttl">Apache ActiveMQ Classic 重大漏洞：開啟 WebSocket 即可免登入遠端執行程式碼</div>
+        <p class="sum" style="margin:0">CVE-2026-149118 影響 5.14.0–5.19.12 與 6.0.0–6.4.0，攻擊者可讓 broker 在驗證身分前就載入攻擊者控制的設定，密碼與存取規則都擋不住；已修補版本為 5.19.13 與 6.4.1。</p>
+        <a class="btn" href="https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html" target="_blank" rel="noopener noreferrer">原文來源：The Hacker News<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/28</span><span class="tag">CISA KEV</span></div>
+        <div class="ttl">CISA 新增 3 項已遭利用漏洞，含 SonicWall SMA1000 驗證繞過</div>
+        <p class="sum" style="margin:0">CISA 依據實際遭利用的證據，將 SonicWall SMA1000 驗證繞過（CVE-2026-152654）、Rocket Software Rocket Terminal Emulator 缺少驗證（CVE-2026-155261）等共 3 項漏洞列入已知遭利用漏洞目錄。</p>
+        <a class="btn" href="https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">原文來源：CISA<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/28</span><span class="tag">勒索軟體</span></div>
+        <div class="ttl">曾代理 Telegram 創辦人杜洛夫的法國律師事務所證實遭網攻</div>
+        <p class="sum" style="margin:0">The Record 報導，巴黎律師事務所 Darrois Villey Maillot Brochier 在勒索集團宣稱犯案後證實遭網攻，並警告有人冒充合夥人騙取資料或騙人簽署文件；勒索集團的宣稱內容未證實。</p>
+        <a class="btn" href="https://therecord.media/france-cyberattack-ransomware-anubis" target="_blank" rel="noopener noreferrer">原文來源：The Record<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+  </main>
+  <footer>
+    <p>整理時間：2026-12-29 06:00（台灣時間）｜日期皆為台灣時間｜僅收錄已查證之公開來源，主張、估計與評論均註明出處｜點按鈕即在新分頁開啟來源。</p>
+    <p>本輪 Grok Bot 更新日誌仍停在 12/20，Claude Code CHANGELOG 仍為 2.1.358，沒有新版本。</p>
+    <p>遇到詐騙或可疑來電，請撥 165 反詐騙諮詢專線。</p>
+  </footer>
+  <a class="top" href="#top">↑ 回到頂端</a>
+</div>
+</body>
+</html>
