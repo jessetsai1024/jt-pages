@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent 工程的苦澀教訓：為什麼「極簡」正在擊敗複雜鷹架</title>
+<meta name="description" content="從 Nicolas Bustamante 的一則貼文與 Rich Sutton 的〈The Bitter Lesson〉出發，盤點西洋棋、圍棋、語音、視覺、翻譯、蛋白質、自駕車與 Coding Agent 八大領域中，手工規則與複雜鷹架如何一再被通用方法取代，並整理工程師該做薄與該做厚的實戰清單。">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jessetsai1024.github.io/jt-pages/bitter-lesson-agent-engineering/">
+<meta property="og:title" content="Agent 工程的苦澀教訓：為什麼「極簡」正在擊敗複雜鷹架">
+<meta name="twitter:title" content="Agent 工程的苦澀教訓：為什麼「極簡」正在擊敗複雜鷹架">
+<meta property="og:description" content="從 Sutton 的〈The Bitter Lesson〉到 2026 年的 Coding Agent，盤點 AI 八大領域的苦澀教訓，並整理工程師該做薄的鷹架與該做厚的基礎建設。">
+<meta name="twitter:description" content="從 Sutton 的〈The Bitter Lesson〉到 2026 年的 Coding Agent，盤點 AI 八大領域的苦澀教訓，並整理工程師該做薄的鷹架與該做厚的基礎建設。">
+<meta property="og:image" content="https://jessetsai1024.github.io/jt-pages/bitter-lesson-agent-engineering/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://jessetsai1024.github.io/jt-pages/bitter-lesson-agent-engineering/og-cover.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e1116'/%3E%3Cpath d='M14 46 L28 30 L38 38 L52 16' fill='none' stroke='%236ec4b8' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M14 20 L28 34 L38 28 L52 46' fill='none' stroke='%23d6b676' stroke-width='3' stroke-dasharray='5 4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0e1116; --bg2:#141820; --panel:#1a1f29; --panel2:#222836;
+  --ink:#f3efe6; --muted:#cdc5b6; --dim:#b8b0a2;
+  --gold:#d6b676; --line:rgba(214,182,118,.32); --hair:rgba(243,239,230,.12);
+  --teal:#6ec4b8; --teal-line:rgba(110,196,184,.38);
+  --sans:"SF Pro Display","SF Pro Text","SF Pro TC","PingFang TC",-apple-system,BlinkMacSystemFont,"Inter","Noto Sans TC",sans-serif;
+  --serif:"Noto Serif TC",Georgia,serif;
+  --mono:"SF Mono","JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:21px;line-height:1.85;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-synthesis:none;overflow-x:hidden}
+img,svg{max-width:100%;height:auto}
+a{color:var(--gold);text-decoration-thickness:1px;text-underline-offset:4px;overflow-wrap:anywhere}
+a:hover{color:#f0d49a}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:700;line-height:1.4;letter-spacing:.01em}
+h1{font-size:32px;margin:.3em 0 .45em}
+h2{font-size:28px;margin:0 0 .5em}
+h3{font-size:24px;margin:1.3em 0 .4em}
+p{margin:0 0 1em}
+.hero{padding:52px 0 36px;border-bottom:1px solid var(--hair);background:radial-gradient(120% 80% at 85% 0%,rgba(214,182,118,.10),transparent 60%)}
+.kicker{font-size:18px;letter-spacing:.18em;color:var(--gold);font-weight:600}
+h1 .sub{display:block;font-size:24px;color:var(--muted);font-weight:600;margin-top:.35em;line-height:1.5}
+.lead{font-size:22px;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--dim);font-size:18px;margin-top:16px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:18px;font-size:18px;color:var(--muted)}
+.badge{display:inline-block;font-size:17px;font-weight:600;letter-spacing:.04em;border-radius:999px;padding:0 11px;line-height:1.7;vertical-align:.08em;white-space:nowrap}
+.badge.fact{color:#0e1116;background:var(--teal)}
+.badge.guess{color:var(--gold);border:1px solid var(--line);background:transparent}
+section{padding:50px 0;border-bottom:1px solid var(--hair)}
+.sec-no{font-family:var(--serif);color:var(--gold);font-size:18px;letter-spacing:.2em;display:block;margin-bottom:6px}
+.toc{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.toc a{display:flex;gap:14px;align-items:baseline;padding:12px 16px;border:1px solid var(--hair);border-radius:12px;background:var(--bg2);color:var(--ink);text-decoration:none;font-size:20px}
+.toc a:hover{border-color:var(--line)}
+.toc b{font-family:var(--serif);color:var(--gold);font-size:22px;min-width:1.6em}
+figure{margin:30px 0}
+figcaption{color:var(--dim);font-size:18px;margin-top:10px;text-align:center}
+.diagram{background:var(--bg2);border:1px solid var(--hair);border-radius:16px;padding:14px 8px}
+.diagram svg{display:block;margin:0 auto;width:100%}
+
+
+.card{background:var(--panel);border:1px solid var(--hair);border-radius:16px;padding:20px 18px;margin:20px 0}
+.card h3{margin-top:0}
+.grid{display:grid;grid-template-columns:1fr;gap:14px;margin:18px 0}
+.box{border:1px solid var(--hair);border-radius:14px;padding:16px 18px;background:var(--bg2)}
+.box h3{margin:0 0 .3em;font-size:23px}
+.box p:last-child{margin-bottom:0}
+.box.teal{border-color:var(--teal-line)}
+.box.gold{border-color:var(--line)}
+.term{border-left:3px solid var(--teal);background:var(--bg2);padding:12px 16px;margin:18px 0;border-radius:0 10px 10px 0;font-size:20px;color:var(--muted)}
+.term b{color:var(--teal)}
+.analogy{border:1px dashed var(--line);border-radius:14px;padding:16px 18px;margin:20px 0;background:rgba(214,182,118,.05)}
+.analogy b{color:var(--gold)}
+.note{border-left:3px solid var(--gold);background:var(--panel);padding:14px 18px;margin:22px 0;color:var(--muted);font-size:19px;border-radius:0 10px 10px 0}
+code{font-family:var(--mono);font-size:1em;background:var(--panel2);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+pre{font-family:var(--mono);font-size:18px;line-height:1.6;background:#0a0c10;border:1px solid var(--hair);border-radius:12px;padding:14px 16px;margin:18px 0;overflow-x:auto;color:#e8e2d6;white-space:pre-wrap;word-break:break-all}
+ul.clean,ol.clean{padding-left:1.2em}
+ul.clean li,ol.clean li{margin:.4em 0}
+.steps{list-style:none;padding:0;counter-reset:s;display:grid;gap:12px;margin:20px 0}
+.steps li{counter-increment:s;position:relative;background:var(--bg2);border:1px solid var(--hair);border-radius:14px;padding:14px 16px 14px 62px}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:14px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);color:var(--gold);font-family:var(--serif);font-size:20px;display:flex;align-items:center;justify-content:center}
+.steps b{color:var(--ink)}
+.links{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.links li{background:var(--bg2);border:1px solid var(--hair);border-radius:12px;padding:12px 16px;font-size:19px}
+.links small{display:block;color:var(--dim);font-size:17px;margin-top:2px}
+footer{padding:40px 0 60px;color:var(--dim);font-size:18px}
+@media (min-width:720px){
+  h1{font-size:42px}
+  h1 .sub{font-size:28px}
+  h2{font-size:34px}
+  .grid.two{grid-template-columns:1fr 1fr}
+}
+
+h4{font-size:21px;margin:0 0 .3em}
+h1 .sub{font-size:23px}
+.diagram svg{max-width:360px}
+.quote{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 18px;margin:22px 0}
+.quote .who{color:var(--gold);font-size:18px;margin-bottom:8px}
+.quote blockquote{margin:0;font-family:var(--serif);font-size:21px;line-height:1.8}
+.quote blockquote p{margin:0 0 .7em}
+.quote blockquote p:last-child{margin-bottom:0}
+details{margin-top:14px;border-top:1px solid var(--hair);padding-top:10px}
+summary{cursor:pointer;color:var(--teal);font-size:19px;padding:6px 0;min-height:44px;display:flex;align-items:center}
+details .en{font-family:var(--sans);font-size:19px;color:var(--muted);line-height:1.7;margin-top:6px}
+details .en p{margin:0 0 .7em}
+.domain{background:var(--panel);border:1px solid var(--hair);border-radius:16px;padding:20px 18px;margin:24px 0}
+.domain h3{margin-top:0}
+.domain .num{font-family:var(--serif);color:var(--gold);font-size:18px;letter-spacing:.16em;display:block}
+.flow{display:grid;gap:10px;margin:14px 0 6px}
+.step{border-radius:12px;padding:12px 14px;background:var(--bg2);border:1px solid var(--hair)}
+.step .lbl{display:block;font-size:17px;font-weight:700;letter-spacing:.08em;margin-bottom:2px}
+.step.old{border-left:4px solid var(--gold)}
+.step.old .lbl{color:var(--gold)}
+.step.turn{border-left:4px solid var(--teal)}
+.step.turn .lbl{color:var(--teal)}
+.step.lesson{border-left:4px solid var(--muted)}
+.step.lesson .lbl{color:var(--muted)}
+.step p{margin:0}
+.arrow{text-align:center;color:var(--dim);font-size:20px;line-height:1}
+.domain.feature{border-color:var(--teal-line)}
+.trans{display:grid;gap:12px;margin:18px 0}
+.trans .t{background:var(--bg2);border:1px solid var(--hair);border-radius:14px;padding:14px 16px}
+.trans h4{color:var(--teal)}
+.trans p:last-child{margin-bottom:0}
+.box ul{margin:.4em 0 0;padding-left:1.2em}
+.box li{margin:.45em 0}
+.box.thin{border-color:var(--line)}
+.box.thin h3{color:var(--gold)}
+.box.thick{border-color:var(--teal-line)}
+.box.thick h3{color:var(--teal)}
+.badge.view{color:var(--gold);border:1px solid var(--line);background:transparent}
+.check{list-style:none;padding:0;margin:20px 0;display:grid;gap:12px;counter-reset:c}
+.check li{counter-increment:c;position:relative;background:var(--bg2);border:1px solid var(--hair);border-radius:14px;padding:14px 16px 14px 62px}
+.check li::before{content:counter(c);position:absolute;left:16px;top:14px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);color:var(--gold);font-family:var(--serif);font-size:20px;display:flex;align-items:center;justify-content:center}
+.check b{display:block;color:var(--ink)}
+.check span{color:var(--muted);font-size:20px}
+.closing{font-family:var(--serif);font-size:24px;line-height:1.7;color:var(--ink);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 4px;margin:26px 0}
+code{font-size:.95em}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">AI Agent 開發・工程師深度文章</div>
+    <h1>Agent 工程的苦澀教訓<span class="sub">為什麼「極簡」正在擊敗複雜鷹架：AI 八大領域的歷史盤點與實戰心法</span></h1>
+    <p class="lead">2026 年底，一則貼文說：今天勝出的 AI Agent，記憶只是 Markdown 檔，多個寫程式代理靠 JSON 檔互相溝通。這聽起來像是偷懶，其實是 AI 研究七十年來一再重演的老故事。本文從 Rich Sutton 2019 年的〈The Bitter Lesson〉出發，盤點八個領域，最後整理出工程師該把什麼做薄、該把什麼做厚。</p>
+    <div class="meta"><span>整理日期：2026 年 12 月 28 日</span><span>閱讀時間：約 15 分鐘</span></div>
+    <div class="legend"><span><span class="badge fact">已查證</span> 論文、官方文件或原始貼文可對照的事實</span><span><span class="badge view">觀點</span> 原作者看法，或本文的工程綜合判斷</span></div>
+  </div>
+</header>
+
+<main>
+<section id="toc">
+  <div class="wrap">
+    <h2>本文導覽</h2>
+    <ol class="toc">
+      <li><a href="#s1"><b>一</b><span>引言：從一則貼文說起，為什麼「極簡」正在擊敗複雜鷹架？</span></a></li>
+      <li><a href="#s2"><b>二</b><span>七十年歷史重演：AI 界八大領域的「苦澀教訓」全盤點</span></a></li>
+      <li><a href="#s3"><b>三</b><span>給軟體工程師的實戰心法：什麼該「做薄」、什麼必須「做厚」？</span></a></li>
+      <li><a href="#s4"><b>四</b><span>結語與參考來源</span></a></li>
+    </ol>
+  </div>
+</section>
+
+<section id="s1">
+  <div class="wrap">
+    <span class="sec-no">第一章</span>
+    <h2>引言：從一則貼文說起，為什麼「極簡」正在擊敗複雜鷹架？</h2>
+
+    <p>2026 年 12 月 28 日清晨 4:42（台北時間；UTC 為 12 月 27 日 20:42），Nicolas Bustamante 在 X 上發了一則貼文。他的個人簡介寫著目前在 Microsoft 從事 AI 工作，先前是 FinTool 執行長（FinTool 後來被 Microsoft 收購），更早之前是 Doctrine 執行長（Doctrine 後來被 LexisNexis 收購），並註明「Views are my own」，也就是觀點僅代表個人。</p>
+
+    <div class="quote">
+      <div class="who">Nicolas Bustamante（@nicbstme）・<a href="https://x.com/nicbstme/status/2137288082005328206">原始貼文</a>・2026 年 12 月 28 日 04:42（台北時間）</div>
+      <blockquote>
+        <p>Agent 工程的苦澀教訓，就是把事情做到極度簡單。</p>
+        <p>我們看過無數新創公司為 RAG、記憶、多代理編排等需求打造複雜的鷹架，然而看看今天勝出的是什麼：記憶不過是 Markdown 檔案。成群的寫程式代理，靠 JSON 檔案傳遞訊息、共用待辦事項。</p>
+        <p>讓模型去處理複雜度。多數時候，你需要的只是一個檔案系統和少數幾個基礎原語。</p>
+        <p>不要花好幾個月打造複雜鷹架，只為了從模型身上多擠出幾個百分點的效能；因為下一次模型改版，就可能讓其中大部分變得多餘。</p>
+      </blockquote>
+      <details>
+        <summary>展開英文原文（逐字）</summary>
+        <div class="en" lang="en">
+          <p>The bitter lesson of agent engineering is to keep things insanely simple.</p>
+          <p>We’ve seen countless startups building complex scaffolding for RAG, memory, multi-agent orchestration, etc. and yet look at what’s winning today. Memories are just markdown files. Swarms of coding agents coordinate through JSON files for messaging and shared todos.</p>
+          <p>Let the models handle the complexity. Most of the time all you need is a filesystem and a few primitives.</p>
+          <p>Don’t spend months engineering complex scaffolding to squeeze a few extra points of performance out of a model when the next model release will make most of it irrelevant.</p>
+        </div>
+      </details>
+    </div>
+    <p class="note"><span class="badge view">觀點</span> 以上是原作者的個人觀察，不是經過同儕審查的研究結論。本文把它當作一個值得檢驗的工程判斷，並用歷史案例對照。</p>
+
+    <div class="term"><b>名詞白話：</b>「鷹架」（scaffolding）原本指工地外圍的臨時支架，在 Agent 工程裡指包在模型外面、幫模型做事的程式：提示詞模板、檢索流程、記憶系統、多代理協調邏輯。「原語」（primitive）則是最基本、可以直接組合的操作，例如讀檔、寫檔、搜尋文字、執行一個 Shell 指令。</div>
+
+    <h3>「苦澀」二字從哪裡來？</h3>
+    <p>貼文標題借用的是強化學習研究者 Rich Sutton 在 2019 年 3 月 13 日發表的短文〈<a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html">The Bitter Lesson</a>〉。Sutton 的核心論點是：<span class="badge fact">已查證</span></p>
+    <div class="quote"><blockquote><p>從 70 年的 AI 研究中能讀出的最大教訓是：能善用運算的通用方法，最終最有效，而且是大幅領先。</p></blockquote></div>
+    <p>他進一步指出，研究者常把「人類對某個領域的理解」寫進程式，短期內確實有幫助，也讓研究者很有成就感；但長期來看，這種做法會碰到天花板，甚至阻礙進步。真正的突破，往往來自另一條路：用搜尋（search）和學習（learning）這兩類能吃下大量運算的通用方法。</p>
+    <p>為什麼叫「苦澀」？因為勝出的往往不是研究者偏愛、以人類思考方式為中心的做法。Sutton 舉的例子包括西洋棋、圍棋、語音辨識和電腦視覺，後面會逐一看到。</p>
+
+    <h3>為什麼這件事現在又發生在 Agent 工程？</h3>
+    <p>過去幾年，許多團隊把大量心力放在模型外面：替模型切資料、建向量索引、設計記憶資料庫、寫多代理之間的協調規則。這些做法的共同假設是「模型不夠聰明，所以要由工程師先把事情拆好、規定好」。</p>
+    <p>當模型本身愈來愈會讀檔、搜尋、規劃和自我修正，這些事先拆好的流程就可能從助力變成限制。Bustamante 的貼文，正是把 Sutton 的觀察搬到 Agent 工程：<span class="badge view">觀點</span>與其花幾個月替某一代模型量身打造複雜鷹架，不如把基礎原語做好，讓模型自己處理複雜度。</p>
+    <p>不過，「極簡」不等於「什麼都不用做」。第三章會說明，哪些東西該做薄，哪些東西反而要做得更厚。</p>
+  </div>
+</section>
+
+<section id="s2">
+  <div class="wrap">
+    <span class="sec-no">第二章</span>
+    <h2>七十年歷史重演：AI 界八大領域的「苦澀教訓」全盤點</h2>
+    <p>下面八個領域，每一個都用同一個格式來看：<b>昔日的手工規則或複雜鷹架</b>是什麼、<b>轉折點與代表作</b>是誰在哪一年做了什麼，以及<b>留下的工程啟示</b>。第八個案例，也就是 2023 到 2026 年的大型語言模型與 Coding Agent，會講得最詳細。</p>
+
+    <figure>
+      <div class="diagram">
+<svg viewBox="0 0 360 1300" role="img" aria-labelledby="t1t t1d" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans TC, PingFang TC, sans-serif">
+<title id="t1t">AI「苦澀教訓」演進時間軸（1997–2026）</title>
+<desc id="t1d">由上而下排列 1997 到 2026 年的代表里程碑；左側金色長條代表手工規則與複雜鷹架的比重，逐段變短，右側藍綠色長條代表通用學習、搜尋與算力的比重，逐段變長。</desc>
+<text x="180" y="36" text-anchor="middle" fill="#f3efe6" font-size="24" font-weight="700" font-family="Noto Serif TC, Georgia, serif">苦澀教訓時間軸</text>
+<text x="180" y="68" text-anchor="middle" fill="#cdc5b6" font-size="19">1997–2026</text>
+<rect x="22" y="86" width="18" height="12" rx="3" fill="#d6b676"/>
+<text x="48" y="98" fill="#d6b676" font-size="19">手工規則／鷹架</text>
+<rect x="210" y="86" width="18" height="12" rx="3" fill="#6ec4b8"/>
+<text x="236" y="98" fill="#6ec4b8" font-size="19">通用學習＋算力</text>
+<line x1="180" y1="120" x2="180" y2="1262" stroke="rgba(243,239,230,.22)" stroke-width="2"/>
+
+<rect x="18" y="152" width="150" height="16" rx="4" fill="#d6b676" opacity="0.95"/>
+<rect x="192" y="152" width="30" height="16" rx="4" fill="#6ec4b8" opacity="0.55"/>
+<circle cx="180" cy="160" r="9" fill="#0e1116" stroke="#f3efe6" stroke-width="2.5"/>
+<text x="180" y="140" text-anchor="middle" fill="#d6b676" font-size="24" font-weight="700" font-family="Noto Serif TC, Georgia, serif">1997</text>
+<text x="180" y="204" text-anchor="middle" fill="#f3efe6" font-size="22" font-weight="700">Deep Blue 擊敗棋王</text>
+<text x="180" y="232" text-anchor="middle" fill="#b8b0a2" font-size="19">西洋棋・大規模搜尋</text>
+<rect x="36" y="292" width="132" height="16" rx="4" fill="#d6b676" opacity="0.89"/>
+<rect x="192" y="292" width="48" height="16" rx="4" fill="#6ec4b8" opacity="0.61"/>
+<circle cx="180" cy="300" r="9" fill="#0e1116" stroke="#f3efe6" stroke-width="2.5"/>
+<text x="180" y="280" text-anchor="middle" fill="#d6b676" font-size="24" font-weight="700" font-family="Noto Serif TC, Georgia, serif">2012</text>
+<text x="180" y="344" text-anchor="middle" fill="#f3efe6" font-size="22" font-weight="700">AlexNet</text>
+<text x="180" y="372" text-anchor="middle" fill="#b8b0a2" font-size="19">電腦視覺・深度學習</text>
+<rect x="56" y="432" width="112" height="16" rx="4" fill="#d6b676" opacity="0.83"/>
+<rect x="192" y="432" width="66" height="16" rx="4" fill="#6ec4b8" opacity="0.67"/>
+<circle cx="180" cy="440" r="9" fill="#0e1116" stroke="#f3efe6" stroke-width="2.5"/>
+<text x="180" y="420" text-anchor="middle" fill="#d6b676" font-size="24" font-weight="700" font-family="Noto Serif TC, Georgia, serif">2017</text>
+<text x="180" y="484" text-anchor="middle" fill="#f3efe6" font-size="22" font-weight="700">AlphaGo Zero</text>
+<text x="180" y="512" text-anchor="middle" fill="#b8b0a2" font-size="19">圍棋・純自我對弈</text>
+<rect x="72" y="572" width="96" height="16" rx="4" fill="#d6b676" opacity="0.77"/>
+<rect x="192" y="572" width="82" height="16" rx="4" fill="#6ec4b8" opacity="0.73"/>
+<circle cx="180" cy="580" r="9" fill="#0e1116" stroke="#f3efe6" stroke-width="2.5"/>
+<text x="180" y="560" text-anchor="middle" fill="#d6b676" font-size="24" font-weight="700" font-family="Noto Serif TC, Georgia, serif">2017</text>
+<text x="180" y="624" text-anchor="middle" fill="#f3efe6" font-size="22" font-weight="700">Transformer</text>
+<text x="180" y="652" text-anchor="middle" fill="#b8b0a2" font-size="19">通用注意力架構</text>
+<rect x="88" y="712" width="80" height="16" rx="4" fill="#d6b676" opacity="0.71"/>
+<rect x="192" y="712" width="98" height="16" rx="4" fill="#6ec4b8" opacity="0.79"/>
+<circle cx="180" cy="720" r="9" fill="#0e1116" stroke="#f3efe6" stroke-width="2.5"/>
+<text x="180" y="700" text-anchor="middle" fill="#d6b676" font-size="24" font-weight="700" font-family="Noto Serif TC, Georgia, serif">2020</text>
+<text x="180" y="764" text-anchor="middle" fill="#f3efe6" font-size="22" font-weight="700">AlphaFold 2</text>
+<text x="180" y="792" text-anchor="middle" fill="#b8b0a2" font-size="19">蛋白質結構・端到端</text>
+<rect x="104" y="852" width="64" height="16" rx="4" fill="#d6b676" opacity="0.65"/>
+<rect x="192" y="852" width="114" height="16" rx="4" fill="#6ec4b8" opacity="0.85"/>
+<circle cx="180" cy="860" r="9" fill="#0e1116" stroke="#f3efe6" stroke-width="2.5"/>
+<text x="180" y="840" text-anchor="middle" fill="#d6b676" font-size="24" font-weight="700" font-family="Noto Serif TC, Georgia, serif">2022</text>
+<text x="180" y="904" text-anchor="middle" fill="#f3efe6" font-size="22" font-weight="700">Whisper</text>
+<text x="180" y="932" text-anchor="middle" fill="#b8b0a2" font-size="19">語音・大規模弱監督</text>
+<rect x="120" y="992" width="48" height="16" rx="4" fill="#d6b676" opacity="0.59"/>
+<rect x="192" y="992" width="130" height="16" rx="4" fill="#6ec4b8" opacity="0.91"/>
+<circle cx="180" cy="1000" r="9" fill="#0e1116" stroke="#f3efe6" stroke-width="2.5"/>
+<text x="180" y="980" text-anchor="middle" fill="#d6b676" font-size="24" font-weight="700" font-family="Noto Serif TC, Georgia, serif">2024</text>
+<text x="180" y="1044" text-anchor="middle" fill="#f3efe6" font-size="22" font-weight="700">o1 推理模型</text>
+<text x="180" y="1072" text-anchor="middle" fill="#b8b0a2" font-size="19">推理內化進模型</text>
+<rect x="136" y="1132" width="32" height="16" rx="4" fill="#d6b676" opacity="0.53"/>
+<rect x="192" y="1132" width="146" height="16" rx="4" fill="#6ec4b8" opacity="0.97"/>
+<circle cx="180" cy="1140" r="9" fill="#0e1116" stroke="#f3efe6" stroke-width="2.5"/>
+<text x="180" y="1120" text-anchor="middle" fill="#d6b676" font-size="24" font-weight="700" font-family="Noto Serif TC, Georgia, serif">2026</text>
+<text x="180" y="1184" text-anchor="middle" fill="#f3efe6" font-size="22" font-weight="700">極簡檔案系統原語</text>
+<text x="180" y="1212" text-anchor="middle" fill="#b8b0a2" font-size="19">Agent・Markdown／JSON</text>
+</svg></div>
+      <figcaption>圖一：AI「苦澀教訓」演進時間軸。金色長條代表手工規則與複雜鷹架的比重，藍綠色長條代表通用學習、搜尋與算力的比重。長條長短是示意，用來呈現趨勢，不是精確的量化數據。</figcaption>
+    </figure>
+
+    <article class="domain">
+      <span class="num">領域 01</span>
+      <h3>西洋棋：從人工棋類知識到大規模搜尋，再到自我對弈</h3>
+      <div class="flow">
+        <div class="step old"><span class="lbl">昔日手工規則／複雜鷹架</span><p>電腦西洋棋研究者長期投入能運用人類對棋局結構理解的方法，希望用較少的搜尋下好棋。</p></div>
+        <div class="arrow">↓</div>
+        <div class="step turn"><span class="lbl">轉折點與代表作</span><p><b>1997 年：IBM Deep Blue 擊敗世界棋王 Kasparov。</b>Sutton 指出，當時取勝的方法建立在大規模、深度的搜尋上，讓許多偏好人類知識路線的研究者相當失望。Deep Blue 的設計後來由 Murray Campbell、A. Joseph Hoane 與許峰雄（Feng-hsiung Hsu）在 2002 年發表於期刊《Artificial Intelligence》。<br><b>2017 年：DeepMind 的 AlphaZero</b>（Silver 等人，arXiv 預印本；完整評估於 2018 年刊登在《Science》）。論文說明，AlphaZero 從隨機下法開始，除了遊戲規則之外不給任何領域知識，靠自我對弈學會下棋，並在西洋棋、日本將棋與圍棋中擊敗各該領域的世界冠軍級程式。</p></div>
+        <div class="arrow">↓</div>
+        <div class="step lesson"><span class="lbl">工程啟示</span><p>把專家經驗寫成評估規則，短期有效；但當搜尋與學習能用上更多運算時，通用方法後來居上。值得注意的是，AlphaZero 論文本身也提到，當時最強的西洋棋程式仍結合了精緻的搜尋技巧、領域專屬的調整，以及人類專家數十年打磨的評估函式。轉變不是一夜之間發生的。</p></div>
+      </div>
+    </article>
+
+    <article class="domain">
+      <span class="num">領域 02</span>
+      <h3>圍棋：從手寫定石與形勢判斷，到連人類棋譜都不用</h3>
+      <div class="flow">
+        <div class="step old"><span class="lbl">昔日手工規則／複雜鷹架</span><p>Sutton 描述，圍棋研究初期投入大量心力，想靠人類知識或遊戲的特殊性質來避開搜尋。</p></div>
+        <div class="arrow">↓</div>
+        <div class="step turn"><span class="lbl">轉折點與代表作</span><p><b>2016 年：AlphaGo</b>（Silver 等人，《Nature》，2016 年 1 月 28 日），結合深度神經網路與樹搜尋。<br><b>2017 年：AlphaGo Zero</b>（Silver 等人，《Nature》，2017 年 10 月），論文標題就是「Mastering the game of Go without human knowledge」，也就是不靠人類知識學會圍棋，捨棄了人類棋譜。</p></div>
+        <div class="arrow">↓</div>
+        <div class="step lesson"><span class="lbl">工程啟示</span><p>Sutton 的結論是：那些避開搜尋的努力，在搜尋被有效地大規模運用之後，變得無關緊要，甚至有害。對工程師來說，這提醒我們：為了彌補系統能力不足而加上的巧思，可能在系統能力提升後變成負擔。</p></div>
+      </div>
+    </article>
+
+    <article class="domain">
+      <span class="num">領域 03</span>
+      <h3>語音辨識：從語言學規則到統計模型，再到端到端深度學習</h3>
+      <div class="flow">
+        <div class="step old"><span class="lbl">昔日手工規則／複雜鷹架</span><p>利用人類對單字、音素、人類聲道等知識設計的專門方法。</p></div>
+        <div class="arrow">↓</div>
+        <div class="step turn"><span class="lbl">轉折點與代表作</span><p><b>1970 年代：DARPA 贊助的語音辨識競賽。</b>Sutton 寫道，一邊是運用人類知識的專門方法，另一邊是較新、較統計化、需要更多運算的隱藏式馬可夫模型（HMM）；結果統計方法勝出。HMM 後來成為語音辨識的主流，常見做法是搭配高斯混合模型（GMM）。IBM 的 Frederick Jelinek 是統計語音辨識的代表人物，外界常把他和一句「每開除一位語言學家，辨識效能就上升」的話連在一起，但各來源記載的原話與年代不一，這裡不當作逐字引言。<br><b>2022 年：OpenAI Whisper</b>（Radford 等人，arXiv，2022 年 12 月）。模型單純學習預測網路上大量音訊的文字稿，規模達 68 萬小時的多語言、多任務弱監督資料，在不做微調的情況下，常常能和先前的全監督成果相比。</p></div>
+        <div class="arrow">↓</div>
+        <div class="step lesson"><span class="lbl">工程啟示</span><p>Sutton 的觀察是，研究者總想讓系統照著自己以為的思考方式運作，但當大量運算出現、又找到善用它的方法時，這往往適得其反。Whisper 則顯示，與其手工設計語音特徵，不如讓模型從大量資料中直接學會對應關係。</p></div>
+      </div>
+    </article>
+
+    <article class="domain">
+      <span class="num">領域 04</span>
+      <h3>電腦視覺：從手工特徵到卷積神經網路，再到 Vision Transformer</h3>
+      <div class="flow">
+        <div class="step old"><span class="lbl">昔日手工規則／複雜鷹架</span><p>研究者手工設計「特徵」，也就是從圖片中抽出來、方便辨識的線索。代表作包括 Lowe 的 SIFT（1999 年 ICCV 首次提出，2004 年完整發表於《International Journal of Computer Vision》）、Viola 與 Jones 用於快速物件偵測的 Haar 特徵串接分類器（2001 年 CVPR），以及 Dalal 與 Triggs 用於行人偵測的 HOG 方向梯度直方圖（2005 年 CVPR）。</p></div>
+        <div class="arrow">↓</div>
+        <div class="step turn"><span class="lbl">轉折點與代表作</span><p><b>2012 年：AlexNet</b>（Krizhevsky、Sutskever、Hinton，NeurIPS 2012），用深度卷積神經網路在 ImageNet 影像分類上取得突破。<br><b>2020 年：Vision Transformer（ViT）</b>（Dosovitskiy 等人，arXiv，2020 年 10 月），證明不一定要依賴卷積神經網路，直接把圖片切成小塊、交給純 Transformer 處理，也能在影像辨識上表現出色。</p></div>
+        <div class="arrow">↓</div>
+        <div class="step lesson"><span class="lbl">工程啟示</span><p>Sutton 在 2019 年就寫道，早期視覺方法把視覺想成尋找邊緣、廣義圓柱或 SIFT 特徵，而這些如今都被捨棄了。手工特徵是人類替模型決定「該看什麼」；後來的模型則自己從資料中學。</p></div>
+      </div>
+    </article>
+
+    <article class="domain">
+      <span class="num">領域 05</span>
+      <h3>機器翻譯與自然語言處理：從規則、統計到神經網路，再到 Transformer</h3>
+      <div class="flow">
+        <div class="step old"><span class="lbl">昔日手工規則／複雜鷹架</span><p>早期的規則式機器翻譯（RBMT）依靠人工編寫的詞典與文法規則；之後的統計式機器翻譯（SMT）改從大量雙語文本學習，代表作是 IBM 團隊 Brown 等人 1990 年的〈A Statistical Approach to Machine Translation〉。傳統自然語言處理也常把任務拆成斷詞、詞性標註、命名實體辨識、句法分析等多段管線。</p></div>
+        <div class="arrow">↓</div>
+        <div class="step turn"><span class="lbl">轉折點與代表作</span><p><b>2014 年：神經機器翻譯的注意力機制</b>（Bahdanau、Cho、Bengio，arXiv），讓模型學會在產生每個譯文字時，自動對齊原文中相關的部分。<br><b>2016 年：Google 神經機器翻譯系統 GNMT</b>（Wu 等人，arXiv），以端到端學習處理翻譯。<br><b>2017 年：Transformer</b>（Vaswani 等人，〈Attention Is All You Need〉，arXiv），完全捨棄循環與卷積結構，只靠注意力機制，成為後來大型語言模型的基礎架構。</p></div>
+        <div class="arrow">↓</div>
+        <div class="step lesson"><span class="lbl">工程啟示</span><p>翻譯從「人寫規則」走到「從資料學統計」，再走到「單一神經網路端到端學習」。通用的大型語言模型出現後，許多原本要靠多段專用管線處理的語言任務，可以直接用同一個模型完成。<span class="badge view">觀點</span>這和 Agent 工程的走向一致：減少中間人工拆解的環節。</p></div>
+      </div>
+    </article>
+
+    <article class="domain">
+      <span class="num">領域 06</span>
+      <h3>蛋白質折疊：從物理模擬到 AlphaFold 2</h3>
+      <div class="flow">
+        <div class="step old"><span class="lbl">昔日手工規則／複雜鷹架</span><p>蛋白質結構預測長期是生物學難題。傳統思路之一，是依據物理原理與能量模型，模擬胺基酸鏈如何折疊。</p></div>
+        <div class="arrow">↓</div>
+        <div class="step turn"><span class="lbl">轉折點與代表作</span><p><b>2020 年：AlphaFold 2 在 CASP14 評估中取得突破。</b>DeepMind 在 2020 年 11 月 30 日宣布，AlphaFold 為這個長達 50 年的難題提出了解答；CASP14 使用的版本是一個以注意力為基礎、端到端訓練的神經網路系統。<br><b>2021 年：</b>Jumper 等人將成果發表於《Nature》（2021 年 8 月 26 日），論文標題為〈Highly accurate protein structure prediction with AlphaFold〉。</p></div>
+        <div class="arrow">↓</div>
+        <div class="step lesson"><span class="lbl">工程啟示</span><p>即使是高度依賴專業知識的科學問題，從資料中學習的深度學習系統也能取得重大進展。不過要留意，「通用方法勝出」不代表領域知識完全沒有價值，而是重點從「人把答案寫進去」轉向「讓系統學會找答案」。</p></div>
+      </div>
+    </article>
+
+    <article class="domain">
+      <span class="num">領域 07</span>
+      <h3>自駕車：從模組化管線到端到端神經網路駕駛</h3>
+      <div class="flow">
+        <div class="step old"><span class="lbl">昔日手工規則／複雜鷹架</span><p>UniAD 論文描述，現代自駕車系統的特徵是依序排列的模組化任務：感知、預測、規劃。多數產業方案為不同任務部署各自獨立的模型，論文也指出這種設計有模組間資訊流失、誤差累積等風險。</p></div>
+        <div class="arrow">↓</div>
+        <div class="step turn"><span class="lbl">轉折點與代表作</span><p><b>2021 年：英國公司 Wayve</b> 發表以端到端深度學習駕駛的成果，說明其系統從感測輸入一路學到運動規劃輸出，並以攝影機為主、不需要高精地圖。<br><b>2023 年：UniAD</b>（Planning-oriented Autonomous Driving，arXiv 2022 年 12 月）把完整的駕駛任務整合進同一個以規劃為目標的網路，獲得 CVPR 2023 最佳論文獎。研究團隊來自中國的上海人工智慧實驗室（OpenDriveLab、OpenGVLab）、武漢大學與商湯科技研究院。<br><b>2024 年：Tesla FSD v12。</b>Tesla 的 Ashok Elluswamy 在 2024 年 3 月 17 日於 X 上表示，這是第一個採用「端到端」神經網路的 FSD 版本，也就是從原始攝影機影片與車輛動態，直接產生控制車輛的動作。</p></div>
+        <div class="arrow">↓</div>
+        <div class="step lesson"><span class="lbl">工程啟示</span><p>自駕車的轉變比較漸進。UniAD 本身仍保留感知、預測等任務結構，只是把它們整合並朝規劃目標一起最佳化。這提醒我們：從模組化走向端到端，往往是一段過程，而不是一次切換。</p></div>
+      </div>
+    </article>
+
+    <article class="domain feature">
+      <span class="num">領域 08・本文重點</span>
+      <h3>2023–2026 大型語言模型與 Coding Agent：三次轉向</h3>
+      <p>前面七個領域的故事，正在 Agent 工程裡重演。可以把這幾年的變化整理成三次轉向。</p>
+
+      <figure>
+        <div class="diagram">
+<svg viewBox="0 0 360 760" role="img" aria-labelledby="c1t c1d" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans TC, PingFang TC, sans-serif">
+<title id="c1t">2023–2026 Coding Agent 的三次轉向</title>
+<desc id="c1d">三組由上往下的箭頭：提示詞咒語與固定思考模板轉向原生推理模型；多層 RAG 與向量切塊轉向長上下文加檔案系統搜尋；厚重多代理框架與專屬記憶庫轉向 Markdown、JSON 與 Shell 原語。</desc>
+<text x="180" y="36" text-anchor="middle" fill="#f3efe6" font-size="24" font-weight="700" font-family="Noto Serif TC, Georgia, serif">Coding Agent 的三次轉向</text>
+
+<rect x="26" y="64" width="308" height="70" rx="10" fill="#222836" stroke="#d6b676" stroke-opacity=".6" stroke-dasharray="7 5"/>
+<text x="180" y="94" text-anchor="middle" fill="#d6b676" font-size="22">過去：複雜鷹架</text>
+<text x="180" y="120" text-anchor="middle" fill="#f3efe6" font-size="22">提示詞咒語・固定 CoT 模板</text>
+<line x1="180" y1="138" x2="180" y2="176" stroke="#6ec4b8" stroke-width="2.5"/>
+<polygon points="171,174 189,174 180,188" fill="#6ec4b8"/>
+<rect x="26" y="194" width="308" height="70" rx="10" fill="#1a1f29" stroke="#6ec4b8" stroke-width="2"/>
+<text x="180" y="224" text-anchor="middle" fill="#6ec4b8" font-size="22">現在：交給模型＋簡單原語</text>
+<text x="180" y="250" text-anchor="middle" fill="#f3efe6" font-size="22">原生推理模型</text>
+<rect x="26" y="296" width="308" height="70" rx="10" fill="#222836" stroke="#d6b676" stroke-opacity=".6" stroke-dasharray="7 5"/>
+<text x="180" y="326" text-anchor="middle" fill="#d6b676" font-size="22">過去：複雜鷹架</text>
+<text x="180" y="352" text-anchor="middle" fill="#f3efe6" font-size="22">多層 RAG・向量切塊管線</text>
+<line x1="180" y1="370" x2="180" y2="408" stroke="#6ec4b8" stroke-width="2.5"/>
+<polygon points="171,406 189,406 180,420" fill="#6ec4b8"/>
+<rect x="26" y="426" width="308" height="70" rx="10" fill="#1a1f29" stroke="#6ec4b8" stroke-width="2"/>
+<text x="180" y="456" text-anchor="middle" fill="#6ec4b8" font-size="22">現在：交給模型＋簡單原語</text>
+<text x="180" y="482" text-anchor="middle" fill="#f3efe6" font-size="22">長上下文＋檔案系統＋rg</text>
+<rect x="26" y="528" width="308" height="70" rx="10" fill="#222836" stroke="#d6b676" stroke-opacity=".6" stroke-dasharray="7 5"/>
+<text x="180" y="558" text-anchor="middle" fill="#d6b676" font-size="22">過去：複雜鷹架</text>
+<text x="180" y="584" text-anchor="middle" fill="#f3efe6" font-size="22">多代理框架・專屬記憶庫</text>
+<line x1="180" y1="602" x2="180" y2="640" stroke="#6ec4b8" stroke-width="2.5"/>
+<polygon points="171,638 189,638 180,652" fill="#6ec4b8"/>
+<rect x="26" y="658" width="308" height="70" rx="10" fill="#1a1f29" stroke="#6ec4b8" stroke-width="2"/>
+<text x="180" y="688" text-anchor="middle" fill="#6ec4b8" font-size="22">現在：交給模型＋簡單原語</text>
+<text x="180" y="714" text-anchor="middle" fill="#f3efe6" font-size="22">Markdown＋JSON＋Shell</text>
+</svg></div>
+        <figcaption>圖二：2023–2026 年 Coding Agent 的三次轉向。這是本文依公開資料整理的趨勢歸納，不是單一研究的結論。</figcaption>
+      </figure>
+
+      <div class="trans">
+        <div class="t">
+          <h4>轉向一：從提示詞咒語與固定 CoT 模板，到原生推理模型</h4>
+          <p>2022 年，Wei 等人提出「思維鏈提示」（Chain-of-Thought Prompting），在提示中提供逐步推理的示範，就能明顯提升大型語言模型在複雜推理任務上的表現。之後出現各種提示技巧與固定格式的思考模板。</p>
+          <p>2024 年 9 月 12 日，OpenAI 發表 o1，說明它透過強化學習學會推理，會在回答前先進行一段內部思考。Anthropic 在 2025 年 9 月 29 日的〈Effective context engineering for AI agents〉也提醒，把複雜、脆弱的邏輯硬寫進提示詞，會造成脆弱並增加長期維護成本。</p>
+          <p><span class="badge view">觀點</span>當推理能力逐漸內化到模型本身，工程師花在雕琢提示詞格式上的心力，報酬就會遞減。</p>
+        </div>
+        <div class="t">
+          <h4>轉向二：從多層 RAG 與向量切塊管線，到長上下文＋檔案系統搜尋</h4>
+          <p>RAG（檢索增強生成）常見做法是先把文件切塊、轉成向量、建立索引，再在模型回答前撈出相關片段。Anthropic 的文章指出，許多 AI 應用採用這種在推論前先做向量檢索的方式；但隨著系統走向更主動的 Agent，愈來愈多團隊改用「即時取用」（just-in-time）策略：Agent 保留檔案路徑等輕量參照，需要時再用工具動態載入資料。</p>
+          <p>文章也提到，Claude Code 採用混合模式：<code>CLAUDE.md</code> 會事先放進上下文，同時讓模型用 <code>glob</code>、<code>grep</code> 這類基礎工具即時瀏覽與取得資料。文章也坦白指出取捨：執行時探索比預先算好的檢索慢，而且需要用心設計工具。</p>
+          <p><span class="badge view">觀點</span>對寫程式代理來說，程式碼本來就放在檔案系統裡，資料夾結構、檔名和時間戳記本身就是線索。先讓 Agent 用 <code>rg</code> 搜尋、讀檔，往往比先建一套向量管線更直接。</p>
+        </div>
+        <div class="t">
+          <h4>轉向三：從厚重多代理框架與專屬記憶庫，到 Markdown＋JSON＋Shell</h4>
+          <p>Bustamante 說「記憶不過是 Markdown 檔案」。Claude Code 的官方文件可以對照：<code>CLAUDE.md</code> 是提供持久指示的 Markdown 檔；自動記憶則會把 Claude 自己整理的筆記存起來，每次載入 <code>MEMORY.md</code> 的前 200 行或 25KB。</p>
+          <p>他也說，成群的寫程式代理靠 JSON 檔傳遞訊息、共用待辦事項。Claude Code 的 Agent teams 文件寫明，每個代理的信箱（mailbox）是一個 JSON 檔，路徑為 <code>~/.claude/teams/{team-name}/inboxes/{agent-name}.json</code>；團隊成員也可以透過共享的任務清單協調工作。這項功能目前標示為實驗性質，預設關閉。</p>
+          <p><span class="badge view">觀點</span>這些例子不能證明所有複雜框架都沒用，但確實說明：主流寫程式代理的協調與記憶，可以用非常普通的檔案格式完成。</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="s3">
+  <div class="wrap">
+    <span class="sec-no">第三章</span>
+    <h2>給軟體工程師的實戰心法：什麼該「做薄」、什麼必須「做厚」？</h2>
+    <p class="note"><span class="badge view">觀點</span>本章是本文根據前述資料整理的工程綜合建議，不是原貼文或任何一篇論文的結論。</p>
+
+    <p>最容易被誤讀的地方是：把 Agent 的鷹架做薄，不代表放棄軟體工程的紀律。恰恰相反。當模型負責愈多判斷，系統就愈需要一個可靠、可驗證、出錯時能回復的底座。</p>
+    <p>可以這樣分工：<b>凡是替模型「想好下一步該怎麼做」的東西，傾向做薄；凡是負責「確認結果對不對、出事能不能擋住或復原」的東西，傾向做厚。</b></p>
+
+    <figure>
+      <div class="diagram">
+<svg viewBox="0 0 360 1180" role="img" aria-labelledby="a1t a1d" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans TC, PingFang TC, sans-serif">
+<title id="a1t">Agent 工程架構對照：厚重鷹架 vs. 極簡原語＋穩固底座</title>
+<desc id="a1d">上半部是層層堆疊的厚重鷹架，標示脆弱、隨模型升級而過時；下半部是極簡原語（Markdown、JSON、檔案系統與 Shell）站在穩固的決定性底座上（型別、測試、CI、Git、沙盒、規格）。</desc>
+<text x="180" y="36" text-anchor="middle" fill="#f3efe6" font-size="24" font-weight="700" font-family="Noto Serif TC, Georgia, serif">兩種 Agent 架構</text>
+
+<text x="180" y="80" text-anchor="middle" fill="#d6b676" font-size="22" font-weight="700">A．厚重鷹架</text>
+<rect x="40" y="98" width="280" height="50" rx="8" fill="#222836" stroke="#d6b676" stroke-opacity="0.80" stroke-dasharray="0"/>
+<text x="180" y="131" text-anchor="middle" fill="#f3efe6" font-size="21">多代理編排框架</text><rect x="54" y="160" width="280" height="50" rx="8" fill="#222836" stroke="#d6b676" stroke-opacity="0.70" stroke-dasharray="0"/>
+<text x="194" y="193" text-anchor="middle" fill="#f3efe6" font-size="21">專屬記憶資料庫</text><rect x="40" y="222" width="280" height="50" rx="8" fill="#222836" stroke="#d6b676" stroke-opacity="0.60" stroke-dasharray="7 5"/>
+<text x="180" y="255" text-anchor="middle" fill="#f3efe6" font-size="21">多層向量切塊 RAG</text><rect x="54" y="284" width="280" height="50" rx="8" fill="#222836" stroke="#d6b676" stroke-opacity="0.50" stroke-dasharray="7 5"/>
+<text x="194" y="317" text-anchor="middle" fill="#f3efe6" font-size="21">硬編碼流程狀態圖</text><rect x="40" y="346" width="280" height="50" rx="8" fill="#222836" stroke="#d6b676" stroke-opacity="0.40" stroke-dasharray="7 5"/>
+<text x="180" y="379" text-anchor="middle" fill="#f3efe6" font-size="21">精雕提示詞咒語</text>
+<text x="180" y="436" text-anchor="middle" fill="#d6b676" font-size="20">層層相依，一層鬆動就整座搖晃</text>
+<text x="180" y="466" text-anchor="middle" fill="#cdc5b6" font-size="20">脆弱・模型一升級就可能過時</text>
+
+<line x1="30" y1="492" x2="330" y2="492" stroke="rgba(243,239,230,.14)" stroke-width="1"/>
+
+<text x="180" y="534" text-anchor="middle" fill="#6ec4b8" font-size="22" font-weight="700">B．極簡原語＋穩固底座</text>
+<rect x="40" y="554" width="280" height="150" rx="12" fill="#1a1f29" stroke="#6ec4b8" stroke-width="2"/>
+<text x="180" y="588" text-anchor="middle" fill="#6ec4b8" font-size="21" font-weight="700">模型負責判斷與規劃</text>
+<rect x="58" y="606" width="116" height="40" rx="8" fill="#222836"/>
+<text x="116" y="633" text-anchor="middle" fill="#f3efe6" font-size="19">Markdown</text>
+<rect x="186" y="606" width="116" height="40" rx="8" fill="#222836"/>
+<text x="244" y="633" text-anchor="middle" fill="#f3efe6" font-size="19">JSON</text>
+<rect x="58" y="654" width="244" height="38" rx="8" fill="#222836"/>
+<text x="180" y="680" text-anchor="middle" fill="#f3efe6" font-size="19">檔案系統＋Shell（rg、git）</text>
+
+<line x1="180" y1="706" x2="180" y2="740" stroke="#6ec4b8" stroke-width="2"/>
+<polygon points="172,738 188,738 180,750" fill="#6ec4b8"/>
+
+<rect x="30" y="756" width="300" height="330" rx="12" fill="#141820" stroke="rgba(214,182,118,.45)" stroke-width="2"/>
+<text x="180" y="792" text-anchor="middle" fill="#d6b676" font-size="21" font-weight="700">決定性基礎建設（底座）</text>
+<rect x="48" y="812" width="128" height="68" rx="8" fill="#222836" stroke="rgba(214,182,118,.35)"/>
+<text x="112" y="854" text-anchor="middle" fill="#f3efe6" font-size="19">型別系統</text><rect x="184" y="812" width="128" height="68" rx="8" fill="#222836" stroke="rgba(214,182,118,.35)"/>
+<text x="248" y="854" text-anchor="middle" fill="#f3efe6" font-size="19">自動化測試</text><rect x="48" y="896" width="128" height="68" rx="8" fill="#222836" stroke="rgba(214,182,118,.35)"/>
+<text x="112" y="938" text-anchor="middle" fill="#f3efe6" font-size="19">CI 驗證閘門</text><rect x="184" y="896" width="128" height="68" rx="8" fill="#222836" stroke="rgba(214,182,118,.35)"/>
+<text x="248" y="938" text-anchor="middle" fill="#f3efe6" font-size="19">Git 版本控制</text><rect x="48" y="980" width="128" height="68" rx="8" fill="#222836" stroke="rgba(214,182,118,.35)"/>
+<text x="112" y="1022" text-anchor="middle" fill="#f3efe6" font-size="19">沙盒與權限</text><rect x="184" y="980" width="128" height="68" rx="8" fill="#222836" stroke="rgba(214,182,118,.35)"/>
+<text x="248" y="1022" text-anchor="middle" fill="#f3efe6" font-size="19">規格與日誌</text>
+<text x="180" y="1118" text-anchor="middle" fill="#cdc5b6" font-size="20">上面做薄、下面做厚</text>
+<text x="180" y="1148" text-anchor="middle" fill="#b8b0a2" font-size="19">模型越強，底座的回報越大</text>
+</svg></div>
+      <figcaption>圖三：Agent 工程架構對照。上方的厚重鷹架層層相依，容易隨模型升級而過時；下方讓模型搭配極簡原語，並站在決定性的基礎建設上。</figcaption>
+    </figure>
+
+    <div class="grid two">
+      <div class="box thin">
+        <h3>應該做薄、隨時可丟棄的鷹架</h3>
+        <p style="color:var(--muted);margin:0">模型一升級，就可能過時。</p>
+        <ul>
+          <li><b>過度精雕的提示詞咒語：</b>靠特定句型、固定步驟逼模型照做，換一個模型就失效。</li>
+          <li><b>把模型當新手綁死的硬編碼工作流：</b>事先寫好每一步的狀態圖，模型能力提升後反而限制它。</li>
+          <li><b>自建的複雜多層向量切塊與檢索管線：</b>在確認簡單搜尋不夠用之前，就先投入大量維護成本。</li>
+          <li><b>專屬的黑盒記憶資料庫：</b>人和版本控制工具都難以直接檢查、修正。</li>
+          <li><b>層層疊疊的多代理抽象框架：</b>為了協調而增加的抽象，本身就成為除錯的目標。</li>
+        </ul>
+      </div>
+      <div class="box thick">
+        <h3>即使模型再強也依然有價值的決定性基礎建設</h3>
+        <p style="color:var(--muted);margin:0">模型越強，回報越大。</p>
+        <ul>
+          <li><b>嚴格的型別系統：</b>讓 Agent 產生的程式碼在執行前就能被檢查。</li>
+          <li><b>快速可靠的自動化測試：</b>給 Agent 一個明確、可重複的「做對了沒」訊號。</li>
+          <li><b>CI/CD 驗證閘門：</b>不管程式碼是誰寫的，都要通過同一套檢查才能合併。</li>
+          <li><b>Git 版本控制與小步提交：</b>每一步都能看差異、能回復。</li>
+          <li><b>沙盒與權限隔離：</b>限制 Agent 能讀寫什麼、能執行什麼，模型再聰明也不該自己決定權限。</li>
+          <li><b>清楚且可驗證的規格與可觀測性日誌：</b>說清楚要什麼，並留下事後能追查的紀錄。</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>為什麼 Markdown 和 JSON 特別適合當 Agent 的記憶與溝通格式？</h3>
+    <ul class="clean">
+      <li><b>人看得懂：</b>工程師可以直接打開檔案，檢查 Agent 記住了什麼。</li>
+      <li><b>版本控制友善：</b>放進 Git 就能看差異、追溯誰在什麼時候改了什麼。</li>
+      <li><b>工具現成：</b>搜尋、比對、修改都能用作業系統原本就有的工具完成。</li>
+      <li><b>不被特定框架綁住：</b>換模型、換工具時，資料仍然讀得到。</li>
+    </ul>
+    <p>當然，這不代表所有資料都該放進 Markdown。需要交易保證、大量結構化查詢的正式資料，仍然適合交給資料庫；重點是不要為了「看起來比較先進」，就替 Agent 的工作記憶另外蓋一套難以檢查的系統。</p>
+
+    <h3>工程師實務檢查清單</h3>
+    <p>在動手寫下一段 Agent 基礎建設之前，可以先問自己這八個問題：</p>
+    <ol class="check">
+      <li><b>如果明天模型能力翻倍，這段程式碼會變成資產還是包袱？</b><span>如果答案是包袱，考慮先不要寫，或寫成容易拆掉的形式。</span></li>
+      <li><b>這件事能不能先用 Markdown 檔＋JSON＋Shell 解決？</b><span>先用最普通的工具做出可行版本，再根據實際瓶頸決定要不要加東西。</span></li>
+      <li><b>這段鷹架是在補模型的不足，還是在提供模型無法自己產生的保證？</b><span>前者容易過時；後者像測試、權限檢查，值得保留。</span></li>
+      <li><b>換一個模型時，需要改多少地方？</b><span>如果換模型等於重寫整個系統，代表系統綁定了舊模型的限制。</span></li>
+      <li><b>Agent 做錯時，我能不能快速看出它看了什麼、做了什麼？</b><span>狀態若藏在黑盒裡，除錯成本會很高。</span></li>
+      <li><b>有沒有自動化測試或 CI 能判斷結果對不對？</b><span>沒有客觀的驗證訊號，Agent 只能靠自己說自己做對了。</span></li>
+      <li><b>Agent 的權限是否被限制在必要範圍內？</b><span>沙盒、唯讀權限、需要人工確認的高風險操作，不會因為模型變強就不需要。</span></li>
+      <li><b>每一步是否都能用 Git 回復？</b><span>小步提交讓 Agent 的嘗試可以放心進行，出錯也能回到上一個好的狀態。</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="s4">
+  <div class="wrap">
+    <span class="sec-no">第四章</span>
+    <h2>結語與參考來源</h2>
+    <p>從 1997 年的 Deep Blue 到 2026 年的 Coding Agent，故事的骨架很相似：人們先把專業知識和細膩的規則寫進系統，短期內有效；當通用方法能運用更多運算與更強的模型時，簡單的結構往往後來居上。</p>
+    <p>但苦澀教訓不是叫工程師什麼都不要做，而是提醒我們把力氣放在不會隨模型改版而失效的地方。<span class="badge view">觀點</span></p>
+    <p class="closing">讓模型處理複雜度，讓基礎建設守住正確性。鷹架可以薄到隨時拆掉，底座必須厚到換了模型依然站得住。</p>
+
+    <h3>參考來源與經典文獻</h3>
+    <ol class="links">
+      <li><a href="https://x.com/nicbstme/status/2137288082005328206">Nicolas Bustamante（@nicbstme）原始貼文</a><small>2026 年 12 月 28 日 04:42（台北時間）。原作者觀點。</small></li>
+      <li><a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html">Rich Sutton：The Bitter Lesson</a><small>2019 年 3 月 13 日，incompleteideas.net。</small></li>
+      <li><a href="https://www.sciencedirect.com/science/article/pii/S0004370201001291">Campbell、Hoane、Hsu：Deep Blue</a><small>《Artificial Intelligence》第 134 卷，2002 年。</small></li>
+      <li><a href="https://arxiv.org/abs/1712.01815">Silver 等人：Mastering Chess and Shogi by Self-Play with a General Reinforcement Learning Algorithm</a><small>arXiv，2017 年 12 月 5 日。</small></li>
+      <li><a href="https://www.science.org/doi/10.1126/science.aar6404">Silver 等人：A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play</a><small>《Science》，2018 年 12 月 7 日。</small></li>
+      <li><a href="https://deepmind.google/discover/blog/alphazero-shedding-new-light-on-chess-shogi-and-go/">Google DeepMind：AlphaZero: Shedding new light on chess, shogi, and Go</a><small>2018 年 12 月 6 日。</small></li>
+      <li><a href="https://www.nature.com/articles/nature16961">Silver 等人：Mastering the game of Go with deep neural networks and tree search</a><small>《Nature》，2016 年 1 月 28 日。</small></li>
+      <li><a href="https://www.nature.com/articles/nature24270">Silver 等人：Mastering the game of Go without human knowledge</a><small>《Nature》，2017 年 10 月。</small></li>
+      <li><a href="https://arxiv.org/abs/2212.04356">Radford 等人：Robust Speech Recognition via Large-Scale Weak Supervision（Whisper）</a><small>arXiv，2022 年 12 月 6 日。</small></li>
+      <li><a href="https://doi.org/10.1109/iccv.1999.790410">Lowe：Object recognition from local scale-invariant features</a><small>ICCV，1999 年。</small></li>
+      <li><a href="https://link.springer.com/article/10.1023/B:VISI.0000029664.99615.94">Lowe：Distinctive Image Features from Scale-Invariant Keypoints</a><small>《International Journal of Computer Vision》，2004 年。</small></li>
+      <li><a href="https://doi.org/10.1109/CVPR.2001.990517">Viola、Jones：Rapid Object Detection using a Boosted Cascade of Simple Features</a><small>CVPR，2001 年。</small></li>
+      <li><a href="https://doi.org/10.1109/CVPR.2005.177">Dalal、Triggs：Histograms of Oriented Gradients for Human Detection</a><small>CVPR，2005 年。</small></li>
+      <li><a href="https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks">Krizhevsky、Sutskever、Hinton：ImageNet Classification with Deep Convolutional Neural Networks</a><small>NeurIPS，2012 年。</small></li>
+      <li><a href="https://arxiv.org/abs/2010.11929">Dosovitskiy 等人：An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale</a><small>arXiv，2020 年 10 月 22 日。</small></li>
+      <li><a href="https://aclanthology.org/J90-2002/">Brown 等人：A Statistical Approach to Machine Translation</a><small>《Computational Linguistics》，1990 年。</small></li>
+      <li><a href="https://arxiv.org/abs/1409.0473">Bahdanau、Cho、Bengio：Neural Machine Translation by Jointly Learning to Align and Translate</a><small>arXiv，2014 年 9 月 1 日。</small></li>
+      <li><a href="https://arxiv.org/abs/1609.08144">Wu 等人：Google's Neural Machine Translation System</a><small>arXiv，2016 年。</small></li>
+      <li><a href="https://arxiv.org/abs/1706.03762">Vaswani 等人：Attention Is All You Need</a><small>arXiv，2017 年 6 月 12 日。</small></li>
+      <li><a href="https://deepmind.google/discover/blog/alphafold-a-solution-to-a-50-year-old-grand-challenge-in-biology/">Google DeepMind：AlphaFold: a solution to a 50-year-old grand challenge in biology</a><small>2020 年 11 月 30 日。</small></li>
+      <li><a href="https://www.nature.com/articles/s41586-021-03819-2">Jumper 等人：Highly accurate protein structure prediction with AlphaFold</a><small>《Nature》，2021 年 8 月 26 日。</small></li>
+      <li><a href="https://arxiv.org/abs/2212.10156">Hu 等人：Planning-oriented Autonomous Driving（UniAD）</a><small>arXiv，2022 年 12 月；CVPR 2023。</small></li>
+      <li><a href="https://cvpr.thecvf.com/Conferences/2023/Blog22June">CVPR 2023：CVPR Honors Best Paper Recipients</a><small>列出 UniAD 為 CVPR 2023 最佳論文之一。</small></li>
+      <li><a href="https://wayve.ai/thinking/emerging-behaviour-of-our-driving-intelligence-with-end-to-end-deep-learning/">Wayve：Emerging behaviour of our driving intelligence with end-to-end deep learning</a><small>2021 年 3 月 1 日。</small></li>
+      <li><a href="https://x.com/aelluswamy/status/1769257127695323227">Ashok Elluswamy 談 FSD v12 端到端神經網路</a><small>X 貼文，2024 年 3 月 17 日。</small></li>
+      <li><a href="https://arxiv.org/abs/2201.11903">Wei 等人：Chain-of-Thought Prompting Elicits Reasoning in Large Language Models</a><small>arXiv，2022 年。</small></li>
+      <li><a href="https://openai.com/index/learning-to-reason-with-llms/">OpenAI：Learning to reason with LLMs</a><small>2024 年 9 月 12 日。</small></li>
+      <li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic：Effective context engineering for AI agents</a><small>2025 年 9 月 29 日。</small></li>
+      <li><a href="https://code.claude.com/docs/en/memory">Claude Code 文件：How Claude remembers your project</a><small>CLAUDE.md 與自動記憶。</small></li>
+      <li><a href="https://code.claude.com/docs/en/agent-teams">Claude Code 文件：Orchestrate teams of Claude Code sessions</a><small>Agent teams 的 JSON 信箱與共享任務清單。</small></li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>本文整理公開資料，並區分已查證事實與觀點。原貼文內容為原作者觀點，未經查證；第三章的實戰建議為本文的工程綜合判斷。</p>
+  </div>
+</footer>
+
+</body>
+</html>
