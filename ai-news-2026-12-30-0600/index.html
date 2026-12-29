@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+<title>AI 新聞、產品更新與資安｜2026-12-30 06:00</title>
+<meta name="description" content="2026-12-30 06:00（台灣時間）AI 新聞、產品更新與資安每日摘要，共 16 則。">
+<style>
+/* AI 新聞速報 shared mobile-first style (v2, large type) — inline this inside <style> */
+:root{--bg:#f6f7fb;--card:#fff;--ink:#141824;--muted:#4a5266;--line:#e3e6ef;--chip:#fff;--navbg:rgba(246,247,251,.94);
+--openai:#0b8a6b;--xai:#3b3f4a;--anthropic:#b4532a;--google:#1a5fd6;--meta:#0866ff;--other:#b45309;--hero1:#ede9fe;--hero2:#e0f2fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b26;--ink:#eef1f7;--muted:#b3bacb;--line:#2a3142;--chip:#1b2130;--navbg:rgba(13,17,23,.94);
+--openai:#34d399;--xai:#d4d8e1;--anthropic:#f0a37f;--google:#7aa7ff;--meta:#6ea8ff;--other:#fbbf24;--hero1:#2a1f55;--hero2:#0f3346}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+font-size:19px;line-height:1.75;overflow-x:hidden;overflow-wrap:anywhere;word-break:break-word}
+.wrap{max-width:500px;margin:0 auto;padding:0 12px calc(28px + env(safe-area-inset-bottom))}
+header{margin:12px 0 0;padding:18px 16px;border-radius:18px;background:linear-gradient(135deg,var(--hero1),var(--hero2));border:1px solid var(--line)}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:700;line-height:1.5;color:#b91c1c;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);padding:3px 12px;border-radius:999px}
+@media (prefers-color-scheme:dark){.live{color:#fca5a5}}
+.dot{width:9px;height:9px;border-radius:50%;background:#ef4444;animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.3}}
+h1{margin:10px 0 6px;font-size:30px;line-height:1.3;font-weight:800}
+h1 small{display:block;font-size:19px;font-weight:600;color:var(--muted);margin-top:4px;line-height:1.5}
+.intro{margin:0;color:var(--muted);font-size:19px;line-height:1.75}
+.total{display:inline-block;margin-top:10px;font-weight:700;font-size:17px;background:var(--card);border:1px solid var(--line);padding:4px 14px;border-radius:999px}
+nav{position:sticky;top:0;z-index:10;margin:10px -12px 0;padding:8px 12px;background:var(--navbg);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 14px;border-radius:999px;background:var(--chip);
+border:1.5px solid var(--c);color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;white-space:nowrap}
+.chip b{min-width:28px;height:28px;padding:0 8px;display:inline-grid;place-items:center;border-radius:999px;background:var(--c);color:var(--bg);font-size:16px}
+.chip:active{transform:scale(.97)}
+.c-openai{--c:var(--openai)}.c-xai{--c:var(--xai)}.c-anthropic{--c:var(--anthropic)}.c-google{--c:var(--google)}.c-meta{--c:var(--meta)}.c-other{--c:var(--other)}
+.sec{margin-top:24px}
+h2{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:24px;line-height:1.3;font-weight:800}
+.ico{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;font-size:22px;background:color-mix(in srgb,var(--c) 18%,transparent);border:1.5px solid var(--c)}
+.cnt{margin-left:auto;font-size:16px;font-weight:700;color:var(--c);border:1.5px solid var(--c);padding:1px 10px;border-radius:999px;white-space:nowrap}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.card{display:flex;flex-direction:column;gap:8px;padding:14px 14px 12px 15px;border-radius:16px;background:var(--card);border:1px solid var(--line);
+border-left:5px solid var(--c);color:var(--ink);text-decoration:none;box-shadow:0 2px 10px -6px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent}
+.card:active{transform:scale(.99);background:color-mix(in srgb,var(--c) 8%,var(--card))}
+.card:focus-visible,.chip:focus-visible,.top:focus-visible{outline:3px solid var(--c,currentColor);outline-offset:2px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:16px;line-height:1.5;color:var(--muted)}
+.date{font-weight:700;color:var(--c);font-variant-numeric:tabular-nums}
+.tag{border:1px solid var(--line);padding:0 9px;border-radius:999px}
+.ttl{font-size:22px;font-weight:800;line-height:1.4}
+.em{margin-right:6px}
+.sum{font-size:19px;line-height:1.75}
+.btn{display:flex;align-items:center;gap:6px;min-height:50px;margin-top:2px;padding:8px 14px;border-radius:12px;font-weight:700;font-size:17px;line-height:1.4;
+color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent)}
+.arr{margin-left:auto;padding-left:8px;font-size:20px}
+footer{margin-top:28px;padding:14px;border-radius:14px;border:1px dashed var(--line);color:var(--muted);font-size:17px;line-height:1.7}
+footer p{margin:6px 0}
+.top{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:12px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:17px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+
+:root{--claudecode:#d97706;--security:#dc2626}
+@media (prefers-color-scheme:dark){:root{--claudecode:#fbbf24;--security:#f87171}}
+.c-claudecode{--c:var(--claudecode)}.c-security{--c:var(--security)}
+
+.c-grokbot{--c:var(--xai)}
+.sec h2{color:var(--ink)}
+:root{--nvidia:#4d7c0f}@media (prefers-color-scheme:dark){:root{--nvidia:#a3e635}}.c-nvidia{--c:var(--nvidia)}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+  <header>
+    <span class="live"><span class="dot" aria-hidden="true"></span>每日摘要</span>
+    <h1>AI 新聞、產品更新與資安<small>2026-12-30 06:00（台灣時間）</small></h1>
+    <p class="intro">過去 24 小時的 AI 動態與重大資安事件。重點：Google Gemini 模型程式碼遭竊、台灣 MyData 戶籍資料恐外洩、五大科技公司執行長將出席美國國會 AI 聽證會。</p>
+    <span class="total">共 16 則</span>
+  </header>
+  <nav aria-label="分類快速跳轉"><div class="chips">
+    <a class="chip c-openai" href="#openai">OpenAI <b>1</b></a>
+    <a class="chip c-anthropic" href="#anthropic">Anthropic <b>1</b></a>
+    <a class="chip c-google" href="#google">Google <b>1</b></a>
+    <a class="chip c-other" href="#other">其他 <b>4</b></a>
+    <a class="chip c-security" href="#security">資安 <b>9</b></a>
+  </div></nav>
+  <main>
+  <section id="openai" class="sec c-openai">
+    <h2><span class="ico" aria-hidden="true">🟢</span>OpenAI<span class="cnt">1 則</span></h2>
+    <div class="list">
+      <article class="card">
+        <div class="meta"><span class="date">12/29</span><span class="tag">商業</span></div>
+        <div class="ttl">FT：OpenAI 準備上市，要求員工優先衝營收</div>
+        <p class="sum" style="margin:0">The Decoder 引述《金融時報》報導，OpenAI 總裁 Greg Brockman 本月稍早要求員工把營收放在使用者成長之前，並更有效率地使用運算資源。知情人士稱，OpenAI 仍計畫在 2027 年上半年上市。</p>
+        <a class="btn" href="https://the-decoder.com/openai-prioritizes-revenue-and-efficiency-over-user-growth-ahead-of-its-planned-ipo/" target="_blank" rel="noopener noreferrer">原文來源：The Decoder（引述 FT）<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+  <section id="anthropic" class="sec c-anthropic">
+    <h2><span class="ico" aria-hidden="true">🟠</span>Anthropic<span class="cnt">1 則</span></h2>
+    <div class="list">
+      <article class="card">
+        <div class="meta"><span class="date">12/29</span><span class="tag">隱私・後續</span></div>
+        <div class="ttl">Anthropic 公布裝置掃描測試影響範圍，稱正在刪除所蒐集資料</div>
+        <p class="sum" style="margin:0">據 BleepingComputer 報導，Anthropic 表示先前的裝置指紋測試影響不到一成的 Free、Pro、Max 與 Ultra 使用者，iOS 與 Android 版也有相同功能，目前均已停用。Anthropic 稱除法律要求保留的部分外，正在刪除蒐集到的資料。</p>
+        <a class="btn" href="https://www.bleepingcomputer.com/news/security/anthropic-says-hidden-claude-code-data-collector-impacts-10-percent-of-users/" target="_blank" rel="noopener noreferrer">原文來源：BleepingComputer<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html" target="_blank" rel="noopener noreferrer">相關報導：The Hacker News<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+  <section id="google" class="sec c-google">
+    <h2><span class="ico" aria-hidden="true">🔵</span>Google<span class="cnt">1 則</span></h2>
+    <div class="list">
+      <article class="card">
+        <div class="meta"><span class="date">12/29</span><span class="tag">研究</span></div>
+        <div class="ttl">Google 介紹開源框架 Agile Deliberation，協助模型理解主觀概念</div>
+        <p class="sum" style="margin:0">Google AI 介紹 Google Research 的開源框架 Agile Deliberation，用來訓練圖像分類器理解「健康食物」這類沒有明確界線的主觀概念。使用者只要先給大致的描述，AI 就會反過來引導使用者細分類別與排除條件。</p>
+        <a class="btn" href="https://x.com/GoogleAI/status/2137940655716356180" target="_blank" rel="noopener noreferrer">原文來源：X · @GoogleAI<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+  <section id="other" class="sec c-other">
+    <h2><span class="ico" aria-hidden="true">🌐</span>其他<span class="cnt">4 則</span></h2>
+    <div class="list">
+      <article class="card">
+        <div class="meta"><span class="date">12/30</span><span class="tag">法規</span></div>
+        <div class="ttl">五大科技公司執行長將於 2 月出席美國眾議院 AI 聽證會</div>
+        <p class="sum" style="margin:0">CNBC 與路透報導，眾議院能源及商務委員會的民主黨議員 Frank Pallone 宣布，OpenAI、Anthropic、Alphabet、Meta 與 SpaceX 的執行長將在 2027 年 2 月 9 日出席聽證會。Pallone 表示，美國民眾希望國會為 AI 制定可落實的規範。</p>
+        <a class="btn" href="https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html" target="_blank" rel="noopener noreferrer">原文來源：CNBC<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://www.reuters.com/world/us-house-panel-sets-february-hearing-with-leading-ai-executives-2026-12-29/" target="_blank" rel="noopener noreferrer">相關報導：Reuters<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/29</span><span class="tag">AI 安全</span></div>
+        <div class="ttl">法院文件：七名研究員指控 OpenAI、Anthropic、Meta 降低安全標準</div>
+        <p class="sum" style="margin:0">路透報導，七名現任與前任研究員在美國四個州提起的訴訟中提出宣誓聲明，指控 OpenAI、Anthropic 與 Meta 為了推出產品而降低安全標準。OpenAI 與 Anthropic 均否認這些說法。</p>
+        <a class="btn" href="https://www.reuters.com/legal/litigation/former-openai-anthropic-researchers-detail-effort-lower-safety-standards-court-2026-12-28/" target="_blank" rel="noopener noreferrer">原文來源：Reuters<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://thenextweb.com/news/openai-anthropic-researchers-safety-declarations" target="_blank" rel="noopener noreferrer">相關報導：The Next Web<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/29</span><span class="tag">隱私</span></div>
+        <div class="ttl">Sony 上週才通知玩家：PlayStation 新隱私政策允許用個資訓練 AI</div>
+        <p class="sum" style="margin:0">The Verge 與 The Record 報導，Sony 最近通知 PlayStation 玩家，自 9 月 29 日起生效的隱私政策新增可用個人資料開發及訓練 AI 與機器學習模型的說明。The Verge 指出，Sony 沒有提供明確的方式讓玩家選擇退出。</p>
+        <a class="btn" href="https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training" target="_blank" rel="noopener noreferrer">原文來源：The Verge<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://therecord.media/playstation-privacy-policy-ai" target="_blank" rel="noopener noreferrer">相關報導：The Record<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/30</span><span class="tag">音樂</span></div>
+        <div class="ttl">Suno 開始推出 Liner Notes，讓創作者記錄歌曲製作過程</div>
+        <p class="sum" style="margin:0">Suno 宣布開始推出第一版 Liner Notes，讓使用者記錄並分享歌曲是怎麼完成的。這項功能可自由使用，使用者也能自己決定要分享給誰。</p>
+        <a class="btn" href="https://x.com/suno/status/2137967637573288017" target="_blank" rel="noopener noreferrer">原文來源：X · @suno<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+  <section id="security" class="sec c-security">
+    <h2><span class="ico" aria-hidden="true">🛡️</span>資安<span class="cnt">9 則</span></h2>
+    <div class="list">
+      <article class="card">
+        <div class="meta"><span class="date">12/29</span><span class="tag">AI・入侵</span></div>
+        <div class="ttl">Google 證實駭客從測試環境竊走兩款 Gemini 4 模型的程式碼</div>
+        <p class="sum" style="margin:0">Google 表示，攻擊者在聖誕節前後利用與員工憑證有關的漏洞，入侵獨立的雲端測試環境，取得 Gemini 4 Hydrogen 與 Gemini 4 Carbon 的部分程式碼。Google 稱已阻止對方存取，目前沒有跡象顯示模型遭竄改，或客戶、使用者及訓練資料遭未授權存取。</p>
+        <a class="btn" href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" target="_blank" rel="noopener noreferrer">原文來源：Google<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/" target="_blank" rel="noopener noreferrer">相關報導：BleepingComputer<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/29</span><span class="tag">台灣</span></div>
+        <div class="ttl">數發部 MyData 資安事件：約 45.9 萬戶戶籍資料恐遭不當存取</div>
+        <p class="sum" style="margin:0">數發部表示，駭客利用 AI 工具繞過 MyData 的身分驗證程式，可能不當下載或讀取 458,986 戶的戶籍資料，其中包含身分證等戶籍謄本欄位，但不含金融資料、手機號碼或電子郵件。12/30 上午 10 時起，MyData 網站會公告查詢網址；若收到可疑來電或簡訊，請撥 165 反詐騙專線查證。</p>
+        <a class="btn" href="https://www.cna.com.tw/news/afe/202612290251.aspx" target="_blank" rel="noopener noreferrer">原文來源：中央社<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://news.pts.org.tw/article/842169" target="_blank" rel="noopener noreferrer">相關報導：公視新聞網<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/29</span><span class="tag">資料外洩</span></div>
+        <div class="ttl">Citrix 雲端裝置管理服務遭入侵，要求客戶更換憑證與金鑰</div>
+        <p class="sum" style="margin:0">Citrix 宣布，駭客利用 Apache Axis 漏洞入侵 Endpoint Management 雲端服務，竊取客戶資料，包括使用者資訊、裝置位置紀錄、憑證與 API 金鑰。Citrix 已修補漏洞，並要求所有使用這項雲端服務的客戶更換存取權杖、API 金鑰及相關密碼。</p>
+        <a class="btn" href="https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/" target="_blank" rel="noopener noreferrer">原文來源：BleepingComputer<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://therecord.media/citrix-cyberattack-breach-cloud" target="_blank" rel="noopener noreferrer">相關報導：The Record<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/29</span><span class="tag">供應鏈</span></div>
+        <div class="ttl">Ansible Galaxy 遭入侵，攻擊者植入瞄準 GitHub 權杖的程式碼</div>
+        <p class="sum" style="margin:0">資安公司 StepSecurity 表示，Ansible 公開套件平台 Ansible Galaxy 遭攻擊者上傳惡意內容，企圖竊取使用者的 GitHub OAuth 權杖；目前尚未證實任何權杖已被盜或遭濫用。Ansible 社群團隊已將平台下線、更換憑證並終止所有工作階段，研究人員也建議曾用 GitHub 登入的使用者撤銷該平台的授權。</p>
+        <a class="btn" href="https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html" target="_blank" rel="noopener noreferrer">原文來源：The Hacker News<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://www.bleepingcomputer.com/news/security/red-hat-takes-ansible-galaxy-offline-following-security-breach/" target="_blank" rel="noopener noreferrer">相關報導：BleepingComputer<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/29</span><span class="tag">AI・漏洞</span></div>
+        <div class="ttl">ByteDance 開源 AI 代理 UI-TARS 重大漏洞遭利用，部分 npm 套件仍未修補</div>
+        <p class="sum" style="margin:0">The Hacker News 與 BleepingComputer 報導，CVE-2026-81735（CVSS 10.0）正遭駭客利用，攻擊者不必驗證就能在受影響的伺服器上執行指令。Pluto Security 研究員指出，ByteDance 已在 GitHub 原始碼修正，但沒有把修正發布到 npm，且專案已封存。</p>
+        <a class="btn" href="https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html" target="_blank" rel="noopener noreferrer">原文來源：The Hacker News<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/" target="_blank" rel="noopener noreferrer">相關報導：BleepingComputer<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/30</span><span class="tag">政府・資料外洩</span></div>
+        <div class="ttl">美國懷俄明州連遭網攻，宣布進入緊急狀態</div>
+        <p class="sum" style="margin:0">BleepingComputer 與 The Record 報導，懷俄明州在一系列網路攻擊後宣布進入緊急狀態，官員證實聖誕節當天的攻擊導致州政府員工與民眾的個資遭竊。州長授權動員國民兵，並要求全面檢查州政府的資訊系統。</p>
+        <a class="btn" href="https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/" target="_blank" rel="noopener noreferrer">原文來源：BleepingComputer<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://therecord.media/wyoming-state-government-cyberattacks" target="_blank" rel="noopener noreferrer">相關報導：The Record<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/29</span><span class="tag">修補・後續</span></div>
+        <div class="ttl">PaperCut 緊急修補七個漏洞，其中部分已遭實際攻擊</div>
+        <p class="sum" style="margin:0">PaperCut 發布 NG 與 MF 列印管理軟體的緊急更新，版本為 26.0.8 與 25.0.15，共修補七個漏洞。該公司表示，攻擊者最多串連其中四個漏洞，藉此遠端執行程式碼。</p>
+        <a class="btn" href="https://www.bleepingcomputer.com/news/security/papercut-patches-seven-flaws-exploited-in-zero-day-attacks/" target="_blank" rel="noopener noreferrer">原文來源：BleepingComputer<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://www.securityweek.com/papercut-rolls-out-patches-for-exploited-zero-days/" target="_blank" rel="noopener noreferrer">相關報導：SecurityWeek<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/30</span><span class="tag">虛擬化</span></div>
+        <div class="ttl">QEMU 虛擬機器逃逸漏洞，德國主機商 netcup 要求客戶完全關機再啟動</div>
+        <p class="sum" style="margin:0">The Hacker News 報導，QEMU 的高風險漏洞可讓在虛擬機器內擁有管理權限的攻擊者，在底層主機上執行程式碼。netcup 要求客戶將虛擬伺服器完全關閉後重新開啟，只在系統內重新啟動無法套用修補。</p>
+        <a class="btn" href="https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html" target="_blank" rel="noopener noreferrer">原文來源：The Hacker News<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://thenextweb.com/news/qemu-flaw-netcup-contabo-restart-virtual-servers" target="_blank" rel="noopener noreferrer">相關報導：The Next Web<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/29</span><span class="tag">CISA</span></div>
+        <div class="ttl">CISA 將四個已遭利用的漏洞列入已知遭利用漏洞目錄</div>
+        <p class="sum" style="margin:0">美國資安暨基礎設施安全局（CISA）新增四個有證據顯示正遭利用的漏洞，分別影響 GLPI、GLPI 的 GenericObject 外掛、CAREL boss Supervisors 與 Validator Nu.Validator。</p>
+        <a class="btn" href="https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">原文來源：CISA<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+</main>
+  <footer>
+    <p>整理時間：2026-12-30 06:00（台灣時間）｜日期皆為台灣時間｜主張、估計與評論均註明出處｜點按鈕即在新分頁開啟來源。</p>
+    <p>遇到詐騙或可疑來電，請撥 165 反詐騙諮詢專線。</p>
+  </footer>
+  <a class="top" href="#top">↑ 回到頂端</a>
+</div>
+</body>
+</html>
