@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+<title>AI 新聞、產品更新與資安｜2026-12-31 06:00</title>
+<meta name="description" content="2026-12-31 06:00（台灣時間）AI 新聞、產品更新與資安每日摘要，共 16 則。">
+<style>
+/* AI 新聞速報 shared mobile-first style (v2, large type) — inline this inside <style> */
+:root{--bg:#f6f7fb;--card:#fff;--ink:#141824;--muted:#4a5266;--line:#e3e6ef;--chip:#fff;--navbg:rgba(246,247,251,.94);
+--openai:#0b8a6b;--xai:#3b3f4a;--anthropic:#b4532a;--google:#1a5fd6;--meta:#0866ff;--other:#b45309;--hero1:#ede9fe;--hero2:#e0f2fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b26;--ink:#eef1f7;--muted:#b3bacb;--line:#2a3142;--chip:#1b2130;--navbg:rgba(13,17,23,.94);
+--openai:#34d399;--xai:#d4d8e1;--anthropic:#f0a37f;--google:#7aa7ff;--meta:#6ea8ff;--other:#fbbf24;--hero1:#2a1f55;--hero2:#0f3346}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+font-size:19px;line-height:1.75;overflow-x:hidden;overflow-wrap:anywhere;word-break:break-word}
+.wrap{max-width:500px;margin:0 auto;padding:0 12px calc(28px + env(safe-area-inset-bottom))}
+header{margin:12px 0 0;padding:18px 16px;border-radius:18px;background:linear-gradient(135deg,var(--hero1),var(--hero2));border:1px solid var(--line)}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:700;line-height:1.5;color:#b91c1c;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);padding:3px 12px;border-radius:999px}
+@media (prefers-color-scheme:dark){.live{color:#fca5a5}}
+.dot{width:9px;height:9px;border-radius:50%;background:#ef4444;animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.3}}
+h1{margin:10px 0 6px;font-size:30px;line-height:1.3;font-weight:800}
+h1 small{display:block;font-size:19px;font-weight:600;color:var(--muted);margin-top:4px;line-height:1.5}
+.intro{margin:0;color:var(--muted);font-size:19px;line-height:1.75}
+.total{display:inline-block;margin-top:10px;font-weight:700;font-size:17px;background:var(--card);border:1px solid var(--line);padding:4px 14px;border-radius:999px}
+nav{position:sticky;top:0;z-index:10;margin:10px -12px 0;padding:8px 12px;background:var(--navbg);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 14px;border-radius:999px;background:var(--chip);
+border:1.5px solid var(--c);color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;white-space:nowrap}
+.chip b{min-width:28px;height:28px;padding:0 8px;display:inline-grid;place-items:center;border-radius:999px;background:var(--c);color:var(--bg);font-size:16px}
+.chip:active{transform:scale(.97)}
+.c-openai{--c:var(--openai)}.c-xai{--c:var(--xai)}.c-anthropic{--c:var(--anthropic)}.c-google{--c:var(--google)}.c-meta{--c:var(--meta)}.c-other{--c:var(--other)}
+.sec{margin-top:24px}
+h2{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:24px;line-height:1.3;font-weight:800}
+.ico{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;font-size:22px;background:color-mix(in srgb,var(--c) 18%,transparent);border:1.5px solid var(--c)}
+.cnt{margin-left:auto;font-size:16px;font-weight:700;color:var(--c);border:1.5px solid var(--c);padding:1px 10px;border-radius:999px;white-space:nowrap}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.card{display:flex;flex-direction:column;gap:8px;padding:14px 14px 12px 15px;border-radius:16px;background:var(--card);border:1px solid var(--line);
+border-left:5px solid var(--c);color:var(--ink);text-decoration:none;box-shadow:0 2px 10px -6px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent}
+.card:active{transform:scale(.99);background:color-mix(in srgb,var(--c) 8%,var(--card))}
+.card:focus-visible,.chip:focus-visible,.top:focus-visible{outline:3px solid var(--c,currentColor);outline-offset:2px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:16px;line-height:1.5;color:var(--muted)}
+.date{font-weight:700;color:var(--c);font-variant-numeric:tabular-nums}
+.tag{border:1px solid var(--line);padding:0 9px;border-radius:999px}
+.ttl{font-size:22px;font-weight:800;line-height:1.4}
+.em{margin-right:6px}
+.sum{font-size:19px;line-height:1.75}
+.btn{display:flex;align-items:center;gap:6px;min-height:50px;margin-top:2px;padding:8px 14px;border-radius:12px;font-weight:700;font-size:17px;line-height:1.4;
+color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent)}
+.arr{margin-left:auto;padding-left:8px;font-size:20px}
+footer{margin-top:28px;padding:14px;border-radius:14px;border:1px dashed var(--line);color:var(--muted);font-size:17px;line-height:1.7}
+footer p{margin:6px 0}
+.top{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:12px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:17px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+
+:root{--claudecode:#d97706;--security:#dc2626}
+@media (prefers-color-scheme:dark){:root{--claudecode:#fbbf24;--security:#f87171}}
+.c-claudecode{--c:var(--claudecode)}.c-security{--c:var(--security)}
+
+.c-grokbot{--c:var(--xai)}
+.sec h2{color:var(--ink)}
+:root{--nvidia:#4d7c0f}@media (prefers-color-scheme:dark){:root{--nvidia:#a3e635}}.c-nvidia{--c:var(--nvidia)}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+  <header>
+    <span class="live"><span class="dot" aria-hidden="true"></span>每日摘要</span>
+    <h1>AI 新聞、產品更新與資安<small>2026-12-31 06:00（台灣時間）</small></h1>
+    <p class="intro">收錄 12/30 早上至今的 AI 動態與重大資安事件。重點：傳 SpaceX 曾用 Claude 訓練 Grok、阿里巴巴推出 Qwen-Image-3.5、Anthropic 傳出阻止入侵嘗試。</p>
+    <span class="total">共 16 則</span>
+  </header>
+  <nav aria-label="分類快速跳轉"><div class="chips">
+    <a class="chip c-openai" href="#openai">OpenAI <b>2</b></a>
+    <a class="chip c-xai" href="#xai">xAI <b>1</b></a>
+    <a class="chip c-google" href="#google">Google <b>1</b></a>
+    <a class="chip c-meta" href="#meta">Meta <b>1</b></a>
+    <a class="chip c-nvidia" href="#nvidia">NVIDIA <b>1</b></a>
+    <a class="chip c-other" href="#other">其他 <b>4</b></a>
+    <a class="chip c-security" href="#security">資安 <b>6</b></a>
+  </div></nav>
+  <main>
+  <section id="openai" class="sec c-openai">
+    <h2><span class="ico" aria-hidden="true">🟢</span>OpenAI<span class="cnt">2 則</span></h2>
+    <div class="list">
+      <article class="card">
+        <div class="meta"><span class="date">12/30</span><span class="tag">晶片・融資</span></div>
+        <div class="ttl">傳 Oracle 向 Broadcom 借款最多 157 億美元，購買 OpenAI 晶片</div>
+        <p class="sum" style="margin:0">The Information 引述兩名知情人士報導，Oracle 已安排向 Broadcom 借款最多 157 億美元，購買 OpenAI 自研的 Jalapeño 晶片，之後可能再租給 OpenAI。兩家公司的監管申報文件揭露了相符的融資條件，但都沒有點名交易對象。</p>
+        <a class="btn" href="https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html" target="_blank" rel="noopener noreferrer">原文來源：CNBC<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/30</span><span class="tag">公益</span></div>
+        <div class="ttl">OpenAI Foundation 提前三個月達成 10 億美元捐助承諾</div>
+        <p class="sum" style="margin:0">Analytics India Magazine 報導，OpenAI Foundation 在年底回顧中宣布，已向 200 多個組織承諾提供超過 10 億美元的補助，比原定期限提前三個月達成首年目標。</p>
+        <a class="btn" href="https://analyticsindiamag.com/ai-news/openai-foundation-crosses-1-billion-grant-target-ahead-of-schedule" target="_blank" rel="noopener noreferrer">原文來源：Analytics India Magazine<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://www.ft.com/content/9501090c-d801-4741-a4af-e69341dad080" target="_blank" rel="noopener noreferrer">相關報導：金融時報<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+  <section id="xai" class="sec c-xai">
+    <h2><span class="ico" aria-hidden="true">⚫</span>xAI<span class="cnt">1 則</span></h2>
+    <div class="list">
+      <article class="card">
+        <div class="meta"><span class="date">12/30</span><span class="tag">模型訓練</span></div>
+        <div class="ttl">紐約時報：SpaceX 員工曾私下用 Claude 訓練 Grok，馬斯克回應</div>
+        <p class="sum" style="margin:0">《紐約時報》引述消息人士報導，SpaceX 員工曾私下利用 Anthropic 的模型訓練 Grok，Anthropic 提出抗議後，SpaceX 關閉了相關計畫。馬斯克（@elonmusk）稱這些 Anthropic 範例對 Grok 訓練無關緊要，並表示是他因資料爭議而短暫停止雙方的使用，Tesla 上週已與 Anthropic 簽訂長期使用協議。</p>
+        <a class="btn" href="https://finance.yahoo.com/technology/article/spacex-stopped-using-anthropics-ai-to-train-grok-after-getting-caught-nyt-reports-164029343.html" target="_blank" rel="noopener noreferrer">原文來源：Yahoo Finance<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html" target="_blank" rel="noopener noreferrer">相關報導：紐約時報<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://x.com/elonmusk/status/2138338069463912780" target="_blank" rel="noopener noreferrer">相關報導：@elonmusk<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+  <section id="google" class="sec c-google">
+    <h2><span class="ico" aria-hidden="true">🔵</span>Google<span class="cnt">1 則</span></h2>
+    <div class="list">
+      <article class="card">
+        <div class="meta"><span class="date">12/30</span><span class="tag">Pixel</span></div>
+        <div class="ttl">Google 將於 1 月底移除 Pixel 的 AI 拍照功能 Camera Coach</div>
+        <p class="sum" style="margin:0">The Verge 報導，Google 以電子郵件通知使用者，將從 2027 年 1 月 31 日起，移除 Pixel 10 與 Pixel 11 相機應用程式中的 Camera Coach 拍照輔助功能。Google 向 Android Authority 表示，原因是使用這項功能的人不多。</p>
+        <a class="btn" href="https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature" target="_blank" rel="noopener noreferrer">原文來源：The Verge<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+  <section id="meta" class="sec c-meta">
+    <h2><span class="ico" aria-hidden="true">🔷</span>Meta<span class="cnt">1 則</span></h2>
+    <div class="list">
+      <article class="card">
+        <div class="meta"><span class="date">12/30</span><span class="tag">AI 言論</span></div>
+        <div class="ttl">Meta AI 主管私下談話曝光，談 AI 對經濟的影響後道歉</div>
+        <p class="sum" style="margin:0">《紐約時報》取得的錄音顯示，Meta AI 主管 Alexandr Wang 曾私下表示，AI 建立企業的能力會超越人類，Meta 等科技巨頭可能掏空經濟。Wang 隨後為談話中貶低人類的用詞道歉，但稱《紐約時報》引用的片段斷章取義。</p>
+        <a class="btn" href="https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/" target="_blank" rel="noopener noreferrer">原文來源：TechCrunch<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording" target="_blank" rel="noopener noreferrer">相關報導：The Verge<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+  <section id="nvidia" class="sec c-nvidia">
+    <h2><span class="ico" aria-hidden="true">🟩</span>NVIDIA<span class="cnt">1 則</span></h2>
+    <div class="list">
+      <article class="card">
+        <div class="meta"><span class="date">12/31</span><span class="tag">研究</span></div>
+        <div class="ttl">NVIDIA 介紹 SceneAnything，從單段影片建立可編輯的 3D 場景</div>
+        <p class="sum" style="margin:0">NVIDIA 在 X 上介紹 SceneAnything：這個系統以 AI 代理在 Blender 中，根據單段影片建立標有類別的獨立網格，使用者可以移動物件、重新打光，或從其他角度算繪場景。</p>
+        <a class="btn" href="https://x.com/NVIDIAAI/status/2138315060007030864" target="_blank" rel="noopener noreferrer">原文來源：@NVIDIAAI<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+  <section id="other" class="sec c-other">
+    <h2><span class="ico" aria-hidden="true">🌐</span>其他<span class="cnt">4 則</span></h2>
+    <div class="list">
+      <article class="card">
+        <div class="meta"><span class="date">12/30</span><span class="tag">阿里巴巴</span></div>
+        <div class="ttl">阿里巴巴推出影像生成與編輯模型 Qwen-Image-3.5</div>
+        <p class="sum" style="margin:0">阿里巴巴表示，Qwen-Image-3.5 整合影像生成與編輯，最多可輸入 10 張參考圖，並能直接輸出背景透明的圖片。官方稱連續編輯超過 100 次仍能維持畫面細節。</p>
+        <a class="btn" href="https://x.com/Alibaba_Qwen/status/2138184689110405281" target="_blank" rel="noopener noreferrer">原文來源：@Alibaba_Qwen<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://www.alibabacloud.com/help/en/model-studio/qwen-image-3-5" target="_blank" rel="noopener noreferrer">相關報導：阿里雲文件<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/30</span><span class="tag">南韓・政策</span></div>
+        <div class="ttl">南韓通過計畫，至少投資 9 兆韓元成立前沿 AI 公司</div>
+        <p class="sum" style="margin:0">《韓國時報》報導，南韓政府通過官民合資計畫，投入至少 9 兆韓元開發前沿 AI 模型，目標是與 OpenAI、Anthropic 的領先模型競爭。政府將在 2030 年前投入 4.64 兆韓元，民間團隊須提供等額或更多資金。</p>
+        <a class="btn" href="https://www.koreatimes.co.kr/business/tech-science/20261230/korea-to-invest-at-least-676-bil-to-set-up-frontier-ai-model-developer" target="_blank" rel="noopener noreferrer">原文來源：The Korea Times<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/30</span><span class="tag">產業</span></div>
+        <div class="ttl">分析機構估五大科技公司 2027 年資本支出達 1.2 兆美元</div>
+        <p class="sum" style="margin:0">《金融時報》引述 Visible Alpha 估計，Amazon、Google、Meta、Microsoft 與 Oracle 在 2027 年的資本支出合計可能達 1.2 兆美元，超過標準普爾 500 指數其他公司的總和。</p>
+        <a class="btn" href="https://www.pymnts.com/big-tech/2026/tech-giants-2027-capital-spending-could-hit-1-2-trillion/" target="_blank" rel="noopener noreferrer">原文來源：PYMNTS<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://www.ft.com/content/ff4d3c82-e08a-4ffb-958d-26a6047f9a55" target="_blank" rel="noopener noreferrer">相關報導：金融時報<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/30</span><span class="tag">半導體</span></div>
+        <div class="ttl">SK 海力士計畫向 ASML 採購約 70 億美元微影設備</div>
+        <p class="sum" style="margin:0">彭博報導，SK 海力士同意向 ASML 採購約 70 億美元的深紫外光（DUV）微影設備，以提升 2027 年的 AI 晶片產能。設備預計最晚於 2028 年底交貨。</p>
+        <a class="btn" href="https://finance.yahoo.com/markets/stocks/article/sk-hynix-to-buy-7-billion-of-asml-lithography-machines-to-boost-ai-chip-output-152120310.html" target="_blank" rel="noopener noreferrer">原文來源：Yahoo Finance<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://www.bloomberg.com/news/articles/2026-12-30/sk-hynix-plans-to-spend-7-billion-on-asml-chipmaking-gear" target="_blank" rel="noopener noreferrer">相關報導：彭博<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+  <section id="security" class="sec c-security">
+    <h2><span class="ico" aria-hidden="true">🛡️</span>資安<span class="cnt">6 則</span></h2>
+    <div class="list">
+      <article class="card">
+        <div class="meta"><span class="date">12/31</span><span class="tag">AI・未證實</span></div>
+        <div class="ttl">路透：Anthropic 也曾阻止類似 Google 事件的入侵嘗試（未證實）</div>
+        <p class="sum" style="margin:0">路透社引述一名知情人士報導，在 Google 遭駭前後，Anthropic 也偵測並阻止了類似的入侵嘗試，且沒有跡象顯示任何資料遭竊。這項消息僅來自單一匿名消息來源，路透也未能確定兩起事件是否為同一攻擊者所為。</p>
+        <a class="btn" href="https://www.reuters.com/business/media-telecom/anthropic-saw-unsuccessful-hacking-attempts-around-same-time-google-ai-breach-2026-12-30/" target="_blank" rel="noopener noreferrer">原文來源：路透社<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://news.bloomberglaw.com/tech-and-telecom-law/anthropic-foiled-hacks-similar-to-google-ai-breach-reuters" target="_blank" rel="noopener noreferrer">相關報導：Bloomberg Law<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/30</span><span class="tag">台灣・後續</span></div>
+        <div class="ttl">MyData 外洩後續：內政部開放受影響民眾免費變更身分證字號</div>
+        <p class="sum" style="margin:0">內政部表示，民眾若經查詢確認是 MyData 事件的個資外洩對象，可向戶籍地戶政事務所申請變更身分證字號，相關作業免收規費。內政部也稱戶役政系統並未遭駭；若接到可疑電話或訊息，可撥打 165 反詐騙專線查證。</p>
+        <a class="btn" href="https://www.cna.com.tw/news/aipl/202612300198.aspx" target="_blank" rel="noopener noreferrer">原文來源：中央社<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://www.ithome.com.tw/news/181792" target="_blank" rel="noopener noreferrer">相關報導：iThome<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/30</span><span class="tag">銀行</span></div>
+        <div class="ttl">新加坡主管機關：Maybank 遭駭源於身分驗證弱點</div>
+        <p class="sum" style="margin:0">新加坡金融管理局與網路安全局聯合聲明指出，攻擊者利用 Maybank 網路銀行的身分驗證弱點發起交易，並利用另一項弱點繞過雙因素驗證。Maybank 先前表示，約 1,160 名客戶受到未經授權活動影響，其中 138 人遭轉走共 22.7 萬星幣。</p>
+        <a class="btn" href="https://www.straitstimes.com/singapore/maybank-cyberbreach-stemmed-from-weakness-in-banks-authentication-process-mas-csa" target="_blank" rel="noopener noreferrer">原文來源：海峽時報<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://www.reuters.com/legal/government/maybank-singapore-cyberattack-caused-by-authentication-flaws-central-bank-says-2026-12-30/" target="_blank" rel="noopener noreferrer">相關報導：路透社<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/31</span><span class="tag">政府</span></div>
+        <div class="ttl">羅德島州司法系統遭網攻，暫停開庭至 1 月 6 日</div>
+        <p class="sum" style="margin:0">The Record 報導，羅德島州 12 月 27 日起發生網路攻擊，導致州司法系統的網站、電子郵件與電子送件系統停擺，除了交通法庭外，主要法院暫停庭期至 2027 年 1 月 6 日。法院仍會處理緊急案件。</p>
+        <a class="btn" href="https://therecord.media/rhode-island-cancels-court-dates-after-incident" target="_blank" rel="noopener noreferrer">原文來源：The Record<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://turnto10.com/news/local/jury-duty-in-rhode-island-counties-canceled-next-monday-tuesday-after-cyberattack-court-system-communication-december-30-2026" target="_blank" rel="noopener noreferrer">相關報導：WJAR<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/30</span><span class="tag">CISA</span></div>
+        <div class="ttl">CISA 再將八個已遭利用的漏洞列入目錄</div>
+        <p class="sum" style="margin:0">美國資安暨基礎設施安全局（CISA）將八個有證據顯示正遭利用的漏洞加入已知遭利用漏洞目錄，其中四個影響 PaperCut，三個影響 Trellix HX Console，一個影響 VMware vCenter。</p>
+        <a class="btn" href="https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">原文來源：CISA<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">相關報導：CISA 已知遭利用漏洞目錄<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/30</span><span class="tag">漏洞修補</span></div>
+        <div class="ttl">Ubiquiti 修補 UniFi OS 十個漏洞，其中三個屬重大等級</div>
+        <p class="sum" style="margin:0">Ubiquiti 發布 UniFi OS 更新，修補十個安全漏洞，其中三個為重大漏洞，可能讓攻擊者繞過登入驗證或取得敏感資料。影響範圍包括 UniFi 路由器、閘道與防火牆。</p>
+        <a class="btn" href="https://thehackernews.com/2026/12/ubiquiti-patches-critical.html" target="_blank" rel="noopener noreferrer">原文來源：The Hacker News<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://dailysecurityreview.com/resources/ubiquiti-patches-10-unifi-os-flaws-three-rated-critical/" target="_blank" rel="noopener noreferrer">相關報導：Daily Security Review<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+</main>
+  <footer>
+    <p>整理時間：2026-12-31 06:00（台灣時間）｜日期皆為台灣時間｜主張、估計與評論均註明出處｜點按鈕即在新分頁開啟來源。</p>
+    <p>遇到詐騙或可疑來電，請撥 165 反詐騙諮詢專線。</p>
+  </footer>
+  <a class="top" href="#top">↑ 回到頂端</a>
+</div>
+</body>
+</html>
