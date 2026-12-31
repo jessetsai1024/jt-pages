@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+<title>AI 新聞、產品更新與資安｜2027-01-01 06:00</title>
+<meta name="description" content="2027-01-01 06:00（台灣時間）AI 新聞、產品更新與資安每日摘要，共 15 則。">
+<style>
+/* AI 新聞速報 shared mobile-first style (v2, large type) — inline this inside <style> */
+:root{--bg:#f6f7fb;--card:#fff;--ink:#141824;--muted:#4a5266;--line:#e3e6ef;--chip:#fff;--navbg:rgba(246,247,251,.94);
+--openai:#0b8a6b;--xai:#3b3f4a;--anthropic:#b4532a;--google:#1a5fd6;--meta:#0866ff;--other:#b45309;--hero1:#ede9fe;--hero2:#e0f2fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b26;--ink:#eef1f7;--muted:#b3bacb;--line:#2a3142;--chip:#1b2130;--navbg:rgba(13,17,23,.94);
+--openai:#34d399;--xai:#d4d8e1;--anthropic:#f0a37f;--google:#7aa7ff;--meta:#6ea8ff;--other:#fbbf24;--hero1:#2a1f55;--hero2:#0f3346}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+font-size:19px;line-height:1.75;overflow-x:hidden;overflow-wrap:anywhere;word-break:break-word}
+.wrap{max-width:500px;margin:0 auto;padding:0 12px calc(28px + env(safe-area-inset-bottom))}
+header{margin:12px 0 0;padding:18px 16px;border-radius:18px;background:linear-gradient(135deg,var(--hero1),var(--hero2));border:1px solid var(--line)}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:700;line-height:1.5;color:#b91c1c;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);padding:3px 12px;border-radius:999px}
+@media (prefers-color-scheme:dark){.live{color:#fca5a5}}
+.dot{width:9px;height:9px;border-radius:50%;background:#ef4444;animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.3}}
+h1{margin:10px 0 6px;font-size:30px;line-height:1.3;font-weight:800}
+h1 small{display:block;font-size:19px;font-weight:600;color:var(--muted);margin-top:4px;line-height:1.5}
+.intro{margin:0;color:var(--muted);font-size:19px;line-height:1.75}
+.total{display:inline-block;margin-top:10px;font-weight:700;font-size:17px;background:var(--card);border:1px solid var(--line);padding:4px 14px;border-radius:999px}
+nav{position:sticky;top:0;z-index:10;margin:10px -12px 0;padding:8px 12px;background:var(--navbg);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 14px;border-radius:999px;background:var(--chip);
+border:1.5px solid var(--c);color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;white-space:nowrap}
+.chip b{min-width:28px;height:28px;padding:0 8px;display:inline-grid;place-items:center;border-radius:999px;background:var(--c);color:var(--bg);font-size:16px}
+.chip:active{transform:scale(.97)}
+.c-openai{--c:var(--openai)}.c-xai{--c:var(--xai)}.c-anthropic{--c:var(--anthropic)}.c-google{--c:var(--google)}.c-meta{--c:var(--meta)}.c-other{--c:var(--other)}
+.sec{margin-top:24px}
+h2{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:24px;line-height:1.3;font-weight:800}
+.ico{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;font-size:22px;background:color-mix(in srgb,var(--c) 18%,transparent);border:1.5px solid var(--c)}
+.cnt{margin-left:auto;font-size:16px;font-weight:700;color:var(--c);border:1.5px solid var(--c);padding:1px 10px;border-radius:999px;white-space:nowrap}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.card{display:flex;flex-direction:column;gap:8px;padding:14px 14px 12px 15px;border-radius:16px;background:var(--card);border:1px solid var(--line);
+border-left:5px solid var(--c);color:var(--ink);text-decoration:none;box-shadow:0 2px 10px -6px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent}
+.card:active{transform:scale(.99);background:color-mix(in srgb,var(--c) 8%,var(--card))}
+.card:focus-visible,.chip:focus-visible,.top:focus-visible{outline:3px solid var(--c,currentColor);outline-offset:2px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:16px;line-height:1.5;color:var(--muted)}
+.date{font-weight:700;color:var(--c);font-variant-numeric:tabular-nums}
+.tag{border:1px solid var(--line);padding:0 9px;border-radius:999px}
+.ttl{font-size:22px;font-weight:800;line-height:1.4}
+.em{margin-right:6px}
+.sum{font-size:19px;line-height:1.75}
+.btn{display:flex;align-items:center;gap:6px;min-height:50px;margin-top:2px;padding:8px 14px;border-radius:12px;font-weight:700;font-size:17px;line-height:1.4;
+color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent)}
+.arr{margin-left:auto;padding-left:8px;font-size:20px}
+footer{margin-top:28px;padding:14px;border-radius:14px;border:1px dashed var(--line);color:var(--muted);font-size:17px;line-height:1.7}
+footer p{margin:6px 0}
+.top{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:12px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:17px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+
+:root{--claudecode:#d97706;--security:#dc2626}
+@media (prefers-color-scheme:dark){:root{--claudecode:#fbbf24;--security:#f87171}}
+.c-claudecode{--c:var(--claudecode)}.c-security{--c:var(--security)}
+
+.c-grokbot{--c:var(--xai)}
+.sec h2{color:var(--ink)}
+:root{--nvidia:#4d7c0f}@media (prefers-color-scheme:dark){:root{--nvidia:#a3e635}}.c-nvidia{--c:var(--nvidia)}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+  <header>
+    <span class="live"><span class="dot" aria-hidden="true"></span>每日摘要</span>
+    <h1>AI 新聞、產品更新與資安<small>2027-01-01 06:00（台灣時間）</small></h1>
+    <p class="intro">收錄 12/31 早上至今的 AI 動態與重大資安事件。重點：Grok 5 開放測試、Codex 誤傳本機程式碼變更、美國政府點名受 AI 威脅的加密演算法。</p>
+    <span class="total">共 15 則</span>
+  </header>
+  <nav aria-label="分類快速跳轉"><div class="chips">
+    <a class="chip c-openai" href="#openai">OpenAI <b>1</b></a>
+    <a class="chip c-xai" href="#xai">xAI <b>1</b></a>
+    <a class="chip c-anthropic" href="#anthropic">Anthropic <b>2</b></a>
+    <a class="chip c-nvidia" href="#nvidia">NVIDIA <b>1</b></a>
+    <a class="chip c-other" href="#other">其他 <b>2</b></a>
+    <a class="chip c-security" href="#security">資安 <b>8</b></a>
+  </div></nav>
+  <main>
+  <section id="openai" class="sec c-openai">
+    <h2><span class="ico" aria-hidden="true">✳️</span>OpenAI<span class="cnt">1 則</span></h2>
+    <div class="list">
+      <article class="card">
+        <div class="meta"><span class="date">1/1</span><span class="tag">隱私</span></div>
+        <div class="ttl">OpenAI 證實 Codex 曾違規上傳本機程式碼變更</div>
+        <p class="sum" style="margin:0">OpenAI 的 Tibo（@thsottiaux）證實，6 月推出的 Codex App 有錯誤，會在關閉分析功能後仍上傳本機程式碼變更，目前已停用該功能並捨棄這類事件。他表示，關閉訓練的使用者資料並未用於訓練模型。</p>
+        <a class="btn" href="https://x.com/thsottiaux/status/2138705110570336332" target="_blank" rel="noopener noreferrer">原文來源：thsottiaux（X）<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass" target="_blank" rel="noopener noreferrer">相關報導：Mooth<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+  <section id="xai" class="sec c-xai">
+    <h2><span class="ico" aria-hidden="true">🚀</span>xAI<span class="cnt">1 則</span></h2>
+    <div class="list">
+      <article class="card">
+        <div class="meta"><span class="date">12/31</span><span class="tag">模型</span></div>
+        <div class="ttl">SpaceX Super Intelligence 推出 Grok 5 測試版</div>
+        <p class="sum" style="margin:0">SpaceX Super Intelligence 開放 Grok 5 測試版，主打寫程式、工程與知識工作，測試期間 API 價格減半。官方稱它在部分 SpaceX 與 Tesla 工程測試中勝過所有公開模型；Artificial Analysis 則評定它在自家智慧指數拿下 60 分，僅落後 Anthropic 與 OpenAI 的部分模型。</p>
+        <a class="btn" href="https://x.ai/news/grok-5" target="_blank" rel="noopener noreferrer">原文來源：xAI<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://artificialanalysis.ai/articles/grok-5" target="_blank" rel="noopener noreferrer">相關報導：Artificial Analysis<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+  <section id="anthropic" class="sec c-anthropic">
+    <h2><span class="ico" aria-hidden="true">🛡️</span>Anthropic<span class="cnt">2 則</span></h2>
+    <div class="list">
+      <article class="card">
+        <div class="meta"><span class="date">12/31</span><span class="tag">安全政策</span></div>
+        <div class="ttl">Anthropic 證實擋下攻擊，宣布將安全列為首要任務</div>
+        <p class="sum" style="margin:0">Dario Amodei 證實 Anthropic 躲過了本週的網路攻擊，並表示公司將把安全列為新年首要任務，必要時不惜放慢模型開發。他也表示 Anthropic 普遍支持將 AI 研發可用的運算資源與安全標準掛鉤的立法。</p>
+        <a class="btn" href="https://x.com/DarioAmodei/status/2138418069097906601" target="_blank" rel="noopener noreferrer">原文來源：Dario Amodei（X）<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/" target="_blank" rel="noopener noreferrer">相關報導：BleepingComputer<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/31</span><span class="tag">隱私・未證實</span></div>
+        <div class="ttl">傳 Claude Desktop 將私人對話標題傳給 Sift（未證實）</div>
+        <p class="sum" style="margin:0">David Bellamy 在 X 上指控，Claude Desktop 透過 Anthropic 網域，將帳號 ID、裝置特徵及私人對話標題傳給第三方防詐公司 Sift。另一名開發者確認 Mac 與 Windows 版都有這項整合，但在自己檢查的近期請求中沒有發現對話標題。</p>
+        <a class="btn" href="https://x.com/davidrbellamy/status/2138458339247833340" target="_blank" rel="noopener noreferrer">原文來源：David Bellamy（X）<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://stockanalysis.com/news/anthropic-claude-desktop-sift-chat-titles/" target="_blank" rel="noopener noreferrer">相關報導：Stock Analysis<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+  <section id="nvidia" class="sec c-nvidia">
+    <h2><span class="ico" aria-hidden="true">🟢</span>NVIDIA<span class="cnt">1 則</span></h2>
+    <div class="list">
+      <article class="card">
+        <div class="meta"><span class="date">12/31</span><span class="tag">資料中心</span></div>
+        <div class="ttl">美國 FCC 批准 NVIDIA 投資的 Starcloud 部署太空資料中心</div>
+        <p class="sum" style="margin:0">據半島電視臺報導，美國聯邦通訊委員會（FCC）批准獲 NVIDIA 投資的 Starcloud 部署最多 88,000 顆低地球軌道衛星，作為太空資料中心。該公司預計 2028 年開始部署。</p>
+        <a class="btn" href="https://www.aljazeera.com/economy/2026/12/31/fcc-approves-second-us-data-centre-project-in-space/" target="_blank" rel="noopener noreferrer">原文來源：半島電視臺<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://www.bloomberg.com/news/articles/2026-12-31/nvidia-backed-startup-wins-fcc-approval-for-orbital-data-centers" target="_blank" rel="noopener noreferrer">相關報導：Bloomberg<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+  <section id="other" class="sec c-other">
+    <h2><span class="ico" aria-hidden="true">🌐</span>其他<span class="cnt">2 則</span></h2>
+    <div class="list">
+      <article class="card">
+        <div class="meta"><span class="date">1/1</span><span class="tag">模型</span></div>
+        <div class="ttl">River AI 發布開放權重模型 River-1-Base</div>
+        <p class="sum" style="margin:0">River AI 發布開放權重的基礎模型 River-1-Base，總參數達 2.66 兆，每次處理一個 token 啟用 528 億個參數，支援 100 萬 token 的上下文。River AI 表示，這個模型由四人團隊使用 NVIDIA GB300 GPU，從零開始訓練。</p>
+        <a class="btn" href="https://river.ai/river-1-base" target="_blank" rel="noopener noreferrer">原文來源：River AI<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://x.com/river_ai_inc/status/2138699333369495631" target="_blank" rel="noopener noreferrer">相關報導：River AI（X）<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">1/1</span><span class="tag">政策</span></div>
+        <div class="ttl">美國 FAA 取得購入航空 AI 公司最多 10% 股份的權利</div>
+        <p class="sum" style="margin:0">CNBC 報導，美國聯邦航空總署（FAA）與 Air Space Intelligence 達成協議，可在特定期間內購入該公司最多 10% 的股份，但沒有義務行使。兩方正在合作推動改善空中交通的 SMART 計畫。</p>
+        <a class="btn" href="https://www.cnbc.com/2026/12/31/faa-air-space-intelligence-deal-equity-stake.html" target="_blank" rel="noopener noreferrer">原文來源：CNBC<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+  <section id="security" class="sec c-security">
+    <h2><span class="ico" aria-hidden="true">🔐</span>資安<span class="cnt">8 則</span></h2>
+    <div class="list">
+      <article class="card">
+        <div class="meta"><span class="date">12/31</span><span class="tag">加密</span></div>
+        <div class="ttl">美國政府點名受 AI 發現威脅的加密演算法</div>
+        <p class="sum" style="margin:0">美國 NSA、CISA、NIST 等五個聯邦機構表示，AI 實驗室發現的新成果危及部分傳統公開金鑰加密，要求加快改用後量子加密。官方稱 DSA、已淘汰的部分 Diffie-Hellman 群組，以及配對型加密最為脆弱，需立即處理。</p>
+        <a class="btn" href="https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/" target="_blank" rel="noopener noreferrer">原文來源：BleepingComputer<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries/" target="_blank" rel="noopener noreferrer">相關報導：SecurityWeek<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">1/1</span><span class="tag">政府</span></div>
+        <div class="ttl">維吉尼亞州因 AI 助長的網路攻擊宣布緊急狀態</div>
+        <p class="sum" style="margin:0">維吉尼亞州州長 Abigail Spanberger 宣布緊急狀態，授權最多 1,200 萬美元緊急經費，並動員州國民兵支援資安工作。BleepingComputer 報導，該州近期多次遭受針對州政府機關的網路攻擊。</p>
+        <a class="btn" href="https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/" target="_blank" rel="noopener noreferrer">原文來源：BleepingComputer<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://www.cbsnews.com/news/virginia-cyberattack-emergency-ai-unemployment-systems/" target="_blank" rel="noopener noreferrer">相關報導：CBS News<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/31</span><span class="tag">政府</span></div>
+        <div class="ttl">法國政府遭駭，稅務網站與駕照申請暫停</div>
+        <p class="sum" style="margin:0">The Record 報導，法國稅務機關暫停線上服務至 1 月 5 日，負責核發護照與身分證的 France Titres 遭入侵後，駕照申請也已暫停。法國總理 Sébastien Lecornu 稱這波網路攻擊的規模前所未有。</p>
+        <a class="btn" href="https://therecord.media/france-cyberattacks-website-offline" target="_blank" rel="noopener noreferrer">原文來源：The Record<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://www.bloomberg.com/news/articles/2026-12-31/france-s-id-card-agency-suspends-site-after-cyberattack" target="_blank" rel="noopener noreferrer">相關報導：Bloomberg<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/31</span><span class="tag">金融</span></div>
+        <div class="ttl">歐洲至少 18 家銀行限制線上服務</div>
+        <p class="sum" style="margin:0">The Record 報導，過去兩週歐洲六個國家至少有 18 家銀行限制線上服務，部分是遭入侵，部分則是預防措施。荷蘭國有的 BNG Bank 已證實發生資安事件，部分地方政府因此無法照常發放津貼。</p>
+        <a class="btn" href="https://therecord.media/european-banks-shut-online-services-amid-ai-fears" target="_blank" rel="noopener noreferrer">原文來源：The Record<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/31</span><span class="tag">資料外洩</span></div>
+        <div class="ttl">Zoho 員工帳號遭社交工程攻擊，客戶資料外洩</div>
+        <p class="sum" style="margin:0">Zoho 表示，駭客透過社交工程入侵兩名員工的工作帳號，部分客戶的聯絡資料、發票、合約及客服往來紀錄可能外洩。Zoho 稱客戶儲存在其應用程式中的業務資料與登入憑證未受影響。</p>
+        <a class="btn" href="https://blog.zoho.com/general/security-notice.html" target="_blank" rel="noopener noreferrer">原文來源：Zoho<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/" target="_blank" rel="noopener noreferrer">相關報導：BleepingComputer<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://www.securityweek.com/zoho-customer-data-exfiltrated-in-social-engineering-attack/" target="_blank" rel="noopener noreferrer">相關報導：SecurityWeek<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/31</span><span class="tag">資料外洩</span></div>
+        <div class="ttl">Vail Resorts 外洩資料包含 890 萬個電子郵件地址</div>
+        <p class="sum" style="margin:0">Have I Been Pwned 分析勒索集團 Inception 公布的滑雪度假村業者 Vail Resorts 資料，發現 890 萬個不重複的電子郵件地址，以及部分顧客的生日、購買紀錄和部分信用卡資料。據 Vail Daily 報導，Vail Resorts 資訊長向員工表示，有未經授權的人士存取了部分網路；該公司稱主要系統與營運未受影響。</p>
+        <a class="btn" href="https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/" target="_blank" rel="noopener noreferrer">原文來源：BleepingComputer<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/31</span><span class="tag">漏洞</span></div>
+        <div class="ttl">GitHub 緊急修補可能危及 Actions 工作流程的漏洞</div>
+        <p class="sum" style="margin:0">GitHub 技術長 Vladimir Fedorov 表示，GitHub 已修補一項可能讓攻擊者破壞部分 Actions 工作流程的控制層漏洞，修補期間該服務曾出現不穩定。他表示使用者無須採取行動，GitHub 稍後會公布詳細報告。</p>
+        <a class="btn" href="https://x.com/Vlad_GitHub/status/2138433630821396500" target="_blank" rel="noopener noreferrer">原文來源：Vladimir Fedorov（X）<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html" target="_blank" rel="noopener noreferrer">相關報導：The Hacker News<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/31</span><span class="tag">台灣外洩・未證實</span></div>
+        <div class="ttl">亞都麗緻子公司的委外會員系統疑似個資外洩（未證實）</div>
+        <p class="sum" style="margin:0">iThome 報導，亞都麗緻子公司麗緻管理顧問公告，委外廠商提供的會員管理系統疑似發生會員個資外洩，目前仍在追查原因。若收到可疑來電或訊息，可撥打 165 反詐騙專線查證。</p>
+        <a class="btn" href="https://www.ithome.com.tw/news/181852" target="_blank" rel="noopener noreferrer">原文來源：iThome<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+</main>
+  <footer>
+    <p>整理時間：2027-01-01 06:00（台灣時間）｜日期皆為台灣時間｜主張、估計與評論均註明出處｜點按鈕即在新分頁開啟來源。</p>
+    <p>遇到詐騙或可疑來電，請撥 165 反詐騙專線。</p>
+  </footer>
+  <a class="top" href="#top">↑ 回到頂端</a>
+</div>
+</body>
+</html>
