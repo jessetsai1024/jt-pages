@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f7fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+<title>AI 新聞、產品更新與資安｜2027-01-02 06:00</title>
+<meta name="description" content="2027-01-01 06:00（台灣時間）AI 新聞、產品更新與資安每日摘要，共 15 則。">
+<style>
+/* AI 新聞速報 shared mobile-first style (v2, large type) — inline this inside <style> */
+:root{--bg:#f6f7fb;--card:#fff;--ink:#141824;--muted:#4a5266;--line:#e3e6ef;--chip:#fff;--navbg:rgba(246,247,251,.94);
+--openai:#0b8a6b;--xai:#3b3f4a;--anthropic:#b4532a;--google:#1a5fd6;--meta:#0866ff;--other:#b45309;--hero1:#ede9fe;--hero2:#e0f2fe}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1117;--card:#161b26;--ink:#eef1f7;--muted:#b3bacb;--line:#2a3142;--chip:#1b2130;--navbg:rgba(13,17,23,.94);
+--openai:#34d399;--xai:#d4d8e1;--anthropic:#f0a37f;--google:#7aa7ff;--meta:#6ea8ff;--other:#fbbf24;--hero1:#2a1f55;--hero2:#0f3346}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+font-size:19px;line-height:1.75;overflow-x:hidden;overflow-wrap:anywhere;word-break:break-word}
+.wrap{max-width:500px;margin:0 auto;padding:0 12px calc(28px + env(safe-area-inset-bottom))}
+header{margin:12px 0 0;padding:18px 16px;border-radius:18px;background:linear-gradient(135deg,var(--hero1),var(--hero2));border:1px solid var(--line)}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:700;line-height:1.5;color:#b91c1c;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);padding:3px 12px;border-radius:999px}
+@media (prefers-color-scheme:dark){.live{color:#fca5a5}}
+.dot{width:9px;height:9px;border-radius:50%;background:#ef4444;animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.3}}
+h1{margin:10px 0 6px;font-size:30px;line-height:1.3;font-weight:800}
+h1 small{display:block;font-size:19px;font-weight:600;color:var(--muted);margin-top:4px;line-height:1.5}
+.intro{margin:0;color:var(--muted);font-size:19px;line-height:1.75}
+.total{display:inline-block;margin-top:10px;font-weight:700;font-size:17px;background:var(--card);border:1px solid var(--line);padding:4px 14px;border-radius:999px}
+nav{position:sticky;top:0;z-index:10;margin:10px -12px 0;padding:8px 12px;background:var(--navbg);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:48px;padding:0 14px;border-radius:999px;background:var(--chip);
+border:1.5px solid var(--c);color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;white-space:nowrap}
+.chip b{min-width:28px;height:28px;padding:0 8px;display:inline-grid;place-items:center;border-radius:999px;background:var(--c);color:var(--bg);font-size:16px}
+.chip:active{transform:scale(.97)}
+.c-openai{--c:var(--openai)}.c-xai{--c:var(--xai)}.c-anthropic{--c:var(--anthropic)}.c-google{--c:var(--google)}.c-meta{--c:var(--meta)}.c-other{--c:var(--other)}
+.sec{margin-top:24px}
+h2{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:24px;line-height:1.3;font-weight:800}
+.ico{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:12px;font-size:22px;background:color-mix(in srgb,var(--c) 18%,transparent);border:1.5px solid var(--c)}
+.cnt{margin-left:auto;font-size:16px;font-weight:700;color:var(--c);border:1.5px solid var(--c);padding:1px 10px;border-radius:999px;white-space:nowrap}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.card{display:flex;flex-direction:column;gap:8px;padding:14px 14px 12px 15px;border-radius:16px;background:var(--card);border:1px solid var(--line);
+border-left:5px solid var(--c);color:var(--ink);text-decoration:none;box-shadow:0 2px 10px -6px rgba(0,0,0,.25);-webkit-tap-highlight-color:transparent}
+.card:active{transform:scale(.99);background:color-mix(in srgb,var(--c) 8%,var(--card))}
+.card:focus-visible,.chip:focus-visible,.top:focus-visible{outline:3px solid var(--c,currentColor);outline-offset:2px}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:16px;line-height:1.5;color:var(--muted)}
+.date{font-weight:700;color:var(--c);font-variant-numeric:tabular-nums}
+.tag{border:1px solid var(--line);padding:0 9px;border-radius:999px}
+.ttl{font-size:22px;font-weight:800;line-height:1.4}
+.em{margin-right:6px}
+.sum{font-size:19px;line-height:1.75}
+.btn{display:flex;align-items:center;gap:6px;min-height:50px;margin-top:2px;padding:8px 14px;border-radius:12px;font-weight:700;font-size:17px;line-height:1.4;
+color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent)}
+.arr{margin-left:auto;padding-left:8px;font-size:20px}
+footer{margin-top:28px;padding:14px;border-radius:14px;border:1px dashed var(--line);color:var(--muted);font-size:17px;line-height:1.7}
+footer p{margin:6px 0}
+.top{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:12px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:17px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+
+:root{--claudecode:#d97706;--security:#dc2626}
+@media (prefers-color-scheme:dark){:root{--claudecode:#fbbf24;--security:#f87171}}
+.c-claudecode{--c:var(--claudecode)}.c-security{--c:var(--security)}
+
+.c-grokbot{--c:var(--xai)}
+.sec h2{color:var(--ink)}
+:root{--nvidia:#4d7c0f}@media (prefers-color-scheme:dark){:root{--nvidia:#a3e635}}.c-nvidia{--c:var(--nvidia)}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+  <header>
+    <span class="live"><span class="dot" aria-hidden="true"></span>每日摘要</span>
+    <h1>AI 新聞、產品更新與資安<small>2027-01-02 06:00（台灣時間）</small></h1>
+    <p class="intro">收錄 1/1 早上至今的 AI 動態與重大資安事件（新年假期消息較少）。重點：Anthropic 證實誤傳資料給 Sift 並道歉、37signals 金鑰外洩、OpenSSH 10.7 大量修補。Grok Bot 與 Claude Code 本期沒有新版本。</p>
+    <span class="total">共 6 則</span>
+  </header>
+  <nav aria-label="分類快速跳轉"><div class="chips">
+    <a class="chip c-anthropic" href="#anthropic">Anthropic <b>1</b></a>
+    <a class="chip c-meta" href="#meta">Meta <b>1</b></a>
+    <a class="chip c-security" href="#security">資安 <b>4</b></a>
+  </div></nav>
+  <main>
+  <section id="anthropic" class="sec c-anthropic">
+    <h2><span class="ico" aria-hidden="true">🛡️</span>Anthropic<span class="cnt">1 則</span></h2>
+    <div class="list">
+      <article class="card">
+        <div class="meta"><span class="date">1/1</span><span class="tag">隱私</span></div>
+        <div class="ttl">Anthropic 承認兩年多來誤傳對話標題與位置資料給 Sift</div>
+        <p class="sum" style="margin:0">Anthropic 證實，2024 年 6 月到 2026 年 12 月間，Claude 網頁與桌面 App 會把對話、專案與 Artifact 標題傳給防詐業者 Sift，行動 App 也可能傳過位置資料，目前正與 Sift 合作刪除（昨天報導的指控因此獲得證實）。工程負責人 Rahul Patil 在官方帳號道歉，承諾公布隱私原則，並稽核所有供應商與自家資料蒐集。</p>
+        <a class="btn" href="https://x.com/AnthropicAI/status/2138823724597948788" target="_blank" rel="noopener noreferrer">原文來源：Anthropic（X）<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift" target="_blank" rel="noopener noreferrer">相關報導：The Verge<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+  <section id="meta" class="sec c-meta">
+    <h2><span class="ico" aria-hidden="true">♾️</span>Meta<span class="cnt">1 則</span></h2>
+    <div class="list">
+      <article class="card">
+        <div class="meta"><span class="date">1/1</span><span class="tag">後續</span></div>
+        <div class="ttl">Meta AI 主管 Alexandr Wang 發內部備忘錄再次道歉</div>
+        <p class="sum" style="margin:0">據 The Next Web 引述 The Information 與 Business Insider，Wang 在給員工的備忘錄中稱自己外流錄音裡的用語「錯誤且完全不恰當」，但仍認為被斷章取義。加州眾議員 Ro Khanna 要求祖克柏親自道歉，並讓 Wang 離開 AI 職務。</p>
+        <a class="btn" href="https://thenextweb.com/news/alexandr-wang-memo-meta-staff-apology-khanna" target="_blank" rel="noopener noreferrer">相關報導：The Next Web<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+  <section id="security" class="sec c-security">
+    <h2><span class="ico" aria-hidden="true">🔐</span>資安<span class="cnt">4 則</span></h2>
+    <div class="list">
+      <article class="card">
+        <div class="meta"><span class="date">1/1</span><span class="tag">資料外洩</span></div>
+        <div class="ttl">37signals 公開程式碼藏正式金鑰，7.6 萬個帳戶帳務資料遭讀取</div>
+        <p class="sum" style="margin:0">Basecamp、HEY 母公司 37signals 發布事後檢討：Fizzy 開發用金鑰其實能進正式帳務系統，隨程式碼公開一年多，12/30 遭外人讀取 75,868 個帳戶的姓名、email、方案等資料，部分含帳單地址與卡片末四碼；密碼與完整卡號未外洩。官方提醒小心假帳單與付款要求。</p>
+        <a class="btn" href="https://37signals.com/notice/2026-12-30/post-mortem" target="_blank" rel="noopener noreferrer">原文來源：37signals<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://x.com/dhh/status/2139015616312861131" target="_blank" rel="noopener noreferrer">相關貼文：dhh（X）<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/31</span><span class="tag">加密貨幣</span></div>
+        <div class="ttl">Bittensor 漏修補丁，約 22.9 萬 TAO（約 3,600 萬美元）遭竊</div>
+        <p class="sum" style="margin:0">Opentensor 基金會表示，攻擊者 12/30 利用 RISC Zero 函式庫漏洞，透過後量子錢包遷移功能控制 6 個帳戶，轉走約 22.9 萬 TAO；RISC Zero 早在 12/15 就已釋出修補，但 Bittensor 尚未套用。The Hacker News 報導其中約 9.1 萬 TAO 已追回。</p>
+        <a class="btn" href="https://crypto.news/bittensor-hack-risc-zero-missed-security-patch/" target="_blank" rel="noopener noreferrer">相關報導：crypto.news<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html" target="_blank" rel="noopener noreferrer">相關報導：The Hacker News<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">12/28</span><span class="tag">漏洞修補</span></div>
+        <div class="ttl">OpenSSH 10.7 釋出空前大量修補，AI 回報漏洞激增</div>
+        <p class="sum" style="margin:0">OpenSSH 表示近來收到大量由 AI 找到或協助找到的安全回報，而且常有 AI 找到的漏洞隨後被他人獨立發現，因此將改為更頻繁發版。10.7 也開始加速淘汰安全餘裕較低的傳統加密演算法、推動後量子加密；The Hacker News 報導來源包含 Anthropic 的開源掃描工具。建議盡快更新。</p>
+        <a class="btn" href="https://www.openssh.com/releasenotes.html" target="_blank" rel="noopener noreferrer">原文來源：OpenSSH 版本說明<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html" target="_blank" rel="noopener noreferrer">相關報導：The Hacker News<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+      <article class="card">
+        <div class="meta"><span class="date">1/1</span><span class="tag">台灣・後續</span></div>
+        <div class="ttl">MyData 外洩後續：政院要求逐一通知，將寄紙本信</div>
+        <p class="sum" style="margin:0">行政院長卓榮泰要求內政部協助數發部，以最安全方式逐一通知 45 萬 8,986 戶受影響民眾，並全面檢討 MyData 安全與個資最小化。數發部長林宜敬說，去年 11 月用的 AI 資安模型沒掃出這個漏洞，之後將用 Anthropic、OpenAI、Google、微軟的模型交叉檢測。數發部不會傳簡訊通知，接到可疑來電或訊息請撥 165。</p>
+        <a class="btn" href="https://money.udn.com/money/story/7307/9974028" target="_blank" rel="noopener noreferrer">相關報導：經濟日報<span class="arr" aria-hidden="true">↗</span></a>
+        <a class="btn" href="https://news.ltn.com.tw/news/politics/breakingnews/5688236" target="_blank" rel="noopener noreferrer">相關報導：自由時報<span class="arr" aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
+  </main>
+  <footer>
+    <p>整理時間：2027-01-02 06:00（台灣時間）｜日期皆為台灣時間｜主張、估計與評論均註明出處｜點按鈕即在新分頁開啟來源。</p>
+    <p>遇到詐騙或可疑來電，請撥 165 反詐騙專線。</p>
+  </footer>
+</div>
+</body>
+</html>
